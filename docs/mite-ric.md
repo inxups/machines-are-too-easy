@@ -1,0 +1,91 @@
+# MITE、FishModLoader 和 RustedIronCore 开发手册
+
+本手册适用于 Machines Are Too Easy。MITE 提供游戏类和逻辑，FishModLoader（FML）负责加载、资源及基础事件，RustedIronCore（RIC）在 MITE 上提供扩展点，并内置 Glacier。项目代码通过 [加载器描述文件](../src/main/resources/fml.mod.json) 接入这三层。
+
+## 按功能找入口
+
+| 要实现的功能 | 优先查看的入口 |
+| --- | --- |
+| 方块、物品、机器 TileEntity、创造栏 | [内容注册](#内容注册) |
+| 合成、熔炼、燃料、物品或材料属性 | [事件和配方](#事件和配方) |
+| 机器 tick、存档、模型状态更新、容器同步 | [机器状态与同步](#机器状态与同步) |
+| 发电机、电池、用电机器、接收和输出面、能源条 | [RustedEnergy 和能力查询](#rustedenergy-和能力查询) |
+| 控制器、结构匹配、旋转镜像、跨区块结构 | [多方块](#多方块) |
+| JSON 模型、纹理、声音、GUI、按键、HUD | [客户端资源和界面](#客户端资源和界面) |
+| 世界生成、作物、交易、实体、进度、命令和自定义包 | [其他扩展点](#其他扩展点) |
+| API 找不到、运行日志版本不一致、CI 缺依赖 | [依赖和源码定位](#依赖和源码定位) |
+
+## 内容注册
+
+- 新建 `Block`、`Item` 需要 MITE 数字 ID。常规分配入口是 FML 的 `net.xiaoyu233.fml.reload.utils.IdUtil.getNextBlockID()` 和 `getNextItemID()`。方块物品通常由方块注册方法生成，避免重复创建对应的 `ItemBlock`。 [ModRegistryInit.java](../src/main/java/com/pixulse/machines/register/ModRegistryInit.java)
+- `huix.glacier.api.registry.MinecraftRegistry.registerBlock(block, resourceLocation[, name])` 设置名称、纹理和命名空间，并创建普通 `ItemBlock`。`registerItem(resource[, name], item)` 设置已有物品的纹理、名称及命名空间。`initAutoItemRegister()` 打开的标志由 `GlacierItem` 构造器读取以设置命名空间。普通 `Item` 仍需走本项目选定的物品注册路径。
+- `moddedmite.rustedironcore.api.RicRegistry.getInstance()` 提供接受 `ResourceLocation` 的 `registerBlock(block, id, texture)` 和 `registerItem(item, id, texture)`，其中方块方法也生成 `ItemBlock`。如需自定义 `ItemBlock`，先检查 MITE 的构造和注册路径，再选择能显式控制其创建的入口。同一对象的名称和方块物品由一条路径负责。
+- `RicRegistry.registerTileEntity(clazz, id)` 注册 TileEntity 类型的存档名称。机器方块通常继承 MITE 的 `BlockContainer`，实现 `createNewTileEntity(World)`。以后修改已进入存档的方块数字 ID、TileEntity 名称或 NBT 键时，先核对已有存档的读取路径。
+- Glacier `huix.glacier.api.registry.sync.RegistryHelper` 用 `Identifier` 绑定名字并提供 `getBlock()`、`getItem()` 查询。`registerBlock()` 单独负责方块映射。当前 `glacier.mixins.json` 未配置负责保存 ID 表的 `SaveHandlerMixin` 和登录发送 ID 表的 `entity.ServerConfigurationManagerMixin`。新内容涉及存档或联机兼容时，按实际启用的映射路径验证。
+- 常见形状和材料可复用 RIC 的 `SlabBlock`、`StairsBlock`、`PaneBlock`、`WallBlock`、`DoorBlock`、`BedBlock`、`WorkbenchBlock`、`IngotItem`、`NuggetItem` 等。创造栏看 `GlacierCreativeTabs`，方块掉落与中键拾取看 `BlockDrops.dropStack(BlockBreakInfo, ItemStack)` 和 `PickBlock`。源码入口是 RIC 的 `api/block`、`api/item` 和 Glacier 的 `api/extension`。
+
+## 事件和配方
+
+| 需求 | 订阅方式与触发点 |
+| --- | --- |
+| FML 方块、物品、声音等注册 | 把带 Guava `@Subscribe` 的对象交给 `MITEEvents.MITE_EVENT_BUS.register(...)`。已有接线在 [ModEvents.java](../src/main/java/com/pixulse/machines/event/ModEvents.java)。RIC 启动时会为明确跟踪的注册事件补发给错过首轮分发的监听器。名单见 RIC 的 `BootstrapEvents` 与 `BootstrapClientEvents`。 |
+| 有序、无序合成及配方修改 | `Handlers.Crafting.register(event -> ...)`。用 `CraftingRecipeRegisterEvent.registerShapedRecipe()` / `registerShapelessRecipe()`。布尔参数控制是否参与最低制作难度计算。返回的 `RecipeArgs` 可设难度、技能、品质继承、NBT 继承以及条件消耗规则。 |
+| 熔炼、燃料和材料属性 | `Handlers.Smelting.register(event -> ...)` 支持普通熔炼和按输入栈与热量匹配的特殊配方。`Handlers.PropertiesRegistry.register(() -> ...)` 可设置 `ItemProperties` / `MaterialProperties`，热量、燃烧时长、合成消耗行为按实际属性类查询。`Handlers.FurnaceUpdate` 用于扩展 MITE 原有熔炉过程。 |
+| 客户端或服务端启动、tick、区块、玩家事件 | `Handlers.Initialization`、`Tick`、`ChunkLoad`、`PlayerEvent` 注册相应监听器。客户端启动由 `Minecraft.startGame()` 返回处发出。服务端启动有独立服务器和集成服务器入口，`Tick.onServerTick` 在服务器 tick 返回处发出。`WorldLoad` 是客户端单人世界切换钩子，服务端区块使用 `ChunkLoad`。 |
+
+RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发 `Consumer<T>`。`Initialization`、`Tick`、`Tooltip` 等 handler 使用各自的监听接口。两种订阅方式的入口见 `moddedmite.rustedironcore.api.event.Handlers`。
+
+默认开启 `PreLoadGameObjects`，此时 RIC 在 FML `main` 前调用 `registry`。关闭后，`registry` 在 `CraftingManager` 构造末尾调用，随后发布属性、熔炼、TileEntity 数据类型等事件。RIC 合成事件在构造中的配方排序前发布，启动收集期间还会重放给后注册的监听器。监听器可在 [主入口](../src/main/java/com/pixulse/machines/MachinesAreTooEasyMod.java) 统一接入。配方回调若依赖 `registry` 创建的对象，应核对两个预加载路径下的首次发布与重放顺序。源码入口是 `internal/event/Hooks.java`、`BootstrapRecipes.java` 和 `mixin/util/CraftingManagerMixin.java`。
+
+## 机器状态与同步
+
+- **运行。** 每台机器把库存、进度和能源放在自己的 TileEntity。用 `updateEntity()` 驱动自身工作，写入世界或库存前确认 `worldObj` 可用且 `!worldObj.isRemote`。`Handlers.Tick` 可用于跨机器的服务端工作。方块方向和对外可见的少量状态可放 metadata，按映射后的 MITE 签名使用 `World.getBlockMetadata()`、`setBlockMetadataWithNotify()` 和 `EnumFace`。
+- **存档。** 在 TileEntity 的 `readFromNBT()` 和 `writeToNBT()` 调用父类，再处理自己的状态。状态改变后可通过 MITE 的 `TileEntity.onInventoryChanged()` 标记区块已修改。该方法还会走方块的比较器更新路径。为缺失的自定义 NBT 键保留明确的默认值。
+- **世界观察者。** 用 `getDescriptionPacket()` 时，另通过 `RicRegistry.registerTileEntityData(clazz)` 或 `Handlers.TileEntityData` 注册自定义 `Packet132TileEntityData.actionType`。在包内写入客户端显示所需状态，并沿 MITE 的方块更新路径触发同步。RIC 的客户端处理器会对匹配的类型调用 TileEntity 的 `readFromNBT()`，因此发送的字段要与读入实现配套。
+- **容器观察者。** 机器 GUI 的服务端容器负责校验交互与推进状态，客户端从容器同步读数。能源用 [RustedEnergy 容器同步](#rustedenergy-和能力查询)。额外包查看 RIC 的 `Network`、`PacketReader` 和 `PacketByteBuf`。需要分配容器窗口 ID 时有 `Network.nextWindowId(ServerPlayer)`。
+
+## RustedEnergy 和能力查询
+
+这组接口位于 RIC 的 `api/energy` 和 `api/lookup`。当前本地构件的版本依据见 [依赖和源码定位](#依赖和源码定位)。
+
+- **机器和物品。** 机器用 `SimpleRustedEnergyStorage` 管理容量和输入输出速率，经 `RustedEnergyProvider.getEnergyStorage(EnumFace)` 暴露对应的面。可用 `asInsertOnly()`、`asExtractOnly()`、`asReadOnly()` 返回共享同一存储的视图。序列化方法默认存整数键 `ric_re`，读取时按当前容量夹取，缺失时为零。物品经 `RustedEnergyItem.getEnergyStorage(ItemStack)` 暴露 `ItemStackRustedEnergyStorage`，其默认实现仅允许单件栈充放电。
+- **查找顺序。** `RustedEnergy.find(world, x, y, z, side)` 查询 `SIDED`，`find(stack)` 查询 `ITEM`。方块 Lookup 先查按 Block 注册的 provider，再查按 TileEntity **精确运行时类**注册的 provider，最后依次试 fallback，取第一个非空结果。物品 Lookup 先查对应 Item，再尝试 fallback。给已有对象接能力时用 `registerForBlocks()`、`registerForBlockEntity()` 或 `registerForItems()`。
+- **传输。** `pushToSide()` 和 `pushToNeighbors()` 面向服务端相邻方块，检查可用位置并用相反的 `EnumFace` 查询接收端。`move()` 先模拟供能和受能，再执行扣除和接收。它没有回滚路径，provider 必须保证模拟无副作用，并在本次传输中如实报告可提交数量。调用方按返回的实际转移量更新机器逻辑。
+- **容器同步。** 服务端容器持有 `RustedEnergySyncTracker`，用 `addStorage()` 或 `addValues()` 配置逻辑槽，在 `detectAndSendChanges()` 里传入当前容器和 `crafters`。客户端容器实现 `RustedEnergyContainerSync.ric$onRustedEnergySync(slotId, energy, capacity)` 更新显示值。RIC 仅在当前窗口 ID 匹配时交付包，容量与余量均为 32 位值。逻辑槽由调用方分配，两端一致即可。
+
+## 多方块
+
+- **定义和查询。** `MultiblockPattern.builder()` 提供 `layer()`、`repeatableLayer()`、`where()`、`anchor()`。用 `BlockMatcher` 匹配方块、metadata 或方块实体，可选 `matchHorizontal()`、`matchHorizontalMirrored()` 或指定朝向的 `match()`。按 ID 管理的结构用 `Multiblocks.registerPattern()`。结果含命中坐标、变换和匹配上下文，失败对象可区分区块未加载。
+- **追踪和重检。** 在服务端匹配后，用命中坐标和 `MultiblockListener` 注册 `MultiblockTracker`。获取的 `MultiblockHandle` 支持更新坐标和取消注册。RIC 监听方块 ID 和 metadata 的变化，对受影响的结构立即发出 `onBlockChanged`，然后在服务端 tick 末尾合并通知 `onDirty`。在 `onDirty` 重检结构，避免在每次方块更新或每个机器 tick 扫描完整结构。
+- **生命周期。** 监听 `onChunkLoaded`、`onChunkUnloaded`，区分暂时缺块的结构和已被拆除的结构。由机器管理形成状态、持久化和控制器失效时的 `handle.unregister()`。区块加载和存档重开后按实际状态重建追踪。`Multiblocks` 有坐标、变换和匹配摘要的 NBT 助手。调试可用 `/ricmultiblock patterns`、`check`、`at`、`stats`。
+
+源码位于 RIC 的 `api/multiblock`、`internal/multiblock`、`mixin/world/WorldMixin.java` 和 `mixin/server/MinecraftServerMixin.java`。
+
+## 客户端资源和界面
+
+| 功能 | 入口 |
+| --- | --- |
+| 方块和物品渲染 | `Handlers.JsonModel` 的注册回调在 `TextureMap.registerIcons()` 返回处触发。按方块、物品或 metadata 使用 `registerBlockModel()`、`registerBlockState()`、`registerItemModel()`，也可注册 blockstate 属性解析器或物品模型谓词。模型和 blockstate 放在对应命名空间的资源目录。实现看 `JsonBlockModelManager` 与 `api/resource`。 |
+| 声音与方块音效 | FML 的 `SoundsRegisterEvent` 接入旧声音注册。RIC 的 `SoundEvents`、`ResourceSoundPlayer` 和 `BlockSoundSet` 支持按命名空间加载 `sounds.json`，并定义方块破坏、踩踏、放置、击打和落地音效。 |
+| Tooltip、按键及界面钩子 | `Handlers.Tooltip` 支持多个提示位置，`Handlers.Keybinding` 提供按键注册，`Handlers.Screen` 提供初始化、渲染、输入和关闭回调。项目新增的客户端渲染、输入或 GUI 类应隔离在客户端注册路径，公共物品和方块类仍须可在专用服务端加载。 |
+| 玩家提示和 HUD | `HudChannel`、`HotbarHint`、`ServerBossBar`、`ToastType` 提供 Action Bar、定位提示、标题、BossBar 和 Toast。文本用 `api.chat.TextComponent`。更多例子见 RIC 源码树的 `docs/hud-api.md`。 |
+
+## 其他扩展点
+
+| 功能 | RIC 搜索入口 |
+| --- | --- |
+| 矿石、群系、结构、战利品 | `Handlers.OreGeneration`、`BiomeGenerate`、`BiomeDecoration`、`MapGen`、`StructureNBT`、`LootTable`，以及 `MinableWorldGen`。世界生成代理与自定义维度的开关可查 `RICConfig` 和 `MixinConfig.shouldApplyMixin()`。 |
+| 土壤、耕种和植物 | `Handlers.Plant` 与 `api/plant` 的 `SoilDefinition`、`TillingRule`、`CropGrowthModifier`、`BonemealGrowth`。 |
+| 实体、村民与玩家 | `RicRegistry`、`Handlers.EntityTracker`、`EntityEvent`、`EntityAttribute`、`SpawnCondition`、`Combat`、`Trading`、`PlayerAttribute`。 |
+| 进度和数据资源 | `api/advancement/Advancements`、`CriteriaTriggers`、`AdvancementRecipes`。服务端的 `AdvancementResources` 加载模组和世界数据包，`PlayerAdvancements` 保存玩家进度。 |
+| 命令、聊天、自定义包 | `Handlers.Command` 可注册旧式命令和 Brigadier 建议树。结构化文本用 `api/chat`。自定义包由 `Packet`、`PacketReader`、`PacketByteBuf` 和 `Network` 接入 MITE 的 payload，通道名含命名空间最多 20 个字符。 |
+
+## 依赖和源码定位
+
+| 项目 | 当前依据 |
+| --- | --- |
+| 游戏与构建 | [gradle.properties](../gradle.properties) 配置 `1.6.4-MITE`。[build.gradle](../build.gradle) 用 FML Loom 和 MCP 映射，Java 目标版本为 17。MITE 的签名以当前 Loom 映射后的 `net.minecraft` JAR 为准。 |
+| FishModLoader | Gradle 坐标是 `3.4.3`。已检查本机该版本 JAR 的 `FishModLoader.class`，内置 mod metadata 写的是 `3.4.2`，与现有日志一致。诊断时同时记录 JAR 路径和运行时报告版本。 |
+| RIC 构建依赖 | `org.moddedmite:rusted-iron-core:1.6.2`。Gradle 将 `mavenLocal()` 放在远端仓库之前。本机 `1.6.2` 源码包的 726 个 Java 文件与 `../RustedIronCore` 的 `feature/rusted-energy`（`0accf4a`）逐字节相同，两份 Mixin 配置也与本地运行 JAR 匹配。已确认本地构件包含 Lookup、RE 和多方块。远端同坐标构件尚未核对。 |
+| 运行依赖声明 | [fml.mod.json](../src/main/resources/fml.mod.json) 当前声明 FML `>=3.4.0`、RIC `>=1.3.5`。这些是现有加载门槛。首次接入分支新增 API 或改动所需方法版本时，按实际部署构件核定加载范围，并验证 CI 和目标整合环境能解析同一套 API。 |
+
