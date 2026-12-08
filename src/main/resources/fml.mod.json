@@ -3,27 +3,23 @@
   "id": "${id}",
   "version": "${version}",
   "name": "${name}",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "Machines Are Too Easy",
   "authors": [
-    "Me!"
+    "pixulse"
   ],
-  "contact": {
-    "homepage": "https://minecraftistooeasy.github.io/",
-    "sources": "https://github.com/MinecraftIsTooEasy/fish-example-mod"
-  },
   "license": "CC0-1.0",
-  "icon": "assets/modid/icon.png",
+  "icon": "assets/machines_are_too_easy/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.example.ExampleMod"
+      "com.pixulse.machines.MachinesAreTooEasyMod"
     ],
     "registry": [
-      "com.example.register.ExampleRegistryInit"
+      "com.pixulse.machines.register.ModRegistryInit"
     ]
   },
   "mixins": [
-    "modid.mixins.json"
+    "machines_are_too_easy.mixins.json"
   ],
   "depends": {
     "fishmodloader": ">=3.4.0",
@@ -31,8 +27,5 @@
     "java": ">=17",
     "rusted_iron_core": ">=1.3.5"
   },
-  "suggests": {
-    "another-mod": "*"
-  },
-  "accessWidener": "modid.accesswidener"
+  "accessWidener": "machines_are_too_easy.accesswidener"
 }

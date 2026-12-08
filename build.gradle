@@ -1,24 +1,16 @@
 plugins {
     id 'fml-loom' version '0.1'
-    id 'maven-publish'
 }
 
 version = project.mod_version
 group = project.maven_group
 
-// Replace "Country" with an ISO country code, for example: "CN".
-def useLocalizedArchiveName = Locale.default.country.equalsIgnoreCase("Country")
-
 base {
-    // Replace "LocalizedArchiveName" with the localized alias.
-    // Prefix local JAR names with an optional alias, for example: "[Alias]" + archives_base_name.
-    // Maven publishing keeps using the lowercase maven_id configured below.
-    archivesName = useLocalizedArchiveName
-            ? "[LocalizedArchiveName]${project.archives_base_name}"
-            : project.archives_base_name
+    archivesName = project.archives_base_name
 }
 
 repositories {
+    mavenLocal()
     // Add repositories to retrieve artifacts from in here.
     // Only declare repositories required by this project because Loom provides
     // the repositories needed for Minecraft and its libraries automatically.
@@ -50,27 +42,19 @@ dependencies {
     fml "com.github.MinecraftIsTooEasy:FishModLoader:${project.loader_version}"
     implementation "com.github.MinecraftIsTooEasy:FishModLoader:${project.loader_version}"
 
-    // The most basic dependency library mod, with a status similar to Fabric API
-    implementation "com.github.MinecraftIsTooEasy:RustedIronCore:1.5.5"
-
-    // To add strong dependencies, use "implementation" like above
-    // To compile mod integrations(e.g. ModMenu), use "compileOnly"
-    // To add mods for running client, use "localRuntime"
+    implementation "org.moddedmite:rusted-iron-core:1.6.2"
 }
 
 def fmlResolvedFile = configurations.fml.singleFile
 
 loom {
-    accessWidenerPath = file("src/main/resources/modid.accesswidener")
+    accessWidenerPath = file("src/main/resources/${project.mod_id}.accesswidener")
     mergedMinecraftJar()
     setFML(fmlResolvedFile)
     dependencies.add("mappings", fmlMCPMappings())
     mods {
-        "modid" {
+        create(project.mod_id) {
             sourceSet sourceSets.main
-//            sourceSet sourceSets.client
-//            sourceSet sourceSets.server
-//            For modules in the 'src' directory, only the main source set is required by default.
         }
     }
     runs {
@@ -79,10 +63,8 @@ loom {
             String width = project.screen_width
             String height = project.screen_height
             programArgs "--userProperties", "{}", "--username", name, "--session", "a.a.a.a", "--width", width, "--height", height
+            vmArgs.remove("-XstartOnFirstThread")
         }
-//        server {
-//            programArgs "--", ""
-//        }
     }
 }
 
@@ -116,34 +98,5 @@ jar {
 
     from("LICENSE") {
         rename { String fileName -> "${fileName}_${inputs.properties.archivesName}" }
-    }
-}
-
-// Configure the Maven publication.
-publishing {
-    publications {
-        create("mavenJava", MavenPublication) {
-            artifactId = project.maven_id
-            from(components.java)
-        }
-    }
-
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-    repositories {
-        // Add repositories to publish to here.
-        // Notice: This block does NOT have the same function as the block in the top level.
-        // The repositories here will be used for publishing your artifact, not for
-        // retrieving dependencies.
-
-        // ModdedMITE release repository.
-        maven {
-            name = "ModdedMITE"
-            url = uri("https://maven.limingzxc.top/repository/maven-releases/")
-            credentials {
-                // Read only from gradle.properties (user level, your gradle_home)
-                username = project.findProperty("nexusUsername")
-                password = project.findProperty("nexusPassword")
-            }
-        }
     }
 }
