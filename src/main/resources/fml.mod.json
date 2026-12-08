@@ -7,7 +7,7 @@
   "authors": [
     "pixulse"
   ],
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/machines_are_too_easy/icon.png",
   "environment": "*",
   "entrypoints": {

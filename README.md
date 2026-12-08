@@ -6,6 +6,6 @@ For setup instructions please see the [fish documentation page](https://minecraf
 
 ## License
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+This project is licensed under the [MIT License](LICENSE).
 
 Some content refers to Fabric Example Mod
