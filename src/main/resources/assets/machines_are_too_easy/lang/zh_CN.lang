@@ -1,0 +1,7 @@
+tile.copper_wire.name=裸铜线
+tile.insulated_copper_cable.name=绝缘铜缆
+tile.iron_frame.name=铁框架
+tile.refractory_bricks.name=耐火砖块
+item.iron_plate.name=铁板
+item.ceramic_insulator.name=陶瓷绝缘件
+itemGroup.machines_are_too_easy=Machines Are Too Easy

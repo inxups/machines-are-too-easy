@@ -17,25 +17,27 @@
 
 ## 内容注册
 
-- 新建 `Block`、`Item` 需要 MITE 数字 ID。常规分配入口是 FML 的 `net.xiaoyu233.fml.reload.utils.IdUtil.getNextBlockID()` 和 `getNextItemID()`。方块物品通常由方块注册方法生成，避免重复创建对应的 `ItemBlock`。 [ModRegistryInit.java](../src/main/java/com/pixulse/machines/register/ModRegistryInit.java)
+- 新建 `Block`、`Item` 需要 MITE 数字 ID。常规分配入口是 FML 的 `net.xiaoyu233.fml.reload.utils.IdUtil.getNextBlockID()` 和 `getNextItemID()`。方块物品通常由方块注册方法生成，避免重复创建对应的 `ItemBlock`。 [MATERegistryInit.java](../src/main/java/com/pixulse/machines/register/MATERegistryInit.java)
 - `huix.glacier.api.registry.MinecraftRegistry.registerBlock(block, resourceLocation[, name])` 设置名称、纹理和命名空间，并创建普通 `ItemBlock`。`registerItem(resource[, name], item)` 设置已有物品的纹理、名称及命名空间。`initAutoItemRegister()` 打开的标志由 `GlacierItem` 构造器读取以设置命名空间。普通 `Item` 仍需走本项目选定的物品注册路径。
 - `moddedmite.rustedironcore.api.RicRegistry.getInstance()` 提供接受 `ResourceLocation` 的 `registerBlock(block, id, texture)` 和 `registerItem(item, id, texture)`，其中方块方法也生成 `ItemBlock`。如需自定义 `ItemBlock`，先检查 MITE 的构造和注册路径，再选择能显式控制其创建的入口。同一对象的名称和方块物品由一条路径负责。
 - `RicRegistry.registerTileEntity(clazz, id)` 注册 TileEntity 类型的存档名称。机器方块通常继承 MITE 的 `BlockContainer`，实现 `createNewTileEntity(World)`。以后修改已进入存档的方块数字 ID、TileEntity 名称或 NBT 键时，先核对已有存档的读取路径。
 - Glacier `huix.glacier.api.registry.sync.RegistryHelper` 用 `Identifier` 绑定名字并提供 `getBlock()`、`getItem()` 查询。`registerBlock()` 单独负责方块映射。当前 `glacier.mixins.json` 未配置负责保存 ID 表的 `SaveHandlerMixin` 和登录发送 ID 表的 `entity.ServerConfigurationManagerMixin`。新内容涉及存档或联机兼容时，按实际启用的映射路径验证。
 - 常见形状和材料可复用 RIC 的 `SlabBlock`、`StairsBlock`、`PaneBlock`、`WallBlock`、`DoorBlock`、`BedBlock`、`WorkbenchBlock`、`IngotItem`、`NuggetItem` 等。创造栏看 `GlacierCreativeTabs`，方块掉落与中键拾取看 `BlockDrops.dropStack(BlockBreakInfo, ItemStack)` 和 `PickBlock`。源码入口是 RIC 的 `api/block`、`api/item` 和 Glacier 的 `api/extension`。
 
+- `MATERegistryInit.onGameRegistry()` 先加载 `MATECreativeTabs` 中的创造栏，再依次调用 `MATEItems`、`MATEBlocks` 和 `MATERecipes`。物品和方块共用同一个 Glacier 注册器，贴图名显式带命名空间。`GlacierItem` 构造器已设置物品命名空间，随后直接设置物品名称。铜线直接使用对应裸线方块的 `ItemBlock`。所有内容统一放进项目的 `GlacierCreativeTabs` 创造栏。合成监听在材料注册完成后接入 RIC，依靠启动期配方收集和重放兼容两种预加载路径。
+
 ## 事件和配方
 
 | 需求 | 订阅方式与触发点 |
 | --- | --- |
-| FML 方块、物品、声音等注册 | 把带 Guava `@Subscribe` 的对象交给 `MITEEvents.MITE_EVENT_BUS.register(...)`。已有接线在 [ModEvents.java](../src/main/java/com/pixulse/machines/event/ModEvents.java)。RIC 启动时会为明确跟踪的注册事件补发给错过首轮分发的监听器。名单见 RIC 的 `BootstrapEvents` 与 `BootstrapClientEvents`。 |
+| FML 方块、物品、声音等注册 | 把带 Guava `@Subscribe` 的对象交给 `MITEEvents.MITE_EVENT_BUS.register(...)`。已有接线在 [MATEEvents.java](../src/main/java/com/pixulse/machines/event/MATEEvents.java)。RIC 启动时会为明确跟踪的注册事件补发给错过首轮分发的监听器。名单见 RIC 的 `BootstrapEvents` 与 `BootstrapClientEvents`。 |
 | 有序、无序合成及配方修改 | `Handlers.Crafting.register(event -> ...)`。用 `CraftingRecipeRegisterEvent.registerShapedRecipe()` / `registerShapelessRecipe()`。布尔参数控制是否参与最低制作难度计算。返回的 `RecipeArgs` 可设难度、技能、品质继承、NBT 继承以及条件消耗规则。 |
 | 熔炼、燃料和材料属性 | `Handlers.Smelting.register(event -> ...)` 支持普通熔炼和按输入栈与热量匹配的特殊配方。`Handlers.PropertiesRegistry.register(() -> ...)` 可设置 `ItemProperties` / `MaterialProperties`，热量、燃烧时长、合成消耗行为按实际属性类查询。`Handlers.FurnaceUpdate` 用于扩展 MITE 原有熔炉过程。 |
 | 客户端或服务端启动、tick、区块、玩家事件 | `Handlers.Initialization`、`Tick`、`ChunkLoad`、`PlayerEvent` 注册相应监听器。客户端启动由 `Minecraft.startGame()` 返回处发出。服务端启动有独立服务器和集成服务器入口，`Tick.onServerTick` 在服务器 tick 返回处发出。`WorldLoad` 是客户端单人世界切换钩子，服务端区块使用 `ChunkLoad`。 |
 
 RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发 `Consumer<T>`。`Initialization`、`Tick`、`Tooltip` 等 handler 使用各自的监听接口。两种订阅方式的入口见 `moddedmite.rustedironcore.api.event.Handlers`。
 
-默认开启 `PreLoadGameObjects`，此时 RIC 在 FML `main` 前调用 `registry`。关闭后，`registry` 在 `CraftingManager` 构造末尾调用，随后发布属性、熔炼、TileEntity 数据类型等事件。RIC 合成事件在构造中的配方排序前发布，启动收集期间还会重放给后注册的监听器。监听器可在 [主入口](../src/main/java/com/pixulse/machines/MachinesAreTooEasyMod.java) 统一接入。配方回调若依赖 `registry` 创建的对象，应核对两个预加载路径下的首次发布与重放顺序。源码入口是 `internal/event/Hooks.java`、`BootstrapRecipes.java` 和 `mixin/util/CraftingManagerMixin.java`。
+默认开启 `PreLoadGameObjects`，此时 RIC 在 FML `main` 前调用 `registry`。关闭后，`registry` 在 `CraftingManager` 构造末尾调用，随后发布属性、熔炼、TileEntity 数据类型等事件。RIC 合成事件在构造中的配方排序前发布，启动收集期间还会重放给后注册的监听器。监听器可在 [主入口](../src/main/java/com/pixulse/machines/MachinesAreTooEasy.java) 统一接入。配方回调若依赖 `registry` 创建的对象，应核对两个预加载路径下的首次发布与重放顺序。源码入口是 `internal/event/Hooks.java`、`BootstrapRecipes.java` 和 `mixin/util/CraftingManagerMixin.java`。
 
 ## 机器状态与同步
 
@@ -87,5 +89,5 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 | 游戏与构建 | [gradle.properties](../gradle.properties) 配置 `1.6.4-MITE`。[build.gradle](../build.gradle) 用 FML Loom 和 MCP 映射，Java 目标版本为 17。MITE 的签名以当前 Loom 映射后的 `net.minecraft` JAR 为准。 |
 | FishModLoader | Gradle 坐标是 `3.4.3`。已检查本机该版本 JAR 的 `FishModLoader.class`，内置 mod metadata 写的是 `3.4.2`，与现有日志一致。诊断时同时记录 JAR 路径和运行时报告版本。 |
 | RIC 构建依赖 | `org.moddedmite:rusted-iron-core:1.6.2`。Gradle 将 `mavenLocal()` 放在远端仓库之前。本机 `1.6.2` 源码包的 726 个 Java 文件与 `../RustedIronCore` 的 `feature/rusted-energy`（`0accf4a`）逐字节相同，两份 Mixin 配置也与本地运行 JAR 匹配。已确认本地构件包含 Lookup、RE 和多方块。远端同坐标构件尚未核对。 |
-| 运行依赖声明 | [fml.mod.json](../src/main/resources/fml.mod.json) 当前声明 FML `>=3.4.0`、RIC `>=1.3.5`。这些是现有加载门槛。首次接入分支新增 API 或改动所需方法版本时，按实际部署构件核定加载范围，并验证 CI 和目标整合环境能解析同一套 API。 |
+| 运行依赖声明 | [fml.mod.json](../src/main/resources/fml.mod.json) 当前声明 FML `>=3.4.0`、RIC `>=1.6.2`。铜线与绝缘铜缆的连接模型使用本地 1.6.2 的 JSON multipart 和方块状态属性接口。部署时验证目标构件包含这些接口。 |
 

@@ -1,0 +1,7 @@
+tile.copper_wire.name=Copper Wire
+tile.insulated_copper_cable.name=Insulated Copper Cable
+tile.iron_frame.name=Iron Frame
+tile.refractory_bricks.name=Refractory Bricks
+item.iron_plate.name=Iron Plate
+item.ceramic_insulator.name=Ceramic Insulator
+itemGroup.machines_are_too_easy=Machines Are Too Easy

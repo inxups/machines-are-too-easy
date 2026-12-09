@@ -1,0 +1,69 @@
+{
+  "textures": {
+    "surface": "machines_are_too_easy:blocks/insulated_copper_cable",
+    "particle": "machines_are_too_easy:blocks/insulated_copper_cable"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        6,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ],
+          "rotation": 270
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            6,
+            0,
+            0,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}
