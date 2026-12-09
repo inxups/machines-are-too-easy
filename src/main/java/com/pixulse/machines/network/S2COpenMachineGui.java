@@ -5,27 +5,32 @@ import moddedmite.rustedironcore.network.PacketByteBuf;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ResourceLocation;
 
-public final class S2COpenBasicAlloyFurnace implements Packet {
+public final class S2COpenMachineGui implements Packet {
     public static final ResourceLocation CHANNEL = new ResourceLocation("mate", "open_gui");
+    public static final int GUI_BASIC_ALLOY_FURNACE = 0;
+    public static final int GUI_PROCESSING_STATION = 1;
 
+    private final int guiId;
     private final int windowId;
     private final int x;
     private final int y;
     private final int z;
 
-    public S2COpenBasicAlloyFurnace(int windowId, int x, int y, int z) {
+    public S2COpenMachineGui(int guiId, int windowId, int x, int y, int z) {
+        this.guiId = guiId;
         this.windowId = windowId;
         this.x = x;
         this.y = y;
         this.z = z;
     }
 
-    public S2COpenBasicAlloyFurnace(PacketByteBuf buf) {
-        this(buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt());
+    public S2COpenMachineGui(PacketByteBuf buf) {
+        this(buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt());
     }
 
     @Override
     public void write(PacketByteBuf buf) {
+        buf.writeInt(guiId);
         buf.writeInt(windowId);
         buf.writeInt(x);
         buf.writeInt(y);
@@ -34,7 +39,7 @@ public final class S2COpenBasicAlloyFurnace implements Packet {
 
     @Override
     public void apply(EntityPlayer player) {
-        MATENetwork.handleOpenBasicAlloyFurnace(player, windowId, x, y, z);
+        MATENetwork.handleOpenMachineGui(player, guiId, windowId, x, y, z);
     }
 
     @Override

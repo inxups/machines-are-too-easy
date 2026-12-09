@@ -20,6 +20,34 @@ public final class MATEItems {
     public static Item brassIngot;
     public static ItemNugget brassNugget;
 
+    public static Item copperPlate;
+    public static Item tinPlate;
+    public static Item silverPlate;
+    public static Item goldPlate;
+    public static Item brassPlate;
+    public static Item ancientMetalPlate;
+    public static Item mithrilPlate;
+    public static Item adamantiumPlate;
+
+    public static Item tinWire;
+    public static Item silverWire;
+    public static Item goldWire;
+    public static Item brassWire;
+    public static Item ironWire;
+    public static Item ancientMetalWire;
+    public static Item mithrilWire;
+    public static Item adamantiumWire;
+
+    public static Item copperRod;
+    public static Item tinRod;
+    public static Item silverRod;
+    public static Item goldRod;
+    public static Item brassRod;
+    public static Item ironRod;
+    public static Item ancientMetalRod;
+    public static Item mithrilRod;
+    public static Item adamantiumRod;
+
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
                 .setCraftingDifficultyAsComponent(Item.ingotIron.getCraftingDifficultyAsComponent(null));
@@ -33,6 +61,49 @@ public final class MATEItems {
                 new IngotItem(IdUtil.getNextItemID(), MATEMaterials.BRASS).setXPReward(15));
         brassNugget = registerMetalItem(registry, tab, "brass_nugget",
                 new NuggetItem(IdUtil.getNextItemID(), MATEMaterials.BRASS));
+
+        copperPlate = registerPlate(registry, tab, "copper_plate", Material.copper, Item.ingotCopper);
+        tinPlate = registerPlate(registry, tab, "tin_plate", MATEMaterials.TIN, tinIngot);
+        silverPlate = registerPlate(registry, tab, "silver_plate", Material.silver, Item.ingotSilver);
+        goldPlate = registerPlate(registry, tab, "gold_plate", Material.gold, Item.ingotGold);
+        brassPlate = registerPlate(registry, tab, "brass_plate", MATEMaterials.BRASS, brassIngot);
+        ancientMetalPlate = registerPlate(registry, tab, "ancient_metal_plate", Material.ancient_metal, Item.ingotAncientMetal);
+        mithrilPlate = registerPlate(registry, tab, "mithril_plate", Material.mithril, Item.ingotMithril);
+        adamantiumPlate = registerPlate(registry, tab, "adamantium_plate", Material.adamantium, Item.ingotAdamantium);
+
+        tinWire = registerWire(registry, tab, "tin_wire", MATEMaterials.TIN, tinIngot);
+        silverWire = registerWire(registry, tab, "silver_wire", Material.silver, Item.ingotSilver);
+        goldWire = registerWire(registry, tab, "gold_wire", Material.gold, Item.ingotGold);
+        brassWire = registerWire(registry, tab, "brass_wire", MATEMaterials.BRASS, brassIngot);
+        ironWire = registerWire(registry, tab, "iron_wire", Material.iron, Item.ingotIron);
+        ancientMetalWire = registerWire(registry, tab, "ancient_metal_wire", Material.ancient_metal, Item.ingotAncientMetal);
+        mithrilWire = registerWire(registry, tab, "mithril_wire", Material.mithril, Item.ingotMithril);
+        adamantiumWire = registerWire(registry, tab, "adamantium_wire", Material.adamantium, Item.ingotAdamantium);
+
+        copperRod = registerRod(registry, tab, "copper_rod", Material.copper, Item.ingotCopper);
+        tinRod = registerRod(registry, tab, "tin_rod", MATEMaterials.TIN, tinIngot);
+        silverRod = registerRod(registry, tab, "silver_rod", Material.silver, Item.ingotSilver);
+        goldRod = registerRod(registry, tab, "gold_rod", Material.gold, Item.ingotGold);
+        brassRod = registerRod(registry, tab, "brass_rod", MATEMaterials.BRASS, brassIngot);
+        ironRod = registerRod(registry, tab, "iron_rod", Material.iron, Item.ingotIron);
+        ancientMetalRod = registerRod(registry, tab, "ancient_metal_rod", Material.ancient_metal, Item.ingotAncientMetal);
+        mithrilRod = registerRod(registry, tab, "mithril_rod", Material.mithril, Item.ingotMithril);
+        adamantiumRod = registerRod(registry, tab, "adamantium_rod", Material.adamantium, Item.ingotAdamantium);
+    }
+
+    private static Item registerPlate(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {
+        return registerComponent(registry, tab, name, material)
+                .setCraftingDifficultyAsComponent(ingot.getCraftingDifficultyAsComponent(null));
+    }
+
+    private static Item registerWire(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {
+        return registerComponent(registry, tab, name, material)
+                .setCraftingDifficultyAsComponent(ingot.getCraftingDifficultyAsComponent(null) / 4.0F);
+    }
+
+    private static Item registerRod(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {
+        return registerComponent(registry, tab, name, material)
+                .setCraftingDifficultyAsComponent(ingot.getCraftingDifficultyAsComponent(null) / 2.0F);
     }
 
     private static Item registerComponent(MinecraftRegistry registry, CreativeTabs tab, String name, Material material) {

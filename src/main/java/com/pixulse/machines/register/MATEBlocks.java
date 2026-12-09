@@ -5,17 +5,20 @@ import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
 import com.pixulse.machines.block.CableBlock;
 import com.pixulse.machines.block.GeneratorControllerBlock;
 import com.pixulse.machines.block.IndustrialLampBlock;
+import com.pixulse.machines.block.ProcessingStationBlock;
 import com.pixulse.machines.block.StructuralBlock;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.CoalGeneratorStructure;
 import com.pixulse.machines.machine.CoalGeneratorTile;
 import com.pixulse.machines.machine.IndustrialLampTile;
+import com.pixulse.machines.machine.ProcessingStationTile;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.RicRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
 import net.minecraft.Block;
 import net.minecraft.BlockOre;
 import net.minecraft.CreativeTabs;
+import net.minecraft.Item;
 import net.minecraft.Material;
 import net.minecraft.ResourceLocation;
 import net.minecraft.StepSound;
@@ -32,9 +35,12 @@ public final class MATEBlocks {
     public static Block industrialLampLit;
     public static Block tinOre;
     public static Block basicAlloyFurnace;
+    public static Block processingStation;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         copperWire = registerBlock(registry, tab, "copper_wire", new CableBlock(IdUtil.getNextBlockID(), false));
+        Item.getItem(copperWire).setCraftingDifficultyAsComponent(
+                Item.ingotCopper.getCraftingDifficultyAsComponent(null) / 4.0F);
         insulatedCopperCable = registerBlock(registry, tab, "insulated_copper_cable",
                 new CableBlock(IdUtil.getNextBlockID(), true));
         ironFrame = registerBlock(registry, tab, "iron_frame", new StructuralBlock(IdUtil.getNextBlockID(),
@@ -54,12 +60,16 @@ public final class MATEBlocks {
                 new SimpleOreBlock(IdUtil.getNextBlockID(), MATEMaterials.TIN, 2, 2.5F, Block.soundStoneFootstep));
         basicAlloyFurnace = registerBlock(registry, tab, "basic_alloy_furnace",
                 new BasicAlloyFurnaceBlock(IdUtil.getNextBlockID()));
+        processingStation = registerBlock(registry, tab, "processing_station",
+                new ProcessingStationBlock(IdUtil.getNextBlockID()));
 
         RicRegistry.getInstance().registerTileEntity(CoalGeneratorTile.class, CoalGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,
                 new ResourceLocation(MachinesAreTooEasy.MOD_ID, "industrial_lamp"));
         RicRegistry.getInstance().registerTileEntity(BasicAlloyFurnaceTile.class,
                 new ResourceLocation(MachinesAreTooEasy.MOD_ID, "basic_alloy_furnace"));
+        RicRegistry.getInstance().registerTileEntity(ProcessingStationTile.class,
+                new ResourceLocation(MachinesAreTooEasy.MOD_ID, "processing_station"));
         CoalGeneratorStructure.register();
         RustedEnergy.SIDED.registerForBlocks(CoalGeneratorTile::findOutletStorage, powerOutlet);
     }

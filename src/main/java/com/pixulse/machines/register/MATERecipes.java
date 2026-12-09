@@ -3,6 +3,8 @@ package com.pixulse.machines.register;
 import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
+import com.pixulse.machines.recipe.ProcessingRecipe;
+import com.pixulse.machines.recipe.ProcessingRecipeRegistry;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.events.CraftingRecipeRegisterEvent;
 import moddedmite.rustedironcore.api.event.events.SmeltingRecipeRegisterEvent;
@@ -20,8 +22,6 @@ final class MATERecipes {
     }
 
     private static void registerRecipes(CraftingRecipeRegisterEvent event) {
-        event.registerShapelessRecipe(new ItemStack(MATEBlocks.copperWire, 4), true, Item.ingotCopper);
-        event.registerShapelessRecipe(new ItemStack(MATEItems.ironPlate), true, Item.ingotIron);
         event.registerShapelessRecipe(new ItemStack(MATEItems.ceramicInsulator, 2), true, Item.brick);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.ironFrame, 4), true, " I ", "I I", " I ", 'I',
                 MATEItems.ironPlate);
@@ -48,7 +48,37 @@ final class MATERecipes {
                 'B', MATEBlocks.refractoryBricks,
                 'A', Item.ingotAncientMetal,
                 'F', Block.furnaceObsidianIdle);
+        event.registerShapelessRecipe(new ItemStack(MATEBlocks.processingStation), true,
+                new ItemStack(Block.workbench, 1, 7), Item.warHammerIron, Item.shears);
         registerAlloyRecipes();
+        registerProcessingRecipes();
+    }
+
+    private static void registerProcessingRecipes() {
+        ProcessingRecipeRegistry.clear();
+        registerMetalSet("copper", Item.ingotCopper, MATEItems.copperPlate, Item.getItem(MATEBlocks.copperWire),
+                MATEItems.copperRod);
+        registerMetalSet("tin", MATEItems.tinIngot, MATEItems.tinPlate, MATEItems.tinWire, MATEItems.tinRod);
+        registerMetalSet("silver", Item.ingotSilver, MATEItems.silverPlate, MATEItems.silverWire, MATEItems.silverRod);
+        registerMetalSet("gold", Item.ingotGold, MATEItems.goldPlate, MATEItems.goldWire, MATEItems.goldRod);
+        registerMetalSet("brass", MATEItems.brassIngot, MATEItems.brassPlate, MATEItems.brassWire, MATEItems.brassRod);
+        registerMetalSet("iron", Item.ingotIron, MATEItems.ironPlate, MATEItems.ironWire, MATEItems.ironRod);
+        registerMetalSet("ancient_metal", Item.ingotAncientMetal, MATEItems.ancientMetalPlate,
+                MATEItems.ancientMetalWire, MATEItems.ancientMetalRod);
+        registerMetalSet("mithril", Item.ingotMithril, MATEItems.mithrilPlate, MATEItems.mithrilWire,
+                MATEItems.mithrilRod);
+        registerMetalSet("adamantium", Item.ingotAdamantium, MATEItems.adamantiumPlate, MATEItems.adamantiumWire,
+                MATEItems.adamantiumRod);
+    }
+
+    private static void registerMetalSet(String metalKey, Item ingot, Item plate, Item wire, Item rod) {
+        int duration = ProcessingRecipeRegistry.durationTicksForIngot(ingot);
+        ProcessingRecipeRegistry.register(
+                new ProcessingRecipe(metalKey + "_plate", ingot, -1, 1, new ItemStack(plate, 1), duration));
+        ProcessingRecipeRegistry.register(
+                new ProcessingRecipe(metalKey + "_wire", ingot, -1, 1, new ItemStack(wire, 4), duration));
+        ProcessingRecipeRegistry.register(
+                new ProcessingRecipe(metalKey + "_rod", ingot, -1, 1, new ItemStack(rod, 2), duration));
     }
 
     private static void registerAlloyRecipes() {

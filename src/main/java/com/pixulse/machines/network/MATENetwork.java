@@ -2,8 +2,11 @@ package com.pixulse.machines.network;
 
 import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.ProcessingStationContainer;
+import com.pixulse.machines.machine.ProcessingStationTile;
 import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.PacketReader;
+import net.minecraft.Container;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ServerPlayer;
 
@@ -15,25 +18,35 @@ public final class MATENetwork {
 
     @FunctionalInterface
     public interface ClientGuiOpener {
-        void openBasicAlloyFurnace(EntityPlayer player, int windowId, int x, int y, int z);
+        void openMachineGui(EntityPlayer player, int guiId, int windowId, int x, int y, int z);
     }
 
     public static void registerClient(ClientGuiOpener opener) {
         clientGuiOpener = opener;
-        PacketReader.registerClientPacketReader(S2COpenBasicAlloyFurnace.CHANNEL, S2COpenBasicAlloyFurnace::new);
+        PacketReader.registerClientPacketReader(S2COpenMachineGui.CHANNEL, S2COpenMachineGui::new);
     }
 
     public static void openBasicAlloyFurnace(ServerPlayer player, BasicAlloyFurnaceTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_BASIC_ALLOY_FURNACE,
+                tile.xCoord, tile.yCoord, tile.zCoord, new BasicAlloyFurnaceContainer(player, tile));
+    }
+
+    public static void openProcessingStation(ServerPlayer player, ProcessingStationTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_PROCESSING_STATION,
+                tile.xCoord, tile.yCoord, tile.zCoord, new ProcessingStationContainer(player, tile));
+    }
+
+    private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {
         int windowId = Network.nextWindowId(player);
-        Network.sendToClient(player, new S2COpenBasicAlloyFurnace(windowId, tile.xCoord, tile.yCoord, tile.zCoord));
-        player.openContainer = new BasicAlloyFurnaceContainer(player, tile);
+        Network.sendToClient(player, new S2COpenMachineGui(guiId, windowId, x, y, z));
+        player.openContainer = container;
         player.openContainer.windowId = windowId;
         player.openContainer.addCraftingToCrafters(player);
     }
 
-    static void handleOpenBasicAlloyFurnace(EntityPlayer player, int windowId, int x, int y, int z) {
+    static void handleOpenMachineGui(EntityPlayer player, int guiId, int windowId, int x, int y, int z) {
         if (clientGuiOpener != null && player != null) {
-            clientGuiOpener.openBasicAlloyFurnace(player, windowId, x, y, z);
+            clientGuiOpener.openMachineGui(player, guiId, windowId, x, y, z);
         }
     }
 }
