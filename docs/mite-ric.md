@@ -24,7 +24,8 @@
 - Glacier `huix.glacier.api.registry.sync.RegistryHelper` 用 `Identifier` 绑定名字并提供 `getBlock()`、`getItem()` 查询。`registerBlock()` 单独负责方块映射。当前 `glacier.mixins.json` 未配置负责保存 ID 表的 `SaveHandlerMixin` 和登录发送 ID 表的 `entity.ServerConfigurationManagerMixin`。新内容涉及存档或联机兼容时，按实际启用的映射路径验证。
 - 常见形状和材料可复用 RIC 的 `SlabBlock`、`StairsBlock`、`PaneBlock`、`WallBlock`、`DoorBlock`、`BedBlock`、`WorkbenchBlock`、`IngotItem`、`NuggetItem` 等。创造栏看 `GlacierCreativeTabs`，方块掉落与中键拾取看 `BlockDrops.dropStack(BlockBreakInfo, ItemStack)` 和 `PickBlock`。源码入口是 RIC 的 `api/block`、`api/item` 和 Glacier 的 `api/extension`。
 
-- `MATERegistryInit.onGameRegistry()` 先加载 `MATECreativeTabs` 中的创造栏，再依次调用 `MATEItems`、`MATEBlocks` 和 `MATERecipes`。物品和方块共用同一个 Glacier 注册器，贴图名显式带命名空间。`GlacierItem` 构造器已设置物品命名空间，随后直接设置物品名称。铜线直接使用对应裸线方块的 `ItemBlock`。所有内容统一放进项目的 `GlacierCreativeTabs` 创造栏。合成监听在材料注册完成后接入 RIC，依靠启动期配方收集和重放兼容两种预加载路径。
+- `MATERegistryInit.onGameRegistry()` 先加载 `MATECreativeTabs` 中的创造栏，再依次调用 `MATEItems`、`MATEBlocks` 和 `MATERecipes`。物品和方块共用同一个 Glacier 注册器，贴图名显式带命名空间。`GlacierItem` 构造器已设置物品命名空间，随后直接设置物品名称。铜线直接使用对应裸线方块的 `ItemBlock`。可获取的内容统一放进项目的 `GlacierCreativeTabs` 创造栏。合成监听在材料注册完成后接入 RIC，依靠启动期配方收集和重放兼容两种预加载路径。
+- [MATEBlocks](../src/main/java/com/pixulse/machines/register/MATEBlocks.java) 在方块分配完成后注册发电机和工业灯的 TileEntity，并接入发电机结构和输出口的 RE 查找。新方块追加在已有方块后面。工业灯的亮态有独立方块 ID，掉落和中键拾取都给玩家灭态方块。
 
 ## 事件和配方
 
@@ -53,6 +54,7 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 - **机器和物品。** 机器用 `SimpleRustedEnergyStorage` 管理容量和输入输出速率，经 `RustedEnergyProvider.getEnergyStorage(EnumFace)` 暴露对应的面。可用 `asInsertOnly()`、`asExtractOnly()`、`asReadOnly()` 返回共享同一存储的视图。序列化方法默认存整数键 `ric_re`，读取时按当前容量夹取，缺失时为零。物品经 `RustedEnergyItem.getEnergyStorage(ItemStack)` 暴露 `ItemStackRustedEnergyStorage`，其默认实现仅允许单件栈充放电。
 - **查找顺序。** `RustedEnergy.find(world, x, y, z, side)` 查询 `SIDED`，`find(stack)` 查询 `ITEM`。方块 Lookup 先查按 Block 注册的 provider，再查按 TileEntity **精确运行时类**注册的 provider，最后依次试 fallback，取第一个非空结果。物品 Lookup 先查对应 Item，再尝试 fallback。给已有对象接能力时用 `registerForBlocks()`、`registerForBlockEntity()` 或 `registerForItems()`。
 - **传输。** `pushToSide()` 和 `pushToNeighbors()` 面向服务端相邻方块，检查可用位置并用相反的 `EnumFace` 查询接收端。`move()` 先模拟供能和受能，再执行扣除和接收。它没有回滚路径，provider 必须保证模拟无副作用，并在本次传输中如实报告可提交数量。调用方按返回的实际转移量更新机器逻辑。
+- **MATE 铜线。** 裸铜线与绝缘铜缆共用寻路。发电机从输出口朝外的一面推送，线路只检查已加载区块，每次最多遍历 256 个连通的线缆方块，并按 tick 轮换分支起点。工业灯每 tick 接受 4 RE，两种亮度用原生方块 ID 切换，使默认配置下的世界光照也能正常传播。当前 RIC 的 `DynamicLightBlock` 世界传播钩子受默认关闭的 `UseCustomDimension` 控制。
 - **容器同步。** 服务端容器持有 `RustedEnergySyncTracker`，用 `addStorage()` 或 `addValues()` 配置逻辑槽，在 `detectAndSendChanges()` 里传入当前容器和 `crafters`。客户端容器实现 `RustedEnergyContainerSync.ric$onRustedEnergySync(slotId, energy, capacity)` 更新显示值。RIC 仅在当前窗口 ID 匹配时交付包，容量与余量均为 32 位值。逻辑槽由调用方分配，两端一致即可。
 
 ## 多方块
@@ -61,6 +63,8 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 - **追踪和重检。** 在服务端匹配后，用命中坐标和 `MultiblockListener` 注册 `MultiblockTracker`。获取的 `MultiblockHandle` 支持更新坐标和取消注册。RIC 监听方块 ID 和 metadata 的变化，对受影响的结构立即发出 `onBlockChanged`，然后在服务端 tick 末尾合并通知 `onDirty`。在 `onDirty` 重检结构，避免在每次方块更新或每个机器 tick 扫描完整结构。
 - **生命周期。** 监听 `onChunkLoaded`、`onChunkUnloaded`，区分暂时缺块的结构和已被拆除的结构。由机器管理形成状态、持久化和控制器失效时的 `handle.unregister()`。区块加载和存档重开后按实际状态重建追踪。`Multiblocks` 有坐标、变换和匹配摘要的 NBT 助手。调试可用 `/ricmultiblock patterns`、`check`、`at`、`stats`。
 
+- **燃煤发电机。** [CoalGeneratorStructure](../src/main/java/com/pixulse/machines/machine/CoalGeneratorStructure.java) 定义朝北的模板。以控制器为前排左下角，底层前后两排是 `CFF`、`BFO`，上层是 `B.F`、`B.F`。`C` 为控制器，`F` 为铁框架，`B` 为耐火砖，`O` 为输出口，`.` 为空气。两处空气也参与追踪。炉门朝向由控制器放置时确定。空手右键炉门成型，手持煤炭右键投入，潜行右键批量投入。拆件后修好并重新成型，暂时卸载的结构在所需区块重新可用时复检。发电速率为 16 RE/t，单煤提供 400 个有效发电 tick，64 RE 周转缓冲不足以容纳下一次输出时暂停烧煤。
+
 源码位于 RIC 的 `api/multiblock`、`internal/multiblock`、`mixin/world/WorldMixin.java` 和 `mixin/server/MinecraftServerMixin.java`。
 
 ## 客户端资源和界面
@@ -68,6 +72,7 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 | 功能 | 入口 |
 | --- | --- |
 | 方块和物品渲染 | `Handlers.JsonModel` 的注册回调在 `TextureMap.registerIcons()` 返回处触发。按方块、物品或 metadata 使用 `registerBlockModel()`、`registerBlockState()`、`registerItemModel()`，也可注册 blockstate 属性解析器或物品模型谓词。模型和 blockstate 放在对应命名空间的资源目录。实现看 `JsonBlockModelManager` 与 `api/resource`。 |
+| 燃煤机成型模型 | 客户端通过 FML 的 `TileEntityRendererRegisterEvent` 安装 [CoalGeneratorRenderer](../src/main/java/com/pixulse/machines/client/CoalGeneratorRenderer.java)，用 RIC `BlockbenchModels` 加载 `models/animated/coal_generator.bbmodel` 并以控制器 metadata 的朝向、成型位和运行位决定姿态。原结构方块保持在原位，成型时切换到无可见面的 JSON 模型。状态变化后客户端重建整个占地附近的区块网格。 |
 | 声音与方块音效 | FML 的 `SoundsRegisterEvent` 接入旧声音注册。RIC 的 `SoundEvents`、`ResourceSoundPlayer` 和 `BlockSoundSet` 支持按命名空间加载 `sounds.json`，并定义方块破坏、踩踏、放置、击打和落地音效。 |
 | Tooltip、按键及界面钩子 | `Handlers.Tooltip` 支持多个提示位置，`Handlers.Keybinding` 提供按键注册，`Handlers.Screen` 提供初始化、渲染、输入和关闭回调。项目新增的客户端渲染、输入或 GUI 类应隔离在客户端注册路径，公共物品和方块类仍须可在专用服务端加载。 |
 | 玩家提示和 HUD | `HudChannel`、`HotbarHint`、`ServerBossBar`、`ToastType` 提供 Action Bar、定位提示、标题、BossBar 和 Toast。文本用 `api.chat.TextComponent`。更多例子见 RIC 源码树的 `docs/hud-api.md`。 |
@@ -88,6 +93,6 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 | --- | --- |
 | 游戏与构建 | [gradle.properties](../gradle.properties) 配置 `1.6.4-MITE`。[build.gradle](../build.gradle) 用 FML Loom 和 MCP 映射，Java 目标版本为 17。MITE 的签名以当前 Loom 映射后的 `net.minecraft` JAR 为准。 |
 | FishModLoader | Gradle 坐标是 `3.4.3`。已检查本机该版本 JAR 的 `FishModLoader.class`，内置 mod metadata 写的是 `3.4.2`，与现有日志一致。诊断时同时记录 JAR 路径和运行时报告版本。 |
-| RIC 构建依赖 | `org.moddedmite:rusted-iron-core:1.6.2`。Gradle 将 `mavenLocal()` 放在远端仓库之前。本机 `1.6.2` 源码包的 726 个 Java 文件与 `../RustedIronCore` 的 `feature/rusted-energy`（`0accf4a`）逐字节相同，两份 Mixin 配置也与本地运行 JAR 匹配。已确认本地构件包含 Lookup、RE 和多方块。远端同坐标构件尚未核对。 |
-| 运行依赖声明 | [fml.mod.json](../src/main/resources/fml.mod.json) 当前声明 FML `>=3.4.0`、RIC `>=1.6.2`。铜线与绝缘铜缆的连接模型使用本地 1.6.2 的 JSON multipart 和方块状态属性接口。部署时验证目标构件包含这些接口。 |
+| RIC 构建依赖 | `org.moddedmite:rusted-iron-core:1.6.2`。Gradle 将 `mavenLocal()` 放在远端仓库之前。本机 `1.6.2` 源码包的 847 个 Java 文件与 `../RustedIronCore` 当前检出（`50f798a`）逐字节相同。已在本地运行构件验证 Lookup、RE、多方块和 Blockbench。远端同坐标构件尚未核对。 |
+| 运行依赖声明 | [fml.mod.json](../src/main/resources/fml.mod.json) 当前声明 FML `>=3.4.0`、RIC `>=1.6.2`。铜线与绝缘铜缆的连接模型使用本地 1.6.2 的 JSON multipart 和方块状态属性接口。部署时还需确认目标构件包含 Blockbench 模型运行时。 |
 

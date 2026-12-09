@@ -1,0 +1,46 @@
+{
+  "textures": {
+    "surface": "machines_are_too_easy:blocks/power_outlet",
+    "particle": "#surface"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#surface",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#surface",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#surface",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#surface",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#surface",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#surface",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

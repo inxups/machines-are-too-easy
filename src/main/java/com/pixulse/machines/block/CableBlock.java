@@ -1,5 +1,6 @@
 package com.pixulse.machines.block;
 
+import com.pixulse.machines.machine.CoalGeneratorStructure;
 import com.pixulse.machines.register.MATEBlocks;
 import com.pixulse.machines.register.MATEItems;
 import net.minecraft.AxisAlignedBB;
@@ -32,7 +33,16 @@ public final class CableBlock extends Block {
     }
 
     public static boolean connectsTo(IBlockAccess world, int x, int y, int z, EnumFace face) {
-        return world.getBlock(face.getNeighborX(x), face.getNeighborY(y), face.getNeighborZ(z)) instanceof CableBlock;
+        int nx = face.getNeighborX(x), ny = face.getNeighborY(y), nz = face.getNeighborZ(z);
+        Block other = world.getBlock(nx, ny, nz);
+        if (other instanceof CableBlock || other == MATEBlocks.industrialLamp || other == MATEBlocks.industrialLampLit) {
+            return true;
+        }
+        if (other == MATEBlocks.powerOutlet) {
+            int metadata = CoalGeneratorStructure.outletFacing(world, nx, ny, nz);
+            return metadata >= 0 && CoalGeneratorStructure.front(metadata) == face;
+        }
+        return false;
     }
 
     @Override

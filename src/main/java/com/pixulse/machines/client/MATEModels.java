@@ -1,27 +1,58 @@
 package com.pixulse.machines.client;
 
+import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.CableBlock;
+import com.pixulse.machines.machine.CoalGeneratorStructure;
+import com.pixulse.machines.machine.CoalGeneratorTile;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.listener.IJsonModelListener;
 import moddedmite.rustedironcore.api.model.JsonModelRegistry;
 import net.minecraft.Block;
 import net.minecraft.EnumFace;
+import net.xiaoyu233.fml.reload.event.MITEEvents;
+import net.xiaoyu233.fml.reload.event.TileEntityRendererRegisterEvent;
 
 import java.util.Locale;
 
 public final class MATEModels implements IJsonModelListener {
     public static void register() {
-        Handlers.JsonModel.register(new MATEModels());
+        var models = new MATEModels();
+        Handlers.JsonModel.register(models);
+        MITEEvents.MITE_EVENT_BUS.register(models);
     }
 
     @Override
     public void onJsonModelRegister(JsonModelRegistry registry) {
         registerCable(registry, MATEBlocks.copperWire, "copper_wire");
         registerCable(registry, MATEBlocks.insulatedCopperCable, "insulated_copper_cable");
-        registry.registerBlockModel(MATEBlocks.ironFrame, id("block/iron_frame"));
-        registry.registerItemModel(MATEBlocks.ironFrame, id("block/iron_frame"));
+        registerGeneratorPart(registry, MATEBlocks.ironFrame, "iron_frame", 'F');
+        registerGeneratorPart(registry, MATEBlocks.refractoryBricks, "refractory_bricks", 'B');
+        registerGeneratorPart(registry, MATEBlocks.powerOutlet, "power_outlet", 'O');
+        registerGeneratorPart(registry, MATEBlocks.generatorController, "generator_controller", 'C');
+        registry.registerBlockModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
+        registry.registerBlockModel(MATEBlocks.industrialLampLit, id("block/industrial_lamp_lit"));
+        registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
+    }
+
+    @Subscribe
+    public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
+        event.register(CoalGeneratorTile.class, new CoalGeneratorRenderer());
+    }
+
+    private void registerGeneratorPart(JsonModelRegistry registry, Block block, String name, char symbol) {
+        registry.registerBlockState(block, id(name));
+        registry.registerItemModel(block, id("block/" + name));
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) -> {
+            boolean formed = world != null && (symbol == 'C'
+                    ? (metadata & CoalGeneratorStructure.FORMED) != 0
+                    : CoalGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, symbol));
+            properties.put("formed", Boolean.toString(formed));
+            if (symbol == 'C') {
+                properties.put("facing", CoalGeneratorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            }
+        });
     }
 
     private void registerCable(JsonModelRegistry registry, Block block, String name) {

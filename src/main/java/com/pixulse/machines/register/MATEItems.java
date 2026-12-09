@@ -15,7 +15,8 @@ public final class MATEItems {
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
                 .setCraftingDifficultyAsComponent(Item.ingotIron.getCraftingDifficultyAsComponent(null));
-        ceramicInsulator = registerComponent(registry, tab, "ceramic_insulator", Material.hardened_clay);
+        ceramicInsulator = registerComponent(registry, tab, "ceramic_insulator", Material.hardened_clay)
+                .setCraftingDifficultyAsComponent(Item.brick.getCraftingDifficultyAsComponent(null) / 2.0F);
     }
 
     private static Item registerComponent(MinecraftRegistry registry, CreativeTabs tab, String name, Material material) {

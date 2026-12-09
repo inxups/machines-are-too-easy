@@ -2,6 +2,7 @@ package com.pixulse.machines.register;
 
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.events.CraftingRecipeRegisterEvent;
+import net.minecraft.Block;
 import net.minecraft.Item;
 import net.minecraft.ItemStack;
 
@@ -19,5 +20,14 @@ final class MATERecipes {
         event.registerShapedRecipe(new ItemStack(MATEBlocks.refractoryBricks, 2), true, "BBB", "BBB", 'B', Item.brick);
         event.registerShapelessRecipe(new ItemStack(MATEBlocks.insulatedCopperCable), true,
                 MATEBlocks.copperWire, MATEItems.ceramicInsulator);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.generatorController), true,
+                "IBI", "BCB", "IFI", 'I', MATEItems.ironPlate, 'B', MATEBlocks.refractoryBricks,
+                'C', MATEBlocks.copperWire, 'F', MATEBlocks.ironFrame);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.powerOutlet), true,
+                "ICI", "ASA", "IFI", 'I', MATEItems.ironPlate, 'C', MATEBlocks.copperWire,
+                'A', MATEItems.ceramicInsulator, 'S', Item.ingotCopper, 'F', MATEBlocks.ironFrame);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.industrialLamp), true,
+                "IGI", "ACA", "IFI", 'I', MATEItems.ironPlate, 'G', Block.glass,
+                'A', MATEItems.ceramicInsulator, 'C', MATEBlocks.copperWire, 'F', MATEBlocks.ironFrame);
     }
 }

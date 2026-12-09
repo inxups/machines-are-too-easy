@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "surface": "machines_are_too_easy:blocks/iron_frame",
+    "particle": "#surface",
+    "front": "machines_are_too_easy:blocks/generator_controller"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#surface",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#surface",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#surface",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#surface",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#surface",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}
