@@ -12,9 +12,11 @@ import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.RicRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
 import net.minecraft.Block;
+import net.minecraft.BlockOre;
 import net.minecraft.CreativeTabs;
 import net.minecraft.Material;
 import net.minecraft.ResourceLocation;
+import net.minecraft.StepSound;
 import net.xiaoyu233.fml.reload.utils.IdUtil;
 
 public final class MATEBlocks {
@@ -26,6 +28,7 @@ public final class MATEBlocks {
     public static Block powerOutlet;
     public static Block industrialLamp;
     public static Block industrialLampLit;
+    public static Block tinOre;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         copperWire = registerBlock(registry, tab, "copper_wire", new CableBlock(IdUtil.getNextBlockID(), false));
@@ -44,6 +47,8 @@ public final class MATEBlocks {
         industrialLampLit = new IndustrialLampBlock(IdUtil.getNextBlockID(), true);
         registry.registerBlock(industrialLampLit, MachinesAreTooEasy.MOD_ID + ":industrial_lamp_lit",
                 "industrial_lamp_lit");
+        tinOre = registerBlock(registry, tab, "tin_ore",
+                new SimpleOreBlock(IdUtil.getNextBlockID(), MATEMaterials.TIN, 2, 2.5F, Block.soundStoneFootstep));
 
         RicRegistry.getInstance().registerTileEntity(CoalGeneratorTile.class, CoalGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,
@@ -56,5 +61,13 @@ public final class MATEBlocks {
         block.setCreativeTab(tab);
         registry.registerBlock(block, MachinesAreTooEasy.MOD_ID + ":" + name, name);
         return block;
+    }
+
+    private static final class SimpleOreBlock extends BlockOre {
+        private SimpleOreBlock(int id, Material veinMaterial, int minHarvestLevel, float hardness, StepSound stepSound) {
+            super(id, veinMaterial, minHarvestLevel);
+            setHardness(hardness);
+            setStepSound(stepSound);
+        }
     }
 }
