@@ -75,6 +75,7 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 | 燃煤机成型模型 | 客户端通过 FML 的 `TileEntityRendererRegisterEvent` 安装 [CoalGeneratorRenderer](../src/main/java/com/pixulse/machines/client/CoalGeneratorRenderer.java)，用 RIC `BlockbenchModels` 加载 `models/animated/coal_generator.bbmodel` 并以控制器 metadata 的朝向、成型位和运行位决定姿态。原结构方块保持在原位，成型时切换到无可见面的 JSON 模型。状态变化后客户端重建整个占地附近的区块网格。 |
 | 声音与方块音效 | FML 的 `SoundsRegisterEvent` 接入旧声音注册。RIC 的 `SoundEvents`、`ResourceSoundPlayer` 和 `BlockSoundSet` 支持按命名空间加载 `sounds.json`，并定义方块破坏、踩踏、放置、击打和落地音效。 |
 | Tooltip、按键及界面钩子 | `Handlers.Tooltip` 支持多个提示位置，`Handlers.Keybinding` 提供按键注册，`Handlers.Screen` 提供初始化、渲染、输入和关闭回调。项目新增的客户端渲染、输入或 GUI 类应隔离在客户端注册路径，公共物品和方块类仍须可在专用服务端加载。 |
+| Mod 容器界面 | 所有机器容器界面继承客户端基类 [MateContainerGui](../src/main/java/com/pixulse/machines/client/gui/MateContainerGui.java)，共享 [MateGuiTheme](../src/main/java/com/pixulse/machines/client/gui/MateGuiTheme.java)（极简炭黑圆角半透明主题）与 [MateGuiRenderer](../src/main/java/com/pixulse/machines/client/gui/MateGuiRenderer.java) 的程序化 OpenGL 绘制组件（圆角面板、分割线、槽位、火焰、进度箭头/进度条、RE 能量条、圆角 Tooltip 与按钮），无需每台机器单独切图。 |
 | 玩家提示和 HUD | `HudChannel`、`HotbarHint`、`ServerBossBar`、`ToastType` 提供 Action Bar、定位提示、标题、BossBar 和 Toast。文本用 `api.chat.TextComponent`。更多例子见 RIC 源码树的 `docs/hud-api.md`。 |
 
 ## 其他扩展点

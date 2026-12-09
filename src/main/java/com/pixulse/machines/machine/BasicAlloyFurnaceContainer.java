@@ -25,15 +25,15 @@ public final class BasicAlloyFurnaceContainer extends Container {
         super(player);
         this.tile = tile;
 
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_A, 44, 17));
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_B, 68, 17));
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_FUEL, 56, 53) {
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_A, 44, 21));
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_B, 68, 21));
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_FUEL, 56, 56) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return BasicAlloyFurnaceTile.isItemFuel(stack);
             }
         });
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_OUTPUT, 116, 35) {
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_OUTPUT, 118, 37) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return false;
@@ -42,11 +42,11 @@ public final class BasicAlloyFurnaceContainer extends Container {
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlotToContainer(new Slot(player.inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                addSlotToContainer(new Slot(player.inventory, col + row * 9 + 9, 8 + col * 18, 95 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlotToContainer(new Slot(player.inventory, col, 8 + col * 18, 142));
+            addSlotToContainer(new Slot(player.inventory, col, 8 + col * 18, 152));
         }
     }
 
