@@ -26,5 +26,7 @@ mate.generator.part.air=空气
 tile.tin_ore.name=锡矿石
 item.tin_ingot.name=锡锭
 item.tin_nugget.name=锡粒
+tile.basic_alloy_furnace.name=基础合金炉
+container.basic_alloy_furnace=基础合金炉
 item.brass_ingot.name=黄铜锭
 item.brass_nugget.name=黄铜粒

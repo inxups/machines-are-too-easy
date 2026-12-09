@@ -26,5 +26,7 @@ mate.generator.part.air=air
 tile.tin_ore.name=Tin Ore
 item.tin_ingot.name=Tin Ingot
 item.tin_nugget.name=Tin Nugget
+tile.basic_alloy_furnace.name=Basic Alloy Furnace
+container.basic_alloy_furnace=Basic Alloy Furnace
 item.brass_ingot.name=Brass Ingot
 item.brass_nugget.name=Brass Nugget

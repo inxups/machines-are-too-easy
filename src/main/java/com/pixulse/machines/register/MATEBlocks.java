@@ -1,10 +1,12 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
 import com.pixulse.machines.block.CableBlock;
 import com.pixulse.machines.block.GeneratorControllerBlock;
 import com.pixulse.machines.block.IndustrialLampBlock;
 import com.pixulse.machines.block.StructuralBlock;
+import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.CoalGeneratorStructure;
 import com.pixulse.machines.machine.CoalGeneratorTile;
 import com.pixulse.machines.machine.IndustrialLampTile;
@@ -29,6 +31,7 @@ public final class MATEBlocks {
     public static Block industrialLamp;
     public static Block industrialLampLit;
     public static Block tinOre;
+    public static Block basicAlloyFurnace;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         copperWire = registerBlock(registry, tab, "copper_wire", new CableBlock(IdUtil.getNextBlockID(), false));
@@ -49,10 +52,14 @@ public final class MATEBlocks {
                 "industrial_lamp_lit");
         tinOre = registerBlock(registry, tab, "tin_ore",
                 new SimpleOreBlock(IdUtil.getNextBlockID(), MATEMaterials.TIN, 2, 2.5F, Block.soundStoneFootstep));
+        basicAlloyFurnace = registerBlock(registry, tab, "basic_alloy_furnace",
+                new BasicAlloyFurnaceBlock(IdUtil.getNextBlockID()));
 
         RicRegistry.getInstance().registerTileEntity(CoalGeneratorTile.class, CoalGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,
                 new ResourceLocation(MachinesAreTooEasy.MOD_ID, "industrial_lamp"));
+        RicRegistry.getInstance().registerTileEntity(BasicAlloyFurnaceTile.class,
+                new ResourceLocation(MachinesAreTooEasy.MOD_ID, "basic_alloy_furnace"));
         CoalGeneratorStructure.register();
         RustedEnergy.SIDED.registerForBlocks(CoalGeneratorTile::findOutletStorage, powerOutlet);
     }

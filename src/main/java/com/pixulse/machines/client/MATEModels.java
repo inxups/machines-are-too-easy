@@ -2,15 +2,21 @@ package com.pixulse.machines.client;
 
 import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
 import com.pixulse.machines.block.CableBlock;
+import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
+import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.CoalGeneratorStructure;
 import com.pixulse.machines.machine.CoalGeneratorTile;
+import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.listener.IJsonModelListener;
 import moddedmite.rustedironcore.api.model.JsonModelRegistry;
 import net.minecraft.Block;
+import net.minecraft.EntityPlayer;
 import net.minecraft.EnumFace;
+import net.minecraft.Minecraft;
 import net.xiaoyu233.fml.reload.event.MITEEvents;
 import net.xiaoyu233.fml.reload.event.TileEntityRendererRegisterEvent;
 
@@ -21,6 +27,7 @@ public final class MATEModels implements IJsonModelListener {
         var models = new MATEModels();
         Handlers.JsonModel.register(models);
         MITEEvents.MITE_EVENT_BUS.register(models);
+        MATENetwork.registerClient(MATEModels::openBasicAlloyFurnace);
     }
 
     @Override
@@ -34,11 +41,21 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBlockModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registry.registerBlockModel(MATEBlocks.industrialLampLit, id("block/industrial_lamp_lit"));
         registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
+        registerAlloyFurnace(registry, MATEBlocks.basicAlloyFurnace, "basic_alloy_furnace");
     }
 
     @Subscribe
     public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
         event.register(CoalGeneratorTile.class, new CoalGeneratorRenderer());
+    }
+
+    private void registerAlloyFurnace(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockState(block, id(name));
+        registry.registerItemModel(block, id("block/" + name));
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", BasicAlloyFurnaceBlock.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("lit", Boolean.toString(BasicAlloyFurnaceBlock.isLit(metadata)));
+        });
     }
 
     private void registerGeneratorPart(JsonModelRegistry registry, Block block, String name, char symbol) {
@@ -64,6 +81,16 @@ public final class MATEModels implements IJsonModelListener {
                         Boolean.toString(world != null && CableBlock.connectsTo(world, x, y, z, face)));
             }
         });
+    }
+
+    private static void openBasicAlloyFurnace(EntityPlayer player, int windowId, int x, int y, int z) {
+        if (player.worldObj != null
+                && player.worldObj.getBlockTileEntity(x, y, z) instanceof BasicAlloyFurnaceTile tile) {
+            Minecraft.getMinecraft().displayGuiScreen(new BasicAlloyFurnaceGui(player, tile));
+            if (player.openContainer != null) {
+                player.openContainer.windowId = windowId;
+            }
+        }
     }
 
     private String id(String path) {

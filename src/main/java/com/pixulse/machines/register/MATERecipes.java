@@ -1,11 +1,17 @@
 package com.pixulse.machines.register;
 
+import com.pixulse.machines.recipe.AlloyIngredient;
+import com.pixulse.machines.recipe.AlloyRecipe;
+import com.pixulse.machines.recipe.AlloyRecipeRegistry;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.events.CraftingRecipeRegisterEvent;
 import moddedmite.rustedironcore.api.event.events.SmeltingRecipeRegisterEvent;
 import net.minecraft.Block;
 import net.minecraft.Item;
 import net.minecraft.ItemStack;
+import net.minecraft.TileEntityFurnace;
+
+import java.util.List;
 
 final class MATERecipes {
     static void register() {
@@ -37,10 +43,28 @@ final class MATERecipes {
         event.registerShapedRecipe(new ItemStack(MATEItems.brassIngot), true,
                 "###", "###", "###", '#', MATEItems.brassNugget);
         event.registerShapelessRecipe(new ItemStack(MATEItems.brassNugget, 9), true, MATEItems.brassIngot);
-        event.registerShapelessRecipe(new ItemStack(MATEItems.brassIngot, 4), true,
-                Item.ingotCopper, Item.ingotCopper, Item.ingotCopper, MATEItems.tinIngot);
-        event.registerShapelessRecipe(new ItemStack(MATEItems.brassNugget, 4), true,
-                Item.copperNugget, Item.copperNugget, Item.copperNugget, MATEItems.tinNugget);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.basicAlloyFurnace), true,
+                "BAB", "AFA", "BAB",
+                'B', MATEBlocks.refractoryBricks,
+                'A', Item.ingotAncientMetal,
+                'F', Block.furnaceObsidianIdle);
+        registerAlloyRecipes();
+    }
+
+    private static void registerAlloyRecipes() {
+        AlloyRecipeRegistry.clear();
+        AlloyRecipeRegistry.register(new AlloyRecipe(
+                List.of(new AlloyIngredient(Item.ingotCopper, 3), new AlloyIngredient(MATEItems.tinIngot, 1)),
+                new ItemStack(MATEItems.brassIngot, 4),
+                1,
+                TileEntityFurnace.HEAT_LEVEL_COAL,
+                200));
+        AlloyRecipeRegistry.register(new AlloyRecipe(
+                List.of(new AlloyIngredient(Item.copperNugget, 3), new AlloyIngredient(MATEItems.tinNugget, 1)),
+                new ItemStack(MATEItems.brassNugget, 4),
+                1,
+                TileEntityFurnace.HEAT_LEVEL_COAL,
+                60));
     }
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {
