@@ -23,7 +23,7 @@ repositories {
     maven {
         name = "ModdedMITE"
         url = "https://maven.limingzxc.top/repository/maven-public/"
-    }// Mods & Loaders download source
+    }
 }
 
 configurations {
@@ -31,18 +31,18 @@ configurations {
 }
 
 dependencies {
-    // Dependency versions are maintained in gradle.properties or alongside project-specific declarations below.
-    // Use implementation for required mods, compileOnly for optional integrations,
-    // and localRuntime for mods needed only in the development environment.
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
     implementation("it.unimi.dsi:fastutil:8.5.12")
     implementation("com.google.code.gson:gson:2.11.0")
-
+    
     fml "com.github.MinecraftIsTooEasy:FishModLoader:${project.loader_version}"
     implementation "com.github.MinecraftIsTooEasy:FishModLoader:${project.loader_version}"
 
     implementation "org.moddedmite:rusted-iron-core:1.6.2"
+    implementation("com.github.MinecraftIsTooEasy:EMI:1.1.26") {
+        transitive = false
+    }
 }
 
 def fmlResolvedFile = configurations.fml.singleFile

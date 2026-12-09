@@ -12,7 +12,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.pixulse.machines.MachinesAreTooEasyMod"
+      "com.pixulse.machines.MachinesAreTooEasy"
     ],
     "registry": [
       "com.pixulse.machines.register.MATERegistryInit"

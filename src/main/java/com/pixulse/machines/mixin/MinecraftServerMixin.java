@@ -8,7 +8,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MinecraftServer.class)
 public class MinecraftServerMixin {
-    @Inject(at = @At("HEAD"), method = "loadAllWorlds")
-    private void init(CallbackInfo info) {
-    }
+    
 }
