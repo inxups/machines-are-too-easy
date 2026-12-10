@@ -1,6 +1,6 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.CoalGeneratorStructure;
+import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.register.MATEBlocks;
 import com.pixulse.machines.register.MATEItems;
 import net.minecraft.AxisAlignedBB;
@@ -39,8 +39,8 @@ public final class CableBlock extends Block {
             return true;
         }
         if (other == MATEBlocks.powerOutlet) {
-            int metadata = CoalGeneratorStructure.outletFacing(world, nx, ny, nz);
-            return metadata >= 0 && CoalGeneratorStructure.front(metadata) == face;
+            int metadata = SolidFuelGeneratorStructure.outletFacing(world, nx, ny, nz);
+            return metadata >= 0 && SolidFuelGeneratorStructure.front(metadata) == face;
         }
         return false;
     }

@@ -22,7 +22,7 @@ public final class BasicAlloyFurnaceRenderer extends TileEntitySpecialRenderer {
     static final MachineItemRenderer ITEM_RENDERER = BasicAlloyFurnaceRenderer::renderItem;
 
     private static final Identifier MODEL = new Identifier(
-            MachinesAreTooEasy.MOD_ID + ":models/animated/basic_alloy_furnace.bbmodel");
+            MachinesAreTooEasy.NAMESPACE + ":models/animated/basic_alloy_furnace.bbmodel");
     private static final BlockbenchAppearance IDLE_APPEARANCE = new BlockbenchAppearance() {
         @Override
         public boolean isVisible(BlockbenchNode node) {

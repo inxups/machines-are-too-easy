@@ -15,8 +15,9 @@ import net.minecraft.ResourceLocation;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class CoalGeneratorStructure {
-    public static final ResourceLocation ID = new ResourceLocation(MachinesAreTooEasy.MOD_ID, "coal_generator");
+public final class SolidFuelGeneratorStructure {
+    // Keep the saved TileEntity and multiblock identifier.
+    public static final ResourceLocation ID = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "coal_generator");
     public static final int FORMED = 4;
     public static final int RUNNING = 8;
     public static final BlockPos OUTLET = new BlockPos(2, 0, 1);
@@ -28,7 +29,7 @@ public final class CoalGeneratorStructure {
     private static final List<BlockPos> BRICK_OFFSETS = offsets('B');
     private static MultiblockPattern pattern;
 
-    private CoalGeneratorStructure() {
+    private SolidFuelGeneratorStructure() {
     }
 
     public static void register() {
@@ -61,12 +62,11 @@ public final class CoalGeneratorStructure {
         return controllerMetadata(access, x, y, z, OUTLET_OFFSETS);
     }
 
-    public static boolean isPartOfFormedGenerator(IBlockAccess access, int x, int y, int z, char symbol) {
-        List<BlockPos> offsets = switch (symbol) {
+    public static boolean isPartOfFormedGenerator(IBlockAccess access, int x, int y, int z, char part) {
+        List<BlockPos> offsets = switch (part) {
             case 'F' -> FRAME_OFFSETS;
             case 'B' -> BRICK_OFFSETS;
-            case 'O' -> OUTLET_OFFSETS;
-            default -> throw new IllegalArgumentException("Unknown generator part: " + symbol);
+            default -> throw new IllegalArgumentException("Unknown generator part: " + part);
         };
         return controllerMetadata(access, x, y, z, offsets) >= 0;
     }
@@ -91,13 +91,14 @@ public final class CoalGeneratorStructure {
         return -1;
     }
 
-    private static List<BlockPos> offsets(char symbol) {
+    private static List<BlockPos> offsets(char part) {
         List<BlockPos> offsets = new ArrayList<>();
         for (int y = 0; y < LAYERS.size(); y++) {
             var layer = LAYERS.get(y);
             for (int z = 0; z < layer.size(); z++) {
-                for (int x = 0; x < layer.get(z).length(); x++) {
-                    if (layer.get(z).charAt(x) == symbol) {
+                String row = layer.get(z);
+                for (int x = 0; x < row.length(); x++) {
+                    if (row.charAt(x) == part) {
                         offsets.add(new BlockPos(x, y, z));
                     }
                 }

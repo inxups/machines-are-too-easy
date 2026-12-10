@@ -5,10 +5,11 @@ import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.CableBlock;
 import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
 import com.pixulse.machines.client.gui.ProcessingStationGui;
+import com.pixulse.machines.client.gui.SolidFuelGeneratorGui;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
-import com.pixulse.machines.machine.CoalGeneratorStructure;
-import com.pixulse.machines.machine.CoalGeneratorTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
+import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.network.S2COpenMachineGui;
 import com.pixulse.machines.register.MATEBlocks;
@@ -36,10 +37,7 @@ public final class MATEModels implements IJsonModelListener {
     public void onJsonModelRegister(JsonModelRegistry registry) {
         registerCable(registry, MATEBlocks.copperWire, "copper_wire");
         registerCable(registry, MATEBlocks.insulatedCopperCable, "insulated_copper_cable");
-        registerGeneratorPart(registry, MATEBlocks.basicMachineStructure, "basic_machine_structure", 'F');
-        registerGeneratorPart(registry, MATEBlocks.refractoryBricks, "refractory_bricks", 'B');
-        registerGeneratorPart(registry, MATEBlocks.powerOutlet, "power_outlet", 'O');
-        registerGeneratorPart(registry, MATEBlocks.generatorController, "generator_controller", 'C');
+        registerGeneratorModels(registry);
         registry.registerBlockModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registry.registerBlockModel(MATEBlocks.industrialLampLit, id("block/industrial_lamp_lit"));
         registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
@@ -49,9 +47,9 @@ public final class MATEModels implements IJsonModelListener {
 
     @Subscribe
     public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
-        event.register(CoalGeneratorTile.class, new CoalGeneratorRenderer());
         event.register(BasicAlloyFurnaceTile.class, new BasicAlloyFurnaceRenderer());
         event.register(ProcessingStationTile.class, new ProcessingStationRenderer());
+        event.register(SolidFuelGeneratorTile.class, new SolidFuelGeneratorRenderer());
     }
 
     private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
@@ -66,18 +64,30 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBuiltInRenderer(block, BasicAlloyFurnaceRenderer.ITEM_RENDERER);
     }
 
-    private void registerGeneratorPart(JsonModelRegistry registry, Block block, String name, char symbol) {
+    private void registerGeneratorModels(JsonModelRegistry registry) {
+        registerGeneratorPart(registry, MATEBlocks.basicMachineStructure, "basic_machine_structure", 'F');
+        registerGeneratorPart(registry, MATEBlocks.refractoryBricks, "refractory_bricks", 'B');
+        registry.registerBlockState(MATEBlocks.generatorController, id("generator_controller"));
+        registry.registerItemModel(MATEBlocks.generatorController, id("block/generator_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.generatorController, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", SolidFuelGeneratorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & SolidFuelGeneratorStructure.FORMED) != 0));
+            properties.put("running", Boolean.toString((metadata & SolidFuelGeneratorStructure.RUNNING) != 0));
+        });
+        registry.registerBlockState(MATEBlocks.powerOutlet, id("power_outlet"));
+        registry.registerItemModel(MATEBlocks.powerOutlet, id("block/power_outlet"));
+        registry.registerBlockStateProperties(MATEBlocks.powerOutlet, (owner, world, x, y, z, metadata, properties) -> {
+            int controller = world == null ? -1 : SolidFuelGeneratorStructure.outletFacing(world, x, y, z);
+            properties.put("formed", Boolean.toString(controller >= 0));
+        });
+    }
+
+    private void registerGeneratorPart(JsonModelRegistry registry, Block block, String name, char part) {
         registry.registerBlockState(block, id(name));
         registry.registerItemModel(block, id("block/" + name));
-        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) -> {
-            boolean formed = world != null && (symbol == 'C'
-                    ? (metadata & CoalGeneratorStructure.FORMED) != 0
-                    : CoalGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, symbol));
-            properties.put("formed", Boolean.toString(formed));
-            if (symbol == 'C') {
-                properties.put("facing", CoalGeneratorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
-            }
-        });
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("formed", Boolean.toString(world != null
+                        && SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, part))));
     }
 
     private void registerCable(JsonModelRegistry registry, Block block, String name) {
@@ -112,12 +122,20 @@ public final class MATEModels implements IJsonModelListener {
                     }
                 }
             }
+            case S2COpenMachineGui.GUI_SOLID_FUEL_GENERATOR -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof SolidFuelGeneratorTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new SolidFuelGeneratorGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
             default -> {
             }
         }
     }
 
     private String id(String path) {
-        return MachinesAreTooEasy.MOD_ID + ":" + path;
+        return MachinesAreTooEasy.NAMESPACE + ":" + path;
     }
 }

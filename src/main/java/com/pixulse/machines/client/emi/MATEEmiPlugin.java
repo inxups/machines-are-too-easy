@@ -86,7 +86,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation(MachinesAreTooEasy.MOD_ID, path);
+        return new ResourceLocation(MachinesAreTooEasy.NAMESPACE, path);
     }
 
     private static final class AnvilPressingRecipe extends BasicEmiRecipe {

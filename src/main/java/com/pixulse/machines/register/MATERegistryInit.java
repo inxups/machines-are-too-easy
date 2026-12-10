@@ -7,7 +7,7 @@ import net.minecraft.CreativeTabs;
 
 public class MATERegistryInit implements IGameRegistry {
     private static final MinecraftRegistry REGISTRY =
-            new MinecraftRegistry(MachinesAreTooEasy.MOD_ID).initAutoItemRegister();
+            new MinecraftRegistry(MachinesAreTooEasy.NAMESPACE).initAutoItemRegister();
 
     @Override
     public void onGameRegistry() {

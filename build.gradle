@@ -51,7 +51,7 @@ dependencies {
 def fmlResolvedFile = configurations.fml.singleFile
 
 loom {
-    accessWidenerPath = file("src/main/resources/${project.mod_id}.accesswidener")
+    accessWidenerPath = file("src/main/resources/machines_are_too_easy.accesswidener")
     mergedMinecraftJar()
     setFML(fmlResolvedFile)
     dependencies.add("mappings", fmlMCPMappings())

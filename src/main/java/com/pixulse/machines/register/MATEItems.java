@@ -118,7 +118,7 @@ public final class MATEItems {
     }
 
     private static Item registerComponent(MinecraftRegistry registry, CreativeTabs tab, String name, Material material) {
-        return new GlacierItem(registry, IdUtil.getNextItemID(), material, MachinesAreTooEasy.MOD_ID + ":" + name)
+        return new GlacierItem(registry, IdUtil.getNextItemID(), material, MachinesAreTooEasy.NAMESPACE + ":" + name)
                 .setUnlocalizedName(name).setMaxStackSize(64).setCreativeTab(tab);
     }
 
@@ -126,7 +126,7 @@ public final class MATEItems {
         item.setUnlocalizedName(name);
         item.setCreativeTab(tab);
         ((IItem) item).setNamespace(registry.getNameSpace());
-        ((IItem) item).setItemTextureName(MachinesAreTooEasy.MOD_ID + ":" + name);
+        ((IItem) item).setItemTextureName(MachinesAreTooEasy.NAMESPACE + ":" + name);
         return item;
     }
 }

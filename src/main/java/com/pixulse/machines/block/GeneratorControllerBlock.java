@@ -1,15 +1,16 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.CoalGeneratorStructure;
-import com.pixulse.machines.machine.CoalGeneratorTile;
+import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
+import net.minecraft.Block;
 import net.minecraft.BlockConstants;
 import net.minecraft.BlockContainer;
 import net.minecraft.Entity;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumDirection;
 import net.minecraft.EnumFace;
-import net.minecraft.Item;
+import net.minecraft.IBlockAccess;
 import net.minecraft.ItemStack;
 import net.minecraft.Material;
 import net.minecraft.TileEntity;
@@ -17,16 +18,21 @@ import net.minecraft.World;
 
 public final class GeneratorControllerBlock extends BlockContainer {
     public GeneratorControllerBlock(int id) {
-        super(id, Material.iron, new BlockConstants().setNeverHidesAdjacentFaces());
+        super(id, Material.iron, new BlockConstants());
         setHardness(2.0F);
         setResistance(6.0F);
-        setLightOpacity(0);
         setStepSound(soundMetalFootstep);
     }
 
     @Override
     public TileEntity createNewTileEntity(World world) {
-        return new CoalGeneratorTile();
+        return new SolidFuelGeneratorTile();
+    }
+
+    @Override
+    public boolean hidesAdjacentSide(IBlockAccess access, int x, int y, int z, Block adjacent, int side) {
+        return (access.getBlockMetadata(x, y, z) & SolidFuelGeneratorStructure.FORMED) == 0
+                && super.hidesAdjacentSide(access, x, y, z, adjacent, side);
     }
 
     @Override
@@ -39,7 +45,7 @@ public final class GeneratorControllerBlock extends BlockContainer {
 
     @Override
     public EnumDirection getDirectionFacing(int metadata) {
-        return CoalGeneratorStructure.front(metadata).getNormal();
+        return SolidFuelGeneratorStructure.front(metadata).getNormal();
     }
 
     @Override
@@ -55,16 +61,16 @@ public final class GeneratorControllerBlock extends BlockContainer {
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player,
                                     EnumFace face, float hitX, float hitY, float hitZ) {
-        if (face != CoalGeneratorStructure.front(world.getBlockMetadata(x, y, z))) {
+        if (face != SolidFuelGeneratorStructure.front(world.getBlockMetadata(x, y, z))) {
             return false;
         }
         ItemStack held = player.getHeldItemStack();
-        if (held != null && (held.getItem() != Item.coal || held.getItemSubtype() != 0)) {
+        if (held != null) {
             return false;
         }
         if (!world.isRemote && player.canPlayerEdit(x, y, z, held)
-                && world.getBlockTileEntity(x, y, z) instanceof CoalGeneratorTile generator) {
-            generator.interact(player, held);
+                && world.getBlockTileEntity(x, y, z) instanceof SolidFuelGeneratorTile generator) {
+            generator.interact(player);
         }
         return true;
     }
@@ -74,7 +80,7 @@ public final class GeneratorControllerBlock extends BlockContainer {
         if (world.getBlockId(x, y, z) == oldId) {
             return;
         }
-        if (!world.isRemote && world.getBlockTileEntity(x, y, z) instanceof CoalGeneratorTile generator) {
+        if (!world.isRemote && world.getBlockTileEntity(x, y, z) instanceof SolidFuelGeneratorTile generator) {
             generator.dropFuel();
         }
         super.breakBlock(world, x, y, z, oldId, oldMetadata);

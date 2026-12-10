@@ -1,22 +1,52 @@
 {
   "display": {
     "gui": {
-      "rotation": [30, 45, 0],
-      "scale": [0.62, 0.62, 0.62]
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
     },
     "firstperson_righthand": {
-      "rotation": [0, 45, 0],
-      "scale": [0.4, 0.4, 0.4]
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
     },
     "thirdperson_righthand": {
-      "rotation": [75, 45, 0],
-      "translation": [0, 2.5, 0],
-      "scale": [0.375, 0.375, 0.375]
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
     }
   },
   "textures": {
-    "surface": "machines_are_too_easy:blocks/power_outlet",
-    "particle": "#surface"
+    "surface": "machines_are_too_easy:blocks/generator_casing",
+    "top": "machines_are_too_easy:blocks/generator_casing_top",
+    "front": "machines_are_too_easy:blocks/power_outlet",
+    "particle": "#front"
   },
   "elements": [
     {
@@ -40,7 +70,7 @@
           "cullface": "east"
         },
         "south": {
-          "texture": "#surface",
+          "texture": "#front",
           "cullface": "south"
         },
         "west": {
@@ -48,7 +78,7 @@
           "cullface": "west"
         },
         "up": {
-          "texture": "#surface",
+          "texture": "#top",
           "cullface": "up"
         },
         "down": {

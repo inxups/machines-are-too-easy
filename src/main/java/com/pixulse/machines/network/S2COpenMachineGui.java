@@ -9,6 +9,7 @@ public final class S2COpenMachineGui implements Packet {
     public static final ResourceLocation CHANNEL = new ResourceLocation("mate", "open_gui");
     public static final int GUI_BASIC_ALLOY_FURNACE = 0;
     public static final int GUI_PROCESSING_STATION = 1;
+    public static final int GUI_SOLID_FUEL_GENERATOR = 2;
 
     private final int guiId;
     private final int windowId;

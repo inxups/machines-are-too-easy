@@ -4,6 +4,8 @@ import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.ProcessingStationContainer;
 import com.pixulse.machines.machine.ProcessingStationTile;
+import com.pixulse.machines.machine.SolidFuelGeneratorContainer;
+import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.PacketReader;
 import net.minecraft.Container;
@@ -34,6 +36,11 @@ public final class MATENetwork {
     public static void openProcessingStation(ServerPlayer player, ProcessingStationTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_PROCESSING_STATION,
                 tile.xCoord, tile.yCoord, tile.zCoord, new ProcessingStationContainer(player, tile));
+    }
+
+    public static void openSolidFuelGenerator(ServerPlayer player, SolidFuelGeneratorTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_SOLID_FUEL_GENERATOR,
+                tile.xCoord, tile.yCoord, tile.zCoord, new SolidFuelGeneratorContainer(player, tile));
     }
 
     private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {

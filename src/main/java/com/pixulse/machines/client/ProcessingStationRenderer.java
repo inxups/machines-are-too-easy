@@ -16,7 +16,7 @@ public final class ProcessingStationRenderer extends TileEntitySpecialRenderer {
     static final MachineItemRenderer ITEM_RENDERER = ProcessingStationRenderer::renderItem;
 
     private static final Identifier MODEL = new Identifier(
-            MachinesAreTooEasy.MOD_ID + ":models/animated/processing_station.bbmodel");
+            MachinesAreTooEasy.NAMESPACE + ":models/animated/processing_station.bbmodel");
     private static boolean reportedLoadFailure;
 
     @Override

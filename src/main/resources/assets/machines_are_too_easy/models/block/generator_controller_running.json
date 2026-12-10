@@ -1,0 +1,6 @@
+{
+  "parent": "machines_are_too_easy:block/generator_controller",
+  "textures": {
+    "front": "machines_are_too_easy:blocks/generator_controller_running"
+  }
+}

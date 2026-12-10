@@ -20,6 +20,6 @@ final class MATEBlockSounds {
     }
 
     private static ResourceLocation register(String name) {
-        return SoundEvents.register(new ResourceLocation(MachinesAreTooEasy.MOD_ID, name, false)).getId();
+        return SoundEvents.register(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, name, false)).getId();
     }
 }
