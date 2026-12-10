@@ -2,11 +2,15 @@ package com.pixulse.machines.client;
 
 import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.block.CableBlock;
+import com.pixulse.machines.block.PipeBlock;
+import com.pixulse.machines.client.gui.AssemblerGui;
 import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
 import com.pixulse.machines.client.gui.ProcessingStationGui;
 import com.pixulse.machines.client.gui.SolidFuelGeneratorGui;
+import com.pixulse.machines.machine.AssemblerStructure;
+import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
@@ -35,8 +39,10 @@ public final class MATEModels implements IJsonModelListener {
 
     @Override
     public void onJsonModelRegister(JsonModelRegistry registry) {
-        registerCable(registry, MATEBlocks.copperWire, "copper_wire");
-        registerCable(registry, MATEBlocks.insulatedCopperCable, "insulated_copper_cable");
+        for (PipeBlock pipe : MATEBlocks.pipes()) {
+            registerPipe(registry, pipe);
+        }
+        registerMachineStructure(registry);
         registerGeneratorModels(registry);
         registry.registerBlockModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registry.registerBlockModel(MATEBlocks.industrialLampLit, id("block/industrial_lamp_lit"));
@@ -45,13 +51,21 @@ public final class MATEModels implements IJsonModelListener {
         registerProcessingStation(registry, MATEBlocks.processingStation, "processing_station");
         registry.registerBlockModel(MATEBlocks.advancedMachineFrame, id("block/advanced_machine_frame"));
         registry.registerItemModel(MATEBlocks.advancedMachineFrame, id("block/advanced_machine_frame"));
+        registerAssemblerModels(registry);
+        String tankModel = id("block/kinetic_mithril_fluid_tank");
+        registry.registerBlockModel(MATEBlocks.kineticMithrilFluidTank, tankModel);
+        registry.registerItemModel(MATEBlocks.kineticMithrilFluidTank, tankModel);
     }
 
     @Subscribe
     public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
+        event.register(FluidTankTile.class, new FluidTankRenderer());
         event.register(BasicAlloyFurnaceTile.class, new BasicAlloyFurnaceRenderer());
         event.register(ProcessingStationTile.class, new ProcessingStationRenderer());
-        event.register(SolidFuelGeneratorTile.class, new SolidFuelGeneratorRenderer());
+        event.register(SolidFuelGeneratorTile.class, new MultiblockMachineRenderer("solid_fuel_generator",
+                SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
+        event.register(AssemblerTile.class, new MultiblockMachineRenderer("assembler",
+                AssemblerStructure.FORMED, AssemblerStructure.RUNNING, AssemblerStructure::rotation));
     }
 
     private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
@@ -66,9 +80,21 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBuiltInRenderer(block, BasicAlloyFurnaceRenderer.ITEM_RENDERER);
     }
 
+    private void registerMachineStructure(JsonModelRegistry registry) {
+        registry.registerBlockState(MATEBlocks.basicMachineStructure, id("basic_machine_structure"));
+        registry.registerItemModel(MATEBlocks.basicMachineStructure, id("block/basic_machine_structure"));
+        registry.registerBlockStateProperties(MATEBlocks.basicMachineStructure, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("formed", Boolean.toString(world != null
+                        && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F')
+                        || AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)))));
+    }
+
     private void registerGeneratorModels(JsonModelRegistry registry) {
-        registerGeneratorPart(registry, MATEBlocks.basicMachineStructure, "basic_machine_structure", 'F');
-        registerGeneratorPart(registry, MATEBlocks.refractoryBricks, "refractory_bricks", 'B');
+        registry.registerBlockState(MATEBlocks.refractoryBricks, id("refractory_bricks"));
+        registry.registerItemModel(MATEBlocks.refractoryBricks, id("block/refractory_bricks"));
+        registry.registerBlockStateProperties(MATEBlocks.refractoryBricks, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("formed", Boolean.toString(world != null
+                        && SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'B'))));
         registry.registerBlockState(MATEBlocks.generatorController, id("generator_controller"));
         registry.registerItemModel(MATEBlocks.generatorController, id("block/generator_controller"));
         registry.registerBlockStateProperties(MATEBlocks.generatorController, (owner, world, x, y, z, metadata, properties) -> {
@@ -84,21 +110,24 @@ public final class MATEModels implements IJsonModelListener {
         });
     }
 
-    private void registerGeneratorPart(JsonModelRegistry registry, Block block, String name, char part) {
-        registry.registerBlockState(block, id(name));
-        registry.registerItemModel(block, id("block/" + name));
-        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
-                properties.put("formed", Boolean.toString(world != null
-                        && SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, part))));
+    private void registerAssemblerModels(JsonModelRegistry registry) {
+        registry.registerBlockState(MATEBlocks.assemblerController, id("assembler_controller"));
+        registry.registerItemModel(MATEBlocks.assemblerController, id("block/assembler_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.assemblerController, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", AssemblerStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & AssemblerStructure.FORMED) != 0));
+        });
     }
 
-    private void registerCable(JsonModelRegistry registry, Block block, String name) {
-        registry.registerBlockState(block, id(name));
-        registry.registerItemModel(block, id("block/" + name + "_item"));
-        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) -> {
+    private void registerPipe(JsonModelRegistry registry, PipeBlock pipe) {
+        String name = pipe.registryName();
+        registry.registerBlockState(pipe, id(name));
+        registry.registerItemModel(pipe, id("block/" + name + "_item"));
+        registry.registerBlockStateProperties(pipe, (owner, world, x, y, z, metadata, properties) -> {
             for (EnumFace face : EnumFace.values()) {
                 properties.put(face.name().toLowerCase(Locale.ROOT),
-                        Boolean.toString(world != null && CableBlock.connectsTo(world, x, y, z, face)));
+                        (world == null ? PipeBlock.Connection.NONE : pipe.connection(world, x, y, z, face))
+                                .modelProperty());
             }
         });
     }
@@ -127,6 +156,14 @@ public final class MATEModels implements IJsonModelListener {
             case S2COpenMachineGui.GUI_SOLID_FUEL_GENERATOR -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof SolidFuelGeneratorTile tile) {
                     Minecraft.getMinecraft().displayGuiScreen(new SolidFuelGeneratorGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_ASSEMBLER -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof AssemblerTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new AssemblerGui(player, tile));
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }

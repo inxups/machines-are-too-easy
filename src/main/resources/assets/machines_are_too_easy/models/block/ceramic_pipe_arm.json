@@ -1,0 +1,56 @@
+{
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            6
+          ],
+          "texture": "#surface"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            0,
+            6
+          ],
+          "texture": "#surface"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            6
+          ],
+          "texture": "#surface",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            6
+          ],
+          "texture": "#surface",
+          "rotation": 270
+        }
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import net.xiaoyu233.fml.reload.utils.IdUtil;
 public final class MATEItems {
     public static Item ironPlate;
     public static Item ceramicInsulator;
+    public static Item pipeWrench;
     public static Item tinIngot;
     public static ItemNugget tinNugget;
     public static Item brassIngot;
@@ -134,6 +135,8 @@ public final class MATEItems {
                 MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
         kineticMithrilRod = registerRod(registry, tab, "kinetic_mithril_rod",
                 MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
+        pipeWrench = registerComponent(registry, tab, "pipe_wrench", Material.iron)
+                .setMaxStackSize(1).setCraftingDifficultyAsComponent(ironPlate.getCraftingDifficultyAsComponent(null));
     }
 
     private static Item registerPlate(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {

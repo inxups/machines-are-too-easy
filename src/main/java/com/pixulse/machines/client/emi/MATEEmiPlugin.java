@@ -1,13 +1,20 @@
 package com.pixulse.machines.client.emi;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.client.gui.AssemblerGui;
+import com.pixulse.machines.fluid.FluidBuckets;
+import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
 import com.pixulse.machines.recipe.AnvilPlateRecipes;
+import com.pixulse.machines.recipe.AssemblerRecipe;
+import com.pixulse.machines.recipe.AssemblerRecipeRegistry;
 import com.pixulse.machines.recipe.ProcessingRecipe;
 import com.pixulse.machines.recipe.ProcessingRecipeRegistry;
 import com.pixulse.machines.register.MATEBlocks;
+import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
@@ -15,6 +22,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.stack.EmiStackInteraction;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.Block;
 import net.minecraft.BlockAnvil;
@@ -28,7 +36,25 @@ import java.util.List;
 
 public final class MATEEmiPlugin implements EmiPlugin {
     @Override
+    public void initialize(EmiInitRegistry registry) {
+        registry.addIngredientSerializer(FluidEmiStack.class, new FluidEmiStack.Serializer());
+    }
+
+    @Override
     public void register(EmiRegistry registry) {
+        for (MATEFluid fluid : MATEFluid.values()) {
+            registry.addEmiStack(FluidEmiStack.of(fluid, FluidBuckets.BUCKET_VOLUME));
+        }
+
+        registry.addStackProvider(AssemblerGui.class, (screen, mouseX, mouseY) -> {
+            MATEFluid fluid = screen.hoveredTankFluid(mouseX, mouseY);
+            int amount = screen.hoveredTankFluidAmount(mouseX, mouseY);
+            if (fluid != null && amount > 0) {
+                return new EmiStackInteraction(FluidEmiStack.of(fluid, amount), null, false);
+            }
+            return EmiStackInteraction.EMPTY;
+        });
+
         EmiRecipeCategory alloy = registerCategory(registry, "basic_alloy_furnace", MATEBlocks.basicAlloyFurnace);
         List<AlloyRecipe> alloyRecipes = AlloyRecipeRegistry.recipes();
         for (int i = 0; i < alloyRecipes.size(); i++) {
@@ -62,6 +88,36 @@ public final class MATEEmiPlugin implements EmiPlugin {
         for (AnvilPlateRecipes.Recipe recipe : AnvilPlateRecipes.recipes()) {
             registry.addRecipe(new AnvilPressingRecipe(pressing, recipe));
         }
+
+        EmiRecipeCategory assembler = registerCategory(registry, "assembler", MATEBlocks.assemblerController);
+        for (AssemblerRecipe recipe : AssemblerRecipeRegistry.recipes()) {
+            registry.addRecipe(new AssemblerEmiRecipe(assembler, recipe));
+        }
+
+        EmiRecipeCategory fluidContainer = new EmiRecipeCategory(
+                id("fluid_container"), FluidEmiStack.of(MATEFluid.WATER, FluidBuckets.BUCKET_VOLUME));
+        registry.addCategory(fluidContainer);
+        registry.addWorkstation(fluidContainer, EmiStack.of(MATEBlocks.assemblerController));
+        for (MATEFluid fluid : MATEFluid.values()) {
+            List<EmiStack> buckets = findFluidBuckets(fluid);
+            if (!buckets.isEmpty()) {
+                registry.addRecipe(new FluidBucketEmiRecipe(fluidContainer, fluid, EmiIngredient.of(buckets)));
+            }
+        }
+    }
+
+    private static List<EmiStack> findFluidBuckets(MATEFluid fluid) {
+        List<EmiStack> buckets = new ArrayList<>();
+        for (Item item : Item.itemsList) {
+            if (item == null) {
+                continue;
+            }
+            ItemStack stack = new ItemStack(item);
+            if (FluidBuckets.getFluid(stack) == fluid) {
+                buckets.add(EmiStack.of(stack));
+            }
+        }
+        return buckets;
     }
 
     private static EmiRecipeCategory registerCategory(EmiRegistry registry, String name, Block block) {
@@ -131,6 +187,74 @@ public final class MATEEmiPlugin implements EmiPlugin {
             if (minHeatLevel > 0) {
                 widgets.addText(Text.translatable("mate.emi.min_heat", minHeatLevel), 2, 36, -1, true);
             }
+        }
+    }
+
+    private static final class AssemblerEmiRecipe extends BasicEmiRecipe {
+        private final List<EmiIngredient> itemInputs;
+        private final EmiStack fluidStack;
+        private final int fluidAmount;
+        private final int durationTicks;
+        private final int energyPerTick;
+        private final int totalEnergy;
+
+        private AssemblerEmiRecipe(EmiRecipeCategory category, AssemblerRecipe recipe) {
+            super(category, id("/assembler/" + recipe.id()), 132, 54);
+            List<EmiIngredient> items = new ArrayList<>();
+            for (AlloyIngredient input : recipe.itemInputs()) {
+                items.add(ingredient(input.item(), input.subtype(), input.count()));
+            }
+            this.itemInputs = List.copyOf(items);
+            this.fluidAmount = recipe.fluidAmount();
+            this.fluidStack = recipe.fluidInput() != null && fluidAmount > 0
+                    ? FluidEmiStack.of(recipe.fluidInput(), fluidAmount)
+                    : EmiStack.EMPTY;
+
+            List<EmiIngredient> allInputs = new ArrayList<>(items);
+            if (!fluidStack.isEmpty()) {
+                allInputs.add(fluidStack);
+            }
+            this.inputs = List.copyOf(allInputs);
+            this.outputs = List.of(EmiStack.of(recipe.outputCopy()));
+            this.durationTicks = recipe.durationTicks();
+            this.energyPerTick = recipe.energyPerTick();
+            this.totalEnergy = recipe.totalEnergy();
+        }
+
+        @Override
+        public void addWidgets(WidgetHolder widgets) {
+            widgets.add(new FluidTankSlotWidget(
+                    fluidStack, 2, 2, 16, 36, Math.max(FluidBuckets.BUCKET_VOLUME, fluidAmount)));
+
+            for (int slot = 0; slot < 4; slot++) {
+                int sx = 22 + (slot % 2) * 18;
+                int sy = 2 + (slot / 2) * 18;
+                EmiIngredient stack = slot < itemInputs.size() ? itemInputs.get(slot) : EmiStack.EMPTY;
+                widgets.addSlot(stack, sx, sy);
+            }
+
+            int animationTime = (int) Math.min(durationTicks * 50L, Integer.MAX_VALUE);
+            widgets.addFillingArrow(64, 12, animationTime);
+            widgets.addSlot(outputs.get(0), 94, 8).large(true).recipeContext(this);
+            widgets.addText(Text.translatable("mate.emi.assembler_energy",
+                    durationTicks, energyPerTick, totalEnergy), 2, 42, -1, true);
+        }
+    }
+
+    private static final class FluidBucketEmiRecipe extends BasicEmiRecipe {
+        private FluidBucketEmiRecipe(EmiRecipeCategory category, MATEFluid fluid, EmiIngredient buckets) {
+            super(category, id("/fluid_container/" + fluid.id()), 128, 54);
+            this.inputs = List.of(buckets);
+            this.outputs = List.of(FluidEmiStack.of(fluid, FluidBuckets.BUCKET_VOLUME));
+        }
+
+        @Override
+        public void addWidgets(WidgetHolder widgets) {
+            widgets.addSlot(inputs.get(0), 14, 9);
+            widgets.addTexture(EmiTexture.FULL_ARROW, 38, 9);
+            widgets.add(new FluidTankSlotWidget(outputs.get(0), 68, 2, 16, 36, FluidBuckets.BUCKET_VOLUME)
+                    .recipeContext(this));
+            widgets.addText(Text.translatable("mate.emi.fluid_bucket_hint"), 2, 42, -1, true);
         }
     }
 }

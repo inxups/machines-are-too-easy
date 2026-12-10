@@ -1,0 +1,7 @@
+{
+  "parent": "machines_are_too_easy:block/ceramic_pipe_core",
+  "textures": {
+    "surface": "machines_are_too_easy:blocks/brass_fluid_pipe_surface",
+    "particle": "machines_are_too_easy:blocks/brass_fluid_pipe"
+  }
+}

@@ -1,8 +1,9 @@
 package com.pixulse.machines.machine;
 
-import com.pixulse.machines.energy.CableTransfer;
+import com.pixulse.machines.pipe.PipeNetworks;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.register.MATEBlocks;
+import moddedmite.rustedironcore.api.energy.RustedEnergy;
 import moddedmite.rustedironcore.api.energy.RustedEnergyStorage;
 import moddedmite.rustedironcore.api.energy.SimpleRustedEnergyStorage;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
@@ -102,9 +103,15 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         if (!formed) {
             checkStructure(player);
         }
-        if (formed && player instanceof ServerPlayer serverPlayer) {
-            MATENetwork.openSolidFuelGenerator(serverPlayer, this);
+        openGui(player);
+    }
+
+    public boolean openGui(EntityPlayer player) {
+        if (!(player instanceof ServerPlayer serverPlayer) || !canUseGui(player)) {
+            return false;
         }
+        MATENetwork.openSolidFuelGenerator(serverPlayer, this);
+        return true;
     }
 
     InventoryBasic fuelInput() {
@@ -172,7 +179,10 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         var rotation = SolidFuelGeneratorStructure.rotation(worldObj.getBlockMetadata(xCoord, yCoord, zCoord));
         var offset = rotation.rotate(SolidFuelGeneratorStructure.OUTLET);
         var outlet = new BlockPos(xCoord + offset.x(), yCoord, zCoord + offset.z());
-        CableTransfer.push(worldObj, outlet, rotation.rotate(EnumFace.SOUTH), output, OUTPUT_PER_TICK);
+        EnumFace outputSide = rotation.rotate(EnumFace.SOUTH);
+        if (!output.isEmpty() && !PipeNetworks.managesEnergy(worldObj, outlet.offset(outputSide))) {
+            RustedEnergy.pushToSide(worldObj, outlet.x(), outlet.y(), outlet.z(), outputSide, output, OUTPUT_PER_TICK);
+        }
         setVisualState(generating || lastOutputTick == worldObj.getTotalWorldTime());
     }
 
@@ -203,8 +213,9 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         }
 
         for (BlockPos pos : match.positions()) {
-            for (var other : MultiblockTracker.findAt(worldObj, pos, SolidFuelGeneratorTile.class)) {
-                if (other.owner() != this && other.owner().requestedFormation) {
+            for (var other : MultiblockTracker.findAt(worldObj, pos)) {
+                if (other.owner() != this
+                        && (!(other.owner() instanceof SolidFuelGeneratorTile generator) || generator.requestedFormation)) {
                     disassemble();
                     if (player != null) {
                         tell(player, "overlap");

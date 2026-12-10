@@ -84,7 +84,7 @@
 | --- | --- | --- |
 | **铸铁 / 工业蓝灰钢**（底座、机壳、框架、卡扣） | `#161a20`（极深缝隙/内腔）→ `#252b32`（1px 暗边框/深槽）→ `#343c45`（暗面/内框）→ `#39434c`（主底色）→ `#4b5766`（中亮面/斜撑）→ `#566271`（外框/面板亮面）→ `#667484`（顶边 1px 高光/铆钉点） | [iron_frame.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/iron_frame.png)、[generator_controller.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/generator_controller.png)、[power_outlet.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/power_outlet.png)、[basic_alloy_furnace.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/basic_alloy_furnace.bbmodel) |
 | **浅铁 / 锡质饰条**（护板、散热鳍片、仪表圈） | `#465963` → `#627c86` → `#7b929b` → `#aebfc4` | [iron_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/iron_plate.png)、[tin_ingot.png](../src/main/resources/assets/machines_are_too_easy/textures/items/tin_ingot.png) |
-| **工业紫铜**（法兰、管道、导热件、线圈） | `#592814`（极暗阴影）→ `#84442e`（暗面/箍圈）→ `#a5552f` / `#b76b44`（主色）→ `#d78254`（中亮面）→ `#eaad73`（1px 高光带） | [copper_wire.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/copper_wire.png)、[copper_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/copper_plate.png) |
+| **工业紫铜**（法兰、管道、导热件、线圈） | `#592814`（极暗阴影）→ `#84442e`（暗面/箍圈）→ `#a5552f` / `#b76b44`（主色）→ `#d78254`（中亮面）→ `#eaad73`（1px 高光带） | [copper_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/copper_plate.png) |
 | **黄铜**（阀门、精密接口、表圈） | `#5c3e0c` → `#957329` → `#cfa945` → `#e2c35e` → `#fff0a2` | [brass_ingot.png](../src/main/resources/assets/machines_are_too_easy/textures/items/brass_ingot.png)、[brass_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/brass_plate.png) |
 | **耐火砖**（炉膛内衬、蓄热砌砖） | 砖缝 `#6c5e55`；砖体 `#93765e` → `#9b7d62` → `#ac9074` → `#bca288` | [refractory_bricks.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/refractory_bricks.png) |
 | **陶瓷米白**（绝缘子、接口背板、表盘） | `#86745f` → `#a59372` → `#ccb897` → `#e8d9b6` | [ceramic_insulator.png](../src/main/resources/assets/machines_are_too_easy/textures/items/ceramic_insulator.png)、[power_outlet.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/power_outlet.png) |
@@ -110,6 +110,25 @@
 - **配套破坏粒子贴图**：MITE 原生 `EntityDiggingFX` 通过 `block.getIcon(0, metadata)`（即 `registerBlock` 注册的 `blockIcon`）获取破坏与敲击粒子。每台采用 Blockbench 渲染的机器都**必须**按 `registerBlock` 贴图名提供 `textures/blocks/<machine>.png`。将机体主要材质和结构带压缩到 `16×16`，从模型取色，并按实际结构选择要保留的细节。同步在 `models/block/<machine>.json` 的 `"particle"` 中指向 `machines_are_too_easy:blocks/<machine>`。
 
 ---
+
+## 陶瓷管道
+
+参考 [Pipez 的管道展示](https://www.curseforge.com/minecraft/mc-mods/pipez/gallery)中用管身颜色标出输送用途的做法，以及 Mekanism 用护壳和内部工作件分层的做法（[物品](https://wiki.aidancbrady.com/wiki/Logistical_Transporter)、[流体](https://wiki.aidancbrady.com/wiki/Mechanical_Pipe)、[电力](https://wiki.aidancbrady.com/wiki/Universal_Cable)）。两种内芯都使用现有陶瓷绝缘件，管身沿用各自的陶瓷釉面和用途色带，内芯金属从端面可见。
+
+| 用途 | 管身识别 | 敞开端面及物品截面 |
+| --- | --- | --- |
+| 物品 | 4px 琥珀宽带，沿用工业紫铜色阶 `#a5552f`、`#eaad73`。 | 方形暗槽。 |
+| 流体 | 4px 蓝色流道，使用亮蓝 `#7da9c4` 和深蓝 `#385c7a`。 | 圆角暗孔。 |
+| 电力 | 两条 1px 青绿导电线 `#4ca89a`，中间隔 2px 深青绝缘槽 `#1f3c39`。 | 成对导体。 |
+
+| 内芯 | 陶瓷护壳 | 截面金属 |
+| --- | --- | --- |
+| 黄铜 | 暖米白，主面 `#ccb897`，高光 `#e8d9b6`，暗面 `#a59372`。 | 黄铜 `#957329`、`#e2c35e`。 |
+| 动力秘银 | 冷蓝灰，主面 `#7b929b`，高光 `#aebfc4`，暗面 `#627c86`。 | 取动力秘银锭已有的红色阶 `#7a202d`、`#dc4c54`。 |
+
+- 管身为 6px 宽。直管未连接的轴向端面与物品模型共用内芯截面。三轴直管的色带沿管轴贯通并在方块边界对齐。转角、三通和其他分支共用同宽的纯色陶瓷中心，各支路的色带在交汇处收住。
+- 设备端才加 8px 宽、2px 厚的蓝灰法兰。未配置时是灰色接缝，黄铜接口用金色 `#e2c35e`，动力秘银接口用红色 `#dc4c54`，抽取标记朝管身，输入标记朝设备，断开时法兰和接管一并收起。
+- 模型用 RIC JSON multipart 选择三轴管身及转角、分支贴图，统一使用整像素且保持 `1:1` UV。每张 `16×16` 管道贴图最多 16 色，包含透明留白。并排检查六种成品在三轴直连、转角、三通、设备端以及物品栏的识别度，再放大核对接缝与箭头方向。
 
 ## 五、生成后自动验收清单与检查脚本
 

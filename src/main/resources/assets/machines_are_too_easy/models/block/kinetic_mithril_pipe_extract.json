@@ -1,0 +1,6 @@
+{
+  "parent": "machines_are_too_easy:block/ceramic_pipe_port",
+  "textures": {
+    "surface": "machines_are_too_easy:blocks/kinetic_mithril_pipe_extract"
+  }
+}

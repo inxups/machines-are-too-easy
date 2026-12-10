@@ -61,16 +61,19 @@ public final class GeneratorControllerBlock extends BlockContainer {
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player,
                                     EnumFace face, float hitX, float hitY, float hitZ) {
-        if (face != SolidFuelGeneratorStructure.front(world.getBlockMetadata(x, y, z))) {
-            return false;
-        }
+        int metadata = world.getBlockMetadata(x, y, z);
         ItemStack held = player.getHeldItemStack();
-        if (held != null) {
+        boolean canForm = held == null && face == SolidFuelGeneratorStructure.front(metadata);
+        if (!canForm && (metadata & SolidFuelGeneratorStructure.FORMED) == 0) {
             return false;
         }
         if (!world.isRemote && player.canPlayerEdit(x, y, z, held)
                 && world.getBlockTileEntity(x, y, z) instanceof SolidFuelGeneratorTile generator) {
-            generator.interact(player);
+            if (canForm) {
+                generator.interact(player);
+            } else {
+                return generator.openGui(player);
+            }
         }
         return true;
     }

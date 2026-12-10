@@ -1,0 +1,7 @@
+{
+  "parent": "machines_are_too_easy:block/assembler_controller",
+  "textures": {
+    "front": "machines_are_too_easy:blocks/assembler_controller_running",
+    "particle": "#front"
+  }
+}

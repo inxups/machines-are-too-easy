@@ -1,13 +1,18 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.block.AssemblerControllerBlock;
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
-import com.pixulse.machines.block.CableBlock;
+import com.pixulse.machines.block.FluidTankBlock;
 import com.pixulse.machines.block.GeneratorControllerBlock;
 import com.pixulse.machines.block.IndustrialLampBlock;
+import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.block.ProcessingStationBlock;
 import com.pixulse.machines.block.StructuralBlock;
+import com.pixulse.machines.machine.AssemblerStructure;
+import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.machine.IndustrialLampTile;
@@ -16,17 +21,19 @@ import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.RicRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
 import net.minecraft.Block;
+
 import net.minecraft.BlockOre;
 import net.minecraft.CreativeTabs;
-import net.minecraft.Item;
 import net.minecraft.Material;
 import net.minecraft.ResourceLocation;
 import net.minecraft.StepSound;
 import net.xiaoyu233.fml.reload.utils.IdUtil;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public final class MATEBlocks {
-    public static Block copperWire;
-    public static Block insulatedCopperCable;
     public static Block basicMachineStructure;
     public static Block refractoryBricks;
     public static Block generatorController;
@@ -37,13 +44,14 @@ public final class MATEBlocks {
     public static Block basicAlloyFurnace;
     public static Block processingStation;
     public static Block advancedMachineFrame;
+    public static Block assemblerController;
+    public static PipeBlock brassEnergyPipe;
+    public static Block kineticMithrilFluidTank;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
-        copperWire = registerBlock(registry, tab, "copper_wire", new CableBlock(IdUtil.getNextBlockID(), false));
-        Item.getItem(copperWire).setCraftingDifficultyAsComponent(
-                Item.ingotCopper.getCraftingDifficultyAsComponent(null) / 4.0F);
-        insulatedCopperCable = registerBlock(registry, tab, "insulated_copper_cable",
-                new CableBlock(IdUtil.getNextBlockID(), true));
+        // Leave the two retired cable IDs unused so saved block and ItemBlock IDs stay stable.
+        IdUtil.getNextBlockID();
+        IdUtil.getNextBlockID();
         basicMachineStructure = new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL,
                 Block.soundMetalFootstep, true);
         basicMachineStructure.setCreativeTab(tab);
@@ -70,6 +78,22 @@ public final class MATEBlocks {
         advancedMachineFrame = registerBlock(registry, tab, "advanced_machine_frame",
                 new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.KINETIC_MITHRIL,
                         Block.soundMetalFootstep, true));
+        assemblerController = registerBlock(registry, tab, "assembler_controller",
+                new AssemblerControllerBlock(IdUtil.getNextBlockID()));
+
+        for (boolean mithril : new boolean[]{false, true}) {
+            for (PipeBlock.Medium medium : PipeBlock.Medium.values()) {
+                PipeBlock pipe = new PipeBlock(IdUtil.getNextBlockID(), medium, mithril);
+                registerBlock(registry, tab, pipe.registryName(), pipe);
+                PIPES.add(pipe);
+                if (!mithril && medium == PipeBlock.Medium.ENERGY) {
+                    brassEnergyPipe = pipe;
+                }
+            }
+        }
+
+        kineticMithrilFluidTank = registerBlock(registry, tab, "kinetic_mithril_fluid_tank",
+                new FluidTankBlock(IdUtil.getNextBlockID()));
 
         RicRegistry.getInstance().registerTileEntity(SolidFuelGeneratorTile.class, SolidFuelGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,
@@ -78,8 +102,20 @@ public final class MATEBlocks {
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "basic_alloy_furnace"));
         RicRegistry.getInstance().registerTileEntity(ProcessingStationTile.class,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "processing_station"));
+        RicRegistry.getInstance().registerTileEntity(AssemblerTile.class, AssemblerStructure.ID);
+        RicRegistry.getInstance().registerTileEntity(FluidTankTile.class,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "kinetic_mithril_fluid_tank"));
+        RicRegistry.getInstance().registerTileEntityData(FluidTankTile.class);
         SolidFuelGeneratorStructure.register();
+        AssemblerStructure.register();
         RustedEnergy.SIDED.registerForBlocks(SolidFuelGeneratorTile::findOutletStorage, powerOutlet);
+        RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage, basicMachineStructure);
+    }
+
+    private static final List<PipeBlock> PIPES = new ArrayList<>(6);
+
+    public static List<PipeBlock> pipes() {
+        return Collections.unmodifiableList(PIPES);
     }
 
     private static Block registerBlock(MinecraftRegistry registry, CreativeTabs tab, String name, Block block) {

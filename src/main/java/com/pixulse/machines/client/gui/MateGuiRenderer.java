@@ -165,6 +165,34 @@ public final class MateGuiRenderer {
         drawRoundedRectOutline(x, y, w, h, radius, hairline, MateGuiTheme.ENERGY_BORDER);
     }
 
+    public static void drawFluidBar(Minecraft mc, float x, float y, float w, float h,
+                                    float ratio, int fillArgb, int highlightArgb) {
+        if (w <= 2.0F || h <= 2.0F) {
+            return;
+        }
+        float radius = Math.min(2.5F, w * 0.35F);
+        float hairline = getHairline(mc);
+        drawRoundedRect(x, y, w, h, radius, MateGuiTheme.SLOT_BG);
+
+        float clamped = clamp01(ratio);
+        if (clamped > 0.001F) {
+            float innerH = h - 2.0F;
+            float fillH = innerH * clamped;
+            float innerRadius = Math.max(0.5F, radius - 0.5F);
+            beginScissor(mc, x + 1.0F, y + 1.0F + innerH - fillH, w - 2.0F, fillH);
+            drawRoundedRect(x + 1.0F, y + 1.0F, w - 2.0F, innerH, innerRadius, fillArgb);
+            drawRoundedRect(x + 1.5F, y + 1.0F, Math.min(2.0F, w - 3.0F), innerH, 0.0F, highlightArgb);
+            endScissor();
+        }
+
+        float tickX = x + 2.0F;
+        float tickW = Math.max(1.0F, w - 4.0F);
+        drawRoundedRect(tickX, y + h * 0.25F, tickW, hairline, 0.0F, MateGuiTheme.ENERGY_TICK);
+        drawRoundedRect(tickX, y + h * 0.50F, tickW, hairline, 0.0F, MateGuiTheme.ENERGY_TICK);
+        drawRoundedRect(tickX, y + h * 0.75F, tickW, hairline, 0.0F, MateGuiTheme.ENERGY_TICK);
+        drawRoundedRectOutline(x, y, w, h, radius, hairline, MateGuiTheme.ENERGY_BORDER);
+    }
+
     public static void drawButton(Minecraft mc, float x, float y, float w, float h, boolean hovered, boolean active) {
         int bg = active ? MateGuiTheme.BUTTON_ACTIVE_BG
                 : (hovered ? MateGuiTheme.BUTTON_HOVER_BG : MateGuiTheme.BUTTON_BG);

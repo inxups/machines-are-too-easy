@@ -1,0 +1,360 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "east": "none",
+        "west": "none",
+        "top": "none",
+        "bottom": "none"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "none",
+            "south": "none",
+            "top": "none",
+            "bottom": "none"
+          },
+          {
+            "OR": [
+              {
+                "east": "pipe|port|extract|insert"
+              },
+              {
+                "west": "pipe|port|extract|insert"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_core",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "none",
+            "south": "none",
+            "east": "none",
+            "west": "none"
+          },
+          {
+            "OR": [
+              {
+                "top": "pipe|port|extract|insert"
+              },
+              {
+                "bottom": "pipe|port|extract|insert"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_core",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "AND": [
+              {
+                "OR": [
+                  {
+                    "north": "pipe|port|extract|insert"
+                  },
+                  {
+                    "south": "pipe|port|extract|insert"
+                  }
+                ]
+              },
+              {
+                "OR": [
+                  {
+                    "east": "pipe|port|extract|insert"
+                  },
+                  {
+                    "west": "pipe|port|extract|insert"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "AND": [
+              {
+                "OR": [
+                  {
+                    "north": "pipe|port|extract|insert"
+                  },
+                  {
+                    "south": "pipe|port|extract|insert"
+                  }
+                ]
+              },
+              {
+                "OR": [
+                  {
+                    "top": "pipe|port|extract|insert"
+                  },
+                  {
+                    "bottom": "pipe|port|extract|insert"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "AND": [
+              {
+                "OR": [
+                  {
+                    "east": "pipe|port|extract|insert"
+                  },
+                  {
+                    "west": "pipe|port|extract|insert"
+                  }
+                ]
+              },
+              {
+                "OR": [
+                  {
+                    "top": "pipe|port|extract|insert"
+                  },
+                  {
+                    "bottom": "pipe|port|extract|insert"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_junction"
+      }
+    },
+    {
+      "when": {
+        "north": "pipe|port|extract|insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "port"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/ceramic_pipe_port"
+      }
+    },
+    {
+      "when": {
+        "north": "extract"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_extract"
+      }
+    },
+    {
+      "when": {
+        "north": "insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_insert"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|port|extract|insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "port"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/ceramic_pipe_port",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "extract"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_extract",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_insert",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "pipe|port|extract|insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "port"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/ceramic_pipe_port",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "extract"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_extract",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_insert",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "pipe|port|extract|insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "port"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/ceramic_pipe_port",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "extract"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_extract",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_insert",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bottom": "pipe|port|extract|insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bottom": "port"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/ceramic_pipe_port",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bottom": "extract"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_extract",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bottom": "insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_insert",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "top": "pipe|port|extract|insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_energy_pipe_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "top": "port"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/ceramic_pipe_port",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "top": "extract"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_extract",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "top": "insert"
+      },
+      "apply": {
+        "model": "machines_are_too_easy:block/brass_pipe_insert",
+        "x": 270
+      }
+    }
+  ]
+}

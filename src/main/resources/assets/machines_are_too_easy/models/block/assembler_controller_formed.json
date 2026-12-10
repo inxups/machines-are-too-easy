@@ -1,0 +1,6 @@
+{
+  "parent": "machines_are_too_easy:block/formed_machine_part",
+  "textures": {
+    "particle": "machines_are_too_easy:blocks/assembler_controller"
+  }
+}

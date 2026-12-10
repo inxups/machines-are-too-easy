@@ -5,7 +5,8 @@
 	"target": "DEFAULT",
 	"mixins": [
 		"FallingAnvilMixin",
-		"MinecraftServerMixin"
+		"MinecraftServerMixin",
+		"PipeChunkTrackingMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

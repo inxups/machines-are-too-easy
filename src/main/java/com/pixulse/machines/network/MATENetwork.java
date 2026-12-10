@@ -1,11 +1,14 @@
 package com.pixulse.machines.network;
 
+import com.pixulse.machines.machine.AssemblerContainer;
+import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.ProcessingStationContainer;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorContainer;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
+import com.pixulse.machines.pipe.PipePortSync;
 import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.PacketReader;
 import net.minecraft.Container;
@@ -26,6 +29,7 @@ public final class MATENetwork {
     public static void registerClient(ClientGuiOpener opener) {
         clientGuiOpener = opener;
         PacketReader.registerClientPacketReader(S2COpenMachineGui.CHANNEL, S2COpenMachineGui::new);
+        PipePortSync.registerClient();
     }
 
     public static void openBasicAlloyFurnace(ServerPlayer player, BasicAlloyFurnaceTile tile) {
@@ -41,6 +45,11 @@ public final class MATENetwork {
     public static void openSolidFuelGenerator(ServerPlayer player, SolidFuelGeneratorTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_SOLID_FUEL_GENERATOR,
                 tile.xCoord, tile.yCoord, tile.zCoord, new SolidFuelGeneratorContainer(player, tile));
+    }
+
+    public static void openAssembler(ServerPlayer player, AssemblerTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_ASSEMBLER,
+                tile.xCoord, tile.yCoord, tile.zCoord, new AssemblerContainer(player, tile));
     }
 
     private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {
