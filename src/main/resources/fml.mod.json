@@ -16,6 +16,9 @@
     ],
     "registry": [
       "com.pixulse.machines.register.MATERegistryInit"
+    ],
+    "emi": [
+      "com.pixulse.machines.client.emi.MATEEmiPlugin"
     ]
   },
   "mixins": [

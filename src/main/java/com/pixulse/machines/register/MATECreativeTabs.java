@@ -8,7 +8,7 @@ final class MATECreativeTabs {
     static final CreativeTabs TECHNOLOGY = new GlacierCreativeTabs(MachinesAreTooEasy.MOD_ID) {
         @Override
         public int getTabIconItemIndex() {
-            return MATEBlocks.ironFrame.blockID;
+            return MATEBlocks.basicMachineStructure.blockID;
         }
     };
 }

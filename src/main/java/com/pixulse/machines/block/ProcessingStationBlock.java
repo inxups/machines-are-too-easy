@@ -4,7 +4,6 @@ import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.network.MATENetwork;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.BlockConstants;
-import net.minecraft.BlockContainer;
 import net.minecraft.Entity;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumDirection;
@@ -17,14 +16,15 @@ import net.minecraft.World;
 
 import java.util.List;
 
-public final class ProcessingStationBlock extends BlockContainer {
+public final class ProcessingStationBlock extends MachineBlock {
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
 
     public ProcessingStationBlock(int id) {
-        super(id, Material.iron, new BlockConstants());
+        super(id, Material.iron, new BlockConstants().setNeverHidesAdjacentFaces());
         setHardness(3.5F);
         setResistance(10.0F);
-        setStepSound(soundMetalFootstep);
+        setLightOpacity(0);
+        setStepSound(soundWoodFootstep);
     }
 
     @Override

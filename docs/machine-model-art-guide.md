@@ -1,0 +1,235 @@
+# 机器模型与像素风贴图规范
+
+本规范适用于 Machines Are Too Easy 中的所有 `.bbmodel` 机器模型（[animated 模型目录](../src/main/resources/assets/machines_are_too_easy/models/animated)）、配套方块破坏粒子贴图（`textures/blocks/<machine>.png`），以及 `assets/machines_are_too_easy/` 下的工业方块与物品像素纹理。
+
+目标是在保留本项目**铸铁、紫铜、黄铜、耐火砖与陶瓷**工业质感的前提下，严格守住 Minecraft `16px / 方块` 像素网格可读性（吸收 Oritech 中 `powered_furnace`、`pulverizer`、`foundry` 的核心建模与绘法经验），避免出现高密度过采样、随机噪点或塑料感。
+
+---
+
+## 一、几何建模硬约束（对齐 16px 方块网格）
+
+- **整像素方块单位（1 方块 = 16 单位）**：所有 cube 的 `from` / `to` 尺寸应尽量取整（如 `14×2×14`、`12×3×12`、`4×8×2`、`1×8×1`、`2×6×1`）。避免 `2.04`、`1.58`、`1.4×6.0×0.8`、`0.1` 这类小数尺寸导致贴图像素拉扁或出现亚像素细条。
+- **防 Z-Fighting**：仅在两个共面几何确实贴合重叠时使用极小偏移或 `inflate`（`0.01`～`0.02`），且**保持该面 UV 跨度仍为整数**，不要为了躲闪而把 cube 整体做成奇怪小数。
+- **轮廓层级**：单方块或小型机器按四层搭建剪影：
+  1. 承重底座（如 `14×2×14` 倒角底板）
+  2. 核心炉体 / 腔室（内缩 `12×3×12` 等形成腰线）
+  3. 结构卡扣、框架、管道或散热片（外凸 `1px～2px` 建立体积转折）
+  4. 视觉焦点（炉门、熔池核心、RE 指示灯、仪表盘）
+- **RIC `BlockbenchModels` 接入约定**：
+  - `meta` 固定为 `"format_version": "5.0"`、`"model_format": "free"`、`"box_uv": false`（逐面 Per-Face UV）。
+  - 模型正面默认朝北（`-Z`），与 [BasicAlloyFurnaceRenderer](../src/main/java/com/pixulse/machines/client/BasicAlloyFurnaceRenderer.java) 及 [CoalGeneratorRenderer](../src/main/java/com/pixulse/machines/client/CoalGeneratorRenderer.java) 的水平旋转约定一致。
+  - 状态切换显隐使用 `idle_` / `lit_` 节点命名前缀配合 `BlockbenchAppearance`。
+  - 世界与手持渲染使用 `JsonModelRenderType.CUTOUT`：贴图像素只允许**完全不透明（`alpha = 255`）**或**完全透明（`alpha = 0`）**，禁止使用半透明 Alpha 渐变。
+
+---
+
+## 二、UV 映射铁律（严格 1:1 像素密度）
+
+- **铁律：`1 贴图像素 = 1 方块单位（1/16 方块）`**
+  - 对实际物理尺寸为 `W × H`（方块单位）的任意面，其 UV 跨度 `|u2 - u1| × |v2 - v1|` **必须严格等于 `W × H`**（即 `1.0 × 1.0`；仅在极少数无法取整的斜向或动画过渡件上允许 `[0.85, 1.15]` 容差）。
+  - **严禁**把一张通用 `16×16` 色卡硬塞进 `14×2`、`10×1`、`1×8`、`2×2` 等窄面或小面中。
+- **整数 UV 坐标**：所有 `[u1, v1, u2, v2]` 必须使用精确整数（如 `[0, 0, 14, 2]`）。禁止使用 `[0.1, 0.1, 15.9, 15.9]` 这类小数内缩 hack。
+- **画布尺寸与元数据一致性**：
+  - 常规单方块机器优先 `64×64`；结构较复杂的多部件单方块或小型多方块用 `128×128`（大型多方块上限 `256×256`）。
+  - `resolution.width/height`、`textures[0].width/height`、`textures[0].uv_width/uv_height` 以及内嵌 PNG 的实际像素宽高四者必须完全一致。
+- **对称复用 vs 功能独立**：
+  - 几何尺寸完全一致的对称结构件（如 4 个相同角柱/卡扣、底板四侧边）**应当复用同一块尺寸完全匹配的 UV 区域**（可通过交换 `u1`/`u2` 做水平镜像），在省出贴图空间的同时保证零拉伸。
+  - 具有辨识度的功能面（正面面板、炉膛口、状态灯、背面管路汇流排）**必须分配独立 UV 区域**。
+  - 被相邻实体完全遮挡的内部隐藏面直接设为 `"texture": null`。
+- **透明留白**：未占用的贴图空白区域保持全透明 `RGBA(0, 0, 0, 0)`，不要铺满深色底色，便于直观检查 UV 岛边界与实际占位率。
+
+---
+
+## 三、本项目统一工业配色表（MATE Palette）
+
+### 克制原则（2 主材 + 1 强调色）
+
+- 每台机器最多选取 **2 种主结构材质**（最常见为**铸铁蓝灰 + 工业紫铜/黄铜**，或**铸铁蓝灰 + 耐火砖**）+ **1 种功能强调色**（**炉火橙黄**或 **RE 青绿**）。
+- **单张贴图色数预算**：`64×64` 控制在 **16～30 色**，`128×128` 控制在 **20～42 色**（每种材质只用 **3～5 阶**明暗色阶）。若单方块机器超过 **48 色**，通常意味着存在随机噪点或非像素风平滑渐变。
+- 禁止在同一台机器上混入与工业主题无关的色相（如深绿条纹、婴儿蓝顶框、黑紫噪点块）。
+
+### 本项目标准色阶（取自现有方块、物品与 GUI 主题）
+
+| 材质 / 用途 | 色阶（由暗到亮，十六进制） | 项目基准来源 |
+| --- | --- | --- |
+| **铸铁 / 工业蓝灰钢**（底座、机壳、框架、卡扣） | `#161a20`（极深缝隙/内腔）→ `#252b32`（1px 暗边框/深槽）→ `#343c45`（暗面/内框）→ `#39434c`（主底色）→ `#4b5766`（中亮面/斜撑）→ `#566271`（外框/面板亮面）→ `#667484`（顶边 1px 高光/铆钉点） | [iron_frame.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/iron_frame.png)、[generator_controller.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/generator_controller.png)、[power_outlet.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/power_outlet.png)、[coal_generator.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/coal_generator.bbmodel) |
+| **浅铁 / 锡质饰条**（护板、散热鳍片、仪表圈） | `#465963` → `#627c86` → `#7b929b` → `#aebfc4` | [iron_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/iron_plate.png)、[tin_ingot.png](../src/main/resources/assets/machines_are_too_easy/textures/items/tin_ingot.png) |
+| **工业紫铜**（法兰、管道、导热件、线圈） | `#592814`（极暗阴影）→ `#84442e`（暗面/箍圈）→ `#a5552f` / `#b76b44`（主色）→ `#d78254`（中亮面）→ `#eaad73`（1px 高光带） | [copper_wire.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/copper_wire.png)、[copper_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/copper_plate.png) |
+| **黄铜**（阀门、精密接口、表圈） | `#5c3e0c` → `#957329` → `#cfa945` → `#e2c35e` → `#fff0a2` | [brass_ingot.png](../src/main/resources/assets/machines_are_too_easy/textures/items/brass_ingot.png)、[brass_plate.png](../src/main/resources/assets/machines_are_too_easy/textures/items/brass_plate.png) |
+| **耐火砖**（炉膛内衬、蓄热砌砖） | 砖缝 `#6c5e55`；砖体 `#93765e` → `#9b7d62` → `#ac9074` → `#bca288` | [refractory_bricks.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/refractory_bricks.png) |
+| **陶瓷米白**（绝缘子、接口背板、表盘） | `#86745f` → `#a59372` → `#ccb897` → `#e8d9b6` | [ceramic_insulator.png](../src/main/resources/assets/machines_are_too_easy/textures/items/ceramic_insulator.png)、[power_outlet.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/power_outlet.png) |
+| **木构**（仅早期手工设备，如加工台） | `#26180e` → `#412616` → `#733e22` → `#826238` → `#b08c58` → `#c29d62` | [processing_station.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/processing_station.bbmodel)、[processing_station.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/processing_station.png) |
+| **炉火 / 熔融核心**（运行态高热强调色） | `#5c190c` → `#8f2514` → `#c93822` → `#e06c3a` → `#f0a341` → `#ffeca7` | [MateGuiTheme.java](../src/main/java/com/pixulse/machines/client/gui/MateGuiTheme.java)（`FLAME_FILL`）、[coal_generator.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/coal_generator.bbmodel) |
+| **RE 能源 / 状态指示**（能源灯、能量槽点缀） | `#1f3c39`（待机暗青）→ `#2f665e` → `#4ca89a`（充能主色）→ `#8ed6c8`（高光） | [MateGuiTheme.java](../src/main/java/com/pixulse/machines/client/gui/MateGuiTheme.java)（`ENERGY_FILL`） |
+| **工业暖白灯**（照明亮态） | `#c08842` → `#ffeca7` | [industrial_lamp_lit.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/industrial_lamp_lit.png) |
+
+---
+
+## 四、像素风绘制技法（杜绝噪点与塑料感）
+
+- **干净平涂 + 1px 结构线**：金属大面保持整洁平涂，**严禁**整块撒入 `±1～3 RGB` 的随机像素噪点（电视雪花感）或程序化平滑渐变。材质质感来自接缝、倒角、铆钉和格栅，而不是颗粒噪声。
+- **色相偏移（Hue Shifting）**：暗部不仅压低亮度，还要微偏冷/深（铸铁向深蓝灰 `#252b32` / `#161a20` 偏移，紫铜向深锈红褐 `#84442e` / `#592814` 偏移）；高光微提暖或亮（铜高光 `#eaad73`、铁高光 `#667484`）。
+- **统一顶光与烘焙接触阴影（AO）**：面板上沿/外缘留 1px 高光，底边及被上方法兰、卡扣、管道压住的交界处画 1px 暗色接触阴影。
+- **常用 1px～2px 工业母题**：
+  - **面板收边**：最外圈 1px 深框（`#252b32`），内侧顶边与左边点 1px 亮线（`#566271`）。
+  - **铆钉 / 螺栓**：面板四角内缩 1px 处点 1px 高光（`#667484`），紧贴下方或外侧配 1px 暗影（`#252b32`）。
+  - **散热格栅**：1px 深槽（`#161a20`）与 1px 金属条（`#4b5766`）交替排列，外框用 `#252b32` 收口。
+  - **铜管 / 圆柱体**：沿轴向画 3～4 条清晰纵向色带（`#84442e → #b76b44 → #eaad73 → #a5552f`），管箍与转折处加 1px `#592814` 暗环。
+  - **炉芯 / 熔池**：由外向内同心阶梯像素块（`#8f2514 → #c93822 → #e06c3a → #f0a341 → #ffeca7`），边缘保持硬朗像素转折，禁用柔边羽化。
+  - **透明观察窗（`CUTOUT`）**：中间全透明 `alpha = 0`，四周 1px 金属边框，仅在角落斜向点 1～2px `#aebfc4` 反光点。
+- **配套破坏粒子贴图**：MITE 原生 `EntityDiggingFX` 通过 `block.getIcon(0, metadata)`（即 `registerBlock` 注册的 `blockIcon`）获取破坏与敲击粒子，而不读取 JSON 模型里的 `"particle"` 字段；因此每台采用 Blockbench 渲染的机器都**必须**按 `registerBlock` 贴图名提供 `textures/blocks/<machine>.png`（`16×16` 像素风面板、同色板带 1px 边框与铆钉），并在 `models/block/<machine>.json` 的 `"particle"` 中同样指向 `machines_are_too_easy:blocks/<machine>`，避免破坏粒子变成缺图马赛克或与实体模型割裂。
+
+---
+
+## 五、生成后自动验收清单与检查脚本
+
+每次生成或修改 `.bbmodel` 后，**必须**运行下面这条纯标准库 Python 3 检查脚本（不依赖 `PIL`/第三方库），并打开导出的 6× 最近邻放大图目视检查：
+
+```bash
+python3 - <<'EOF' <path/to/model.bbmodel> [optional_zoom_out.png]
+import sys, json, base64, zlib, struct
+from collections import Counter
+
+if len(sys.argv) < 2:
+    print("Usage: check.py <model.bbmodel> [zoom_out.png]")
+    sys.exit(1)
+
+bb_path = sys.argv[1]
+zoom_out = sys.argv[2] if len(sys.argv) > 2 else None
+
+with open(bb_path) as f:
+    d = json.load(f)
+
+res = d.get("resolution", {})
+tex0 = (d.get("textures") or [{}])[0]
+src = tex0.get("source", "")
+assert src.startswith("data:image/png;base64,"), "textures[0] missing embedded PNG"
+png_bytes = base64.b64decode(src.split(",", 1)[1])
+
+def decode_png(data):
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    pos, idat, plte, trns = 8, bytearray(), None, None
+    w = h = ct = 0
+    while pos < len(data):
+        ln = struct.unpack(">I", data[pos:pos + 4])[0]
+        tp = data[pos + 4:pos + 8]
+        ck = data[pos + 8:pos + 8 + ln]
+        pos += 12 + ln
+        if tp == b"IHDR":
+            w, h, bd, ct, _, _, _ = struct.unpack(">IIBBBBB", ck)
+            assert bd == 8, "Only 8-bit PNG supported"
+        elif tp == b"PLTE":
+            plte = [tuple(ck[i:i + 3]) for i in range(0, len(ck), 3)]
+        elif tp == b"tRNS":
+            trns = ck
+        elif tp == b"IDAT":
+            idat.extend(ck)
+        elif tp == b"IEND":
+            break
+    raw = zlib.decompress(bytes(idat))
+    bpp = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ct]
+    stride = w * bpp
+    rec = bytearray(h * stride)
+    for y in range(h):
+        ft = raw[y * (stride + 1)]
+        row = raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)]
+        o = y * stride
+        for x in range(stride):
+            a = rec[o + x - bpp] if x >= bpp else 0
+            b = rec[o - stride + x] if y > 0 else 0
+            c = rec[o - stride + x - bpp] if (x >= bpp and y > 0) else 0
+            v = row[x]
+            if ft == 1: v = (v + a) & 255
+            elif ft == 2: v = (v + b) & 255
+            elif ft == 3: v = (v + ((a + b) >> 1)) & 255
+            elif ft == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                v = (v + pr) & 255
+            rec[o + x] = v
+    px = []
+    for y in range(h):
+        for x in range(w):
+            i = y * stride + x * bpp
+            if ct == 6: px.append((rec[i], rec[i + 1], rec[i + 2], rec[i + 3]))
+            elif ct == 2: px.append((rec[i], rec[i + 1], rec[i + 2], 255))
+            elif ct == 3:
+                r, g, b = plte[rec[i]]
+                a = trns[rec[i]] if (trns and rec[i] < len(trns)) else 255
+                px.append((r, g, b, a))
+            elif ct == 4: px.append((rec[i], rec[i], rec[i], rec[i + 1]))
+            else: px.append((rec[i], rec[i], rec[i], 255))
+    return w, h, px
+
+def write_png_rgba(path, w, h, px):
+    def ck(t, b):
+        return struct.pack(">I", len(b)) + t + b + struct.pack(">I", zlib.crc32(t + b) & 0xffffffff)
+    raw = bytearray()
+    for y in range(h):
+        raw.append(0)
+        for x in range(w):
+            raw.extend(px[y * w + x])
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + ck(b"IHDR", ihdr) + ck(b"IDAT", zlib.compress(bytes(raw), 9)) + ck(b"IEND", b""))
+
+pw, ph, pixels = decode_png(png_bytes)
+print("Model:", bb_path)
+print("  Resolution:", res, "| tex0:", (tex0.get("width"), tex0.get("height")), "uv:", (tex0.get("uv_width"), tex0.get("uv_height")), "| PNG:", (pw, ph))
+assert (res.get("width"), res.get("height")) == (pw, ph), "Resolution mismatch with PNG!"
+assert (tex0.get("uv_width"), tex0.get("uv_height")) == (pw, ph), "tex0 uv_width/height mismatch with PNG!"
+
+semi_alpha = sum(1 for p in pixels if 0 < p[3] < 255)
+opaque = [p[:3] for p in pixels if p[3] == 255]
+uniq_rgb = len(set(opaque))
+print("  Opaque: %d/%d (%.1f%%) | Semi-alpha: %d | Unique RGB: %d" % (len(opaque), pw * ph, 100.0 * len(opaque) / (pw * ph), semi_alpha, uniq_rgb))
+
+bad_uv_ratio, frac_uv, frac_dim = [], [], []
+for e in d.get("elements", []):
+    nm = e.get("name", "<unnamed>")
+    fr, to = e.get("from", [0, 0, 0]), e.get("to", [0, 0, 0])
+    sz = [abs(to[i] - fr[i]) for i in range(3)]
+    for i, s in enumerate(sz):
+        if abs(s - round(s)) > 1e-4:
+            frac_dim.append((nm, round(sz[0], 3), round(sz[1], 3), round(sz[2], 3)))
+            break
+    dims = {"north": (sz[0], sz[1]), "south": (sz[0], sz[1]), "east": (sz[2], sz[1]), "west": (sz[2], sz[1]), "up": (sz[0], sz[2]), "down": (sz[0], sz[2])}
+    for fn, fd in e.get("faces", {}).items():
+        if not fd or fd.get("texture") is None:
+            continue
+        uv = fd.get("uv", [0, 0, 0, 0])
+        if any(abs(v - round(v)) > 1e-4 for v in uv):
+            frac_uv.append((nm, fn, uv))
+        uw, uh = abs(uv[2] - uv[0]), abs(uv[3] - uv[1])
+        bw, bh = dims.get(fn, (0, 0))
+        if bw > 0 and bh > 0:
+            rx, ry = uw / bw, uh / bh
+            if not (0.8 <= rx <= 1.25 and 0.8 <= ry <= 1.25):
+                bad_uv_ratio.append((nm, fn, round(bw, 2), round(bh, 2), round(uw, 2), round(uh, 2), round(rx, 2), round(ry, 2)))
+
+print("  Non-integer cube sizes:", len(frac_dim), frac_dim[:6])
+print("  Non-integer UV coords:", len(frac_uv), frac_uv[:6])
+print("  UV ratio outside [0.8, 1.25]:", len(bad_uv_ratio), bad_uv_ratio[:8])
+
+if zoom_out:
+    scale = 6
+    out_px = [pixels[(y // scale) * pw + (x // scale)] for y in range(ph * scale) for x in range(pw * scale)]
+    write_png_rgba(zoom_out, pw * scale, ph * scale, out_px)
+    print("  Wrote 6x nearest-neighbor preview:", zoom_out)
+EOF
+```
+
+### 验收标准
+
+- `Non-integer UV coords` 必须为 `0`；
+- `UV ratio outside [0.8, 1.25]` 必须为 `0`（理想为所有面严格 `1.0 × 1.0`）；
+- `Semi-alpha` 必须为 `0`（适配 `CUTOUT` 渲染）；
+- `Unique RGB` 控制在预算内（`64×64` ≤ 30 色，`128×128` ≤ 42 色，上限不超过 48 色）；
+- 目视检查导出的 `zoom_out.png`：无雪花噪点、面板收边与接触阴影清晰、正面面板朝北（`-Z`）一眼可辨、`idle_` / `lit_` 节点互不穿插、且配套的 `textures/blocks/<machine>.png` 破坏粒子色板一致。
+
+### 反面案例备忘（重构前 `basic_alloy_furnace.bbmodel` 问题）
+
+1. 所有不同尺寸的块面都直接套用了 `16×16` 通用色块（`[0.1, 0.1, 15.9, 15.9]`），`1×8` 立柱横向过采样达 **15.8 倍**，完全失去像素颗粒感；
+2. 画布只画了 8 块方正色卡、下半全填实底色，共 **58 色**含大量近色随机噪点，且混入深绿、婴儿蓝、黑紫等无关色相；
+3. 存在 `2.04`、`1.58`、`1.4×6.0×0.8`、`0.1` 等小数几何尺寸。

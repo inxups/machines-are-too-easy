@@ -9,7 +9,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class MachinesAreTooEasy implements ModInitializer {
-    public static final String MOD_ID = "machines_are_too_easy";
+    public static final String MOD_ID = "MachinesATE";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
     @Override

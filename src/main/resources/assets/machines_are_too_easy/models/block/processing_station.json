@@ -1,22 +1,12 @@
 {
   "textures": {
-    "top": "machines_are_too_easy:blocks/processing_station_top",
-    "side": "machines_are_too_easy:blocks/processing_station_side",
-    "front": "machines_are_too_easy:blocks/processing_station_front",
-    "particle": "#side"
+    "particle": "machines_are_too_easy:blocks/processing_station"
   },
   "elements": [
     {
       "from": [0, 0, 0],
-      "to": [16, 16, 16],
-      "faces": {
-        "north": { "texture": "#front", "cullface": "north" },
-        "east": { "texture": "#side", "cullface": "east" },
-        "south": { "texture": "#side", "cullface": "south" },
-        "west": { "texture": "#side", "cullface": "west" },
-        "up": { "texture": "#top", "cullface": "up" },
-        "down": { "texture": "#side", "cullface": "down" }
-      }
+      "to": [0, 0, 0],
+      "faces": {}
     }
   ]
 }

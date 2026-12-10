@@ -7,6 +7,7 @@ import net.minecraft.Material;
 public final class MATEMaterials {
     public static final Material TIN = new MetalMaterial("tin", MapColor.silverColor, 4.0F, 20, EnumQuality.excellent, 2);
     public static final Material BRASS = new MetalMaterial("brass", MapColor.goldColor, 6.0F, 25, EnumQuality.excellent, 2);
+    public static final Material STEEL = new MetalMaterial("steel", MapColor.ironColor, 12.0F, 35, EnumQuality.masterwork, 3);
 
     private MATEMaterials() {
     }

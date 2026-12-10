@@ -40,7 +40,10 @@ dependencies {
     implementation "com.github.MinecraftIsTooEasy:FishModLoader:${project.loader_version}"
 
     implementation "org.moddedmite:rusted-iron-core:1.6.2"
-    implementation("com.github.MinecraftIsTooEasy:EMI:1.1.26") {
+    compileOnly("com.github.MinecraftIsTooEasy:EMI:1.1.26") {
+        transitive = false
+    }
+    localRuntime("com.github.MinecraftIsTooEasy:EMI:1.1.26") {
         transitive = false
     }
 }

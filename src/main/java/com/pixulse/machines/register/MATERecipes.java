@@ -3,6 +3,7 @@ package com.pixulse.machines.register;
 import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
+import com.pixulse.machines.recipe.AnvilPlateRecipes;
 import com.pixulse.machines.recipe.ProcessingRecipe;
 import com.pixulse.machines.recipe.ProcessingRecipeRegistry;
 import moddedmite.rustedironcore.api.event.Handlers;
@@ -23,20 +24,20 @@ final class MATERecipes {
 
     private static void registerRecipes(CraftingRecipeRegisterEvent event) {
         event.registerShapelessRecipe(new ItemStack(MATEItems.ceramicInsulator, 2), true, Item.brick);
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.ironFrame, 4), true, " I ", "I I", " I ", 'I',
-                MATEItems.ironPlate);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.basicMachineStructure, 2), true,
+                "BSB", "S S", "BSB", 'B', MATEItems.brassPlate, 'S', MATEItems.steelPlate);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.refractoryBricks, 2), true, "BBB", "BBB", 'B', Item.brick);
         event.registerShapelessRecipe(new ItemStack(MATEBlocks.insulatedCopperCable), true,
                 MATEBlocks.copperWire, MATEItems.ceramicInsulator);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.generatorController), true,
                 "IBI", "BCB", "IFI", 'I', MATEItems.ironPlate, 'B', MATEBlocks.refractoryBricks,
-                'C', MATEBlocks.copperWire, 'F', MATEBlocks.ironFrame);
+                'C', MATEBlocks.copperWire, 'F', MATEBlocks.basicMachineStructure);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.powerOutlet), true,
                 "ICI", "ASA", "IFI", 'I', MATEItems.ironPlate, 'C', MATEBlocks.copperWire,
-                'A', MATEItems.ceramicInsulator, 'S', Item.ingotCopper, 'F', MATEBlocks.ironFrame);
+                'A', MATEItems.ceramicInsulator, 'S', Item.ingotCopper, 'F', MATEBlocks.basicMachineStructure);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.industrialLamp), true,
                 "IGI", "ACA", "IFI", 'I', MATEItems.ironPlate, 'G', Block.glass,
-                'A', MATEItems.ceramicInsulator, 'C', MATEBlocks.copperWire, 'F', MATEBlocks.ironFrame);
+                'A', MATEItems.ceramicInsulator, 'C', MATEBlocks.copperWire, 'F', MATEBlocks.basicMachineStructure);
         event.registerShapedRecipe(new ItemStack(MATEItems.tinIngot), true,
                 "###", "###", "###", '#', MATEItems.tinNugget);
         event.registerShapelessRecipe(new ItemStack(MATEItems.tinNugget, 9), true, MATEItems.tinIngot);
@@ -56,6 +57,7 @@ final class MATERecipes {
 
     private static void registerProcessingRecipes() {
         ProcessingRecipeRegistry.clear();
+        AnvilPlateRecipes.clear();
         registerMetalSet("copper", Item.ingotCopper, MATEItems.copperPlate, Item.getItem(MATEBlocks.copperWire),
                 MATEItems.copperRod);
         registerMetalSet("tin", MATEItems.tinIngot, MATEItems.tinPlate, MATEItems.tinWire, MATEItems.tinRod);
@@ -69,9 +71,11 @@ final class MATERecipes {
                 MATEItems.mithrilRod);
         registerMetalSet("adamantium", Item.ingotAdamantium, MATEItems.adamantiumPlate, MATEItems.adamantiumWire,
                 MATEItems.adamantiumRod);
+        registerMetalSet("steel", MATEItems.steelIngot, MATEItems.steelPlate, MATEItems.steelWire, MATEItems.steelRod);
     }
 
     private static void registerMetalSet(String metalKey, Item ingot, Item plate, Item wire, Item rod) {
+        AnvilPlateRecipes.register(metalKey, ingot, plate);
         int duration = ProcessingRecipeRegistry.durationTicksForIngot(ingot);
         ProcessingRecipeRegistry.register(
                 new ProcessingRecipe(metalKey + "_plate", ingot, -1, 1, new ItemStack(plate, 1), duration));
@@ -95,6 +99,12 @@ final class MATERecipes {
                 1,
                 TileEntityFurnace.HEAT_LEVEL_COAL,
                 60));
+        AlloyRecipeRegistry.register(new AlloyRecipe(
+                List.of(new AlloyIngredient(Item.ingotIron, 4), new AlloyIngredient(Item.coal, 0, 1)),
+                new ItemStack(MATEItems.steelIngot, 4),
+                1,
+                TileEntityFurnace.HEAT_LEVEL_COAL,
+                200));
     }
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {

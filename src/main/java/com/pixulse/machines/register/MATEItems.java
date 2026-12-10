@@ -48,6 +48,11 @@ public final class MATEItems {
     public static Item mithrilRod;
     public static Item adamantiumRod;
 
+    public static Item steelIngot;
+    public static Item steelPlate;
+    public static Item steelWire;
+    public static Item steelRod;
+
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
                 .setCraftingDifficultyAsComponent(Item.ingotIron.getCraftingDifficultyAsComponent(null));
@@ -89,6 +94,12 @@ public final class MATEItems {
         ancientMetalRod = registerRod(registry, tab, "ancient_metal_rod", Material.ancient_metal, Item.ingotAncientMetal);
         mithrilRod = registerRod(registry, tab, "mithril_rod", Material.mithril, Item.ingotMithril);
         adamantiumRod = registerRod(registry, tab, "adamantium_rod", Material.adamantium, Item.ingotAdamantium);
+
+        steelIngot = registerMetalItem(registry, tab, "steel_ingot",
+                new IngotItem(IdUtil.getNextItemID(), MATEMaterials.STEEL).setXPReward(20));
+        steelPlate = registerPlate(registry, tab, "steel_plate", MATEMaterials.STEEL, steelIngot);
+        steelWire = registerWire(registry, tab, "steel_wire", MATEMaterials.STEEL, steelIngot);
+        steelRod = registerRod(registry, tab, "steel_rod", MATEMaterials.STEEL, steelIngot);
     }
 
     private static Item registerPlate(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {

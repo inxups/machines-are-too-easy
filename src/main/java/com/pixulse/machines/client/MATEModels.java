@@ -2,9 +2,7 @@ package com.pixulse.machines.client;
 
 import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
 import com.pixulse.machines.block.CableBlock;
-import com.pixulse.machines.block.ProcessingStationBlock;
 import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
 import com.pixulse.machines.client.gui.ProcessingStationGui;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
@@ -38,7 +36,7 @@ public final class MATEModels implements IJsonModelListener {
     public void onJsonModelRegister(JsonModelRegistry registry) {
         registerCable(registry, MATEBlocks.copperWire, "copper_wire");
         registerCable(registry, MATEBlocks.insulatedCopperCable, "insulated_copper_cable");
-        registerGeneratorPart(registry, MATEBlocks.ironFrame, "iron_frame", 'F');
+        registerGeneratorPart(registry, MATEBlocks.basicMachineStructure, "basic_machine_structure", 'F');
         registerGeneratorPart(registry, MATEBlocks.refractoryBricks, "refractory_bricks", 'B');
         registerGeneratorPart(registry, MATEBlocks.powerOutlet, "power_outlet", 'O');
         registerGeneratorPart(registry, MATEBlocks.generatorController, "generator_controller", 'C');
@@ -52,23 +50,20 @@ public final class MATEModels implements IJsonModelListener {
     @Subscribe
     public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
         event.register(CoalGeneratorTile.class, new CoalGeneratorRenderer());
+        event.register(BasicAlloyFurnaceTile.class, new BasicAlloyFurnaceRenderer());
+        event.register(ProcessingStationTile.class, new ProcessingStationRenderer());
     }
 
     private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
-        registry.registerBlockState(block, id(name));
-        registry.registerItemModel(block, id("block/" + name));
-        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) -> {
-            properties.put("facing", ProcessingStationBlock.front(metadata).name().toLowerCase(Locale.ROOT));
-        });
+        registry.registerBlockModel(block, id("block/" + name));
+        registry.registerItemModel(block, id("item/" + name));
+        registry.registerBuiltInRenderer(block, ProcessingStationRenderer.ITEM_RENDERER);
     }
 
     private void registerAlloyFurnace(JsonModelRegistry registry, Block block, String name) {
-        registry.registerBlockState(block, id(name));
-        registry.registerItemModel(block, id("block/" + name));
-        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) -> {
-            properties.put("facing", BasicAlloyFurnaceBlock.front(metadata).name().toLowerCase(Locale.ROOT));
-            properties.put("lit", Boolean.toString(BasicAlloyFurnaceBlock.isLit(metadata)));
-        });
+        registry.registerBlockModel(block, id("block/" + name));
+        registry.registerItemModel(block, id("item/" + name));
+        registry.registerBuiltInRenderer(block, BasicAlloyFurnaceRenderer.ITEM_RENDERER);
     }
 
     private void registerGeneratorPart(JsonModelRegistry registry, Block block, String name, char symbol) {

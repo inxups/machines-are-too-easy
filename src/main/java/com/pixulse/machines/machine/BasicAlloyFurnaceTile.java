@@ -25,6 +25,7 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
     public static final int MAX_HEAT_LEVEL = TileEntityFurnace.HEAT_LEVEL_LAVA;
 
     private static final int DEFAULT_COOK_TIME = 200;
+    private static final int ANIMATION_PERIOD_TICKS = 40;
     private static final int[] SLOTS_TOP = {SLOT_INPUT_A, SLOT_INPUT_B};
     private static final int[] SLOTS_SIDES = {SLOT_FUEL};
     private static final int[] SLOTS_BOTTOM = {SLOT_OUTPUT, SLOT_FUEL};
@@ -35,6 +36,7 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
     public int heatLevel;
     public int cookTime;
     public int cookTimeTotal = DEFAULT_COOK_TIME;
+    private int clientRunTicks;
 
     public static int getItemBurnTime(ItemStack stack) {
         return stack == null ? 0 : stack.getItem().getBurnTime(stack);
@@ -62,9 +64,20 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
         return cookTimeTotal <= 0 ? 0 : cookTime * scale / cookTimeTotal;
     }
 
+    public double clientAnimationTime(float partialTick) {
+        return (clientRunTicks + partialTick) / 20.0;
+    }
+
     @Override
     public void updateEntity() {
-        if (worldObj == null || worldObj.isRemote) {
+        if (worldObj == null) {
+            return;
+        }
+        if (worldObj.isRemote) {
+            int metadata = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
+            clientRunTicks = BasicAlloyFurnaceBlock.isLit(metadata)
+                    ? (clientRunTicks + 1) % ANIMATION_PERIOD_TICKS
+                    : 0;
             return;
         }
         boolean wasBurning = isBurning();

@@ -4,6 +4,7 @@
 	"compatibilityLevel": "JAVA_17",
 	"target": "DEFAULT",
 	"mixins": [
+		"FallingAnvilMixin",
 		"MinecraftServerMixin"
 	],
 	"injectors": {

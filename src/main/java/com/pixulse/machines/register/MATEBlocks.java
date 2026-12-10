@@ -27,7 +27,7 @@ import net.xiaoyu233.fml.reload.utils.IdUtil;
 public final class MATEBlocks {
     public static Block copperWire;
     public static Block insulatedCopperCable;
-    public static Block ironFrame;
+    public static Block basicMachineStructure;
     public static Block refractoryBricks;
     public static Block generatorController;
     public static Block powerOutlet;
@@ -43,8 +43,12 @@ public final class MATEBlocks {
                 Item.ingotCopper.getCraftingDifficultyAsComponent(null) / 4.0F);
         insulatedCopperCable = registerBlock(registry, tab, "insulated_copper_cable",
                 new CableBlock(IdUtil.getNextBlockID(), true));
-        ironFrame = registerBlock(registry, tab, "iron_frame", new StructuralBlock(IdUtil.getNextBlockID(),
-                Material.iron, Block.soundMetalFootstep, true));
+        basicMachineStructure = new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL,
+                Block.soundMetalFootstep, true);
+        basicMachineStructure.setCreativeTab(tab);
+        // Keep the existing registration name for saved items and blocks.
+        registry.registerBlock(basicMachineStructure, MachinesAreTooEasy.MOD_ID + ":basic_machine_structure",
+                "iron_frame");
         refractoryBricks = registerBlock(registry, tab, "refractory_bricks", new StructuralBlock(IdUtil.getNextBlockID(),
                 Material.hardened_clay, Block.soundStoneFootstep, true));
         generatorController = registerBlock(registry, tab, "generator_controller",

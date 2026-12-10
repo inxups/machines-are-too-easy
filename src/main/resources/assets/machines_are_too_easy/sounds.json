@@ -1,0 +1,85 @@
+{
+  "block.wood.break": {
+    "sounds": [
+      "minecraft:dig/wood1",
+      "minecraft:dig/wood2",
+      "minecraft:dig/wood3",
+      "minecraft:dig/wood4"
+    ]
+  },
+  "block.wood.step": {
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.wood.place": {
+    "sounds": [
+      {"name": "minecraft:step/wood1", "volume": 0.9, "pitch": 0.85},
+      {"name": "minecraft:step/wood2", "volume": 0.9, "pitch": 0.85},
+      {"name": "minecraft:step/wood3", "volume": 0.9, "pitch": 0.85},
+      {"name": "minecraft:step/wood4", "volume": 0.9, "pitch": 0.85},
+      {"name": "minecraft:step/wood5", "volume": 0.9, "pitch": 0.85},
+      {"name": "minecraft:step/wood6", "volume": 0.9, "pitch": 0.85}
+    ]
+  },
+  "block.wood.hit": {
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.wood.fall": {
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.metal.break": {
+    "sounds": [
+      {"name": "minecraft:mob/zombie/metal1", "volume": 0.8, "pitch": 1.0},
+      {"name": "minecraft:mob/zombie/metal2", "volume": 0.8, "pitch": 1.0},
+      {"name": "minecraft:mob/zombie/metal3", "volume": 0.8, "pitch": 1.0}
+    ]
+  },
+  "block.metal.step": {
+    "sounds": [
+      {"name": "minecraft:mob/zombie/metal1", "volume": 0.2, "pitch": 1.15},
+      {"name": "minecraft:mob/zombie/metal2", "volume": 0.2, "pitch": 1.15},
+      {"name": "minecraft:mob/zombie/metal3", "volume": 0.2, "pitch": 1.15}
+    ]
+  },
+  "block.metal.place": {
+    "sounds": [
+      {"name": "minecraft:mob/zombie/metal1", "volume": 0.65, "pitch": 0.8},
+      {"name": "minecraft:mob/zombie/metal2", "volume": 0.65, "pitch": 0.8},
+      {"name": "minecraft:mob/zombie/metal3", "volume": 0.65, "pitch": 0.8}
+    ]
+  },
+  "block.metal.hit": {
+    "sounds": [
+      {"name": "minecraft:mob/zombie/metal1", "volume": 0.35, "pitch": 1.1},
+      {"name": "minecraft:mob/zombie/metal2", "volume": 0.35, "pitch": 1.1},
+      {"name": "minecraft:mob/zombie/metal3", "volume": 0.35, "pitch": 1.1}
+    ]
+  },
+  "block.metal.fall": {
+    "sounds": [
+      {"name": "minecraft:mob/zombie/metal1", "volume": 0.4, "pitch": 0.9},
+      {"name": "minecraft:mob/zombie/metal2", "volume": 0.4, "pitch": 0.9},
+      {"name": "minecraft:mob/zombie/metal3", "volume": 0.4, "pitch": 0.9}
+    ]
+  }
+}

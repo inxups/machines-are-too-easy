@@ -38,7 +38,7 @@ public final class CoalGeneratorStructure {
         }
         pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.generatorController.blockID).described("controller"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.ironFrame.blockID).described("iron_frame"))
+                .where('F', BlockMatcher.blockId(MATEBlocks.basicMachineStructure.blockID).described("basic_machine_structure"))
                 .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
                 .where('O', BlockMatcher.blockId(MATEBlocks.powerOutlet.blockID).described("power_outlet"))
                 .where('.', BlockMatcher.air().described("air"))

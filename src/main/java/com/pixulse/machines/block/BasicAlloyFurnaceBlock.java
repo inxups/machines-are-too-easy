@@ -5,7 +5,6 @@ import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.BlockConstants;
-import net.minecraft.BlockContainer;
 import net.minecraft.Entity;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumDirection;
@@ -20,15 +19,16 @@ import net.minecraft.World;
 import java.util.List;
 import java.util.Random;
 
-public final class BasicAlloyFurnaceBlock extends BlockContainer {
+public final class BasicAlloyFurnaceBlock extends MachineBlock {
     public static final int LIT = 4;
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
 
     public BasicAlloyFurnaceBlock(int id) {
-        super(id, Material.stone, new BlockConstants());
+        super(id, Material.stone, new BlockConstants().setNeverHidesAdjacentFaces());
         setHardness(3.5F);
         setResistance(10.0F);
-        setStepSound(soundStoneFootstep);
+        setLightOpacity(0);
+        setStepSound(soundMetalFootstep);
     }
 
     @Override
@@ -108,15 +108,20 @@ public final class BasicAlloyFurnaceBlock extends BlockContainer {
         }
         EnumFace facing = front(metadata);
         double fx = x + 0.5D;
-        double fy = y + rand.nextFloat() * 6.0F / 16.0F;
+        double fy = y + 0.20D + rand.nextDouble() * 0.14D;
         double fz = z + 0.5D;
-        double offset = 0.52D;
-        double jitter = rand.nextFloat() * 0.6F - 0.3F;
+        double offset = 0.48D;
+        double jitter = (rand.nextDouble() - 0.5D) * 0.36D;
         int dx = facing.getNeighborX(0);
         int dz = facing.getNeighborZ(0);
         double px = dx == 0 ? fx + jitter : fx + dx * offset;
         double pz = dz == 0 ? fz + jitter : fz + dz * offset;
         world.spawnParticle(EnumParticle.smoke, px, fy, pz, 0.0D, 0.0D, 0.0D);
         world.spawnParticle(EnumParticle.flame, px, fy, pz, 0.0D, 0.0D, 0.0D);
+        if (rand.nextInt(3) == 0) {
+            double sx = fx + (rand.nextDouble() - 0.5D) * 0.28D;
+            double sz = fz + (rand.nextDouble() - 0.5D) * 0.28D;
+            world.spawnParticle(EnumParticle.smoke, sx, y + 1.02D, sz, 0.0D, 0.02D, 0.0D);
+        }
     }
 }
