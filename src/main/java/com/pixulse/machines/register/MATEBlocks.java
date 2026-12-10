@@ -106,6 +106,7 @@ public final class MATEBlocks {
         RicRegistry.getInstance().registerTileEntity(FluidTankTile.class,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "kinetic_mithril_fluid_tank"));
         RicRegistry.getInstance().registerTileEntityData(FluidTankTile.class);
+        RicRegistry.getInstance().registerTileEntityData(AssemblerTile.class);
         SolidFuelGeneratorStructure.register();
         AssemblerStructure.register();
         RustedEnergy.SIDED.registerForBlocks(SolidFuelGeneratorTile::findOutletStorage, powerOutlet);

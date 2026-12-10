@@ -4273,6 +4273,252 @@
         22,
         2
       ]
+    },
+    {
+      "name": "Flywheel bearing housing",
+      "type": "cube",
+      "uuid": "642a6f77-6928-5457-8f07-a0a87b184783",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            118,
+            120,
+            128,
+            128
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            115,
+            120,
+            118,
+            128
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            105,
+            120,
+            115,
+            128
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            102,
+            120,
+            105,
+            128
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            92,
+            125,
+            102,
+            128
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            82,
+            125,
+            92,
+            128
+          ],
+          "texture": 0
+        }
+      },
+      "from": [
+        19,
+        10,
+        9
+      ],
+      "to": [
+        29,
+        18,
+        12
+      ]
+    },
+    {
+      "name": "Flywheel spindle",
+      "type": "cube",
+      "uuid": "b786e177-574f-5a25-a129-04363bda89cc",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "east": {
+          "uv": [
+            81,
+            126,
+            82,
+            128
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            80,
+            126,
+            81,
+            128
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            78,
+            127,
+            80,
+            128
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            76,
+            127,
+            78,
+            128
+          ],
+          "texture": 0
+        }
+      },
+      "from": [
+        23,
+        13,
+        8
+      ],
+      "to": [
+        25,
+        15,
+        9
+      ]
+    },
+    {
+      "name": "Counterweighted flywheel",
+      "type": "cube",
+      "uuid": "5a5193eb-c685-5328-b737-666efa157eb2",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            124,
+            76,
+            128
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            68,
+            124,
+            70,
+            128
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62,
+            124,
+            68,
+            128
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            124,
+            62,
+            128
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            126,
+            60,
+            128
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            126,
+            54,
+            128
+          ],
+          "texture": 0
+        }
+      },
+      "from": [
+        21,
+        12,
+        6
+      ],
+      "to": [
+        27,
+        16,
+        8
+      ]
     }
   ],
   "groups": [
@@ -4371,6 +4617,22 @@
       "uuid": "3fa5bb0b-3b82-56f6-ac9f-5d495c6fa2e2",
       "export": true,
       "visibility": true
+    },
+    {
+      "name": "drive_rotor",
+      "origin": [
+        24,
+        14,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "1554d9a7-c8a9-5859-bed7-180a908a2a2a",
+      "export": true,
+      "visibility": true
     }
   ],
   "outliner": [
@@ -4428,7 +4690,16 @@
         "9bf1d618-a532-59ad-b702-70838566e4a2",
         "5f580b4c-a114-50ff-b395-e40c672120f8",
         "af8a26d4-6a0e-5a67-81bc-112c7d4fccce",
-        "bc99cafb-680c-5950-8b84-31c3fdc0626e"
+        "bc99cafb-680c-5950-8b84-31c3fdc0626e",
+        "642a6f77-6928-5457-8f07-a0a87b184783",
+        {
+          "uuid": "1554d9a7-c8a9-5859-bed7-180a908a2a2a",
+          "children": [
+            "b786e177-574f-5a25-a129-04363bda89cc",
+            "5a5193eb-c685-5328-b737-666efa157eb2"
+          ],
+          "isOpen": false
+        }
       ],
       "isOpen": false
     },
@@ -4490,8 +4761,90 @@
       "saved": true,
       "uuid": "450bfe7a-cd3b-5416-b148-8edccfca5338",
       "relative_path": "",
-      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAHe0lEQVR42u2dv6skRRDH9w8wPASNVDgURAUxUDHziYFG4imCnHCBiZcoh8GBiYiJwR1ccIHxRZr64x8wODCXywyN/QdWaqHG2r7unuruqu6eN9+C4u3b2bfT0/2Zqurqmn6H9z7+/Ajtp2+8/X61fnfx8mNK79e24bW33jkeWho0UqnxW1Ruf82gpQCo1asvvvo/AB/d+PKksw542D7uUH5/1gEP2ycB4GOhDgGgheaedzMsgBMAJQ3zvts15w07VtNu78HVnNcjBjAFADFAHwtwqQAY4T4AAAAAAAAAAEwFgPVnewHQ83wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAvQFQuvQOAACAKQAHEiwGjVkMqvmbGAAtbQEAlwCAsGZSaq7/7n19/aQAYEMA/PbFxaKtFuDHb27YAYCSsD4APLj2yqLmAKAqeJsFIbXtuHn92klRFdy5KrhFLQH4+e6tcwvQa3BboQgB6DW4rVCEv2sfCJGfRQyws5pACY1bELjVjgQARjFAzK/0UkpF5rTEJ450TXLOzeb6yaefiWpLhtUSgCUGGAlAqpNYSwEYEbjKO1QqX8OnTz1hBoDLNHBmAOgzkvrYHSABIKvBwVT4mtQjr58DgAb/ztUrx4evP7eA0AKA5SxgAUBSJcliDY+3aCkAJd83EoDY4MnB//vmm6ef9PssACwxgLyr/vr2w8c6Njye0tSdKjX87lEAWLuAFAA88Dz49N4sACwxwNoghcdLB70FgBJ3MhsAcm5P5pZ1uhigFIAW3RMAcvB45Y0UAOwEgKXgIpAaAHia6RIDzBwEAoAOMcAep4G9XIAVAKyfvHBl0VYAOEaZGoCtzALkLmB8rkNCagA4ZKRlkepkpcLpXDhItf4+NlW87C7AOhOpAWAtnZ7SBYA102oZBM4AgPXiDq9ZrC3xtgBQs4Ssrem4dADwBYavGYDU5oy1SpE0BVPcqZZVQLV/nxrw2PetzgJGB4ElAHiVrOWU5tMUUXMnpxa1egJQ8n1TA1CyGli7Ht+6ns8Zvq0BwLmFoQBY1shxULRmslPLuZrgLfb3ZP7JDWgBmKH49swCrA2Stc9MaW6xqSTO0BaVahI5ms+GLiBV2JJ7gCOnVg/vhAAs01WNb+2hVtlGBiC8Cz0BkC7A+g72AkCdCCoxXTX+desAkAsoXeXT9I03AEseIGcuwzLstYBtjwCUZuRmAOAsExibQ8Yudi1YinVOSTZsJACahzhS15i63rV/eKHtGw8AzhJBJQCUWoCRMUAq9+1ZHPrg3lfHP3+/f/zn0a8npd8tYgCv/2QSBSBl7moswEgA1rJh1nWBcuBZ6T2CoHUXD9LwhpM5/dI08ZmLKQHA0wL0yi1YTVvl6t73tz47DfbzF88eP/jhpZPSaxp8OtbSL63JstVNImaxAHKtu0VTHUVt1PrTMBCTc/ow+JMA0MDfffTu8eG/t08/YwCUDpAXANT2U5+sRe698gCp5c4QtMOK5J7I6QUAKb2WAKzVCZReTwsA3I6oC7AqOKjar0ZRQKHtMM7AWQAQXUYV7eMYIHQBMgao8dVeAMi2H7x8ZIkfzUkNAPK5Qg6gagDQdqKEgAacle7+Gisqz5F6TrK2EERaoahF6vHvUzWVLrUA0MJMCAC9F3ZoSUdZlGS1ApBS8xtwNgBipUyW1TFWxS5WoGjcYut4Zb9/xO4Z2sGsyYqt5QPWyt9zJfI1Tydr706PMrAoABq6S+rMVHVohRWyssHWaVGr/INVTaDWZZgF3po7oDRzFYtW5bp4CwDWVsgq/+BZtLGW19eAl3IXB229XckF5KYrNStosV24Sk2ph5ZM50rLuD2m2dH8i4Zu64YeKqVnYsp6BxFLcGvAS8E33SZRHk/BbH2DyFrwwv6LTgNbEgoeqt2ssvgBiIEyy82U3C7esqNrvs+j+KEkgaTd+MJ7CuedaY0mumbyl553Sw6AkodPLCN4780vVZBsxf97inaqZx3Bx9yfparS3SMGMWeSay/W4lmEWtOfM+tye5hwqxiuKG590jf3BHAq/c3Xa37SVgBqz+uZBGo5N2/FEgOAj6X8dmsMoLnu5pNoA70UAJoGj9zpO3e9mgCTnhriDZlSFiBlQUNXwa9LU+5VkjJdFjp6WqaV2vm2FH5ySOMCrKeVzQBw48lMyb3uQtUe3xoAFh3N128JgKv88dOdI6k3AC2xxGzJq1z7NS5gKgB+uX/7SMoBioduAQCr/vRwAV0AoMYRvVLDO7r0uLz4GdcEPPpTMwuYCgBJbKvJD3WPAGzOBUhiAcAOXQAFgJ7+n2OAPQGwORfADWbfTb9LH89aenyPFqAkFTyVeE8D9wJA7hqmToIAgJ2LdwyAHp5cvPMA6OENAOA5DUQPAwAIYgDIJmIA6zwAIm4IBAKBQCAQCAQCGSYz1M1BAABklGD5FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOg9AAABABAAAAEAEAgEAoFAIJDtyH9Y4ONHCN1ItwAAAABJRU5ErkJggg=="
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAMoklEQVR42u1dW2wU1xn+FsZaI9OavdTrrGMbu7KdykaRsSMuojESlySCBhLaoOSBqpUSRQIqRYpQVUV9aPPUFx5IpZYHoiA1EVShUVtEwqUJlGJXsU3BpgJbwRjihYXdNXayxVu7mj5sznh2rmduu7P2/z2ZnWX2n3O+89/OP/8JbNv9mghC0ZBJJWz/322B26rPTooNCEfjtmSYzeUgOBGolJjN5cpS7opgEABsT5qbpJqaTENg/6hvbAEA3Bkf9eXA6cnX3NoBALg5MuxLuY3kq6qq0vw/2Wy2aPJJBLAzgIzNxVjNTD7lb/p14nnkK+ZEmxLAimpy22woJ1VPBqPfjdU1mf5OcmLM08HUk0Hrd/1iegU/CmZHBq8nt1xkcEyAYjlkbpkPgjMsoSEgAhAWMQR46MyVS/xernKTBiAQAQhEAAIRgEAEIBABCEQAAhGAQAQgoCSZQII1lGLrnTQAQcLotcGAQHV6pZF7Npfjrh8w2qtwKjuZgDIHIwermZTDqL7zla4wfrx+j0gEKCN0tdVIfw/cuF+gAazWRlYGBczk5tzRAFTdUxxk7j/wLgooZVmXld9eKGSz8xxjk+69w3Nl/CuqCkYJqoIdOW2V7sm6cXUj7ibuzxOADbpfq4LD0TjC0bjqGht0v1YFx+qaEKtrkq4xebVeCtF7T4B9t2uZqPIB7GIynSnUAH5/RUxPPr+XYivlY8+RSfGbxlhdU/7/PeG+fMJCrXUjcPoAOyuTJRPivbvGQUh1KGJ4XS77SbEBpUrnVlVVSTE3i8c/+/hPmt//7vc6ivpGMbcPUApMTWYcEcBKbt0rE5ecGCtw/pTJl61iCqcDUd+FgSofwI/YWZksSH7IoeUEjQz3o3NND7LZrOpvAIjWxl1N/ZqFclvFFLqWV2J/ZAkOjd93TAQ3w0DJB2gKBQx/RHm9mA/QFArosr4pFPBkQNxyUNnkr498G7HuWuwH0JWexnG/+QDhmu9IH66MrQCGRgsGVnVdB7eSDzl+9oEvJq1YyaQXnmlFsv8ekv33cCk9jYGvZ3yjXTV9ALNJvJV8WEACvkn3l8orFv773Ks48B8g25jFztY5LAfQA+CLS/bjd7k2djo2tn0Aryd9oUDe0GKmMQyqCMLi26btPffXAAD0npv/fN2m7aKd9jh3xke92QtQOlnKH3Ez9ChnlV5KeNG3SfIBzCal1JNmJQzEAq0yYve6Jos22h+PO7rn8av/AxDxtwkolzCwvrFFsvlTk2kA+Xo7t+7ff/FMAAD65R9ez28mdG/YYmsQstksMqkEhF1PtxZc+PDCCNcKNINWyKi890IxGXfGR1ERDCIcjUtZwdaObrEYmUhGONjcuha88ur9Gi24vfk1NZlGdSiCWF2TpS1eK2DdXN28PyPkgosC5AOiNTiscaNbqJn7Em21y/DxeF4TaBHMaeLJyhYyoL0nkkklJNnk8ghmXr7fnS0oNo/Y/nt1KCINHNsD8MKj3rK+BqFIGBifBgDcvqm+f0NzS1FL2ayYG19rgI9mYuDdDtZaeTyr0apJ0JrIfFatvJQpyy2UVOqG5ha47Sm/9NM3RKsxtVE9oXw1sUGTYyY3hxv3HgEIldXLM+w5TPMAVxs2eSZEs+zvnywb0t1s0nco5yOUU22bRQD41fVRy0WlvCrz5siwSgNUBgVsXN2Isd7pb0xPmKt5NHe8fuRgwE720Aype5xOYLG6h2fCD1zKOtYDAD7/++mCT5/6/lbPZJebAK0iFjlp/NKNvXNNjzUfgEd12bGv5V7nP5ObQ2VQkLQI7/OYjY3X4yIlgnoja3XVYjgaB2TqUcvD9cKelxP2/+ZoAODPyPmB8HLyqU4MYbX3s7mcyjYaqVG9mng/tkg3ipv1yszltf1yyO2z/D7KZ1UeeFHKsZHKzK3GLkq7aqYBSjnhvBqpIhgskFNvhWZSCdPXtF/ZsBxtLS14vKkRAHDu9FkcPDaEimBQZfutjI3bkUNyYgzNrR3aYaCRYFY1QCmhF9q5PZgVwSBmczn87q0XpYlnaGtpwRu7gXc+GrF9/5b21eLUZFpVQc2ijdaObgDW0sTJibH5MNBLDYASbPyYNV5wKxV8/MjBADMBL67Nq/6evXvR/sxyAMC1T77GL3e8gPHxNLwonWef2114bCFYIoCXGuDal+6Yi9vT07qynzx2OFARDIq8g8NUPouZgcK0shLtzyzH08/Hse6xLvQ+PwCc9m8iqP/imcC23a+pG0TIBZzN5aRBUNpKt73bD66nAkY7YQwnjx023GeviS8XS9FsSY7euwO48OcEdlW2qxIvVusEauIrRa+2kDOphFoDsJQqg92Cg1IftFgdCqM6FDEMXXnB7KyePCf6Eti6Oa/2gYRkAn7x5jdm8XJaukfnmh6R11abkR0OmkPpvhxqlkt3E8yOwvVdwbCUkasOhU1fQTMzBWbmrSIYxOtvn8Af3jqAG6N5wu3aAZw+24cTfYkC7WnlrWC5s6fMMLJVbLcghGklQbniY3VNYjmfrvXS5qfwycAXqs/6bj5U2XMrK4Vnsl5/+4Tud5yaSL2JZildWEsDi2wB+n4PUzlhZtUxY7lClR2ra8JYDojVhaB1TvK+6E39H9+4mWMx5L/y3G/PGpLFrik1I6Gy9MzqAgy4JaiTWJ03hj157LDlnTGz6hhWU6D3DqQ8PDV6j9LsEGdmArTaucGgssmLMjNGgP6LZwLCqb1KlqvH951UM7fDxjMI7IUJNplmdtFJ6MTrRPLkIYy+w/oEmE2W2W6gMgTVGxu3wkmBlXwZrYCMyN+daGS4X9PpYo6ZU1vodhztVv4hIya4a/bc1qJGxJMvOqUJLMgDuJWJqw5FdAgQcTyZ8gfQO3nbqrqc5ugupge5DPWc4VxL+2qRdxzddqi1tGHg5SeipgL1L21wrYuHVq6BF90btojlVj8wm8sV7Eu4QVzlPXjzCFrkE0ajneZsdHlQjBxNM3KUY1Or5MSYqU235tfYM5XKkPH4kYMBwUkiwQus27Rd5GlWaVXtMcezFOjesEX0A3G1HFAhWhuHGwMuty9W7yefpGhtXCx2HcGpvZtFnsYX7z5a5WkIx2seLJhaw5yKtBvo9oA7uV8pVsrAjftcL8DcEd0N4ZT+THLC3Wc3S+t3rukRfdco0q6DWIxQMLVUgJsevHJFGm0128Hlf54v/ptBPBO4btN2Uc8m262B582wweBdBDPV32nDY3+2Ubsx1PsDGfxsWwcqgwJe/fWRgG4WDu7sYkKR/l4ZW4FbyYfwnRNoZbPGqek4mvoX30paar+h5Y1gnmBttcvU1+49Uqlq+Q6p051ZvUMkjl6Zf27Bzm6SEfv1Nif09rblD2n11AunMAuBWZatU+d5eSKMn//wTXEyncFMbk51ra12GSqDAn7/6bDhBLJFmk+ypWHmuDO59LSxvNGEoLcnf+jAHj72cTa/fFZ2v/cHMp7XBLgVkjrdp2Dt2OyYTb3Pq0MR0a0tdcHsXBkg31HqycZvwajjFM91rVWARdDn58r4V5omwA+OsooA//jjQREABj+/7OngmuXEjfbBefPpKFL7FS15mPyhSBhPAr4lv4oAD1MPChwUZV85s75zdq/Dh4cqwsWu3Ci3RpFttcvwWLxG82GYSg9Fwpau303kky0DE49sbSI52YAqVQ6CEd8oCvAVARKJe9zsdXp9MWDj6kaYRQG+IoARYwmLwAS8/IP1+OAvl0zV00Kz+fC4N3/ZmIB/Xx1S+QCfDY5LqkwOZuN5r8t9gMWCmdycrjb1pQlgeelDB/aI8gnVUmVOr2MRNZCARo2A3rViYgkpaCyaXU8t6Aqxb8+PPEu2DEw8KmmFDsEHeQBCGZwYQnmAhQ/yAUgDaIPyAOQDeJYHYK9qEwgEAoFAIBAIBAKh2Ag4KbB083BEAigTSCg+BK8KLAmkAQhEAAIRgEAEIBABCEQAAhGAQAQgEAEIRAACEYBABCAQAQhEAAIRgEAEIBABCEQAAhGAQAQgwB8NIggoaadyOGhuXREMGh6ikc1mkUkliAALFfWNLVgRjmDocp/m9VWda0kDLHQMXe7TPYFl6HIfwtE4EWAxQHmUb3VovnmX4Jd+dcW2rWaHQUxNptHa0S2d5ZfNZjEy3L/gXocjDQD9E7fq6hsw2Hcesbom7IvexLtrejB6bRBODrHQO8kLLp69CI2T2xcsAfQGXm+grQzsp6dOSB71yvYV2DH0NxyHuuWr305eYxprVedaQydwsO88aQA9jAz3ozoUQUUwiH3hO/jwgoj37goS4dghj349zHpkuN/waPnBvvOYmkzj/3W/66L4RIfBAAAAAElFTkSuQmCC"
     }
   ],
-  "animations": []
+  "animations": [
+    {
+      "name": "run",
+      "uuid": "ad17b363-82e0-577c-81a2-d84c99c8c977",
+      "length": 1.0,
+      "loop": "loop",
+      "override": false,
+      "snapping": 20,
+      "animators": {
+        "1554d9a7-c8a9-5859-bed7-180a908a2a2a": {
+          "name": "drive_rotor",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "a2ed359f-f5c1-5be0-9564-e63ac1ac0f6a",
+              "channel": "rotation",
+              "time": 0.0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "6f232a4a-4e34-512c-9e95-c7d21115c4eb",
+              "channel": "rotation",
+              "time": 0.25,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "90"
+                }
+              ]
+            },
+            {
+              "uuid": "cadac5f4-8536-52c3-ac78-400f085b6bda",
+              "channel": "rotation",
+              "time": 0.5,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "180"
+                }
+              ]
+            },
+            {
+              "uuid": "4f0cf3e2-7a20-5cb8-8d7c-0db6576231ad",
+              "channel": "rotation",
+              "time": 0.75,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "270"
+                }
+              ]
+            },
+            {
+              "uuid": "d2fbe301-6b6c-5ee0-8d2e-224e5c05f259",
+              "channel": "rotation",
+              "time": 1.0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "360"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

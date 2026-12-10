@@ -11,6 +11,7 @@ import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.energy.RustedEnergyProvider;
 import moddedmite.rustedironcore.api.energy.RustedEnergyStorage;
 import moddedmite.rustedironcore.api.energy.SimpleRustedEnergyStorage;
+import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockHandle;
 import moddedmite.rustedironcore.api.multiblock.MultiblockListener;
@@ -24,6 +25,8 @@ import net.minecraft.ISidedInventory;
 import net.minecraft.ItemStack;
 import net.minecraft.NBTTagCompound;
 import net.minecraft.NBTTagList;
+import net.minecraft.Packet;
+import net.minecraft.Packet132TileEntityData;
 import net.minecraft.ServerPlayer;
 import net.minecraft.TileEntity;
 import net.minecraft.World;
@@ -45,6 +48,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     public static final int ENERGY_CAPACITY = 10_000;
     public static final int MAX_ENERGY_INPUT = 32;
     private static final int DEFAULT_PROGRESS_TOTAL = 200;
+    private static final String INJECTING_SYNC_KEY = "InjectingFluidVisual";
 
     private static final int[] SLOTS_TOP = {SLOT_INPUT_0, SLOT_INPUT_1, SLOT_INPUT_2, SLOT_INPUT_3};
     private static final int[] SLOTS_SIDES = {SLOT_INPUT_0, SLOT_INPUT_1, SLOT_INPUT_2, SLOT_INPUT_3, SLOT_FLUID_IN};
@@ -73,6 +77,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     private boolean requestedFormation;
     private boolean formed;
     private boolean running;
+    private boolean injectingFluid;
     private boolean insufficientEnergy;
     private int progress;
     private int progressTotal = DEFAULT_PROGRESS_TOTAL;
@@ -125,6 +130,10 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
 
     public boolean isRunning() {
         return running;
+    }
+
+    public boolean isInjectingFluid() {
+        return injectingFluid;
     }
 
     public boolean isInsufficientEnergy() {
@@ -184,7 +193,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
                 progress = 0;
                 markDirty();
             }
-            setVisualState(false);
+            setVisualState(false, false);
             return;
         }
 
@@ -199,6 +208,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
         AssemblerRecipeRegistry.MatchResult match = AssemblerRecipeRegistry.findMatch(
                 inputSlots, fluidTank.getFluid(), fluidTank.getAmount());
 
+        boolean usesFluid = false;
         if (match != null && canInsertIntoSlot(SLOT_OUTPUT, match.recipe().outputCopy())) {
             AssemblerRecipe recipe = match.recipe();
             int nextTotal = Math.max(1, recipe.durationTicks());
@@ -216,6 +226,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
                     energyBuffer.extractEnergyInternal(cost, false);
                 }
                 running = true;
+                usesFluid = recipe.fluidAmount() > 0;
                 insufficientEnergy = false;
                 progress++;
                 dirty = true;
@@ -237,7 +248,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
             }
         }
 
-        setVisualState(running);
+        setVisualState(running, usesFluid);
         if (dirty) {
             onInventoryChanged();
         }
@@ -376,7 +387,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
         requestedFormation = true;
         formed = true;
         markDirty();
-        setVisualState(running);
+        setVisualState(running, injectingFluid);
         if (newlyFormed) {
             notifyNeighborCables(match.positions());
         }
@@ -417,7 +428,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
         if (chunkX == xCoord >> 4 && chunkZ == zCoord >> 4) {
             untrack();
         } else {
-            setVisualState(false);
+            setVisualState(false, false);
         }
     }
 
@@ -440,7 +451,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
         activeEnergyPerTick = 0;
         untrack();
         markDirty();
-        setVisualState(false);
+        setVisualState(false, false);
         if (wasFormed && !oldPositions.isEmpty()) {
             notifyNeighborCables(oldPositions);
         }
@@ -453,15 +464,19 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
         }
     }
 
-    private void setVisualState(boolean isRunning) {
+    private void setVisualState(boolean isRunning, boolean isInjectingFluid) {
         if (worldObj == null || worldObj.getBlock(xCoord, yCoord, zCoord) != MATEBlocks.assemblerController) {
             return;
         }
+        boolean injectionChanged = injectingFluid != isInjectingFluid;
+        injectingFluid = isInjectingFluid;
         int old = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
         int next = (old & 3) | (formed ? AssemblerStructure.FORMED : 0)
                 | (isRunning ? AssemblerStructure.RUNNING : 0);
         if (old != next) {
             worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, next, 2);
+        } else if (injectionChanged) {
+            worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         }
     }
 
@@ -624,7 +639,18 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     }
 
     @Override
+    public Packet getDescriptionPacket() {
+        NBTTagCompound tag = new NBTTagCompound();
+        tag.setBoolean(INJECTING_SYNC_KEY, injectingFluid);
+        return new Packet132TileEntityData(xCoord, yCoord, zCoord, Handlers.TileEntityData.getType(this), tag);
+    }
+
+    @Override
     public void readFromNBT(NBTTagCompound tag) {
+        if (tag.hasKey(INJECTING_SYNC_KEY)) {
+            injectingFluid = tag.getBoolean(INJECTING_SYNC_KEY);
+            return;
+        }
         super.readFromNBT(tag);
         requestedFormation = tag.getBoolean("FormationRequested");
         Arrays.fill(items, null);

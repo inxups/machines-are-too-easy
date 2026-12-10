@@ -3781,6 +3781,252 @@
           "texture": 0
         }
       }
+    },
+    {
+      "name": "Press piston rod",
+      "type": "cube",
+      "uuid": "ad879440-cd50-5183-9640-280b557ccfc0",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        20,
+        18,
+        7
+      ],
+      "to": [
+        22,
+        23,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            126,
+            123,
+            128,
+            128
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            124,
+            123,
+            126,
+            128
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            122,
+            123,
+            124,
+            128
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            124,
+            123,
+            126,
+            128
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Injector cylinder",
+      "type": "cube",
+      "uuid": "4a296cfe-0deb-5a80-9626-bc0d784a9045",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        26,
+        14,
+        8
+      ],
+      "to": [
+        29,
+        17,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            119,
+            125,
+            122,
+            128
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            116,
+            125,
+            119,
+            128
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            113,
+            125,
+            116,
+            128
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            110,
+            125,
+            113,
+            128
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            107,
+            125,
+            110,
+            128
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Injector plunger",
+      "type": "cube",
+      "uuid": "71fd53c7-5ae8-58df-a9c3-8e87e5b1b2ad",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        25,
+        15,
+        9
+      ],
+      "to": [
+        29,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            103,
+            127,
+            107,
+            128
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            97,
+            127,
+            101,
+            128
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            96,
+            127,
+            97,
+            128
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            91,
+            127,
+            95,
+            128
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            97,
+            127,
+            101,
+            128
+          ],
+          "texture": 0
+        }
+      }
     }
   ],
   "groups": [
@@ -3847,6 +4093,54 @@
       "uuid": "8f738266-bacd-5899-aa90-0303eff81f4c",
       "export": true,
       "visibility": true
+    },
+    {
+      "name": "press_piston",
+      "origin": [
+        21,
+        18,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "de213379-267f-5990-98ff-9b796329e0fc",
+      "export": true,
+      "visibility": true
+    },
+    {
+      "name": "arm_carriage",
+      "origin": [
+        21,
+        23,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "4aa09b25-ba3b-5bb2-8227-cadb0813f8bf",
+      "export": true,
+      "visibility": true
+    },
+    {
+      "name": "injector_plunger",
+      "origin": [
+        26,
+        15,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "95b778e8-2aef-5534-9c54-5e7e8743513c",
+      "export": true,
+      "visibility": true
     }
   ],
   "outliner": [
@@ -3895,11 +4189,24 @@
         "99b5c151-d7fb-56cd-bbc1-55eca49f213a",
         "62b6e9b6-5bc8-52f0-8b84-d2c796ffadb5",
         "1f3e7e6e-3337-5726-8448-1a119017991b",
-        "658744de-9dc6-5ff2-b374-a6d4e4ba0edb",
-        "1f56e85f-e414-5177-bbd0-f302bfa15116",
-        "d88a5f3d-6248-589d-ab47-cc8f1a214323",
-        "cd6973c7-84e0-5d9a-93ee-0befec6f908d",
-        "12533694-6aa3-5fee-9c5e-66c47b7b3cb9"
+        {
+          "uuid": "4aa09b25-ba3b-5bb2-8227-cadb0813f8bf",
+          "children": [
+            "658744de-9dc6-5ff2-b374-a6d4e4ba0edb",
+            "1f56e85f-e414-5177-bbd0-f302bfa15116",
+            "d88a5f3d-6248-589d-ab47-cc8f1a214323",
+            "12533694-6aa3-5fee-9c5e-66c47b7b3cb9",
+            {
+              "uuid": "de213379-267f-5990-98ff-9b796329e0fc",
+              "children": [
+                "cd6973c7-84e0-5d9a-93ee-0befec6f908d",
+                "ad879440-cd50-5183-9640-280b557ccfc0"
+              ],
+              "isOpen": false
+            }
+          ],
+          "isOpen": false
+        }
       ],
       "isOpen": false
     },
@@ -3916,7 +4223,15 @@
         "6167bcc1-298e-5497-8106-df394b5ddce0",
         "03bff165-1490-584f-9909-3fc15aa0537d",
         "f0667969-31d2-5a72-a99e-311ddecde260",
-        "a8b68dda-f09c-5f55-a24c-df1d72da7d7e"
+        "a8b68dda-f09c-5f55-a24c-df1d72da7d7e",
+        "4a296cfe-0deb-5a80-9626-bc0d784a9045",
+        {
+          "uuid": "95b778e8-2aef-5534-9c54-5e7e8743513c",
+          "children": [
+            "71fd53c7-5ae8-58df-a9c3-8e87e5b1b2ad"
+          ],
+          "isOpen": false
+        }
       ],
       "isOpen": false
     }
@@ -3948,8 +4263,281 @@
       "saved": true,
       "uuid": "0cc1b6e5-f838-546a-8b53-ddb4fb8650c0",
       "relative_path": "",
-      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAE2UlEQVR42u2dv47UMBCH8wDUFDTQUCAKJERzEqJBR8PVICR0xSFdj6CDElFSINFARwUNr0ABBR0dD8AT8AaLZqU5zflsx87asbP5Pml0u1kn/veLnXgmueHg/tEmxx4+Pt08Onl+wWR7yMbS37l7uBhz65Na37E2Kmkp+Wt9hlwB5JhkkJJmSSYNefryzbny67aU+rZub7fNtwK4fvN2ktUUQCzfkh2YWtdQOaSzbVvYbba+sq1GB/usiABiQ4qmqS2AUL4lOs7+zR1SbTn0uy2/brP1ndJeTUeAMcXOIQBfGWoIYMrZmSuARU4BrQXgy8MVwNSG2fU4ey+A2LXAXAKINfyu1wP2OHrsy1eujdqqBNB6BNDbTL1NqTUFWAHE5v7VCaCHEcC9uq0tgNiowQjQYASY4yKQEWDB1wCMAGUEMCi9XgPUvAhMXaJdlQBsg/Q8BZS4Dcy9C7ArfT0KQPss54TIGgHc5c+5BGAbvuQUsMtxUgXgriTWNHsBPeSyNl9ACW9gz1PAJAHgDSwngNaGAJbWAa0p5ZKkYReKBjO4FooqKW2tImha1jsl31rtsvn3efP3x/GZDb6zu+aUMCWAoUY55grPcsOwUtPVmoo/vLix+f31cPtXbOhl4aJkBE1K5MxSBJDSLjmRQtrx3QlgzgiaJQmgRLssQgBMAfNNAWpP711CAGsWQPV1AATQjwDU5KxXQwArEkCTlUAE0FYA1kuIABYqgF28iklewjUJwJ4RTAGdCWAO/7k9I3oXwGy+FKaAeQXQnfOrtQDWZot3BzePYIGy7BIjV8LogT2LB3j1/tNOljKM5hzP51f3+cjVTy6uUjFZKXN/d33poe2ht4i42zQvm+e37z/PTMvvK6vmGUsr5iuPLcNQ+iLnwZNnW5v6WQoWC9OW33OOK6OMewwNg9e3elgfuXSCNJr81TTy2ddZup812RZzzVrTvLRc8v3k9dtz5u5j85TPsbSa3tcG2g5VBSCFyv2shb11enzBtNA5eYQeObch566HTDtD02hn6+9qrmtVLUcAkpfskyMAaykCiJ1Q3QlAH8m6evfggumjXLkC8CnfRvKGBKBpbKenWGpou29frZutY2yfWFpNH70G6FUAcsaXEEBI+WMdIbaKgNR9FwCX+QsVgHS4PUutALjNXIEAYkM3vbbnAgit1fOQyAIEsOvKIE8JLVwAtOjC4Bk+RoCk58/Ghu6Wz+SVPF7u29Cn5D+WPmWqLBF4svUF1H4uMHTc3OifUMRQ6aCNKa/PL23Swa5AdJu9VtLlcd+dkl0BjT1dNKwxKKN3C/kv7Ntcxo4RW/k8N2WHVCjuxdaPjvf+CPfYNOKu649Zzj/ZKDHNSh8PoRAt9cy5iqsVGOI7fsszMLXeqe2S878L5qrndqk8NGywjr4S3AiUHJs6VE7Nc0p+OcPpWDp3uy8iyA0QEYtFINl2cCN7avfNdgrInafG/M+pQ8+c+aXY2AsjfUP11PiAmP/f1rPrESBnv9jZFTtO6LdYnN/YWWp/f/fn19aOvnw8l0a+yy2W/m63y/ftu3UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgXfwH17t9wVvISHIAAAAASUVORK5CYII="
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFKklEQVR42u2dv27VMBSH8wDMDCywMCAGpIqlEmJBsNAZVAl1aKXuCLYyIkYGJBbYmGDhFRhgYGPjAfoEvMFFJ9KpTl3bsXPtxLn5Pumo9zq+8b9fbMc+Sbv9RwebHHv6/HTz7PjlFZPwkA3Fv//g8WLMLU9qeYfqqKSlpK/l6XIFkGOSQEqcJZlU5Onrt5fyr2Ep5Z27vt067wVw++5ektUUQCzdkg2YWtZQPqSxbV3YMFteCavRwD4rIoBYl6JxagsglG6JhrN/c7tUmw/9bvOvYba8Y+pr1h5gSLFTCMCXhxoCGHN15gpgkUPA3ALwpeEKYGzFbHuenRdAbC4wlQBiFb/tfMCeR899/catQVuVAObuAfQ2U29Tag0BVgCxsX91AmihB3Bnt7UFEOs16AFm6AGmmATSAyx4DkAPUEYAndLqHKDmJDB1iXZVArAV0vIQUOI2MPcuwK70tSgAbbOcCyKrB3CXP6cSgK34kkPANudJFYC7kljT7AS6y2VtewEldgNbHgJGCYDdwHICmNsQwNIaYG5KbUlSsQtFnRlcC3mVlLa5PGjmLHdKurXqZfPvy+b859GFdb6ru+aQMMaBoUY+pnLPct2wUuPVGoo/vrqz+fPtcf9XrGtl4aKkB02K58xSBJBSLzmeQtrwzQlgSg+aJQmgRL0sQgAMAdMNAWovHl5DAGsWQPV1AATQjgDU5KpXQwArEsAsK4EIYF4B2F1CBLBQAWyzq5i0S7gmAdgrgiGgMQFMsX9ur4jWBTDZXgpDwLQCaG7za24BrM0Wvx08uwcLlGUbH7kSRgvsmD/A2YfPW1lKN5pzPt++um+PXPfJZatUTFbK3OPuXnooPPQWETdM07Jpfv/x68I0/768apqxuGK+/Ng8dKUnOU8OT3ob+1kyFnPTluM555Vexj2HusHrWz3sHrk0glSa/NU48tnXWPo7axIW25q1pmlpvuT78Zt3l8z9jU1TPsfianxfHWg9VBWAZCr3s2b23unRFdNM56QReuTcupy7O2TaGBpHG1uPq7lbq2o5ApC05Dc5ArCWIoDYBdWcAPSRrJsP9q+YPsqVKwCf8q0nb0gAGsc2eoqlurb7fqtls2WM/SYWV+NH5wCtCkCu+BICCCl/qCHEVuGQuusCYJq/UAFIg9ur1AqA28wVCCDWddNqOy6A0Fo9D4ksQADbrgzylNDCBUCNLgye4aMHSHr+bKjrnvOZvJLny30b+pj0h+KnDJUlHE/6vYDazwWGzpvr/RPyGCrttDHm9fmlTRrYFYiG2bmSLo/77pTsCmjs6aJujU4ZrVto/8K+zWXoHLGVz0tDdkiFsr0496PjrT/CPTSMuOv6Q5bzTzZKDLPSxl3IRUt35lzF1XIM8Z1/ziswtdyp9ZLzvwumKme/VB7qNlhHXwmuB0qOje0qx6Y5Jr2c7nQonhvu8whyHUTEYh5Ith5cz57abdMPAbnj1ND+c2rXM2V6KTb0wkhfVz3WPyC2/2/L2XQPkPO72NUVO0/oWMzPb+gqtcff//3d28HXT5fiyHe5xdLjNly+9+/WAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA3efZ8cuN2JPDkwuT79TMigVw9uEzAlgSt+/ubdS0QV3bf3RwYb7jCGAHBfDx1Z0+TP5aAch3NQTQAOc/j/pKtyaNYxtFTePasJAAbKO7JnFtb+DOAf4DomA36LOc1fgAAAAASUVORK5CYII="
     }
   ],
-  "animations": []
+  "animations": [
+    {
+      "name": "run",
+      "uuid": "e98b91f1-bb4f-5df9-b78b-927032bcc556",
+      "length": 1.6,
+      "loop": "loop",
+      "override": false,
+      "snapping": 20,
+      "animators": {
+        "4aa09b25-ba3b-5bb2-8227-cadb0813f8bf": {
+          "name": "arm_carriage",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "4d443298-8a4b-5fd3-a4aa-ad5edf1a705d",
+              "channel": "position",
+              "time": 0.0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "5a5c793e-9877-56b4-96a4-825c72857759",
+              "channel": "position",
+              "time": 0.2,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "3",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "5a58e1f3-9081-5acc-a924-40a98907bc52",
+              "channel": "position",
+              "time": 0.4,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "3",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "fac4a056-d939-5aa8-a92d-b36a4ef2e0b4",
+              "channel": "position",
+              "time": 0.6,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "75f65b4c-797a-58a9-a788-3656a6c6be2e",
+              "channel": "position",
+              "time": 1.35,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "1afe805f-f781-528c-85e7-434d1737124b",
+              "channel": "position",
+              "time": 1.6,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "de213379-267f-5990-98ff-9b796329e0fc": {
+          "name": "press_piston",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "a3c16315-7e33-58b7-b9ed-c27e028ca600",
+              "channel": "position",
+              "time": 0.0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "8c370126-d852-5937-b1e6-88fe27abe7d7",
+              "channel": "position",
+              "time": 0.8,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "ccd57940-7e69-5637-9f9a-94a2c483a766",
+              "channel": "position",
+              "time": 1.0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "-4",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "ed7b2f73-e3e6-510e-a18b-a477278b8148",
+              "channel": "position",
+              "time": 1.15,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "-4",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "4f58ec4e-712f-53a6-871f-8c5d790a28dd",
+              "channel": "position",
+              "time": 1.35,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "092eb2ac-9d1f-52b1-874a-6d81574dcb42",
+              "channel": "position",
+              "time": 1.6,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "inject",
+      "uuid": "be264b25-5287-5881-925c-05fdad104f6a",
+      "length": 1.6,
+      "loop": "loop",
+      "override": false,
+      "snapping": 20,
+      "animators": {
+        "95b778e8-2aef-5534-9c54-5e7e8743513c": {
+          "name": "injector_plunger",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "e7289952-5673-5960-aaa3-418b9703a3ae",
+              "channel": "position",
+              "time": 0.0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "8435429e-b9e5-530e-b5c5-3e891939b39e",
+              "channel": "position",
+              "time": 0.2,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "7d27b814-7dfd-57ec-b605-2b68fa8bb273",
+              "channel": "position",
+              "time": 0.35,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-3",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "9829598e-fd9a-5cd9-89c7-96afcd210941",
+              "channel": "position",
+              "time": 0.45,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-3",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "3f934a08-5bf7-50c8-8a35-38edcafd6582",
+              "channel": "position",
+              "time": 0.6,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            },
+            {
+              "uuid": "ffb1d5db-265d-555a-af3f-f8547d876bef",
+              "channel": "position",
+              "time": 1.6,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
