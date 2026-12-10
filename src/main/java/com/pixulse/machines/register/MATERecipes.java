@@ -26,9 +26,18 @@ final class MATERecipes {
         event.registerShapelessRecipe(new ItemStack(MATEItems.ceramicInsulator, 2), true, Item.brick);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.basicMachineStructure, 2), true,
                 "BSB", "S S", "BSB", 'B', MATEItems.brassPlate, 'S', MATEItems.steelPlate);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.advancedMachineFrame), true,
+                "KAK", "AMA", "KAK",
+                'K', MATEItems.kineticMithrilPlate,
+                'A', MATEItems.ancientMetalPlate,
+                'M', MATEItems.electricMotor);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.refractoryBricks, 2), true, "BBB", "BBB", 'B', Item.brick);
         event.registerShapelessRecipe(new ItemStack(MATEBlocks.insulatedCopperCable), true,
                 MATEBlocks.copperWire, MATEItems.ceramicInsulator);
+        event.registerShapedRecipe(new ItemStack(MATEItems.copperCoil, 2), true,
+                "CSC", "CSC", "CSC",
+                'C', MATEBlocks.copperWire,
+                'S', MATEItems.steelIngot);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.generatorController), true,
                 "IBI", "BCB", "IFI", 'I', MATEItems.ironPlate, 'B', MATEBlocks.refractoryBricks,
                 'C', MATEBlocks.copperWire, 'F', MATEBlocks.basicMachineStructure);
@@ -44,6 +53,13 @@ final class MATERecipes {
         event.registerShapedRecipe(new ItemStack(MATEItems.brassIngot), true,
                 "###", "###", "###", '#', MATEItems.brassNugget);
         event.registerShapelessRecipe(new ItemStack(MATEItems.brassNugget, 9), true, MATEItems.brassIngot);
+        event.registerShapedRecipe(new ItemStack(MATEItems.steelIngot), true,
+                "###", "###", "###", '#', MATEItems.steelNugget);
+        event.registerShapelessRecipe(new ItemStack(MATEItems.steelNugget, 9), true, MATEItems.steelIngot);
+        event.registerShapedRecipe(new ItemStack(MATEItems.kineticMithrilIngot), true,
+                "###", "###", "###", '#', MATEItems.kineticMithrilNugget);
+        event.registerShapelessRecipe(new ItemStack(MATEItems.kineticMithrilNugget, 9), true,
+                MATEItems.kineticMithrilIngot);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.basicAlloyFurnace), true,
                 "BAB", "AFA", "BAB",
                 'B', MATEBlocks.refractoryBricks,
@@ -72,6 +88,8 @@ final class MATERecipes {
         registerMetalSet("adamantium", Item.ingotAdamantium, MATEItems.adamantiumPlate, MATEItems.adamantiumWire,
                 MATEItems.adamantiumRod);
         registerMetalSet("steel", MATEItems.steelIngot, MATEItems.steelPlate, MATEItems.steelWire, MATEItems.steelRod);
+        registerMetalSet("kinetic_mithril", MATEItems.kineticMithrilIngot, MATEItems.kineticMithrilPlate,
+                MATEItems.kineticMithrilWire, MATEItems.kineticMithrilRod);
     }
 
     private static void registerMetalSet(String metalKey, Item ingot, Item plate, Item wire, Item rod) {
@@ -104,6 +122,12 @@ final class MATERecipes {
                 new ItemStack(MATEItems.steelIngot, 4),
                 1,
                 TileEntityFurnace.HEAT_LEVEL_COAL,
+                200));
+        AlloyRecipeRegistry.register(new AlloyRecipe(
+                List.of(new AlloyIngredient(Item.ingotMithril, 1), new AlloyIngredient(Item.redstone, 4)),
+                new ItemStack(MATEItems.kineticMithrilIngot, 1),
+                1,
+                TileEntityFurnace.HEAT_LEVEL_LAVA,
                 200));
     }
 

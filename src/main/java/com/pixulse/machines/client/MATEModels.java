@@ -43,6 +43,8 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registerAlloyFurnace(registry, MATEBlocks.basicAlloyFurnace, "basic_alloy_furnace");
         registerProcessingStation(registry, MATEBlocks.processingStation, "processing_station");
+        registry.registerBlockModel(MATEBlocks.advancedMachineFrame, id("block/advanced_machine_frame"));
+        registry.registerItemModel(MATEBlocks.advancedMachineFrame, id("block/advanced_machine_frame"));
     }
 
     @Subscribe

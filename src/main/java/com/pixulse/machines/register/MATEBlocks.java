@@ -36,6 +36,7 @@ public final class MATEBlocks {
     public static Block tinOre;
     public static Block basicAlloyFurnace;
     public static Block processingStation;
+    public static Block advancedMachineFrame;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         copperWire = registerBlock(registry, tab, "copper_wire", new CableBlock(IdUtil.getNextBlockID(), false));
@@ -66,6 +67,9 @@ public final class MATEBlocks {
                 new BasicAlloyFurnaceBlock(IdUtil.getNextBlockID()));
         processingStation = registerBlock(registry, tab, "processing_station",
                 new ProcessingStationBlock(IdUtil.getNextBlockID()));
+        advancedMachineFrame = registerBlock(registry, tab, "advanced_machine_frame",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.KINETIC_MITHRIL,
+                        Block.soundMetalFootstep, true));
 
         RicRegistry.getInstance().registerTileEntity(SolidFuelGeneratorTile.class, SolidFuelGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,

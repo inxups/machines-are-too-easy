@@ -49,9 +49,21 @@ public final class MATEItems {
     public static Item adamantiumRod;
 
     public static Item steelIngot;
+    public static ItemNugget steelNugget;
     public static Item steelPlate;
     public static Item steelWire;
     public static Item steelRod;
+
+    public static Item copperCoil;
+    public static Item electricMotor;
+    public static Item silicon;
+    public static Item rawPlastic;
+
+    public static Item kineticMithrilIngot;
+    public static ItemNugget kineticMithrilNugget;
+    public static Item kineticMithrilPlate;
+    public static Item kineticMithrilWire;
+    public static Item kineticMithrilRod;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
@@ -100,6 +112,28 @@ public final class MATEItems {
         steelPlate = registerPlate(registry, tab, "steel_plate", MATEMaterials.STEEL, steelIngot);
         steelWire = registerWire(registry, tab, "steel_wire", MATEMaterials.STEEL, steelIngot);
         steelRod = registerRod(registry, tab, "steel_rod", MATEMaterials.STEEL, steelIngot);
+
+        copperCoil = registerComponent(registry, tab, "copper_coil", Material.copper)
+                .setCraftingDifficultyAsComponent(Item.ingotCopper.getCraftingDifficultyAsComponent(null));
+        electricMotor = registerComponent(registry, tab, "electric_motor", Material.iron)
+                .setCraftingDifficultyAsComponent(Item.ingotIron.getCraftingDifficultyAsComponent(null) * 2.0F);
+        silicon = registerComponent(registry, tab, "silicon", Material.stone)
+                .setCraftingDifficultyAsComponent(Item.flint.getCraftingDifficultyAsComponent(null));
+        rawPlastic = registerComponent(registry, tab, "raw_plastic", Material.clay)
+                .setCraftingDifficultyAsComponent(Item.brick.getCraftingDifficultyAsComponent(null) / 2.0F);
+        steelNugget = registerMetalItem(registry, tab, "steel_nugget",
+                new NuggetItem(IdUtil.getNextItemID(), MATEMaterials.STEEL));
+
+        kineticMithrilIngot = registerMetalItem(registry, tab, "kinetic_mithril_ingot",
+                new IngotItem(IdUtil.getNextItemID(), MATEMaterials.KINETIC_MITHRIL).setXPReward(45));
+        kineticMithrilNugget = registerMetalItem(registry, tab, "kinetic_mithril_nugget",
+                new NuggetItem(IdUtil.getNextItemID(), MATEMaterials.KINETIC_MITHRIL));
+        kineticMithrilPlate = registerPlate(registry, tab, "kinetic_mithril_plate",
+                MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
+        kineticMithrilWire = registerWire(registry, tab, "kinetic_mithril_wire",
+                MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
+        kineticMithrilRod = registerRod(registry, tab, "kinetic_mithril_rod",
+                MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
     }
 
     private static Item registerPlate(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {
