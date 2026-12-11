@@ -5,6 +5,7 @@ import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.register.MATEItems;
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.api.render.EmiRender;
 import dev.emi.emi.api.stack.EmiStack;
@@ -87,6 +88,7 @@ public final class FluidEmiStack extends EmiStack {
             case WATER -> new ItemStack(Item.bucketIronWater);
             case LAVA -> new ItemStack(Item.bucketIronLava);
             case MILK -> new ItemStack(Item.bucketIronMilk);
+            case OIL -> new ItemStack(MATEItems.ancientMetalOilBucket);
         };
     }
 

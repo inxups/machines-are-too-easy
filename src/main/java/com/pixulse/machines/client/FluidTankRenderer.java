@@ -61,7 +61,11 @@ final class FluidTankRenderer extends TileEntitySpecialRenderer {
         Tessellator tess = Tessellator.instance;
         tess.startDrawingQuads();
         tess.setBrightness(light);
-        tess.setColorOpaque_I(fluid == MATEFluid.LAVA ? 0xE8B994 : fluid.colorArgb());
+        tess.setColorOpaque_I(switch (fluid) {
+            case LAVA -> 0xE8B994;
+            case OIL -> 0xFFFFFF;
+            default -> fluid.colorArgb();
+        });
         for (int i = 0; i < CORNER_X.length - 1; i++) {
             double x0 = x + CORNER_X[i], x1 = x + CORNER_X[i + 1];
             double z0 = z + CORNER_Z[i], z1 = z + CORNER_Z[i + 1];
@@ -71,7 +75,10 @@ final class FluidTankRenderer extends TileEntitySpecialRenderer {
             tess.addVertexWithUV(x1, bottom, z1, u1, sideV);
         }
 
-        tess.setColorOpaque_I(fluid == MATEFluid.LAVA ? 0xFFFFFF : fluid.highlightArgb());
+        tess.setColorOpaque_I(switch (fluid) {
+            case LAVA, OIL -> 0xFFFFFF;
+            default -> fluid.highlightArgb();
+        });
         tess.addVertexWithUV(x + MIN, top, z + MAX, u0, topV);
         tess.addVertexWithUV(x + MAX, top, z + MAX, u1, topV);
         tess.addVertexWithUV(x + MAX, top, z + MIN, u1, v0);

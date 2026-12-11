@@ -20,8 +20,9 @@ import com.pixulse.machines.machine.ProcessingStationTile;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.RicRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
+import moddedmite.rustedironcore.api.fluid.Fluids;
+import moddedmite.rustedironcore.api.fluid.RegisteredFluid;
 import net.minecraft.Block;
-
 import net.minecraft.BlockOre;
 import net.minecraft.CreativeTabs;
 import net.minecraft.Material;
@@ -47,6 +48,7 @@ public final class MATEBlocks {
     public static Block assemblerController;
     public static PipeBlock brassEnergyPipe;
     public static Block kineticMithrilFluidTank;
+    public static RegisteredFluid oil;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         // Leave the two retired cable IDs unused so saved block and ItemBlock IDs stay stable.
@@ -94,6 +96,10 @@ public final class MATEBlocks {
 
         kineticMithrilFluidTank = registerBlock(registry, tab, "kinetic_mithril_fluid_tank",
                 new FluidTankBlock(IdUtil.getNextBlockID()));
+
+        oil = Fluids.register(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil"), MATEMaterials.OIL,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil_still"),
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil_flow"), 20);
 
         RicRegistry.getInstance().registerTileEntity(SolidFuelGeneratorTile.class, SolidFuelGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,

@@ -1,6 +1,7 @@
 package com.pixulse.machines.client;
 
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.register.MATEBlocks;
 import net.minecraft.Block;
 import net.minecraft.Icon;
 
@@ -13,6 +14,7 @@ public final class FluidSprites {
             case WATER -> Block.waterStill.getIcon(0, 0);
             case LAVA -> Block.lavaStill.getIcon(0, 0);
             case MILK -> null;
+            case OIL -> MATEBlocks.oil.still().getIcon(0, 0);
         };
     }
 }
