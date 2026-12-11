@@ -1,6 +1,7 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.world.OilDepositGenerator;
 import huix.glacier.api.entrypoint.IGameRegistry;
 import huix.glacier.api.registry.MinecraftRegistry;
 import net.minecraft.CreativeTabs;
@@ -14,6 +15,8 @@ public class MATERegistryInit implements IGameRegistry {
         CreativeTabs tab = MATECreativeTabs.TECHNOLOGY;
         MATEItems.register(REGISTRY, tab);
         MATEBlocks.register(REGISTRY, tab);
+        MATEItems.registerOilBuckets(tab);
+        OilDepositGenerator.register(MATEBlocks.oil.still());
         MATERecipes.register();
     }
 }

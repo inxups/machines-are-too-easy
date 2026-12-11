@@ -3,12 +3,15 @@ package com.pixulse.machines.register;
 import com.pixulse.machines.MachinesAreTooEasy;
 import huix.glacier.api.extension.item.GlacierItem;
 import huix.glacier.api.registry.MinecraftRegistry;
+import moddedmite.rustedironcore.api.fluid.Fluids;
 import moddedmite.rustedironcore.api.item.IngotItem;
 import moddedmite.rustedironcore.api.item.NuggetItem;
 import net.minecraft.CreativeTabs;
 import net.minecraft.Item;
+import net.minecraft.ItemBucket;
 import net.minecraft.ItemNugget;
 import net.minecraft.Material;
+import net.minecraft.ResourceLocation;
 import net.xiaoyu233.fml.api.item.IItem;
 import net.xiaoyu233.fml.reload.utils.IdUtil;
 
@@ -65,6 +68,7 @@ public final class MATEItems {
     public static Item kineticMithrilPlate;
     public static Item kineticMithrilWire;
     public static Item kineticMithrilRod;
+    public static ItemBucket ancientMetalOilBucket;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
@@ -137,6 +141,17 @@ public final class MATEItems {
                 MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
         pipeWrench = registerComponent(registry, tab, "pipe_wrench", Material.iron)
                 .setMaxStackSize(1).setCraftingDifficultyAsComponent(ironPlate.getCraftingDifficultyAsComponent(null));
+    }
+
+    static void registerOilBuckets(CreativeTabs tab) {
+        ancientMetalOilBucket = registerOilBucket(tab, Item.bucketAncientMetalEmpty, "ancient_metal_oil_bucket");
+        registerOilBucket(tab, Item.bucketMithrilEmpty, "mithril_oil_bucket");
+        registerOilBucket(tab, Item.bucketAdamantiumEmpty, "adamantium_oil_bucket");
+    }
+
+    private static ItemBucket registerOilBucket(CreativeTabs tab, ItemBucket empty, String name) {
+        ResourceLocation id = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, name);
+        return Fluids.registerBucket(MATEBlocks.oil, empty, id, id, tab);
     }
 
     private static Item registerPlate(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {
