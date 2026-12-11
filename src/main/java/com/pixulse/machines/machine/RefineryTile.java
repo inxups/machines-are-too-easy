@@ -3,6 +3,7 @@ package com.pixulse.machines.machine;
 import com.pixulse.machines.fluid.FluidTank;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.recipe.RefineryRecipe;
+import com.pixulse.machines.recipe.RefineryRecipeRegistry;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.energy.RustedEnergyProvider;
 import moddedmite.rustedironcore.api.energy.RustedEnergyStorage;
@@ -24,7 +25,7 @@ import java.util.Set;
 
 public final class RefineryTile extends SingleInputMachineTile implements RustedEnergyProvider, MultiblockListener {
     public static final int OUTPUT_SLOT = 0;
-    private static final RefineryRecipe RECIPE = RefineryRecipe.OIL_TO_RAW_PLASTIC;
+    private static final int DEFAULT_PROGRESS_TOTAL = 200;
     private static final int ENERGY_CAPACITY = 10_000;
     private static final int MAX_RECEIVE = 32;
     private static final int OUTPUT_SIDE = EnumFace.BOTTOM.ordinal();
@@ -39,7 +40,11 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     private int retryTicks;
     private int clientShape = -1;
     private FluidTank inputTank;
+    private FluidTank outputTank;
     private int progress;
+    private int progressTotal = DEFAULT_PROGRESS_TOTAL;
+    private int activeEnergyPerTick;
+    private String activeRecipeId;
 
     public RefineryTile() {
         super(1);
@@ -99,30 +104,80 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     }
 
     private boolean refine() {
-        if (inputTank.getFluid() != RECIPE.input() || inputTank.getAmount() < RECIPE.inputAmount()
-                || energy.getEnergyStored() < RECIPE.energyPerTick()) {
+        if (inputTank == null || outputTank == null) {
             return false;
         }
-
-        ItemStack output = getStackInSlot(OUTPUT_SLOT);
-        if (output != null && (output.getItem() != RECIPE.outputItem()
-                || output.getItemSubtype() != 0 || output.hasTagCompound()
-                || output.stackSize > Math.min(getInventoryStackLimit(), output.getMaxStackSize()) - RECIPE.outputCount())) {
-            return false;
-        }
-
-        energy.extractEnergyInternal(RECIPE.energyPerTick(), false);
-        if (++progress >= RECIPE.durationTicks()) {
-            progress = 0;
-            inputTank.drain(RECIPE.inputAmount(), false);
-            if (output == null) {
-                setInventorySlotContents(OUTPUT_SLOT, RECIPE.output());
+        RefineryRecipe recipe = RefineryRecipeRegistry.findMatch(inputTank.getFluid(), inputTank.getAmount());
+        if (recipe == null) {
+            RefineryRecipe active = RefineryRecipeRegistry.findById(activeRecipeId);
+            if (active == null || (!inputTank.isEmpty() && inputTank.getFluid() != active.inputFluid())) {
+                progress = 0;
+                activeRecipeId = null;
+                progressTotal = DEFAULT_PROGRESS_TOTAL;
+                activeEnergyPerTick = 0;
             } else {
-                output.stackSize += RECIPE.outputCount();
-                onInventoryChanged();
+                progressTotal = active.durationTicks();
+                activeEnergyPerTick = active.energyPerTick();
             }
+            return false;
+        }
+
+        if (activeRecipeId != null && !activeRecipeId.equals(recipe.id())) {
+            progress = 0;
+        }
+        activeRecipeId = recipe.id();
+        progressTotal = recipe.durationTicks();
+        activeEnergyPerTick = recipe.energyPerTick();
+
+        if (energy.getEnergyStored() < recipe.energyPerTick()) {
+            return false;
+        }
+        if (recipe.hasItemOutput() && !canAcceptItemOutput(recipe)) {
+            return false;
+        }
+        if (recipe.hasFluidOutput()
+                && outputTank.fill(recipe.outputFluid(), recipe.outputFluidAmount(), true) != recipe.outputFluidAmount()) {
+            return false;
+        }
+
+        if (recipe.energyPerTick() > 0) {
+            energy.extractEnergyInternal(recipe.energyPerTick(), false);
+        }
+        if (++progress >= recipe.durationTicks()) {
+            progress = 0;
+            inputTank.drain(recipe.inputFluid(), recipe.inputAmount(), false);
+            if (recipe.hasItemOutput()) {
+                ItemStack output = getStackInSlot(OUTPUT_SLOT);
+                ItemStack produced = recipe.outputItemCopy();
+                if (output == null) {
+                    setInventorySlotContents(OUTPUT_SLOT, produced);
+                } else {
+                    output.stackSize += produced.stackSize;
+                    onInventoryChanged();
+                }
+            }
+            if (recipe.hasFluidOutput()) {
+                outputTank.fill(recipe.outputFluid(), recipe.outputFluidAmount(), false);
+            }
+            markDirty();
+        } else if (recipe.energyPerTick() == 0) {
+            markDirty();
         }
         return true;
+    }
+
+    private boolean canAcceptItemOutput(RefineryRecipe recipe) {
+        ItemStack produced = recipe.outputItem();
+        ItemStack output = getStackInSlot(OUTPUT_SLOT);
+        if (output == null) {
+            return produced.stackSize <= Math.min(getInventoryStackLimit(), produced.getMaxStackSize());
+        }
+        if (output.itemID != produced.itemID || output.getItemSubtype() != produced.getItemSubtype()
+                || !ItemStack.areItemStackTagsEqual(output, produced)) {
+            return false;
+        }
+        int combined = output.stackSize + produced.stackSize;
+        return combined <= getInventoryStackLimit() && combined <= output.getMaxStackSize();
     }
 
     private ChatMessageComponent checkStructure() {
@@ -151,12 +206,19 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
                 return structureMessage("mate.refinery.overlap", pos, block);
             }
         }
-        BlockPos tankPos = new BlockPos(xCoord, yCoord, zCoord)
-                .add(RefineryStructure.rotation(metadata).rotate(RefineryStructure.INPUT_TANK));
-        if (!(worldObj.getBlockTileEntity(tankPos.x(), tankPos.y(), tankPos.z()) instanceof FluidTankTile tankTile)) {
+        BlockPos origin = new BlockPos(xCoord, yCoord, zCoord);
+        var rotation = RefineryStructure.rotation(metadata);
+        BlockPos inputTankPos = origin.add(rotation.rotate(RefineryStructure.INPUT_TANK));
+        if (!(worldObj.getBlockTileEntity(inputTankPos.x(), inputTankPos.y(), inputTankPos.z()) instanceof FluidTankTile inputTile)) {
             suspend();
             setFormationRequested(false);
-            return structureMessage("mate.refinery.structure", tankPos, MATEBlocks.kineticMithrilFluidTank);
+            return structureMessage("mate.refinery.structure", inputTankPos, MATEBlocks.kineticMithrilFluidTank);
+        }
+        BlockPos outputTankPos = origin.add(rotation.rotate(RefineryStructure.OUTPUT_TANK));
+        if (!(worldObj.getBlockTileEntity(outputTankPos.x(), outputTankPos.y(), outputTankPos.z()) instanceof FluidTankTile outputTile)) {
+            suspend();
+            setFormationRequested(false);
+            return structureMessage("mate.refinery.structure", outputTankPos, MATEBlocks.kineticMithrilFluidTank);
         }
         if (handle == null || !handle.isRegistered()) {
             handle = MultiblockTracker.register(worldObj, this, RefineryStructure.ID, match, this);
@@ -164,7 +226,8 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
             handle.updatePositions(match.positions());
         }
         setFormationRequested(true);
-        inputTank = tankTile.tank();
+        inputTank = inputTile.tank();
+        outputTank = outputTile.tank();
         formed = true;
         updateVisualState(false);
         return null;
@@ -218,6 +281,7 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     private void untrack() {
         formed = false;
         inputTank = null;
+        outputTank = null;
         if (handle != null) {
             handle.unregister();
             handle = null;
@@ -263,8 +327,24 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
         return progress;
     }
 
+    int progressTotal() {
+        return progressTotal;
+    }
+
+    int activeEnergyPerTick() {
+        return activeEnergyPerTick;
+    }
+
     FluidTank inputTank() {
         return formed ? inputTank : null;
+    }
+
+    FluidTank outputTank() {
+        return formed ? outputTank : null;
+    }
+
+    public boolean isOutputTank(FluidTank tank) {
+        return formed && tank != null && tank == outputTank;
     }
 
     @Override
@@ -311,7 +391,13 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
         super.readFromNBT(tag);
         energy.readFromNBT(tag);
         formationRequested = tag.getBoolean("FormationRequested");
-        progress = Math.max(0, Math.min(RECIPE.durationTicks() - 1, tag.getInteger("Progress")));
+        String loadedRecipe = tag.getString("ActiveRecipe");
+        activeRecipeId = loadedRecipe == null || loadedRecipe.isEmpty() ? null : loadedRecipe;
+        RefineryRecipe active = RefineryRecipeRegistry.findById(activeRecipeId);
+        progressTotal = active != null ? active.durationTicks() : DEFAULT_PROGRESS_TOTAL;
+        activeEnergyPerTick = active != null ? active.energyPerTick() : 0;
+        int loadedProgress = Math.max(0, tag.getInteger("Progress"));
+        progress = active != null ? Math.min(active.durationTicks() - 1, loadedProgress) : loadedProgress;
     }
 
     @Override
@@ -320,5 +406,8 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
         energy.writeToNBT(tag);
         tag.setBoolean("FormationRequested", formationRequested);
         tag.setInteger("Progress", progress);
+        if (activeRecipeId != null && !activeRecipeId.isEmpty()) {
+            tag.setString("ActiveRecipe", activeRecipeId);
+        }
     }
 }

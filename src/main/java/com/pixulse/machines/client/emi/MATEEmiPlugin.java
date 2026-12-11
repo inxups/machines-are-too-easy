@@ -2,6 +2,7 @@ package com.pixulse.machines.client.emi;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.client.gui.AssemblerGui;
+import com.pixulse.machines.client.gui.RefineryGui;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
@@ -17,6 +18,7 @@ import com.pixulse.machines.recipe.ExtractionRecipe;
 import com.pixulse.machines.recipe.ProcessingRecipe;
 import com.pixulse.machines.recipe.ProcessingRecipeRegistry;
 import com.pixulse.machines.recipe.RefineryRecipe;
+import com.pixulse.machines.recipe.RefineryRecipeRegistry;
 import com.pixulse.machines.register.MATEBlocks;
 import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.api.EmiPlugin;
@@ -54,6 +56,15 @@ public final class MATEEmiPlugin implements EmiPlugin {
         }
 
         registry.addStackProvider(AssemblerGui.class, (screen, mouseX, mouseY) -> {
+            MATEFluid fluid = screen.hoveredTankFluid(mouseX, mouseY);
+            int amount = screen.hoveredTankFluidAmount(mouseX, mouseY);
+            if (fluid != null && amount > 0) {
+                return new EmiStackInteraction(FluidEmiStack.of(fluid, amount), null, false);
+            }
+            return EmiStackInteraction.EMPTY;
+        });
+
+        registry.addStackProvider(RefineryGui.class, (screen, mouseX, mouseY) -> {
             MATEFluid fluid = screen.hoveredTankFluid(mouseX, mouseY);
             int amount = screen.hoveredTankFluidAmount(mouseX, mouseY);
             if (fluid != null && amount > 0) {
@@ -111,7 +122,9 @@ public final class MATEEmiPlugin implements EmiPlugin {
         registry.addRecipe(new ExtractionEmiRecipe(extractor, ExtractionRecipe.RUBBER));
 
         EmiRecipeCategory refinery = registerCategory(registry, "refinery", MATEBlocks.refineryController);
-        registry.addRecipe(new RefineryEmiRecipe(refinery, RefineryRecipe.OIL_TO_RAW_PLASTIC));
+        for (RefineryRecipe recipe : RefineryRecipeRegistry.recipes()) {
+            registry.addRecipe(new RefineryEmiRecipe(refinery, recipe));
+        }
 
         EmiRecipeCategory fluidContainer = new EmiRecipeCategory(
                 id("fluid_container"), FluidEmiStack.of(MATEFluid.WATER, FluidBuckets.BUCKET_VOLUME));
@@ -321,20 +334,38 @@ public final class MATEEmiPlugin implements EmiPlugin {
         private final RefineryRecipe recipe;
 
         private RefineryEmiRecipe(EmiRecipeCategory category, RefineryRecipe recipe) {
-            super(category, id("/refinery/" + recipe.id()), 156, 55);
+            super(category, id("/refinery/" + recipe.id()), 156, 56);
             this.recipe = recipe;
-            this.inputs = List.of(FluidEmiStack.of(recipe.input(), recipe.inputAmount()));
-            this.outputs = List.of(EmiStack.of(recipe.output()));
+            this.inputs = List.of(FluidEmiStack.of(recipe.inputFluid(), recipe.inputAmount()));
+            List<EmiStack> outs = new ArrayList<>();
+            if (recipe.hasItemOutput()) {
+                outs.add(EmiStack.of(recipe.outputItemCopy()));
+            }
+            if (recipe.hasFluidOutput()) {
+                outs.add(FluidEmiStack.of(recipe.outputFluid(), recipe.outputFluidAmount()));
+            }
+            this.outputs = List.copyOf(outs);
         }
 
         @Override
         public void addWidgets(WidgetHolder widgets) {
-            widgets.add(new FluidTankSlotWidget(inputs.get(0), 29, 2, 16, 32, recipe.inputAmount()));
-            widgets.addFillingArrow(64, 10, recipe.durationTicks() * 50);
-            widgets.addSlot(outputs.get(0), 98, 10).recipeContext(this);
-            widgets.addText(Text.translatable("mate.emi.fluid_amount", recipe.inputAmount()), 2, 36, -1, true);
+            widgets.add(new FluidTankSlotWidget(inputs.get(0), 16, 2, 16, 32, recipe.inputAmount()));
+            widgets.addFillingArrow(46, 10, recipe.durationTicks() * 50);
+            if (recipe.hasItemOutput() && recipe.hasFluidOutput()) {
+                widgets.addSlot(outputs.get(0), 82, 10).recipeContext(this);
+                widgets.add(new FluidTankSlotWidget(outputs.get(1), 110, 2, 16, 32, recipe.outputFluidAmount())
+                        .recipeContext(this));
+                widgets.addText(Text.translatable("mate.emi.fluid_amount", recipe.outputFluidAmount()), 104, 36, -1, true);
+            } else if (recipe.hasItemOutput()) {
+                widgets.addSlot(outputs.get(0), 86, 10).recipeContext(this);
+            } else if (recipe.hasFluidOutput()) {
+                widgets.add(new FluidTankSlotWidget(outputs.get(0), 86, 2, 16, 32, recipe.outputFluidAmount())
+                        .recipeContext(this));
+                widgets.addText(Text.translatable("mate.emi.fluid_amount", recipe.outputFluidAmount()), 80, 36, -1, true);
+            }
+            widgets.addText(Text.translatable("mate.emi.fluid_amount", recipe.inputAmount()), 6, 36, -1, true);
             widgets.addText(Text.translatable("mate.emi.assembler_energy", recipe.durationTicks(),
-                    recipe.energyPerTick(), recipe.durationTicks() * recipe.energyPerTick()), 2, 46, -1, true);
+                    recipe.energyPerTick(), recipe.totalEnergy()), 2, 46, -1, true);
         }
     }
 

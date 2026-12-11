@@ -11,6 +11,8 @@ import com.pixulse.machines.recipe.AssemblerRecipe;
 import com.pixulse.machines.recipe.AssemblerRecipeRegistry;
 import com.pixulse.machines.recipe.ProcessingRecipe;
 import com.pixulse.machines.recipe.ProcessingRecipeRegistry;
+import com.pixulse.machines.recipe.RefineryRecipe;
+import com.pixulse.machines.recipe.RefineryRecipeRegistry;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.events.CraftingRecipeRegisterEvent;
 import moddedmite.rustedironcore.api.event.events.SmeltingRecipeRegisterEvent;
@@ -94,6 +96,7 @@ final class MATERecipes {
         registerAlloyRecipes();
         registerProcessingRecipes();
         registerAssemblerRecipes();
+        registerRefineryRecipes();
     }
 
     private static void registerPipeRecipes(CraftingRecipeRegisterEvent event) {
@@ -217,6 +220,19 @@ final class MATERecipes {
                 new ItemStack(MATEBlocks.workBlock),
                 100,
                 4));
+    }
+
+    private static void registerRefineryRecipes() {
+        RefineryRecipeRegistry.clear();
+        RefineryRecipeRegistry.register(new RefineryRecipe(
+                "raw_plastic",
+                MATEFluid.OIL,
+                1_000,
+                new ItemStack(MATEItems.rawPlastic, 2),
+                null,
+                0,
+                200,
+                16));
     }
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {

@@ -11,88 +11,6 @@
   },
   "elements": [
     {
-      "name": "Rear load shoe -15",
-      "type": "cube",
-      "uuid": "e14359d0-b271-5a16-9671-30324b7fdf2d",
-      "box_uv": false,
-      "origin": [
-        0,
-        0,
-        0
-      ],
-      "color": 0,
-      "autouv": 0,
-      "export": true,
-      "visibility": true,
-      "light_emission": 0,
-      "from": [
-        -15,
-        0,
-        27
-      ],
-      "to": [
-        -10,
-        2,
-        32
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            47,
-            80,
-            42,
-            82
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            42,
-            80,
-            47,
-            82
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            42,
-            80,
-            47,
-            82
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            47,
-            80,
-            42,
-            82
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "texture": null
-        },
-        "down": {
-          "uv": [
-            116,
-            83,
-            121,
-            78
-          ],
-          "texture": 0
-        }
-      }
-    },
-    {
       "name": "Rear load shoe 10",
       "type": "cube",
       "uuid": "ed763fca-75c2-59ab-ab3d-a7cabbe71beb",
@@ -354,7 +272,7 @@
       "visibility": true,
       "light_emission": 0,
       "from": [
-        -16,
+        0,
         2,
         16
       ],
@@ -366,19 +284,19 @@
       "faces": {
         "north": {
           "uv": [
-            98,
+            16,
+            43,
             0,
-            66,
-            3
+            46
           ],
           "texture": 0
         },
         "south": {
           "uv": [
-            66,
             0,
-            98,
-            3
+            43,
+            16,
+            46
           ],
           "texture": 0
         },
@@ -402,19 +320,19 @@
         },
         "up": {
           "uv": [
-            0,
-            16,
-            32,
-            0
+            36,
+            33,
+            52,
+            17
           ],
           "texture": 0
         },
         "down": {
           "uv": [
+            53,
             33,
-            16,
-            65,
-            0
+            69,
+            17
           ],
           "texture": 0
         }
@@ -1114,11 +1032,11 @@
         "south": {
           "uv": [
             0,
-            47,
-            16,
-            49
+            0,
+            0,
+            0
           ],
-          "texture": 0
+          "texture": null
         },
         "west": {
           "uv": [
@@ -1196,11 +1114,11 @@
         "south": {
           "uv": [
             0,
-            47,
-            16,
-            49
+            0,
+            0,
+            0
           ],
-          "texture": 0
+          "texture": null
         },
         "west": {
           "uv": [
@@ -1933,12 +1851,12 @@
         },
         "south": {
           "uv": [
-            95,
-            73,
-            103,
-            77
+            0,
+            0,
+            0,
+            0
           ],
-          "texture": 0
+          "texture": null
         },
         "west": {
           "uv": [
@@ -6079,170 +5997,6 @@
       }
     },
     {
-      "name": "Condenser trestle",
-      "type": "cube",
-      "uuid": "a9c79f52-69c9-5091-919c-3420e139a509",
-      "box_uv": false,
-      "origin": [
-        0,
-        0,
-        0
-      ],
-      "color": 0,
-      "autouv": 0,
-      "export": true,
-      "visibility": true,
-      "light_emission": 0,
-      "from": [
-        -14,
-        5,
-        18
-      ],
-      "to": [
-        -3,
-        9,
-        30
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            84,
-            56,
-            73,
-            60
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            73,
-            56,
-            84,
-            60
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            42,
-            63,
-            54,
-            67
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            54,
-            63,
-            42,
-            67
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            35,
-            62,
-            46,
-            50
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "texture": null
-        }
-      }
-    },
-    {
-      "name": "Condenser pedestal",
-      "type": "cube",
-      "uuid": "63bd7980-d0b9-5242-8cdf-7c82562436da",
-      "box_uv": false,
-      "origin": [
-        0,
-        0,
-        0
-      ],
-      "color": 0,
-      "autouv": 0,
-      "export": true,
-      "visibility": true,
-      "light_emission": 0,
-      "from": [
-        -13,
-        9,
-        19
-      ],
-      "to": [
-        -4,
-        17,
-        29
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            72,
-            69,
-            63,
-            77
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            63,
-            69,
-            72,
-            77
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            84,
-            68,
-            94,
-            76
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            23,
-            69,
-            13,
-            77
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "texture": null
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "texture": null
-        }
-      }
-    },
-    {
       "name": "Condenser saddle",
       "type": "cube",
       "uuid": "fc4e0d6c-bc6c-54b0-b069-e8677c2aac95",
@@ -8047,88 +7801,6 @@
       }
     },
     {
-      "name": "Rear return elbow",
-      "type": "cube",
-      "uuid": "be93a971-7a12-5173-94d2-35cdeb042004",
-      "box_uv": false,
-      "origin": [
-        0,
-        0,
-        0
-      ],
-      "color": 0,
-      "autouv": 0,
-      "export": true,
-      "visibility": true,
-      "light_emission": 0,
-      "from": [
-        -4,
-        14,
-        27
-      ],
-      "to": [
-        -2,
-        17,
-        30
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            100,
-            81,
-            98,
-            84
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            98,
-            81,
-            100,
-            84
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            94,
-            81,
-            97,
-            84
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            97,
-            81,
-            94,
-            84
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "texture": null
-        },
-        "down": {
-          "uv": [
-            52,
-            85,
-            54,
-            82
-          ],
-          "texture": 0
-        }
-      }
-    },
-    {
       "name": "Under-tower return",
       "type": "cube",
       "uuid": "22011b27-eaba-565e-a68e-39764b00b0bd",
@@ -8145,13 +7817,13 @@
       "light_emission": 0,
       "from": [
         -2,
-        12,
-        27
+        19,
+        26
       ],
       "to": [
         1,
-        15,
-        30
+        22,
+        29
       ],
       "faces": {
         "north": {
@@ -8207,6 +7879,1400 @@
             82
           ],
           "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Rear load shoe 1",
+      "type": "cube",
+      "uuid": "69049451-c715-560f-89c9-2c64f3cafabc",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        1,
+        0,
+        27
+      ],
+      "to": [
+        6,
+        2,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            47,
+            80,
+            42,
+            82
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42,
+            80,
+            47,
+            82
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            42,
+            80,
+            47,
+            82
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            47,
+            80,
+            42,
+            82
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            116,
+            83,
+            121,
+            78
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Output foot",
+      "type": "cube",
+      "uuid": "4eb3723e-c7fe-5b04-a194-d06f1e9150a9",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -16,
+        0,
+        16
+      ],
+      "to": [
+        0,
+        2,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            0,
+            47,
+            16,
+            49
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            47,
+            0,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            33,
+            52,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            33,
+            69,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Output shoulder",
+      "type": "cube",
+      "uuid": "4ee5b3a1-b982-5bab-95fb-60ff86a85d67",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -16,
+        14,
+        16
+      ],
+      "to": [
+        0,
+        16,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            0,
+            47,
+            16,
+            49
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            47,
+            0,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            33,
+            52,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            33,
+            69,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Output sight glass",
+      "type": "cube",
+      "uuid": "8bcc4920-a0c2-5d4c-9cef-5644f5143456",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -14,
+        2,
+        18
+      ],
+      "to": [
+        -2,
+        14,
+        30
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            128,
+            48,
+            116,
+            60
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            116,
+            48,
+            128,
+            60
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            116,
+            48,
+            128,
+            60
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            128,
+            48,
+            116,
+            60
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Output upright -15,17",
+      "type": "cube",
+      "uuid": "27da08b9-5729-595a-a354-bdc2c5ee396b",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -15,
+        2,
+        17
+      ],
+      "to": [
+        -14,
+        14,
+        18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Output upright -15,30",
+      "type": "cube",
+      "uuid": "a52ef66b-4733-578a-8675-b62b909da509",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -15,
+        2,
+        30
+      ],
+      "to": [
+        -14,
+        14,
+        31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Output upright -2,17",
+      "type": "cube",
+      "uuid": "d0d185b1-d48b-56b2-a97a-b9b79a4dcf0b",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -2,
+        2,
+        17
+      ],
+      "to": [
+        -1,
+        14,
+        18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Output upright -2,30",
+      "type": "cube",
+      "uuid": "e372d4cd-0ded-51f4-a23a-a1f163971804",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -2,
+        2,
+        30
+      ],
+      "to": [
+        -1,
+        14,
+        31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            4,
+            90,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            90,
+            4,
+            89,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Output west flange",
+      "type": "cube",
+      "uuid": "9360a06f-6c1f-54a5-bc3a-64671fda5000",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -16,
+        6,
+        20
+      ],
+      "to": [
+        -14,
+        10,
+        28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            71,
+            49,
+            75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            71,
+            51,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            71,
+            43,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "up": {
+          "uv": [
+            20,
+            38,
+            22,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            113,
+            59,
+            115,
+            51
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Output south flange",
+      "type": "cube",
+      "uuid": "b11830e9-2a49-5e69-8408-89c12eac2dca",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -12,
+        6,
+        30
+      ],
+      "to": [
+        -4,
+        10,
+        32
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "south": {
+          "uv": [
+            0,
+            71,
+            8,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49,
+            71,
+            51,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            51,
+            71,
+            49,
+            75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            60,
+            55,
+            68,
+            53
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            88,
+            64,
+            96,
+            62
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Output east closed flange",
+      "type": "cube",
+      "uuid": "c92ad1c5-f06d-5942-8d2b-f60bf1dc70a1",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -2,
+        6,
+        20
+      ],
+      "to": [
+        0,
+        10,
+        28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            71,
+            49,
+            75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            71,
+            51,
+            75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "east": {
+          "uv": [
+            114,
+            72,
+            106,
+            76
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            38,
+            22,
+            30
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            113,
+            59,
+            115,
+            51
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Output north closed flange",
+      "type": "cube",
+      "uuid": "def04530-10dd-5e8f-b949-875f609dcffd",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -12,
+        6,
+        16
+      ],
+      "to": [
+        -4,
+        10,
+        18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            49,
+            71,
+            51,
+            75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            51,
+            71,
+            49,
+            75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            60,
+            55,
+            68,
+            53
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            88,
+            64,
+            96,
+            62
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Distillate drain collar",
+      "type": "cube",
+      "uuid": "c1aa4b79-3eec-52fb-99de-45ac8b730c69",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -10,
+        16,
+        22
+      ],
+      "to": [
+        -6,
+        17,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            110,
+            46,
+            106,
+            47
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            106,
+            46,
+            110,
+            47
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            106,
+            46,
+            110,
+            47
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            110,
+            46,
+            106,
+            47
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Condenser chock -14,17",
+      "type": "cube",
+      "uuid": "f8909025-329f-5366-9427-0eb85bb3d0c6",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -14,
+        16,
+        17
+      ],
+      "to": [
+        -12,
+        17,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Condenser chock -14,28",
+      "type": "cube",
+      "uuid": "cc2199b2-89d1-5851-b4ce-a45ccc973929",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -14,
+        16,
+        28
+      ],
+      "to": [
+        -12,
+        17,
+        30
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Condenser chock -5,17",
+      "type": "cube",
+      "uuid": "25790014-45e6-5e6c-b9ca-971c9550d6ef",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -5,
+        16,
+        17
+      ],
+      "to": [
+        -3,
+        17,
+        19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      }
+    },
+    {
+      "name": "Condenser chock -5,28",
+      "type": "cube",
+      "uuid": "b062aa01-b20d-5f05-a5fe-2fd7a810e5d1",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "autouv": 0,
+      "export": true,
+      "visibility": true,
+      "light_emission": 0,
+      "from": [
+        -5,
+        16,
+        28
+      ],
+      "to": [
+        -3,
+        17,
+        30
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            47,
+            2,
+            48
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            47,
+            0,
+            48
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
         }
       }
     }
@@ -8323,13 +9389,29 @@
       "uuid": "0ad56f6a-eddb-5826-911d-0b5941273540",
       "export": true,
       "visibility": true
+    },
+    {
+      "name": "Output tank and sight glass",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "3723fc76-497c-57a0-8339-58b51be38088",
+      "export": true,
+      "visibility": true
     }
   ],
   "outliner": [
     {
       "uuid": "c0260798-d7b3-55a5-962f-10d3e4a23f5d",
       "children": [
-        "e14359d0-b271-5a16-9671-30324b7fdf2d",
+        "69049451-c715-560f-89c9-2c64f3cafabc",
         "ed763fca-75c2-59ab-ab3d-a7cabbe71beb",
         "ea20afb1-b319-5df3-bd63-47d3a30d3e3d",
         "f774488c-c6aa-5a7f-9e85-e9f0d2093ad7",
@@ -8361,6 +9443,28 @@
         "4bbd6ce0-034d-5362-bfd3-20274f6d1ec1",
         "626216a2-bc91-56dc-9cae-ceb62b9722c8",
         "0552da7b-a53b-540b-8722-31820b61cd96"
+      ],
+      "isOpen": false
+    },
+    {
+      "uuid": "3723fc76-497c-57a0-8339-58b51be38088",
+      "children": [
+        "4eb3723e-c7fe-5b04-a194-d06f1e9150a9",
+        "4ee5b3a1-b982-5bab-95fb-60ff86a85d67",
+        "8bcc4920-a0c2-5d4c-9cef-5644f5143456",
+        "27da08b9-5729-595a-a354-bdc2c5ee396b",
+        "a52ef66b-4733-578a-8675-b62b909da509",
+        "d0d185b1-d48b-56b2-a97a-b9b79a4dcf0b",
+        "e372d4cd-0ded-51f4-a23a-a1f163971804",
+        "9360a06f-6c1f-54a5-bc3a-64671fda5000",
+        "b11830e9-2a49-5e69-8408-89c12eac2dca",
+        "c92ad1c5-f06d-5942-8d2b-f60bf1dc70a1",
+        "def04530-10dd-5e8f-b949-875f609dcffd",
+        "c1aa4b79-3eec-52fb-99de-45ac8b730c69",
+        "f8909025-329f-5366-9427-0eb85bb3d0c6",
+        "cc2199b2-89d1-5851-b4ce-a45ccc973929",
+        "25790014-45e6-5e6c-b9ca-971c9550d6ef",
+        "b062aa01-b20d-5f05-a5fe-2fd7a810e5d1"
       ],
       "isOpen": false
     },
@@ -8427,8 +9531,6 @@
     {
       "uuid": "aac73055-7ae8-54d3-bee0-1ebe80f26983",
       "children": [
-        "a9c79f52-69c9-5091-919c-3420e139a509",
-        "63bd7980-d0b9-5242-8cdf-7c82562436da",
         "fc4e0d6c-bc6c-54b0-b069-e8677c2aac95",
         "7fe0d063-ca43-5abe-a397-ed0cc39bc514",
         "975958d6-3536-59f6-9074-2a97217bcfb1",
@@ -8452,7 +9554,6 @@
         "a65fbf90-b05a-59ce-be77-5f0f0551373b",
         "cd0cb86f-9aab-5266-94af-7743e1579ed3",
         "afdea0da-946f-5814-bf46-72756a997022",
-        "be93a971-7a12-5173-94d2-35cdeb042004",
         "22011b27-eaba-565e-a68e-39764b00b0bd"
       ],
       "isOpen": false

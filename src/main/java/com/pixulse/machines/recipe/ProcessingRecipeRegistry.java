@@ -54,7 +54,7 @@ public final class ProcessingRecipeRegistry {
     public static int durationTicksForIngot(Item ingot) {
         float difficulty = ingot == null ? 0.0F : ingot.getCraftingDifficultyAsComponent(null);
         if (difficulty <= 0.0F) {
-            difficulty = 400.0F;
+            difficulty = 800.0F;
         }
         double durability = Math.max(1.0D, difficulty / 100.0D);
         return Math.max(20, (int) Math.round(20.0D * (Math.log(durability) / Math.log(2.0D))));

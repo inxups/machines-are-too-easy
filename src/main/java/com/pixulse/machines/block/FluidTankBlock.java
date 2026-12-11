@@ -65,16 +65,19 @@ public final class FluidTankBlock extends MachineBlock {
         }
         if (!world.isRemote && player.canPlayerEdit(x, y, z, held)
                 && world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
-            exchangeBucket(player, held, tile.storage());
+            exchangeBucket(player, held, tile.storage(), !tile.isRefineryOutputTank());
         }
         return true;
     }
 
-    private static void exchangeBucket(EntityPlayer player, ItemStack held, FluidStorage tank) {
+    private static void exchangeBucket(EntityPlayer player, ItemStack held, FluidStorage tank, boolean allowFill) {
         int volume = FluidBuckets.BUCKET_VOLUME;
         MATEFluid incoming = FluidBuckets.getFluid(held);
         ItemStack result;
         if (incoming != null) {
+            if (!allowFill) {
+                return;
+            }
             result = FluidBuckets.drainBucket(held);
             if (result == null || tank.fill(incoming, volume, true) != volume) {
                 return;

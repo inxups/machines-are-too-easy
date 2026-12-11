@@ -181,3 +181,5 @@ mate.foundry.overlap=This structure shares blocks with another formed multiblock
 mate.foundry.part.controller=Foundry Controller
 mate.foundry.part.basic_machine_structure=Basic Machine Structure
 mate.foundry.part.refractory_bricks=Refractory Bricks
+mate.gui.refinery.input_tank=Input Tank
+mate.gui.refinery.output_tank=Output Tank

@@ -181,3 +181,5 @@ mate.foundry.overlap=这座结构和另一台已成型的多方块机器共用�
 mate.foundry.part.controller=熔铸厂控制器
 mate.foundry.part.basic_machine_structure=基础机械结构
 mate.foundry.part.refractory_bricks=耐火砖
+mate.gui.refinery.input_tank=输入储罐
+mate.gui.refinery.output_tank=输出储罐

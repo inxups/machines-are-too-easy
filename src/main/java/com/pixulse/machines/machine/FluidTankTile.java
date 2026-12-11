@@ -20,7 +20,21 @@ public final class FluidTankTile extends TileEntity implements PipeFluidProvider
 
     @Override
     public FluidStorage getPipeTank(EnumFace side, boolean extract) {
+        if (!extract && isRefineryOutputTank()) {
+            return null;
+        }
         return storage();
+    }
+
+    public boolean isRefineryOutputTank() {
+        if (worldObj != null && !worldObj.isRemote) {
+            for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {
+                if (structure.owner() instanceof RefineryTile refinery && refinery.isOutputTank(tank)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public FluidStorage storage() {

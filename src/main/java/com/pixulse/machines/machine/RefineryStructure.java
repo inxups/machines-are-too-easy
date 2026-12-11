@@ -25,7 +25,7 @@ public final class RefineryStructure {
     // North-facing template in world coordinates (west to east), bottom to top.
     // A player facing the controller reads each row in reverse.
     private static final List<List<String>> LAYERS = List.of(
-            List.of("TC", "FF"),
+            List.of("TC", "OF"),
             List.of("FA", "AF"),
             List.of("AA", "FF"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
@@ -33,6 +33,8 @@ public final class RefineryStructure {
     private static final List<BlockPos> BASIC_OFFSETS = offsets('F');
     private static final List<BlockPos> ADVANCED_OFFSETS = offsets('A');
     static final BlockPos INPUT_TANK = offsets('T').get(0);
+    static final BlockPos OUTPUT_TANK = offsets('O').get(0);
+    private static final List<BlockPos> TANK_OFFSETS = List.of(INPUT_TANK, OUTPUT_TANK);
     private static MultiblockPattern pattern;
 
     private RefineryStructure() {
@@ -51,6 +53,8 @@ public final class RefineryStructure {
                         .described("advanced_machine_frame"))
                 .where('T', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
                         .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("input_tank"))
+                .where('O', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
+                        .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("output_tank"))
                 .build());
     }
 
@@ -60,7 +64,7 @@ public final class RefineryStructure {
             case 'C' -> MATEBlocks.refineryController;
             case 'F' -> MATEBlocks.basicMachineStructure;
             case 'A' -> MATEBlocks.advancedMachineFrame;
-            case 'T' -> MATEBlocks.kineticMithrilFluidTank;
+            case 'T', 'O' -> MATEBlocks.kineticMithrilFluidTank;
             default -> throw new IllegalArgumentException("Unknown refinery part: " + symbol);
         };
     }
@@ -84,7 +88,7 @@ public final class RefineryStructure {
         } else if (part == MATEBlocks.advancedMachineFrame) {
             offsets = ADVANCED_OFFSETS;
         } else if (part == MATEBlocks.kineticMithrilFluidTank) {
-            offsets = List.of(INPUT_TANK);
+            offsets = TANK_OFFSETS;
         } else {
             return false;
         }
