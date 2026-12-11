@@ -15,6 +15,7 @@ import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockHandle;
 import moddedmite.rustedironcore.api.multiblock.MultiblockListener;
+import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import net.minecraft.Block;
 import net.minecraft.ChatMessageComponent;
@@ -27,14 +28,17 @@ import net.minecraft.NBTTagCompound;
 import net.minecraft.NBTTagList;
 import net.minecraft.Packet;
 import net.minecraft.Packet132TileEntityData;
+import net.minecraft.ResourceLocation;
 import net.minecraft.ServerPlayer;
 import net.minecraft.TileEntity;
 import net.minecraft.World;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
+import java.util.function.Supplier;
 
-public final class AssemblerTile extends TileEntity implements MultiblockListener, ISidedInventory, RustedEnergyProvider, PipeFluidProvider {
+public class AssemblerTile extends TileEntity implements MultiblockListener, ISidedInventory, RustedEnergyProvider, PipeFluidProvider {
     public static final int SLOT_INPUT_0 = 0;
     public static final int SLOT_INPUT_1 = 1;
     public static final int SLOT_INPUT_2 = 2;
@@ -55,7 +59,12 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     private static final int[] SLOTS_BOTTOM = {SLOT_FLUID_OUT, SLOT_OUTPUT};
 
     private final ItemStack[] items = new ItemStack[INVENTORY_SIZE];
-    private final FluidTank fluidTank = new FluidTank(FLUID_CAPACITY, this::markDirty);
+    private final FluidTank fluidTank;
+    private final ResourceLocation structureId;
+    private final Supplier<MultiblockPattern> pattern;
+    private final Supplier<Block> controller;
+    private final String machineName;
+    private final List<AssemblerRecipe> recipes;
     private final SimpleRustedEnergyStorage energyBuffer =
             new SimpleRustedEnergyStorage(ENERGY_CAPACITY, MAX_ENERGY_INPUT, 0, 0, this::markDirty);
     private final RustedEnergyStorage energyInput = new SimpleRustedEnergyStorage(ENERGY_CAPACITY, MAX_ENERGY_INPUT, 0) {
@@ -85,6 +94,30 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     private int retryTicks;
     private int clientShape;
 
+    public AssemblerTile() {
+        this(AssemblerStructure.ID, AssemblerStructure::pattern, () -> MATEBlocks.assemblerController,
+                "assembler", AssemblerRecipeRegistry.recipes(), null);
+    }
+
+    protected AssemblerTile(ResourceLocation structureId, Supplier<MultiblockPattern> pattern,
+                             Supplier<Block> controller, String machineName, List<AssemblerRecipe> recipes,
+                             MATEFluid acceptedFluid) {
+        this.structureId = structureId;
+        this.pattern = pattern;
+        this.controller = controller;
+        this.machineName = machineName;
+        this.recipes = recipes;
+        this.fluidTank = new FluidTank(FLUID_CAPACITY, this::markDirty, acceptedFluid);
+    }
+
+    boolean isKnownIngredient(ItemStack stack) {
+        return AssemblerRecipeRegistry.isKnownIngredient(recipes, stack);
+    }
+
+    protected final boolean hasFormedPorts() {
+        return formed && !isInvalid();
+    }
+
     public void interact(EntityPlayer player) {
         if (!formed) {
             checkStructure(player);
@@ -113,7 +146,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
 
     @Override
     public FluidTank getPipeTank(EnumFace side, boolean extract) {
-        return side == null || !formed || isInvalid() ? null : fluidTank;
+        return side == null || !hasFormedPorts() ? null : fluidTank;
     }
 
     public FluidTank fluidTank() {
@@ -146,7 +179,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
 
     @Override
     public RustedEnergyStorage getEnergyStorage(EnumFace face) {
-        return face == null || isInvalid() || !formed ? null : energyInput;
+        return face == null || !hasFormedPorts() ? null : energyInput;
     }
 
     public static RustedEnergyStorage findFrameEnergyStorage(World world, int x, int y, int z, Block block,
@@ -206,7 +239,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
                 items[SLOT_INPUT_3]
         };
         AssemblerRecipeRegistry.MatchResult match = AssemblerRecipeRegistry.findMatch(
-                inputSlots, fluidTank.getFluid(), fluidTank.getAmount());
+                recipes, inputSlots, fluidTank.getFluid(), fluidTank.getAmount());
 
         boolean usesFluid = false;
         if (match != null && canInsertIntoSlot(SLOT_OUTPUT, match.recipe().outputCopy())) {
@@ -342,7 +375,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     }
 
     private void checkStructure(EntityPlayer player) {
-        var match = AssemblerStructure.pattern().match(worldObj, xCoord, yCoord, zCoord,
+        var match = pattern.get().match(worldObj, xCoord, yCoord, zCoord,
                 AssemblerStructure.front(worldObj.getBlockMetadata(xCoord, yCoord, zCoord)));
         if (!match.isSuccess()) {
             var failure = match.failure();
@@ -357,8 +390,8 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
                     tell(player, "unloaded", pos.x(), pos.y(), pos.z());
                 } else {
                     var message = ChatMessageComponent.createFromTranslationWithSubstitutions(
-                            "mate.assembler.mismatch", pos.x(), pos.y(), pos.z());
-                    message.addKey("mate.assembler.part." + failure.expected());
+                            "mate." + machineName + ".mismatch", pos.x(), pos.y(), pos.z());
+                    message.addKey("mate." + machineName + ".part." + failure.expected());
                     if (player instanceof ServerPlayer serverPlayer) {
                         serverPlayer.sendChatToPlayer(message);
                     }
@@ -379,7 +412,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
             }
         }
         if (handle == null || !handle.isRegistered()) {
-            handle = MultiblockTracker.register(worldObj, this, AssemblerStructure.ID, match, this);
+            handle = MultiblockTracker.register(worldObj, this, structureId, match, this);
         } else if (!handle.positions().equals(match.positions())) {
             handle.updatePositions(match.positions());
         }
@@ -465,7 +498,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
     }
 
     private void setVisualState(boolean isRunning, boolean isInjectingFluid) {
-        if (worldObj == null || worldObj.getBlock(xCoord, yCoord, zCoord) != MATEBlocks.assemblerController) {
+        if (worldObj == null || worldObj.getBlock(xCoord, yCoord, zCoord) != controller.get()) {
             return;
         }
         boolean injectionChanged = injectingFluid != isInjectingFluid;
@@ -491,10 +524,10 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
         }
     }
 
-    private static void tell(EntityPlayer player, String key, Object... args) {
+    private void tell(EntityPlayer player, String key, Object... args) {
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.sendChatToPlayer(ChatMessageComponent.createFromTranslationWithSubstitutions(
-                    "mate.assembler." + key, args));
+                    "mate." + machineName + "." + key, args));
         }
     }
 
@@ -562,7 +595,7 @@ public final class AssemblerTile extends TileEntity implements MultiblockListene
 
     @Override
     public String getUnlocalizedInvName() {
-        return "container.assembler";
+        return "container." + machineName;
     }
 
     @Override

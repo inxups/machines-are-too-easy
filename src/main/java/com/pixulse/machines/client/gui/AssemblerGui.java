@@ -23,7 +23,7 @@ public final class AssemblerGui extends MateContainerGui {
 
     @Override
     protected String getGuiTitle() {
-        return I18n.getString("container.assembler");
+        return I18n.getString(assembler.titleKey());
     }
 
     public MATEFluid hoveredTankFluid(int mouseX, int mouseY) {

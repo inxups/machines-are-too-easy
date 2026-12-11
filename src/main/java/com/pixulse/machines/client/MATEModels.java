@@ -5,14 +5,22 @@ import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.client.gui.AssemblerGui;
 import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
+import com.pixulse.machines.client.gui.CrusherGui;
 import com.pixulse.machines.client.gui.ExtractorGui;
+import com.pixulse.machines.client.gui.RefineryGui;
 import com.pixulse.machines.client.gui.ProcessingStationGui;
 import com.pixulse.machines.client.gui.SolidFuelGeneratorGui;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.CrusherStructure;
+import com.pixulse.machines.machine.CrusherTile;
 import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.ExtractorTile;
+import com.pixulse.machines.machine.FoundryStructure;
+import com.pixulse.machines.machine.FoundryTile;
+import com.pixulse.machines.machine.RefineryStructure;
+import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
@@ -53,7 +61,25 @@ public final class MATEModels implements IJsonModelListener {
         registerAlloyFurnace(registry, MATEBlocks.basicAlloyFurnace, "basic_alloy_furnace");
         registerProcessingStation(registry, MATEBlocks.processingStation, "processing_station");
         registerAssemblerModels(registry);
+        registry.registerBlockState(MATEBlocks.foundryController, id("foundry_controller"));
+        registry.registerItemModel(MATEBlocks.foundryController, id("block/foundry_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.foundryController, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", AssemblerStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & AssemblerStructure.FORMED) != 0));
+        });
         registerExtractorModels(registry);
+        registry.registerBlockState(MATEBlocks.refineryController, id("refinery_controller"));
+        registry.registerItemModel(MATEBlocks.refineryController, id("block/refinery_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.refineryController, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", RefineryStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & RefineryStructure.FORMED) != 0));
+        });
+        registry.registerBlockState(MATEBlocks.crusher, id("crusher"));
+        registry.registerItemModel(MATEBlocks.crusher, id("block/crusher"));
+        registry.registerBlockStateProperties(MATEBlocks.crusher, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", CrusherStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & CrusherStructure.FORMED) != 0));
+        });
     }
 
     @Subscribe
@@ -65,8 +91,14 @@ public final class MATEModels implements IJsonModelListener {
                 SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
         event.register(AssemblerTile.class, new MultiblockMachineRenderer("assembler",
                 AssemblerStructure.FORMED, AssemblerStructure.RUNNING, AssemblerStructure::rotation));
+        event.register(FoundryTile.class, new MultiblockMachineRenderer("foundry",
+                AssemblerStructure.FORMED, AssemblerStructure.RUNNING, AssemblerStructure::rotation));
         event.register(ExtractorTile.class, new MultiblockMachineRenderer("extractor",
                 ExtractorStructure.FORMED, ExtractorStructure.RUNNING, ExtractorStructure::rotation));
+        event.register(RefineryTile.class, new MultiblockMachineRenderer("refinery",
+                RefineryStructure.FORMED, RefineryStructure.RUNNING, RefineryStructure::rotation));
+        event.register(CrusherTile.class, new MultiblockMachineRenderer("crusher",
+                CrusherStructure.FORMED, CrusherStructure.RUNNING, CrusherStructure::rotation));
     }
 
     private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
@@ -87,7 +119,10 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBlockStateProperties(MATEBlocks.basicMachineStructure, (owner, world, x, y, z, metadata, properties) ->
                 properties.put("formed", Boolean.toString(world != null
                         && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F')
-                        || AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)))));
+                        || AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)
+                        || FoundryStructure.isFormedPart(world, x, y, z, MATEBlocks.basicMachineStructure)
+                        || RefineryStructure.isFormedPart(world, x, y, z, MATEBlocks.basicMachineStructure)
+                        || CrusherStructure.isFormedPart(world, x, y, z, MATEBlocks.basicMachineStructure)))));
     }
 
     private void registerGeneratorModels(JsonModelRegistry registry) {
@@ -95,7 +130,8 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerItemModel(MATEBlocks.refractoryBricks, id("block/refractory_bricks"));
         registry.registerBlockStateProperties(MATEBlocks.refractoryBricks, (owner, world, x, y, z, metadata, properties) ->
                 properties.put("formed", Boolean.toString(world != null
-                        && SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'B'))));
+                        && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'B')
+                        || FoundryStructure.isFormedPart(world, x, y, z, MATEBlocks.refractoryBricks)))));
         registry.registerBlockState(MATEBlocks.generatorController, id("generator_controller"));
         registry.registerItemModel(MATEBlocks.generatorController, id("block/generator_controller"));
         registry.registerBlockStateProperties(MATEBlocks.generatorController, (owner, world, x, y, z, metadata, properties) -> {
@@ -127,17 +163,19 @@ public final class MATEModels implements IJsonModelListener {
             properties.put("facing", ExtractorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
             properties.put("formed", Boolean.toString((metadata & ExtractorStructure.FORMED) != 0));
         });
-        registerExtractorPart(registry, MATEBlocks.advancedMachineFrame, "advanced_machine_frame");
-        registerExtractorPart(registry, MATEBlocks.workBlock, "work_block");
-        registerExtractorPart(registry, MATEBlocks.kineticMithrilFluidTank, "kinetic_mithril_fluid_tank");
+        registerMachinePart(registry, MATEBlocks.advancedMachineFrame, "advanced_machine_frame");
+        registerMachinePart(registry, MATEBlocks.workBlock, "work_block");
+        registerMachinePart(registry, MATEBlocks.kineticMithrilFluidTank, "kinetic_mithril_fluid_tank");
     }
 
-    private void registerExtractorPart(JsonModelRegistry registry, Block block, String name) {
+    private void registerMachinePart(JsonModelRegistry registry, Block block, String name) {
         registry.registerBlockState(block, id(name));
         registry.registerItemModel(block, id("block/" + name));
         registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
                 properties.put("formed", Boolean.toString(world != null
-                        && ExtractorStructure.isFormedPart(world, x, y, z, block))));
+                        && (ExtractorStructure.isFormedPart(world, x, y, z, block)
+                        || RefineryStructure.isFormedPart(world, x, y, z, block)
+                        || CrusherStructure.isFormedPart(world, x, y, z, block)))));
     }
 
     private void registerPipe(JsonModelRegistry registry, PipeBlock pipe) {
@@ -193,6 +231,22 @@ public final class MATEModels implements IJsonModelListener {
             case S2COpenMachineGui.GUI_EXTRACTOR -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof ExtractorTile tile) {
                     Minecraft.getMinecraft().displayGuiScreen(new ExtractorGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_CRUSHER -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof CrusherTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new CrusherGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_REFINERY -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof RefineryTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new RefineryGui(player, tile));
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }

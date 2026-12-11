@@ -11,15 +11,21 @@ public final class FluidTank implements FluidStorage {
 
     private final int capacity;
     private final Runnable onChanged;
+    private final MATEFluid acceptedFluid;
     private MATEFluid fluid;
     private int amount;
 
     public FluidTank(int capacity, Runnable onChanged) {
+        this(capacity, onChanged, null);
+    }
+
+    public FluidTank(int capacity, Runnable onChanged, MATEFluid acceptedFluid) {
         if (capacity <= 0) {
             throw new IllegalArgumentException("capacity must be positive: " + capacity);
         }
         this.capacity = capacity;
         this.onChanged = onChanged;
+        this.acceptedFluid = acceptedFluid;
     }
 
     public MATEFluid getFluid() {
@@ -48,7 +54,7 @@ public final class FluidTank implements FluidStorage {
     }
 
     public int fill(MATEFluid resource, int maxFill, boolean simulate) {
-        if (resource == null || maxFill <= 0) {
+        if (resource == null || maxFill <= 0 || (acceptedFluid != null && resource != acceptedFluid)) {
             return 0;
         }
         if (!isEmpty() && fluid != resource) {
@@ -92,7 +98,7 @@ public final class FluidTank implements FluidStorage {
     public void readFromNBT(NBTTagCompound tag) {
         MATEFluid loaded = tag.hasKey(KEY_FLUID) ? MATEFluid.byId(tag.getString(KEY_FLUID)) : null;
         int loadedAmount = Math.max(0, Math.min(capacity, tag.getInteger(KEY_AMOUNT)));
-        if (loaded == null || loadedAmount <= 0) {
+        if (loaded == null || loadedAmount <= 0 || (acceptedFluid != null && loaded != acceptedFluid)) {
             fluid = null;
             amount = 0;
         } else {

@@ -2,7 +2,12 @@ package com.pixulse.machines.block;
 
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
+import com.pixulse.machines.machine.CrusherStructure;
+import com.pixulse.machines.machine.CrusherTile;
 import com.pixulse.machines.machine.ExtractorStructure;
+import com.pixulse.machines.machine.FoundryStructure;
+import com.pixulse.machines.machine.RefineryStructure;
+import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.register.MATEBlocks;
@@ -41,6 +46,11 @@ public final class StructuralBlock extends Block {
             return false;
         }
         if (world.isRemote) {
+            if (CrusherStructure.isFormedPart(world, x, y, z, this)
+                    || RefineryStructure.isFormedPart(world, x, y, z, this)
+                    || FoundryStructure.isFormedPart(world, x, y, z, this)) {
+                return true;
+            }
             if (this == MATEBlocks.basicMachineStructure) {
                 return AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)
                         || SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F');
@@ -52,6 +62,12 @@ public final class StructuralBlock extends Block {
         }
 
         for (var structure : MultiblockTracker.findAt(world, x, y, z)) {
+            if (structure.owner() instanceof RefineryTile refinery && refinery.openGui(player)) {
+                return true;
+            }
+            if (structure.owner() instanceof CrusherTile crusher && crusher.openGui(player)) {
+                return true;
+            }
             if (structure.owner() instanceof AssemblerTile assembler && assembler.openGui(player)) {
                 return true;
             }

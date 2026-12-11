@@ -82,6 +82,14 @@ final class MATERecipes {
                 'M', MATEItems.kineticMithrilPlate, 'I', Item.ingotIron, 'B', Item.bucketIronEmpty);
         event.registerShapelessRecipe(new ItemStack(MATEBlocks.extractorController), true,
                 MATEBlocks.advancedMachineFrame, MATEItems.electricMotor, MATEItems.steelPlate);
+        event.registerShapelessRecipe(new ItemStack(MATEBlocks.crusher), true,
+                MATEBlocks.basicMachineStructure, MATEItems.electricMotor, MATEItems.steelRod, MATEItems.steelRod);
+        event.registerShapelessRecipe(new ItemStack(MATEBlocks.refineryController), true,
+                MATEBlocks.advancedMachineFrame, MATEItems.electricMotor, MATEItems.steelPlate,
+                MATEBlocks.brassFluidPipe);
+        event.registerShapelessRecipe(new ItemStack(MATEBlocks.foundryController), true,
+                MATEBlocks.basicMachineStructure, MATEBlocks.refractoryBricks, MATEItems.electricMotor,
+                MATEBlocks.brassFluidPipe);
         registerAlloyRecipes();
         registerProcessingRecipes();
         registerAssemblerRecipes();
@@ -154,12 +162,6 @@ final class MATERecipes {
                 1,
                 TileEntityFurnace.HEAT_LEVEL_COAL,
                 200));
-        AlloyRecipeRegistry.register(new AlloyRecipe(
-                List.of(new AlloyIngredient(Item.ingotMithril, 1), new AlloyIngredient(Item.redstone, 4)),
-                new ItemStack(MATEItems.kineticMithrilIngot, 1),
-                1,
-                TileEntityFurnace.HEAT_LEVEL_LAVA,
-                200));
     }
 
     private static void registerAssemblerRecipes() {
@@ -218,5 +220,6 @@ final class MATERecipes {
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {
         event.register(Item.getItem(MATEBlocks.tinOre), new ItemStack(MATEItems.tinIngot), 2);
+        event.register(MATEItems.steelDust, new ItemStack(MATEItems.steelIngot), TileEntityFurnace.HEAT_LEVEL_COAL);
     }
 }

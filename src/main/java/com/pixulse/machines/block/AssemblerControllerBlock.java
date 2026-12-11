@@ -16,9 +16,18 @@ import net.minecraft.Material;
 import net.minecraft.TileEntity;
 import net.minecraft.World;
 
+import java.util.function.Supplier;
+
 public final class AssemblerControllerBlock extends BlockContainer {
+    private final Supplier<? extends AssemblerTile> createTile;
+
     public AssemblerControllerBlock(int id) {
+        this(id, AssemblerTile::new);
+    }
+
+    public AssemblerControllerBlock(int id, Supplier<? extends AssemblerTile> createTile) {
         super(id, Material.iron, new BlockConstants());
+        this.createTile = createTile;
         setHardness(2.5F);
         setResistance(8.0F);
         setStepSound(soundMetalFootstep);
@@ -26,7 +35,7 @@ public final class AssemblerControllerBlock extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World world) {
-        return new AssemblerTile();
+        return createTile.get();
     }
 
     @Override

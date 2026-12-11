@@ -33,10 +33,14 @@ public final class AssemblerRecipeRegistry {
     }
 
     public static boolean isKnownIngredient(ItemStack stack) {
+        return isKnownIngredient(RECIPES, stack);
+    }
+
+    public static boolean isKnownIngredient(List<AssemblerRecipe> recipes, ItemStack stack) {
         if (stack == null) {
             return false;
         }
-        for (AssemblerRecipe recipe : RECIPES) {
+        for (AssemblerRecipe recipe : recipes) {
             for (AlloyIngredient ingredient : recipe.itemInputs()) {
                 if (ingredient.matchesItem(stack)) {
                     return true;
@@ -47,10 +51,15 @@ public final class AssemblerRecipeRegistry {
     }
 
     public static MatchResult findMatch(ItemStack[] inputSlots, MATEFluid fluid, int fluidAmount) {
+        return findMatch(RECIPES, inputSlots, fluid, fluidAmount);
+    }
+
+    public static MatchResult findMatch(List<AssemblerRecipe> recipes, ItemStack[] inputSlots,
+                                        MATEFluid fluid, int fluidAmount) {
         if (inputSlots == null || inputSlots.length == 0) {
             return null;
         }
-        for (AssemblerRecipe recipe : RECIPES) {
+        for (AssemblerRecipe recipe : recipes) {
             if (!matchesFluid(recipe, fluid, fluidAmount)) {
                 continue;
             }

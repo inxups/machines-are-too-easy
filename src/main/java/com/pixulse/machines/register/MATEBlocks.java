@@ -3,19 +3,27 @@ package com.pixulse.machines.register;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.AssemblerControllerBlock;
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
+import com.pixulse.machines.block.CrusherBlock;
 import com.pixulse.machines.block.ExtractorControllerBlock;
 import com.pixulse.machines.block.FluidTankBlock;
 import com.pixulse.machines.block.GeneratorControllerBlock;
 import com.pixulse.machines.block.IndustrialLampBlock;
 import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.block.ProcessingStationBlock;
+import com.pixulse.machines.block.RefineryControllerBlock;
 import com.pixulse.machines.block.StructuralBlock;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.CrusherStructure;
+import com.pixulse.machines.machine.CrusherTile;
 import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.ExtractorTile;
 import com.pixulse.machines.machine.FluidTankTile;
+import com.pixulse.machines.machine.FoundryStructure;
+import com.pixulse.machines.machine.FoundryTile;
+import com.pixulse.machines.machine.RefineryStructure;
+import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.machine.IndustrialLampTile;
@@ -50,9 +58,13 @@ public final class MATEBlocks {
     public static Block advancedMachineFrame;
     public static Block assemblerController;
     public static PipeBlock brassEnergyPipe;
+    public static PipeBlock brassFluidPipe;
     public static Block kineticMithrilFluidTank;
     public static Block workBlock;
     public static Block extractorController;
+    public static Block crusher;
+    public static Block refineryController;
+    public static Block foundryController;
     public static RegisteredFluid oil;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
@@ -95,6 +107,8 @@ public final class MATEBlocks {
                 PIPES.add(pipe);
                 if (!mithril && medium == PipeBlock.Medium.ENERGY) {
                     brassEnergyPipe = pipe;
+                } else if (!mithril && medium == PipeBlock.Medium.FLUID) {
+                    brassFluidPipe = pipe;
                 }
             }
         }
@@ -128,6 +142,27 @@ public final class MATEBlocks {
         ExtractorStructure.register();
         RustedEnergy.SIDED.registerForBlocks(SolidFuelGeneratorTile::findOutletStorage, powerOutlet);
         RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage, basicMachineStructure);
+    }
+
+    static void registerCrusher(MinecraftRegistry registry, CreativeTabs tab) {
+        crusher = registerBlock(registry, tab, "crusher", new CrusherBlock(IdUtil.getNextBlockID()));
+        RicRegistry.getInstance().registerTileEntity(CrusherTile.class, CrusherStructure.ID);
+        CrusherStructure.register();
+    }
+
+    static void registerRefinery(MinecraftRegistry registry, CreativeTabs tab) {
+        refineryController = registerBlock(registry, tab, "refinery_controller",
+                new RefineryControllerBlock(IdUtil.getNextBlockID()));
+        RicRegistry.getInstance().registerTileEntity(RefineryTile.class, RefineryStructure.ID);
+        RefineryStructure.register();
+    }
+
+    static void registerFoundry(MinecraftRegistry registry, CreativeTabs tab) {
+        foundryController = registerBlock(registry, tab, "foundry_controller",
+                new AssemblerControllerBlock(IdUtil.getNextBlockID(), FoundryTile::new));
+        RicRegistry.getInstance().registerTileEntity(FoundryTile.class, FoundryStructure.ID);
+        RicRegistry.getInstance().registerTileEntityData(FoundryTile.class);
+        FoundryStructure.register();
     }
 
     private static final List<PipeBlock> PIPES = new ArrayList<>(6);

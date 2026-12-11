@@ -53,6 +53,7 @@ public final class MATEItems {
     public static Item adamantiumRod;
 
     public static Item steelIngot;
+    public static Item steelDust;
     public static ItemNugget steelNugget;
     public static Item steelPlate;
     public static Item steelWire;
@@ -141,6 +142,11 @@ public final class MATEItems {
                 MATEMaterials.KINETIC_MITHRIL, kineticMithrilIngot);
         pipeWrench = registerComponent(registry, tab, "pipe_wrench", Material.iron)
                 .setMaxStackSize(1).setCraftingDifficultyAsComponent(ironPlate.getCraftingDifficultyAsComponent(null));
+    }
+
+    static void registerSteelDust(MinecraftRegistry registry, CreativeTabs tab) {
+        steelDust = registerComponent(registry, tab, "steel_dust", MATEMaterials.STEEL)
+                .setCraftingDifficultyAsComponent(steelIngot.getCraftingDifficultyAsComponent(null));
     }
 
     static void registerOilBuckets(CreativeTabs tab) {

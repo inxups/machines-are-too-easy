@@ -1,8 +1,6 @@
 package com.pixulse.machines.machine;
 
-import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.recipe.AssemblerRecipeRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergyContainerSync;
 import moddedmite.rustedironcore.api.energy.RustedEnergySyncTracker;
 import net.minecraft.Container;
@@ -58,7 +56,7 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
         addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_FLUID_IN, 10, 22) {
             @Override
             public boolean isItemValid(ItemStack stack) {
-                return FluidBuckets.isSupportedBucket(stack);
+                return tile.isItemValidForSlot(AssemblerTile.SLOT_FLUID_IN, stack);
             }
         });
         addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_FLUID_OUT, 10, 56) {
@@ -174,6 +172,10 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
         }
     }
 
+    public String titleKey() {
+        return tile.getUnlocalizedInvName();
+    }
+
     public int progress() {
         return progress;
     }
@@ -237,11 +239,11 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
                     return null;
                 }
             } else {
-                if (FluidBuckets.isSupportedBucket(stack)) {
+                if (tile.isItemValidForSlot(AssemblerTile.SLOT_FLUID_IN, stack)) {
                     if (!mergeItemStack(stack, AssemblerTile.SLOT_FLUID_IN, AssemblerTile.SLOT_FLUID_IN + 1, false)) {
                         return null;
                     }
-                } else if (AssemblerRecipeRegistry.isKnownIngredient(stack)) {
+                } else if (tile.isKnownIngredient(stack)) {
                     if (!mergeItemStack(stack, AssemblerTile.SLOT_INPUT_0, AssemblerTile.SLOT_INPUT_3 + 1, false)) {
                         return null;
                     }

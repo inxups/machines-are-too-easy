@@ -1,0 +1,7 @@
+{
+  "parent": "machines_are_too_easy:block/extractor_controller",
+  "textures": {
+    "front": "machines_are_too_easy:blocks/refinery_controller",
+    "particle": "machines_are_too_easy:blocks/refinery_controller"
+  }
+}

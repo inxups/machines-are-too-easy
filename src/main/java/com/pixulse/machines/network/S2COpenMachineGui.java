@@ -12,6 +12,8 @@ public final class S2COpenMachineGui implements Packet {
     public static final int GUI_SOLID_FUEL_GENERATOR = 2;
     public static final int GUI_ASSEMBLER = 3;
     public static final int GUI_EXTRACTOR = 4;
+    public static final int GUI_CRUSHER = 5;
+    public static final int GUI_REFINERY = 6;
 
     private final int guiId;
     private final int windowId;

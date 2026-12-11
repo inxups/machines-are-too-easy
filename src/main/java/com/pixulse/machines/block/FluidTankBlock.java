@@ -5,7 +5,10 @@ import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.FluidTankTile;
+import com.pixulse.machines.machine.RefineryStructure;
+import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.register.MATEMaterials;
+import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import net.minecraft.BlockConstants;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumFace;
@@ -41,11 +44,19 @@ public final class FluidTankBlock extends MachineBlock {
                 return false;
             }
             if (world.isRemote) {
-                return ExtractorStructure.isFormedPart(world, x, y, z, this);
+                return ExtractorStructure.isFormedPart(world, x, y, z, this)
+                        || RefineryStructure.isFormedPart(world, x, y, z, this);
             }
             if (world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
                 var extractor = tile.formedExtractor();
-                return extractor != null && extractor.openGui(player);
+                if (extractor != null) {
+                    return extractor.openGui(player);
+                }
+                for (var structure : MultiblockTracker.findAt(world, x, y, z)) {
+                    if (structure.owner() instanceof RefineryTile refinery && refinery.openGui(player)) {
+                        return true;
+                    }
+                }
             }
             return false;
         }

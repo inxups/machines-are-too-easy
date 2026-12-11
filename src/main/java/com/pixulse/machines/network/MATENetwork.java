@@ -4,10 +4,14 @@ import com.pixulse.machines.machine.AssemblerContainer;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.CrusherContainer;
+import com.pixulse.machines.machine.CrusherTile;
 import com.pixulse.machines.machine.ExtractorContainer;
 import com.pixulse.machines.machine.ExtractorTile;
 import com.pixulse.machines.machine.ProcessingStationContainer;
 import com.pixulse.machines.machine.ProcessingStationTile;
+import com.pixulse.machines.machine.RefineryContainer;
+import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorContainer;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.pipe.PipePortSync;
@@ -57,6 +61,16 @@ public final class MATENetwork {
     public static void openExtractor(ServerPlayer player, ExtractorTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_EXTRACTOR,
                 tile.xCoord, tile.yCoord, tile.zCoord, new ExtractorContainer(player, tile));
+    }
+
+    public static void openCrusher(ServerPlayer player, CrusherTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_CRUSHER,
+                tile.xCoord, tile.yCoord, tile.zCoord, new CrusherContainer(player, tile));
+    }
+
+    public static void openRefinery(ServerPlayer player, RefineryTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_REFINERY,
+                tile.xCoord, tile.yCoord, tile.zCoord, new RefineryContainer(player, tile));
     }
 
     private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {
