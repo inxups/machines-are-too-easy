@@ -2,6 +2,7 @@ package com.pixulse.machines.block;
 
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
+import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.register.MATEBlocks;
@@ -29,6 +30,7 @@ public final class StructuralBlock extends Block {
     @Override
     public boolean hidesAdjacentSide(IBlockAccess access, int x, int y, int z, Block adjacent, int side) {
         return (this != MATEBlocks.powerOutlet || SolidFuelGeneratorStructure.outletFacing(access, x, y, z) < 0)
+                && (this != MATEBlocks.workBlock || !ExtractorStructure.isFormedPart(access, x, y, z, this))
                 && super.hidesAdjacentSide(access, x, y, z, adjacent, side);
     }
 

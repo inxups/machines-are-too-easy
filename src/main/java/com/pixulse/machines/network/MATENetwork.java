@@ -4,6 +4,8 @@ import com.pixulse.machines.machine.AssemblerContainer;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.ExtractorContainer;
+import com.pixulse.machines.machine.ExtractorTile;
 import com.pixulse.machines.machine.ProcessingStationContainer;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorContainer;
@@ -50,6 +52,11 @@ public final class MATENetwork {
     public static void openAssembler(ServerPlayer player, AssemblerTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_ASSEMBLER,
                 tile.xCoord, tile.yCoord, tile.zCoord, new AssemblerContainer(player, tile));
+    }
+
+    public static void openExtractor(ServerPlayer player, ExtractorTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_EXTRACTOR,
+                tile.xCoord, tile.yCoord, tile.zCoord, new ExtractorContainer(player, tile));
     }
 
     private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {

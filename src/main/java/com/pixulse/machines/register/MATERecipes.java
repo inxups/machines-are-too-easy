@@ -80,6 +80,8 @@ final class MATERecipes {
         event.registerShapedRecipe(new ItemStack(MATEBlocks.kineticMithrilFluidTank), true,
                 "MIM", "IBI", "MIM",
                 'M', MATEItems.kineticMithrilPlate, 'I', Item.ingotIron, 'B', Item.bucketIronEmpty);
+        event.registerShapelessRecipe(new ItemStack(MATEBlocks.extractorController), true,
+                MATEBlocks.advancedMachineFrame, MATEItems.electricMotor, MATEItems.steelPlate);
         registerAlloyRecipes();
         registerProcessingRecipes();
         registerAssemblerRecipes();
@@ -200,6 +202,16 @@ final class MATERecipes {
                 MATEFluid.WATER,
                 250,
                 new ItemStack(MATEItems.ceramicInsulator, 4),
+                100,
+                4));
+        AssemblerRecipeRegistry.register(new AssemblerRecipe(
+                "work_block",
+                List.of(
+                        new AlloyIngredient(Item.getItem(MATEBlocks.advancedMachineFrame), 1),
+                        new AlloyIngredient(MATEItems.steelPlate, 4)),
+                null,
+                0,
+                new ItemStack(MATEBlocks.workBlock),
                 100,
                 4));
     }

@@ -3,6 +3,7 @@ package com.pixulse.machines.register;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.AssemblerControllerBlock;
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
+import com.pixulse.machines.block.ExtractorControllerBlock;
 import com.pixulse.machines.block.FluidTankBlock;
 import com.pixulse.machines.block.GeneratorControllerBlock;
 import com.pixulse.machines.block.IndustrialLampBlock;
@@ -12,6 +13,8 @@ import com.pixulse.machines.block.StructuralBlock;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.ExtractorStructure;
+import com.pixulse.machines.machine.ExtractorTile;
 import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
@@ -48,6 +51,8 @@ public final class MATEBlocks {
     public static Block assemblerController;
     public static PipeBlock brassEnergyPipe;
     public static Block kineticMithrilFluidTank;
+    public static Block workBlock;
+    public static Block extractorController;
     public static RegisteredFluid oil;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
@@ -96,6 +101,10 @@ public final class MATEBlocks {
 
         kineticMithrilFluidTank = registerBlock(registry, tab, "kinetic_mithril_fluid_tank",
                 new FluidTankBlock(IdUtil.getNextBlockID()));
+        workBlock = registerBlock(registry, tab, "work_block",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, false));
+        extractorController = registerBlock(registry, tab, "extractor_controller",
+                new ExtractorControllerBlock(IdUtil.getNextBlockID()));
 
         oil = Fluids.register(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil"), MATEMaterials.OIL,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil_still"),
@@ -109,12 +118,14 @@ public final class MATEBlocks {
         RicRegistry.getInstance().registerTileEntity(ProcessingStationTile.class,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "processing_station"));
         RicRegistry.getInstance().registerTileEntity(AssemblerTile.class, AssemblerStructure.ID);
+        RicRegistry.getInstance().registerTileEntity(ExtractorTile.class, ExtractorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(FluidTankTile.class,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "kinetic_mithril_fluid_tank"));
         RicRegistry.getInstance().registerTileEntityData(FluidTankTile.class);
         RicRegistry.getInstance().registerTileEntityData(AssemblerTile.class);
         SolidFuelGeneratorStructure.register();
         AssemblerStructure.register();
+        ExtractorStructure.register();
         RustedEnergy.SIDED.registerForBlocks(SolidFuelGeneratorTile::findOutletStorage, powerOutlet);
         RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage, basicMachineStructure);
     }

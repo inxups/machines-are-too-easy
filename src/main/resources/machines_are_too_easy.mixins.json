@@ -9,6 +9,7 @@
 		"PipeChunkTrackingMixin"
 	],
 	"client": [
+		"client.EmiFluidSearchMixin",
 		"client.EmiItemTooltipMixin"
 	],
 	"injectors": {

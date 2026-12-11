@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "surface": "machines_are_too_easy:blocks/work_block",
+    "particle": "#surface"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"texture": "#surface", "uv": [0, 0, 16, 16], "cullface": "north"},
+        "south": {"texture": "#surface", "uv": [0, 0, 16, 16], "cullface": "south"},
+        "east": {"texture": "#surface", "uv": [0, 0, 16, 16], "cullface": "east"},
+        "west": {"texture": "#surface", "uv": [0, 0, 16, 16], "cullface": "west"},
+        "up": {"texture": "#surface", "uv": [0, 0, 16, 16], "cullface": "up"},
+        "down": {"texture": "#surface", "uv": [0, 0, 16, 16], "cullface": "down"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {"rotation": [30, 45, 0], "scale": [0.62, 0.62, 0.62]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]},
+    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]}
+  }
+}

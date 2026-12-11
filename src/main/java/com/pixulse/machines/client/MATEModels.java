@@ -5,11 +5,14 @@ import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.client.gui.AssemblerGui;
 import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
+import com.pixulse.machines.client.gui.ExtractorGui;
 import com.pixulse.machines.client.gui.ProcessingStationGui;
 import com.pixulse.machines.client.gui.SolidFuelGeneratorGui;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.ExtractorStructure;
+import com.pixulse.machines.machine.ExtractorTile;
 import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
@@ -49,12 +52,8 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registerAlloyFurnace(registry, MATEBlocks.basicAlloyFurnace, "basic_alloy_furnace");
         registerProcessingStation(registry, MATEBlocks.processingStation, "processing_station");
-        registry.registerBlockModel(MATEBlocks.advancedMachineFrame, id("block/advanced_machine_frame"));
-        registry.registerItemModel(MATEBlocks.advancedMachineFrame, id("block/advanced_machine_frame"));
         registerAssemblerModels(registry);
-        String tankModel = id("block/kinetic_mithril_fluid_tank");
-        registry.registerBlockModel(MATEBlocks.kineticMithrilFluidTank, tankModel);
-        registry.registerItemModel(MATEBlocks.kineticMithrilFluidTank, tankModel);
+        registerExtractorModels(registry);
     }
 
     @Subscribe
@@ -66,6 +65,8 @@ public final class MATEModels implements IJsonModelListener {
                 SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
         event.register(AssemblerTile.class, new MultiblockMachineRenderer("assembler",
                 AssemblerStructure.FORMED, AssemblerStructure.RUNNING, AssemblerStructure::rotation));
+        event.register(ExtractorTile.class, new MultiblockMachineRenderer("extractor",
+                ExtractorStructure.FORMED, ExtractorStructure.RUNNING, ExtractorStructure::rotation));
     }
 
     private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
@@ -119,6 +120,26 @@ public final class MATEModels implements IJsonModelListener {
         });
     }
 
+    private void registerExtractorModels(JsonModelRegistry registry) {
+        registry.registerBlockState(MATEBlocks.extractorController, id("extractor_controller"));
+        registry.registerItemModel(MATEBlocks.extractorController, id("block/extractor_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.extractorController, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", ExtractorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & ExtractorStructure.FORMED) != 0));
+        });
+        registerExtractorPart(registry, MATEBlocks.advancedMachineFrame, "advanced_machine_frame");
+        registerExtractorPart(registry, MATEBlocks.workBlock, "work_block");
+        registerExtractorPart(registry, MATEBlocks.kineticMithrilFluidTank, "kinetic_mithril_fluid_tank");
+    }
+
+    private void registerExtractorPart(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockState(block, id(name));
+        registry.registerItemModel(block, id("block/" + name));
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("formed", Boolean.toString(world != null
+                        && ExtractorStructure.isFormedPart(world, x, y, z, block))));
+    }
+
     private void registerPipe(JsonModelRegistry registry, PipeBlock pipe) {
         String name = pipe.registryName();
         registry.registerBlockState(pipe, id(name));
@@ -164,6 +185,14 @@ public final class MATEModels implements IJsonModelListener {
             case S2COpenMachineGui.GUI_ASSEMBLER -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof AssemblerTile tile) {
                     Minecraft.getMinecraft().displayGuiScreen(new AssemblerGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_EXTRACTOR -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof ExtractorTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new ExtractorGui(player, tile));
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }

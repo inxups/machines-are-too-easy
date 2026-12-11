@@ -1,8 +1,10 @@
 package com.pixulse.machines.machine;
 
+import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.FluidTank;
 import com.pixulse.machines.pipe.PipeFluidProvider;
 import moddedmite.rustedironcore.api.event.Handlers;
+import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import net.minecraft.EnumFace;
 import net.minecraft.NBTTagCompound;
 import net.minecraft.Packet;
@@ -17,8 +19,24 @@ public final class FluidTankTile extends TileEntity implements PipeFluidProvider
     }
 
     @Override
-    public FluidTank getPipeTank(EnumFace side, boolean extract) {
-        return tank;
+    public FluidStorage getPipeTank(EnumFace side, boolean extract) {
+        return storage();
+    }
+
+    public FluidStorage storage() {
+        ExtractorTile extractor = formedExtractor();
+        return extractor == null ? tank : extractor.joinedTank();
+    }
+
+    public ExtractorTile formedExtractor() {
+        if (worldObj != null && !worldObj.isRemote) {
+            for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {
+                if (structure.owner() instanceof ExtractorTile extractor && extractor.joinedTank() != null) {
+                    return extractor;
+                }
+            }
+        }
+        return null;
     }
 
     @Override

@@ -1,7 +1,7 @@
 package com.pixulse.machines.pipe;
 
 import com.pixulse.machines.block.PipeBlock;
-import com.pixulse.machines.fluid.FluidTank;
+import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.pipe.PipeNetworks.Port;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
 import net.minecraft.IInventory;
@@ -44,7 +44,7 @@ final class PipeTransfer {
         return world.getBlockTileEntity(port.pos.x(), port.pos.y(), port.pos.z());
     }
 
-    private static int moveFluid(FluidTank output, FluidTank input, int limit) {
+    private static int moveFluid(FluidStorage output, FluidStorage input, int limit) {
         if (output == null || input == null || output == input || output.isEmpty()) {
             return 0;
         }

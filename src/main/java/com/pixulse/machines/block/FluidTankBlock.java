@@ -1,16 +1,15 @@
 package com.pixulse.machines.block;
 
 import com.pixulse.machines.fluid.FluidBuckets;
-import com.pixulse.machines.fluid.FluidTank;
+import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.register.MATEMaterials;
 import net.minecraft.BlockConstants;
-import net.minecraft.ChatMessageComponent;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumFace;
 import net.minecraft.ItemStack;
-import net.minecraft.ServerPlayer;
 import net.minecraft.TileEntity;
 import net.minecraft.World;
 
@@ -37,27 +36,30 @@ public final class FluidTankBlock extends MachineBlock {
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player,
                                     EnumFace face, float hitX, float hitY, float hitZ) {
         ItemStack held = player.getHeldItemStack();
-        if (held != null && !FluidBuckets.isSupportedBucket(held)) {
+        if (held == null) {
+            if (!player.canPlayerEdit(x, y, z, null)) {
+                return false;
+            }
+            if (world.isRemote) {
+                return ExtractorStructure.isFormedPart(world, x, y, z, this);
+            }
+            if (world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
+                var extractor = tile.formedExtractor();
+                return extractor != null && extractor.openGui(player);
+            }
             return false;
         }
-        if (!world.isRemote && player instanceof ServerPlayer serverPlayer
+        if (!FluidBuckets.isSupportedBucket(held)) {
+            return false;
+        }
+        if (!world.isRemote && player.canPlayerEdit(x, y, z, held)
                 && world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
-            FluidTank tank = tile.tank();
-            if (held != null && player.canPlayerEdit(x, y, z, held)) {
-                exchangeBucket(player, held, tank);
-            }
-            MATEFluid fluid = tank.getFluid();
-            serverPlayer.sendChatToPlayer(fluid == null
-                    ? ChatMessageComponent.createFromTranslationWithSubstitutions(
-                            "mate.gui.fluid_empty", tank.getCapacity())
-                    : ChatMessageComponent.createFromTranslationWithSubstitutions("mate.gui.fluid",
-                            ChatMessageComponent.createFromTranslationKey(fluid.translationKey()),
-                            tank.getAmount(), tank.getCapacity()));
+            exchangeBucket(player, held, tile.storage());
         }
         return true;
     }
 
-    private static void exchangeBucket(EntityPlayer player, ItemStack held, FluidTank tank) {
+    private static void exchangeBucket(EntityPlayer player, ItemStack held, FluidStorage tank) {
         int volume = FluidBuckets.BUCKET_VOLUME;
         MATEFluid incoming = FluidBuckets.getFluid(held);
         ItemStack result;

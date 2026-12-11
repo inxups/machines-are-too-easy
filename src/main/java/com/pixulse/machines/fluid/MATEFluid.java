@@ -10,7 +10,8 @@ public enum MATEFluid {
     WATER("water", Material.water, "mate.fluid.water", 0xFF3A7BD5, 0xFF6BB2F8),
     LAVA("lava", Material.lava, "mate.fluid.lava", 0xFFD95B26, 0xFFF2A141),
     MILK("milk", Material.milk, "mate.fluid.milk", 0xFFE6E1D3, 0xFFF8F6EF),
-    OIL("oil", MATEMaterials.OIL, "mate.fluid.oil", 0xFF252B32, 0xFF566271);
+    OIL("oil", MATEMaterials.OIL, "mate.fluid.oil", 0xFF252B32, 0xFF566271),
+    LIQUID_RUBBER("liquid_rubber", MATEMaterials.LIQUID_RUBBER, "mate.fluid.liquid_rubber", 0xFFCAAC7C, 0xFFF0DDB6);
 
     private final String id;
     private final Material material;

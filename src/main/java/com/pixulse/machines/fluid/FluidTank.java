@@ -5,7 +5,7 @@ import net.minecraft.NBTTagCompound;
 /**
  * Single-fluid tank with NBT persistence and change notification.
  */
-public final class FluidTank {
+public final class FluidTank implements FluidStorage {
     private static final String KEY_FLUID = "Fluid";
     private static final String KEY_AMOUNT = "FluidAmount";
 
@@ -32,10 +32,6 @@ public final class FluidTank {
 
     public int getCapacity() {
         return capacity;
-    }
-
-    public boolean isEmpty() {
-        return fluid == null || amount <= 0;
     }
 
     public int getSpace() {
@@ -81,13 +77,6 @@ public final class FluidTank {
             notifyChanged();
         }
         return drained;
-    }
-
-    public int drain(MATEFluid expected, int maxDrain, boolean simulate) {
-        if (expected == null || fluid != expected) {
-            return 0;
-        }
-        return drain(maxDrain, simulate);
     }
 
     public void writeToNBT(NBTTagCompound tag) {
