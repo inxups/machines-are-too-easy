@@ -68,6 +68,7 @@ public final class PipeBlock extends Block {
         setHardness(0.8F);
         setResistance(2.0F);
         setStepSound(soundStoneFootstep);
+        setMaxStackSize(16);
     }
 
     public Medium medium() {

@@ -1,6 +1,7 @@
 package com.pixulse.machines.world;
 
 import moddedmite.rustedironcore.api.event.Handlers;
+import moddedmite.rustedironcore.api.event.events.BiomeDecorationRegisterEvent;
 import moddedmite.rustedironcore.api.world.Dimension;
 import net.minecraft.Block;
 import net.minecraft.World;
@@ -9,8 +10,11 @@ import net.minecraft.WorldGenerator;
 import java.util.Random;
 
 public final class OilDepositGenerator extends WorldGenerator {
-    private static final int MIN_Y = 10;
-    private static final int MAX_Y = 24;
+    private static final int OVERWORLD_MIN_Y = 10;
+    private static final int OVERWORLD_MAX_Y = 24;
+    private static final int UNDERWORLD_MIN_Y = 10;
+    private static final int UNDERWORLD_MAX_Y = 120;
+    private static final int CHUNK_CHANCE = 32;
     private static final int LONG_RADIUS = 2;
     private static final int SHORT_RADIUS = 1;
 
@@ -21,10 +25,17 @@ public final class OilDepositGenerator extends WorldGenerator {
     }
 
     public static void register(Block source) {
-        Handlers.BiomeDecoration.register(event -> event
-                .register(Dimension.OVERWORLD, new OilDepositGenerator(source))
-                .setChance(32)
-                .setHeightSupplier((context, x, z) -> MIN_Y + context.rand().nextInt(MAX_Y - MIN_Y)));
+        Handlers.BiomeDecoration.register(event -> {
+            registerForDimension(event, Dimension.OVERWORLD, source, OVERWORLD_MIN_Y, OVERWORLD_MAX_Y);
+            registerForDimension(event, Dimension.UNDERWORLD, source, UNDERWORLD_MIN_Y, UNDERWORLD_MAX_Y);
+        });
+    }
+
+    private static void registerForDimension(BiomeDecorationRegisterEvent event, Dimension dimension, Block source,
+                                             int minY, int maxY) {
+        event.register(dimension, new OilDepositGenerator(source))
+                .setChance(CHUNK_CHANCE)
+                .setHeightSupplier((context, x, z) -> minY + context.rand().nextInt(maxY - minY));
     }
 
     @Override

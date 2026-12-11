@@ -63,6 +63,7 @@ public final class MATEItems {
     public static Item electricMotor;
     public static Item silicon;
     public static Item rawPlastic;
+    public static Item oilResidue;
 
     public static Item kineticMithrilIngot;
     public static ItemNugget kineticMithrilNugget;
@@ -147,6 +148,10 @@ public final class MATEItems {
     static void registerSteelDust(MinecraftRegistry registry, CreativeTabs tab) {
         steelDust = registerComponent(registry, tab, "steel_dust", MATEMaterials.STEEL)
                 .setCraftingDifficultyAsComponent(steelIngot.getCraftingDifficultyAsComponent(null));
+    }
+
+    static void registerOilResidue(MinecraftRegistry registry, CreativeTabs tab) {
+        oilResidue = registerComponent(registry, tab, "oil_residue", Material.clay);
     }
 
     static void registerOilBuckets(CreativeTabs tab) {

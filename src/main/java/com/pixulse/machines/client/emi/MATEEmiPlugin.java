@@ -265,7 +265,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
         private final int totalEnergy;
 
         private AssemblerEmiRecipe(EmiRecipeCategory category, String machine, AssemblerRecipe recipe) {
-            super(category, id("/" + machine + "/" + recipe.id()), 132, 54);
+            super(category, id("/" + machine + "/" + recipe.id()), 140, 70);
             List<EmiIngredient> items = new ArrayList<>();
             for (AlloyIngredient input : recipe.itemInputs()) {
                 items.add(ingredient(input.item(), input.subtype(), input.count()));
@@ -290,20 +290,20 @@ public final class MATEEmiPlugin implements EmiPlugin {
         @Override
         public void addWidgets(WidgetHolder widgets) {
             widgets.add(new FluidTankSlotWidget(
-                    fluidStack, 2, 2, 16, 36, Math.max(FluidBuckets.BUCKET_VOLUME, fluidAmount)));
+                    fluidStack, 2, 2, 16, 54, Math.max(FluidBuckets.BUCKET_VOLUME, fluidAmount)));
 
-            for (int slot = 0; slot < 4; slot++) {
-                int sx = 22 + (slot % 2) * 18;
-                int sy = 2 + (slot / 2) * 18;
+            for (int slot = 0; slot < 9; slot++) {
+                int sx = 22 + (slot % 3) * 18;
+                int sy = 2 + (slot / 3) * 18;
                 EmiIngredient stack = slot < itemInputs.size() ? itemInputs.get(slot) : EmiStack.EMPTY;
                 widgets.addSlot(stack, sx, sy);
             }
 
             int animationTime = (int) Math.min(durationTicks * 50L, Integer.MAX_VALUE);
-            widgets.addFillingArrow(64, 12, animationTime);
-            widgets.addSlot(outputs.get(0), 94, 8).large(true).recipeContext(this);
+            widgets.addFillingArrow(80, 20, animationTime);
+            widgets.addSlot(outputs.get(0), 110, 16).large(true).recipeContext(this);
             widgets.addText(Text.translatable("mate.emi.assembler_energy",
-                    durationTicks, energyPerTick, totalEnergy), 2, 42, -1, true);
+                    durationTicks, energyPerTick, totalEnergy), 2, 59, -1, true);
         }
     }
 

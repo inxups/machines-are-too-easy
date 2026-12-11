@@ -27,7 +27,7 @@ public final class AssemblerGui extends MateContainerGui {
     }
 
     public MATEFluid hoveredTankFluid(int mouseX, int mouseY) {
-        return isMouseInLocalRect(32, 22, 13, 50, mouseX, mouseY) && assembler.fluidAmount() > 0
+        return isMouseInLocalRect(28, 20, 13, 52, mouseX, mouseY) && assembler.fluidAmount() > 0
                 ? assembler.fluid()
                 : null;
     }
@@ -54,21 +54,21 @@ public final class AssemblerGui extends MateContainerGui {
                 : assembler.fluidAmount() / (float) Math.max(1, assembler.fluidCapacity());
         int fillArgb = fluid == null ? 0 : fluid.colorArgb();
         int highlightArgb = fluid == null ? 0 : fluid.highlightArgb();
-        MateGuiRenderer.drawFluidBar(mc, guiLeft + 32.0F, guiTop + 22.0F, 13.0F, 50.0F,
+        MateGuiRenderer.drawFluidBar(mc, guiLeft + 28.0F, guiTop + 20.0F, 13.0F, 52.0F,
                 fluidRatio, fillArgb, highlightArgb);
 
         float progressRatio = assembler.progressTotal() > 0
                 ? assembler.progress() / (float) assembler.progressTotal()
                 : 0.0F;
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + 96.0F, guiTop + 40.0F, 22.0F, 12.0F, progressRatio);
+        MateGuiRenderer.drawProgressArrow(mc, guiLeft + 105.0F, guiTop + 40.0F, 22.0F, 12.0F, progressRatio);
 
         float energyRatio = assembler.energy() / (float) Math.max(1, assembler.energyCapacity());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + 153.0F, guiTop + 22.0F, 13.0F, 50.0F, energyRatio);
+        MateGuiRenderer.drawEnergyBar(mc, guiLeft + 155.0F, guiTop + 20.0F, 13.0F, 52.0F, energyRatio);
     }
 
     @Override
     protected void drawOverlayTooltips(int mouseX, int mouseY) {
-        if (isMouseInLocalRect(32, 22, 13, 50, mouseX, mouseY)) {
+        if (isMouseInLocalRect(28, 20, 13, 52, mouseX, mouseY)) {
             MATEFluid fluid = assembler.fluid();
             if (fluid == null || assembler.fluidAmount() <= 0) {
                 drawHoverTooltip(List.of(I18n.getStringParams("mate.gui.fluid_empty", assembler.fluidCapacity())),
@@ -81,12 +81,12 @@ public final class AssemblerGui extends MateContainerGui {
             }
             return;
         }
-        if (isMouseInLocalRect(153, 22, 13, 50, mouseX, mouseY)) {
+        if (isMouseInLocalRect(155, 20, 13, 52, mouseX, mouseY)) {
             drawHoverTooltip(List.of(I18n.getStringParams("mate.gui.energy",
                     assembler.energy(), assembler.energyCapacity())), mouseX, mouseY);
             return;
         }
-        if (isMouseInLocalRect(96, 40, 22, 12, mouseX, mouseY)) {
+        if (isMouseInLocalRect(105, 40, 22, 12, mouseX, mouseY)) {
             if (assembler.isInsufficientEnergy()) {
                 drawHoverTooltip(List.of(
                         I18n.getString("mate.gui.insufficient_energy"),
@@ -103,11 +103,11 @@ public final class AssemblerGui extends MateContainerGui {
             }
             return;
         }
-        if (isMouseInLocalRect(10, 22, 16, 16, mouseX, mouseY)) {
+        if (isMouseInLocalRect(8, 20, 16, 16, mouseX, mouseY)) {
             drawHoverTooltip(List.of(I18n.getString("mate.gui.insert_fluid_bucket")), mouseX, mouseY);
             return;
         }
-        if (isMouseInLocalRect(10, 56, 16, 16, mouseX, mouseY)) {
+        if (isMouseInLocalRect(8, 56, 16, 16, mouseX, mouseY)) {
             drawHoverTooltip(List.of(I18n.getString("mate.gui.fluid_container_output")), mouseX, mouseY);
         }
     }

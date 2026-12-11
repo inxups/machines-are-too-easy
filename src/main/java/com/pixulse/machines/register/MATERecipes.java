@@ -30,19 +30,20 @@ final class MATERecipes {
     }
 
     private static void registerRecipes(CraftingRecipeRegisterEvent event) {
-        event.registerShapelessRecipe(new ItemStack(MATEItems.ceramicInsulator, 2), true, Item.brick);
+        event.registerShapedRecipe(new ItemStack(MATEItems.ceramicInsulator, 2), true,
+                "BSB", 'B', Item.brick, 'S', MATEItems.steelIngot);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.basicMachineStructure, 2), true,
-                "BSB", "S S", "BSB", 'B', MATEItems.brassPlate, 'S', MATEItems.steelPlate);
+                "BSB", "SGS", "BSB", 'B', MATEItems.brassPlate, 'S', MATEItems.steelPlate, 'G', Block.glass);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.advancedMachineFrame), true,
                 "KAK", "AMA", "KAK",
                 'K', MATEItems.kineticMithrilPlate,
                 'A', MATEItems.ancientMetalPlate,
                 'M', MATEItems.electricMotor);
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.refractoryBricks, 2), true, "BBB", "BBB", 'B', Item.brick);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.refractoryBricks, 2), true, "BB", "BB", 'B', MATEItems.ceramicInsulator);
         event.registerShapedRecipe(new ItemStack(MATEItems.copperCoil, 2), true,
-                "CSC", "CSC", "CSC",
-                'C', MATEItems.copperRod,
-                'S', MATEItems.steelIngot);
+                "CCC", "SSS", "CCC",
+                'C', MATEItems.copperCoil,
+                'S', MATEItems.steelRod);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.generatorController), true,
                 "IBI", "BCB", "IFI", 'I', MATEItems.ironPlate, 'B', MATEBlocks.refractoryBricks,
                 'C', MATEItems.brassWire, 'F', MATEBlocks.basicMachineStructure);
@@ -66,12 +67,19 @@ final class MATERecipes {
         event.registerShapelessRecipe(new ItemStack(MATEItems.kineticMithrilNugget, 9), true,
                 MATEItems.kineticMithrilIngot);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.basicAlloyFurnace), true,
-                "BAB", "AFA", "BAB",
-                'B', MATEBlocks.refractoryBricks,
-                'A', Item.ingotAncientMetal,
+                "BBB", "AFA", "KIK",
+                'B', Item.ingotCopper,
+                'K', MATEItems.ironPlate,
+                'I', Block.blockIron,
+                'A', MATEItems.ancientMetalPlate,
                 'F', Block.furnaceObsidianIdle);
-        event.registerShapelessRecipe(new ItemStack(MATEBlocks.processingStation), true,
-                new ItemStack(Block.workbench, 1, 7), Item.warHammerIron, Item.shears);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.processingStation), true,
+                "SBS", "WFC", "SBS",
+                'S', Block.planks,
+                'B', MATEItems.brassPlate,
+                'C', Item.warHammerIron,
+                'F', new ItemStack(Block.workbench, 1, 7),
+                'W', Item.shears);        
         event.registerShapedRecipe(new ItemStack(MATEBlocks.assemblerController), true,
                 "SBS", "CFC", "SWS",
                 'S', MATEItems.steelPlate,
@@ -82,14 +90,7 @@ final class MATERecipes {
         registerPipeRecipes(event);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.kineticMithrilFluidTank), true,
                 "MIM", "IBI", "MIM",
-                'M', MATEItems.kineticMithrilPlate, 'I', Item.ingotIron, 'B', Item.bucketIronEmpty);
-        event.registerShapelessRecipe(new ItemStack(MATEBlocks.extractorController), true,
-                MATEBlocks.advancedMachineFrame, MATEItems.electricMotor, MATEItems.steelPlate);
-        event.registerShapelessRecipe(new ItemStack(MATEBlocks.crusher), true,
-                MATEBlocks.basicMachineStructure, MATEItems.electricMotor, MATEItems.steelRod, MATEItems.steelRod);
-        event.registerShapelessRecipe(new ItemStack(MATEBlocks.refineryController), true,
-                MATEBlocks.advancedMachineFrame, MATEItems.electricMotor, MATEItems.steelPlate,
-                MATEBlocks.brassFluidPipe);
+                'M', MATEItems.kineticMithrilPlate, 'I', MATEItems.steelIngot, 'B', Block.glass);
         event.registerShapelessRecipe(new ItemStack(MATEBlocks.foundryController), true,
                 MATEBlocks.basicMachineStructure, MATEBlocks.refractoryBricks, MATEItems.electricMotor,
                 MATEBlocks.brassFluidPipe);
@@ -108,8 +109,17 @@ final class MATERecipes {
                 case FLUID -> pipe.mithril() ? MATEItems.kineticMithrilPlate : MATEItems.brassPlate;
                 case ENERGY -> pipe.mithril() ? MATEItems.kineticMithrilWire : MATEItems.brassWire;
             };
-            event.registerShapedRecipe(new ItemStack(pipe, 4), true,
-                    "CCC", " K ", "CCC", 'C', MATEItems.ceramicInsulator, 'K', core);
+            switch (pipe.medium()) {
+                case ITEM -> event.registerShapedRecipe(new ItemStack(pipe, 4), true,
+                        "CCC", "KH ", "CCC",
+                        'C', MATEItems.ceramicInsulator, 'K', core, 'H', Block.hopperBlock);
+                case FLUID -> event.registerShapedRecipe(new ItemStack(pipe, 4), true,
+                        "CCC", "KB ", "CCC",
+                        'C', MATEItems.ceramicInsulator, 'K', core, 'B', Item.bucketIronEmpty);
+                case ENERGY -> event.registerShapedRecipe(new ItemStack(pipe, 4), true,
+                        "CCC", "KKK", "CCC",
+                        'C', MATEItems.ceramicInsulator, 'K', core);
+            }
         }
     }
 
@@ -150,26 +160,62 @@ final class MATERecipes {
         AlloyRecipeRegistry.clear();
         AlloyRecipeRegistry.register(new AlloyRecipe(
                 List.of(new AlloyIngredient(Item.ingotCopper, 3), new AlloyIngredient(MATEItems.tinIngot, 1)),
-                new ItemStack(MATEItems.brassIngot, 4),
+                new ItemStack(MATEItems.brassIngot, 3),
                 1,
-                BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE,
-                200));
+                BasicAlloyFurnaceTile.HEAT_LEVEL_LAVA,
+                1200));
         AlloyRecipeRegistry.register(new AlloyRecipe(
                 List.of(new AlloyIngredient(Item.copperNugget, 3), new AlloyIngredient(MATEItems.tinNugget, 1)),
-                new ItemStack(MATEItems.brassNugget, 4),
+                new ItemStack(MATEItems.brassNugget, 3),
                 1,
                 BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE,
-                60));
+                130));
         AlloyRecipeRegistry.register(new AlloyRecipe(
                 List.of(new AlloyIngredient(Item.ingotIron, 4), new AlloyIngredient(Item.coal, 0, 1)),
                 new ItemStack(MATEItems.steelIngot, 4),
                 1,
                 BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE,
-                200));
+                2000));
     }
 
     private static void registerAssemblerRecipes() {
         AssemblerRecipeRegistry.clear();
+        AssemblerRecipeRegistry.register(new AssemblerRecipe(
+                "refinery_controller",
+                List.of(
+                        new AlloyIngredient(Item.getItem(MATEBlocks.basicMachineStructure), 1),
+                        new AlloyIngredient(Item.getItem(Block.furnaceObsidianIdle), 1),
+                        new AlloyIngredient(Item.warHammerAncientMetal, 1),
+                        new AlloyIngredient(Item.getItem(MATEBlocks.brassFluidPipe), 1),
+                        new AlloyIngredient(MATEItems.steelPlate, 4)),
+                null,
+                0,
+                new ItemStack(MATEBlocks.refineryController),
+                1000,
+                16));
+        AssemblerRecipeRegistry.register(new AssemblerRecipe(
+                "crusher",
+                List.of(
+                        new AlloyIngredient(Item.getItem(MATEBlocks.basicMachineStructure), 1),
+                        new AlloyIngredient(MATEItems.steelPlate, 4),
+                        new AlloyIngredient(MATEItems.electricMotor, 1),
+                        new AlloyIngredient(Item.warHammerAncientMetal, 1)),
+                null,
+                0,
+                new ItemStack(MATEBlocks.crusher),
+                1000,
+                10));
+        AssemblerRecipeRegistry.register(new AssemblerRecipe(
+                "extractor_controller",
+                List.of(
+                        new AlloyIngredient(Item.getItem(MATEBlocks.advancedMachineFrame), 1),
+                        new AlloyIngredient(MATEItems.steelPlate, 4),
+                        new AlloyIngredient(MATEItems.electricMotor, 1)),
+                null,
+                0,
+                new ItemStack(MATEBlocks.extractorController),
+                1000,
+                8));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "electric_motor",
                 List.of(
@@ -177,60 +223,42 @@ final class MATERecipes {
                         new AlloyIngredient(MATEItems.steelRod, 1),
                         new AlloyIngredient(MATEItems.brassPlate, 2),
                         new AlloyIngredient(Item.getItem(MATEBlocks.brassEnergyPipe), 2)),
-                MATEFluid.WATER,
-                250,
+                MATEFluid.REFINED_OIL,
+                100,
                 new ItemStack(MATEItems.electricMotor, 1),
-                200,
-                8));
-        AssemblerRecipeRegistry.register(new AssemblerRecipe(
-                "raw_plastic",
-                List.of(
-                        new AlloyIngredient(Item.coal, -1, 2),
-                        new AlloyIngredient(Item.slimeBall, 1)),
-                MATEFluid.WATER,
-                500,
-                new ItemStack(MATEItems.rawPlastic, 2),
-                160,
-                8));
-        AssemblerRecipeRegistry.register(new AssemblerRecipe(
-                "silicon",
-                List.of(
-                        new AlloyIngredient(Item.getItem(Block.sand), 4),
-                        new AlloyIngredient(Item.coal, -1, 1)),
-                MATEFluid.LAVA,
-                500,
-                new ItemStack(MATEItems.silicon, 2),
-                200,
-                8));
+                1200,
+                80));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "ceramic_insulator",
-                List.of(new AlloyIngredient(Item.brick, 1)),
+                List.of(new AlloyIngredient(Item.brick, 1), new AlloyIngredient(MATEItems.steelNugget, 1)),
                 MATEFluid.WATER,
-                250,
-                new ItemStack(MATEItems.ceramicInsulator, 4),
-                100,
-                4));
+                150,
+                new ItemStack(MATEItems.ceramicInsulator, 2),
+                1000,
+                8));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "work_block",
                 List.of(
                         new AlloyIngredient(Item.getItem(MATEBlocks.advancedMachineFrame), 1),
-                        new AlloyIngredient(MATEItems.steelPlate, 4)),
+                        new AlloyIngredient(MATEItems.steelPlate, 4),
+                        new AlloyIngredient(Item.warHammerGold, 1),
+                        new AlloyIngredient(Item.battleAxeGold, 1)),
                 null,
                 0,
                 new ItemStack(MATEBlocks.workBlock),
-                100,
-                4));
+                1000,
+                12));
     }
 
     private static void registerRefineryRecipes() {
         RefineryRecipeRegistry.clear();
         RefineryRecipeRegistry.register(new RefineryRecipe(
-                "raw_plastic",
+                "refined_oil",
                 MATEFluid.OIL,
                 1_000,
-                new ItemStack(MATEItems.rawPlastic, 2),
-                null,
-                0,
+                new ItemStack(MATEItems.oilResidue, 1),
+                MATEFluid.REFINED_OIL,
+                500,
                 200,
                 16));
     }

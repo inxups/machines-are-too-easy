@@ -39,23 +39,40 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 public class AssemblerTile extends TileEntity implements MultiblockListener, ISidedInventory, RustedEnergyProvider, PipeFluidProvider {
+    public static final int INPUT_SLOT_COUNT = 9;
     public static final int SLOT_INPUT_0 = 0;
     public static final int SLOT_INPUT_1 = 1;
     public static final int SLOT_INPUT_2 = 2;
     public static final int SLOT_INPUT_3 = 3;
-    public static final int SLOT_FLUID_IN = 4;
-    public static final int SLOT_FLUID_OUT = 5;
-    public static final int SLOT_OUTPUT = 6;
-    public static final int INVENTORY_SIZE = 7;
+    public static final int SLOT_INPUT_4 = 4;
+    public static final int SLOT_INPUT_5 = 5;
+    public static final int SLOT_INPUT_6 = 6;
+    public static final int SLOT_INPUT_7 = 7;
+    public static final int SLOT_INPUT_8 = 8;
+    public static final int SLOT_INPUT_LAST = SLOT_INPUT_0 + INPUT_SLOT_COUNT - 1;
+    public static final int SLOT_FLUID_IN = 9;
+    public static final int SLOT_FLUID_OUT = 10;
+    public static final int SLOT_OUTPUT = 11;
+    public static final int INVENTORY_SIZE = 12;
 
     public static final int FLUID_CAPACITY = 4000;
     public static final int ENERGY_CAPACITY = 10_000;
     public static final int MAX_ENERGY_INPUT = 32;
     private static final int DEFAULT_PROGRESS_TOTAL = 200;
+    private static final int SLOT_LAYOUT_3X3 = 2;
     private static final String INJECTING_SYNC_KEY = "InjectingFluidVisual";
 
-    private static final int[] SLOTS_TOP = {SLOT_INPUT_0, SLOT_INPUT_1, SLOT_INPUT_2, SLOT_INPUT_3};
-    private static final int[] SLOTS_SIDES = {SLOT_INPUT_0, SLOT_INPUT_1, SLOT_INPUT_2, SLOT_INPUT_3, SLOT_FLUID_IN};
+    private static final int[] SLOTS_TOP = {
+            SLOT_INPUT_0, SLOT_INPUT_1, SLOT_INPUT_2,
+            SLOT_INPUT_3, SLOT_INPUT_4, SLOT_INPUT_5,
+            SLOT_INPUT_6, SLOT_INPUT_7, SLOT_INPUT_8
+    };
+    private static final int[] SLOTS_SIDES = {
+            SLOT_INPUT_0, SLOT_INPUT_1, SLOT_INPUT_2,
+            SLOT_INPUT_3, SLOT_INPUT_4, SLOT_INPUT_5,
+            SLOT_INPUT_6, SLOT_INPUT_7, SLOT_INPUT_8,
+            SLOT_FLUID_IN
+    };
     private static final int[] SLOTS_BOTTOM = {SLOT_FLUID_OUT, SLOT_OUTPUT};
 
     private final ItemStack[] items = new ItemStack[INVENTORY_SIZE];
@@ -232,12 +249,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
         boolean dirty = processFluidSlots();
 
-        ItemStack[] inputSlots = new ItemStack[]{
-                items[SLOT_INPUT_0],
-                items[SLOT_INPUT_1],
-                items[SLOT_INPUT_2],
-                items[SLOT_INPUT_3]
-        };
+        ItemStack[] inputSlots = Arrays.copyOfRange(items, SLOT_INPUT_0, SLOT_INPUT_0 + INPUT_SLOT_COUNT);
         AssemblerRecipeRegistry.MatchResult match = AssemblerRecipeRegistry.findMatch(
                 recipes, inputSlots, fluidTank.getFluid(), fluidTank.getAmount());
 
@@ -333,7 +345,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     private void assemble(AssemblerRecipeRegistry.MatchResult match) {
         int[] consumeCounts = match.consumeCounts();
-        for (int slot = SLOT_INPUT_0; slot <= SLOT_INPUT_3; slot++) {
+        for (int slot = SLOT_INPUT_0; slot <= SLOT_INPUT_LAST; slot++) {
             int consume = consumeCounts[slot];
             if (consume <= 0 || items[slot] == null) {
                 continue;
@@ -624,7 +636,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (slot == SLOT_FLUID_IN) {
             return FluidBuckets.isSupportedBucket(stack);
         }
-        return slot >= SLOT_INPUT_0 && slot <= SLOT_INPUT_3;
+        return slot >= SLOT_INPUT_0 && slot <= SLOT_INPUT_LAST;
     }
 
     @Override
@@ -653,6 +665,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        tag.setByte("SlotLayout", (byte) SLOT_LAYOUT_3X3);
         tag.setBoolean("FormationRequested", requestedFormation);
         NBTTagList list = new NBTTagList();
         for (int slot = 0; slot < items.length; slot++) {
@@ -687,14 +700,25 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         super.readFromNBT(tag);
         requestedFormation = tag.getBoolean("FormationRequested");
         Arrays.fill(items, null);
+        boolean legacyLayout = tag.getByte("SlotLayout") < SLOT_LAYOUT_3X3;
         NBTTagList list = tag.getTagList("Items");
         for (int i = 0; i < list.tagCount(); i++) {
             if (!(list.tagAt(i) instanceof NBTTagCompound entry)) {
                 continue;
             }
             int slot = entry.getByte("Slot") & 255;
-            if (slot >= 0 && slot < items.length) {
-                items[slot] = ItemStack.loadItemStackFromNBT(entry);
+            ItemStack loaded = ItemStack.loadItemStackFromNBT(entry);
+            if (legacyLayout) {
+                switch (slot) {
+                    case 0, 1, 2, 3 -> items[slot] = loaded;
+                    case 4 -> items[SLOT_FLUID_IN] = loaded;
+                    case 5 -> items[SLOT_FLUID_OUT] = loaded;
+                    case 6 -> items[SLOT_OUTPUT] = loaded;
+                    default -> {
+                    }
+                }
+            } else if (slot >= 0 && slot < items.length) {
+                items[slot] = loaded;
             }
         }
         progress = Math.max(0, tag.getInteger("Progress"));

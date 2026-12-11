@@ -20,6 +20,7 @@ public class MATERegistryInit implements IGameRegistry {
         MATEBlocks.registerCrusher(REGISTRY, tab);
         MATEBlocks.registerRefinery(REGISTRY, tab);
         MATEBlocks.registerFoundry(REGISTRY, tab);
+        MATEItems.registerOilResidue(REGISTRY, tab);
         OilDepositGenerator.register(MATEBlocks.oil.still());
         MATERecipes.register();
     }

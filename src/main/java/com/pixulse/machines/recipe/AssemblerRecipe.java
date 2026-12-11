@@ -18,7 +18,7 @@ public record AssemblerRecipe(
         int durationTicks,
         int energyPerTick
 ) {
-    public static final int MAX_ITEM_INPUTS = 4;
+    public static final int MAX_ITEM_INPUTS = 9;
 
     public AssemblerRecipe {
         if (id == null || id.isBlank()) {

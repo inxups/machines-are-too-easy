@@ -49,23 +49,25 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
         this.tile = tile;
         this.energySync = new RustedEnergySyncTracker().addStorage(ENERGY_BUFFER, tile.energyBuffer());
 
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_INPUT_0, 54, 28));
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_INPUT_1, 74, 28));
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_INPUT_2, 54, 48));
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_INPUT_3, 74, 48));
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_FLUID_IN, 10, 22) {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_INPUT_0 + row * 3 + col,
+                        48 + col * 18, 20 + row * 18));
+            }
+        }
+        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_FLUID_IN, 8, 20) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return tile.isItemValidForSlot(AssemblerTile.SLOT_FLUID_IN, stack);
             }
         });
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_FLUID_OUT, 10, 56) {
+        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_FLUID_OUT, 8, 56) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return false;
             }
         });
-        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_OUTPUT, 126, 38) {
+        addSlotToContainer(new Slot(tile, AssemblerTile.SLOT_OUTPUT, 132, 38) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return false;
@@ -244,7 +246,7 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
                         return null;
                     }
                 } else if (tile.isKnownIngredient(stack)) {
-                    if (!mergeItemStack(stack, AssemblerTile.SLOT_INPUT_0, AssemblerTile.SLOT_INPUT_3 + 1, false)) {
+                    if (!mergeItemStack(stack, AssemblerTile.SLOT_INPUT_0, AssemblerTile.SLOT_INPUT_LAST + 1, false)) {
                         return null;
                     }
                 } else if (index < PLAYER_START + 27) {

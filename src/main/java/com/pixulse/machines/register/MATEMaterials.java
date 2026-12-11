@@ -12,6 +12,7 @@ public final class MATEMaterials {
     public static final Material KINETIC_MITHRIL = new MetalMaterial("kinetic_mithril", MapColor.mithrilColor, 64.0F, 100, EnumQuality.legendary, 4);
     public static final MaterialLiquid OIL = new MaterialLiquid("oil", MapColor.obsidianColor);
     public static final MaterialLiquid LIQUID_RUBBER = new MaterialLiquid("liquid_rubber", MapColor.silverColor);
+    public static final MaterialLiquid REFINED_OIL = new MaterialLiquid("refined_oil", MapColor.goldColor);
 
     private MATEMaterials() {
     }
