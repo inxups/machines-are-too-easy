@@ -97,6 +97,7 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 | Mod 容器界面 | 所有机器容器界面继承客户端基类 [MateContainerGui](../src/main/java/com/pixulse/machines/client/gui/MateContainerGui.java)，共享 [MateGuiTheme](../src/main/java/com/pixulse/machines/client/gui/MateGuiTheme.java)（极简炭黑圆角半透明主题）与 [MateGuiRenderer](../src/main/java/com/pixulse/machines/client/gui/MateGuiRenderer.java) 的程序化 OpenGL 绘制组件（圆角面板、分割线、槽位、火焰、进度箭头/进度条、RE 能量条、圆角 Tooltip 与按钮），无需每台机器单独切图。固体燃料发电机通过已有的 `S2COpenMachineGui` 开窗，使用容器属性同步发电状态和燃料槽上限，使用 RIC 同步 RE 缓冲。 |
 
 - 加工站和基础合金炉通过 `MachineBlock#setBlockSound` 设置 RIC `BlockSoundSet`。当前 MITE 映射提供的底层入口仍是 `Block#setStepSound`。事件由 `MATEBlockSounds` 注册，采样由项目命名空间下的 `sounds.json` 配置，分别使用原版木头和金属撞击采样。
+- EMI 1.1.26 直接用命名空间生成物品来源行，该调用没有显示名映射入口。客户端的可选 [EmiItemTooltipMixin](../src/main/java/com/pixulse/machines/mixin/client/EmiItemTooltipMixin.java) 在来源行渲染时把本项目的命名空间显示为 `MachinesATE`，EMI 的流体提示也使用该名称。验证时在 EMI 开启来源显示，悬停黄铜流体管道和水，再关闭来源显示检查来源行是否隐藏。
 | 玩家提示和 HUD | `HudChannel`、`HotbarHint`、`ServerBossBar`、`ToastType` 提供 Action Bar、定位提示、标题、BossBar 和 Toast。文本用 `api.chat.TextComponent`。更多例子见 RIC 源码树的 `docs/hud-api.md`。 |
 
 ## 其他扩展点

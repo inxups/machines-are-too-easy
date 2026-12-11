@@ -8,6 +8,9 @@
 		"MinecraftServerMixin",
 		"PipeChunkTrackingMixin"
 	],
+	"client": [
+		"client.EmiItemTooltipMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},

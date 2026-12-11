@@ -12,7 +12,8 @@ import org.apache.logging.log4j.Logger;
 public class MachinesAreTooEasy implements ModInitializer {
     // Resource paths and persisted registry names keep their original namespace.
     public static final String NAMESPACE = "machines_are_too_easy";
-    public static final Logger LOGGER = LogManager.getLogger("MachinesATE");
+    public static final String DISPLAY_NAME = "MachinesATE";
+    public static final Logger LOGGER = LogManager.getLogger(DISPLAY_NAME);
 
     @Override
     public void onInitialize() {

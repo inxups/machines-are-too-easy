@@ -109,7 +109,7 @@ public final class FluidEmiStack extends EmiStack {
                     Text.translatable("mate.emi.fluid_amount", amount).formatted(Formatting.GRAY))));
             if (!FishModLoader.hasMod("better_tips") && (EmiConfig.appendModId || EmiConfig.appendItemModId)) {
                 list.add(TooltipComponent.of(EmiPort.ordered(
-                        Text.literal("Machines Are Too Easy").formatted(Formatting.BLUE, Formatting.ITALIC))));
+                        Text.literal(MachinesAreTooEasy.DISPLAY_NAME).formatted(Formatting.BLUE, Formatting.ITALIC))));
             }
             list.addAll(super.getTooltip());
         }
