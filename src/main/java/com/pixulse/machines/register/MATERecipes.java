@@ -2,6 +2,7 @@ package com.pixulse.machines.register;
 
 import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
@@ -130,7 +131,7 @@ final class MATERecipes {
     }
 
     private static void registerMetalSet(String metalKey, Item ingot, Item plate, Item wire, Item rod) {
-        AnvilPlateRecipes.register(metalKey, ingot, plate);
+        AnvilPlateRecipes.register(metalKey, ingot, plate, AnvilPlateRecipes.PLATE_CHANCE);
         int duration = ProcessingRecipeRegistry.durationTicksForIngot(ingot);
         ProcessingRecipeRegistry.register(
                 new ProcessingRecipe(metalKey + "_plate", ingot, -1, 1, new ItemStack(plate, 1), duration));
@@ -148,19 +149,19 @@ final class MATERecipes {
                 List.of(new AlloyIngredient(Item.ingotCopper, 3), new AlloyIngredient(MATEItems.tinIngot, 1)),
                 new ItemStack(MATEItems.brassIngot, 4),
                 1,
-                TileEntityFurnace.HEAT_LEVEL_COAL,
+                BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE,
                 200));
         AlloyRecipeRegistry.register(new AlloyRecipe(
                 List.of(new AlloyIngredient(Item.copperNugget, 3), new AlloyIngredient(MATEItems.tinNugget, 1)),
                 new ItemStack(MATEItems.brassNugget, 4),
                 1,
-                TileEntityFurnace.HEAT_LEVEL_COAL,
+                BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE,
                 60));
         AlloyRecipeRegistry.register(new AlloyRecipe(
                 List.of(new AlloyIngredient(Item.ingotIron, 4), new AlloyIngredient(Item.coal, 0, 1)),
                 new ItemStack(MATEItems.steelIngot, 4),
                 1,
-                TileEntityFurnace.HEAT_LEVEL_COAL,
+                BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE,
                 200));
     }
 

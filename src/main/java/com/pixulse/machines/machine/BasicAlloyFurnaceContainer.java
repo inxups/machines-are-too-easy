@@ -10,30 +10,20 @@ import net.minecraft.Slot;
 public final class BasicAlloyFurnaceContainer extends Container {
     private static final int PROGRESS_COOK_TIME = 0;
     private static final int PROGRESS_COOK_TIME_TOTAL = 1;
-    private static final int PROGRESS_BURN_TIME = 2;
-    private static final int PROGRESS_BURN_TIME_TOTAL = 3;
-    private static final int PROGRESS_HEAT_LEVEL = 4;
+    private static final int PROGRESS_HEAT_LEVEL = 2;
 
     private final BasicAlloyFurnaceTile tile;
     private int lastCookTime;
     private int lastCookTimeTotal;
-    private int lastBurnTime;
-    private int lastBurnTimeTotal;
     private int lastHeatLevel;
 
     public BasicAlloyFurnaceContainer(EntityPlayer player, BasicAlloyFurnaceTile tile) {
         super(player);
         this.tile = tile;
 
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_A, 44, 21));
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_B, 68, 21));
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_FUEL, 56, 56) {
-            @Override
-            public boolean isItemValid(ItemStack stack) {
-                return BasicAlloyFurnaceTile.isItemFuel(stack);
-            }
-        });
-        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_OUTPUT, 118, 37) {
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_A, 36, 24));
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_INPUT_B, 60, 24));
+        addSlotToContainer(new Slot(tile, BasicAlloyFurnaceTile.SLOT_OUTPUT, 118, 24) {
             @Override
             public boolean isItemValid(ItemStack stack) {
                 return false;
@@ -53,11 +43,10 @@ public final class BasicAlloyFurnaceContainer extends Container {
     @Override
     public void addCraftingToCrafters(ICrafting crafter) {
         super.addCraftingToCrafters(crafter);
+        int heatLevel = tile.refreshHeatLevel();
         crafter.sendProgressBarUpdate(this, PROGRESS_COOK_TIME, tile.cookTime);
         crafter.sendProgressBarUpdate(this, PROGRESS_COOK_TIME_TOTAL, tile.cookTimeTotal);
-        crafter.sendProgressBarUpdate(this, PROGRESS_BURN_TIME, tile.burnTime);
-        crafter.sendProgressBarUpdate(this, PROGRESS_BURN_TIME_TOTAL, tile.currentItemBurnTime);
-        crafter.sendProgressBarUpdate(this, PROGRESS_HEAT_LEVEL, tile.heatLevel);
+        crafter.sendProgressBarUpdate(this, PROGRESS_HEAT_LEVEL, heatLevel);
     }
 
     @Override
@@ -73,20 +62,12 @@ public final class BasicAlloyFurnaceContainer extends Container {
             if (lastCookTimeTotal != tile.cookTimeTotal) {
                 crafter.sendProgressBarUpdate(this, PROGRESS_COOK_TIME_TOTAL, tile.cookTimeTotal);
             }
-            if (lastBurnTime != tile.burnTime) {
-                crafter.sendProgressBarUpdate(this, PROGRESS_BURN_TIME, tile.burnTime);
-            }
-            if (lastBurnTimeTotal != tile.currentItemBurnTime) {
-                crafter.sendProgressBarUpdate(this, PROGRESS_BURN_TIME_TOTAL, tile.currentItemBurnTime);
-            }
             if (lastHeatLevel != tile.heatLevel) {
                 crafter.sendProgressBarUpdate(this, PROGRESS_HEAT_LEVEL, tile.heatLevel);
             }
         }
         lastCookTime = tile.cookTime;
         lastCookTimeTotal = tile.cookTimeTotal;
-        lastBurnTime = tile.burnTime;
-        lastBurnTimeTotal = tile.currentItemBurnTime;
         lastHeatLevel = tile.heatLevel;
     }
 
@@ -95,8 +76,6 @@ public final class BasicAlloyFurnaceContainer extends Container {
         switch (id) {
             case PROGRESS_COOK_TIME -> tile.cookTime = value;
             case PROGRESS_COOK_TIME_TOTAL -> tile.cookTimeTotal = value;
-            case PROGRESS_BURN_TIME -> tile.burnTime = value;
-            case PROGRESS_BURN_TIME_TOTAL -> tile.currentItemBurnTime = value;
             case PROGRESS_HEAT_LEVEL -> tile.heatLevel = value;
             default -> {
             }
@@ -117,28 +96,24 @@ public final class BasicAlloyFurnaceContainer extends Container {
             original = stack.copy();
 
             if (index == BasicAlloyFurnaceTile.SLOT_OUTPUT) {
-                if (!mergeItemStack(stack, 4, 40, true)) {
+                if (!mergeItemStack(stack, 3, 39, true)) {
                     return null;
                 }
                 slot.onSlotChange(stack, original);
-            } else if (index >= 0 && index < 4) {
-                if (!mergeItemStack(stack, 4, 40, false)) {
+            } else if (index >= 0 && index < 3) {
+                if (!mergeItemStack(stack, 3, 39, false)) {
                     return null;
                 }
             } else {
-                if (BasicAlloyFurnaceTile.isItemFuel(stack)) {
-                    if (!mergeItemStack(stack, 2, 3, false)) {
-                        return null;
-                    }
-                } else if (AlloyRecipeRegistry.isKnownIngredient(stack, BasicAlloyFurnaceTile.TIER)) {
+                if (AlloyRecipeRegistry.isKnownIngredient(stack, BasicAlloyFurnaceTile.TIER)) {
                     if (!mergeItemStack(stack, 0, 2, false)) {
                         return null;
                     }
-                } else if (index < 31) {
-                    if (!mergeItemStack(stack, 31, 40, false)) {
+                } else if (index < 30) {
+                    if (!mergeItemStack(stack, 30, 39, false)) {
                         return null;
                     }
-                } else if (!mergeItemStack(stack, 4, 31, false)) {
+                } else if (!mergeItemStack(stack, 3, 30, false)) {
                     return null;
                 }
             }

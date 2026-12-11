@@ -35,8 +35,11 @@ import net.minecraft.ItemStack;
 import net.minecraft.ResourceLocation;
 import shims.java.net.minecraft.text.Text;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public final class MATEEmiPlugin implements EmiPlugin {
     @Override
@@ -161,6 +164,10 @@ public final class MATEEmiPlugin implements EmiPlugin {
         return new ResourceLocation(MachinesAreTooEasy.NAMESPACE, path);
     }
 
+    private static String formatChancePercent(float chance) {
+        return new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT)).format(chance * 100.0F);
+    }
+
     private static final class CrushingEmiRecipe extends BasicEmiRecipe {
         private final int durationTicks;
 
@@ -182,10 +189,13 @@ public final class MATEEmiPlugin implements EmiPlugin {
     }
 
     private static final class AnvilPressingRecipe extends BasicEmiRecipe {
+        private final float chance;
+
         private AnvilPressingRecipe(EmiRecipeCategory category, AnvilPlateRecipes.Recipe recipe) {
-            super(category, id("/falling_anvil/" + recipe.id()), 118, 34);
+            super(category, id("/falling_anvil/" + recipe.id()), 118, recipe.chance() < 1.0F ? 44 : 34);
+            this.chance = recipe.chance();
             this.inputs = List.of(EmiStack.of(recipe.ingot()));
-            this.outputs = List.of(EmiStack.of(recipe.plate()));
+            this.outputs = List.of(EmiStack.of(recipe.plate()).setChance(recipe.chance()));
         }
 
         @Override
@@ -194,6 +204,9 @@ public final class MATEEmiPlugin implements EmiPlugin {
             widgets.addTexture(EmiTexture.FULL_ARROW, 46, 4);
             widgets.addSlot(outputs.get(0), 80, 0).large(true).recipeContext(this);
             widgets.addText(Text.translatable("mate.emi.falling_anvil"), 2, 26, -1, true);
+            if (chance < 1.0F) {
+                widgets.addText(Text.translatable("mate.emi.chance", formatChancePercent(chance)), 2, 36, -1, true);
+            }
         }
     }
 
@@ -203,7 +216,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
 
         private MachineRecipe(EmiRecipeCategory category, String path, List<EmiIngredient> inputs, ItemStack output,
                               int durationTicks, int minHeatLevel) {
-            super(category, id(path), 104, minHeatLevel > 0 ? 44 : 34);
+            super(category, id(path), minHeatLevel > 0 ? 142 : 104, minHeatLevel > 0 ? 44 : 34);
             this.inputs = inputs;
             this.outputs = List.of(EmiStack.of(output));
             this.durationTicks = durationTicks;
@@ -221,7 +234,11 @@ public final class MATEEmiPlugin implements EmiPlugin {
             widgets.addSlot(outputs.get(0), 76, 0).large(true).recipeContext(this);
             widgets.addText(Text.translatable("mate.emi.duration", durationTicks), 2, 26, -1, true);
             if (minHeatLevel > 0) {
-                widgets.addText(Text.translatable("mate.emi.min_heat", minHeatLevel), 2, 36, -1, true);
+                Text heatText = minHeatLevel >= BasicAlloyFurnaceTile.HEAT_LEVEL_LAVA
+                        && minHeatLevel <= BasicAlloyFurnaceTile.MAX_HEAT_LEVEL
+                        ? Text.translatable("mate.emi.min_heat." + minHeatLevel)
+                        : Text.translatable("mate.emi.min_heat", minHeatLevel);
+                widgets.addText(heatText, 2, 36, -1, true);
             }
         }
     }

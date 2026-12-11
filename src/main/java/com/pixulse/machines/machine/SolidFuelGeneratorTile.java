@@ -95,8 +95,16 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         if (item == null || (item instanceof ItemBucket bucket && bucket.getContents() == Material.lava)) {
             return 0;
         }
-        int burnTime = BasicAlloyFurnaceTile.getItemBurnTime(stack);
+        int burnTime = getItemBurnTime(stack);
         return burnTime > 0 ? Math.max(1, burnTime / FURNACE_TICKS_PER_GENERATING_TICK) : 0;
+    }
+
+    private static int getItemBurnTime(ItemStack stack) {
+        return stack == null ? 0 : stack.getItem().getBurnTime(stack);
+    }
+
+    private static int getItemHeatLevel(ItemStack stack) {
+        return stack == null ? 0 : stack.getItem().getHeatLevel(stack);
     }
 
     public void interact(EntityPlayer player) {
@@ -356,7 +364,7 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
     }
 
     private boolean beginBurn(ItemStack fuel, int ticks, int space) {
-        int heatLevel = Math.max(0, BasicAlloyFurnaceTile.getItemHeatLevel(fuel));
+        int heatLevel = Math.max(0, getItemHeatLevel(fuel));
         if (heatLevel > space / ENERGY_PER_HEAT_LEVEL) {
             return false;
         }

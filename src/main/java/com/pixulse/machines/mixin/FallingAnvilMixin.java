@@ -18,10 +18,16 @@ abstract class FallingAnvilMixin {
     private EntityDamageResult pressDroppedIngot(Entity target, Damage damage) {
         if (damage.isAnvil() && target instanceof EntityItem item && !item.worldObj.isRemote && !item.isDead) {
             var stack = item.getEntityItem();
-            var recipe = AnvilPlateRecipes.find(stack.getItem());
+            var recipe = stack != null ? AnvilPlateRecipes.find(stack.getItem()) : null;
             if (recipe != null && stack.stackSize > 0) {
-                item.setEntityItemStack(new ItemStack(recipe.plate(), stack.stackSize));
-                return new EntityDamageResult(item).setEntityWasAffected();
+                int produced = recipe.rollOutputCount(stack.stackSize, item.worldObj.rand);
+                if (produced > 0) {
+                    item.setEntityItemStack(new ItemStack(recipe.plate(), produced));
+                    return new EntityDamageResult(item).setEntityWasAffected();
+                }
+                item.setDead();
+                item.tryRemoveFromWorldUniques();
+                return new EntityDamageResult(item).setEntityWasDestroyed();
             }
         }
         return target.attackEntityFrom(damage);

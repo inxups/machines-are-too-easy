@@ -99,6 +99,10 @@ public final class MateGuiRenderer {
     }
 
     public static void drawFlame(Minecraft mc, float x, float y, float size, float fillRatio) {
+        drawFlame(mc, x, y, size, fillRatio, MateGuiTheme.FLAME_FILL);
+    }
+
+    public static void drawFlame(Minecraft mc, float x, float y, float size, float fillRatio, int fillArgb) {
         if (size <= 0.0F) {
             return;
         }
@@ -107,7 +111,7 @@ public final class MateGuiRenderer {
         if (ratio > 0.001F) {
             float fillHeight = size * ratio;
             beginScissor(mc, x, y + size - fillHeight, size, fillHeight);
-            drawFlameShape(x, y, size, MateGuiTheme.FLAME_FILL);
+            drawFlameShape(x, y, size, fillArgb);
             endScissor();
         }
     }

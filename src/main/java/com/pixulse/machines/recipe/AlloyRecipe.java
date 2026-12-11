@@ -15,6 +15,9 @@ public record AlloyRecipe(List<AlloyIngredient> inputs, ItemStack output, int ti
         if (tier <= 0) {
             throw new IllegalArgumentException("tier must be positive: " + tier);
         }
+        if (minHeatLevel < 0) {
+            throw new IllegalArgumentException("minHeatLevel must not be negative: " + minHeatLevel);
+        }
         if (durationTicks <= 0) {
             throw new IllegalArgumentException("durationTicks must be positive: " + durationTicks);
         }

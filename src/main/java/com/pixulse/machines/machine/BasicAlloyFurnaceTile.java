@@ -2,62 +2,87 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
+import net.minecraft.Block;
+import net.minecraft.BlockMantleOrCore;
 import net.minecraft.EntityItem;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ISidedInventory;
-import net.minecraft.Item;
 import net.minecraft.ItemStack;
 import net.minecraft.NBTTagCompound;
 import net.minecraft.NBTTagList;
 import net.minecraft.TileEntity;
-import net.minecraft.TileEntityFurnace;
+import net.minecraft.World;
 
 import java.util.Arrays;
 
 public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInventory {
     public static final int SLOT_INPUT_A = 0;
     public static final int SLOT_INPUT_B = 1;
-    public static final int SLOT_FUEL = 2;
-    public static final int SLOT_OUTPUT = 3;
-    public static final int INVENTORY_SIZE = 4;
+    public static final int SLOT_OUTPUT = 2;
+    public static final int INVENTORY_SIZE = 3;
 
     public static final int TIER = 1;
-    public static final int MAX_HEAT_LEVEL = TileEntityFurnace.HEAT_LEVEL_LAVA;
+    public static final int HEAT_LEVEL_NONE = 0;
+    public static final int HEAT_LEVEL_LAVA = 1;
+    public static final int HEAT_LEVEL_MANTLE = 2;
+    public static final int HEAT_LEVEL_CORE = 3;
+    public static final int MAX_HEAT_LEVEL = HEAT_LEVEL_CORE;
 
+    private static final int SLOT_LAYOUT_NO_FUEL = 2;
     private static final int DEFAULT_COOK_TIME = 200;
     private static final int ANIMATION_PERIOD_TICKS = 40;
-    private static final int[] SLOTS_TOP = {SLOT_INPUT_A, SLOT_INPUT_B};
-    private static final int[] SLOTS_SIDES = {SLOT_FUEL};
-    private static final int[] SLOTS_BOTTOM = {SLOT_OUTPUT, SLOT_FUEL};
+    private static final int[] SLOTS_ALL = {SLOT_INPUT_A, SLOT_INPUT_B, SLOT_OUTPUT};
 
     private final ItemStack[] items = new ItemStack[INVENTORY_SIZE];
-    public int burnTime;
-    public int currentItemBurnTime;
+    private ItemStack legacyFuel;
     public int heatLevel;
     public int cookTime;
     public int cookTimeTotal = DEFAULT_COOK_TIME;
     private int clientRunTicks;
 
-    public static int getItemBurnTime(ItemStack stack) {
-        return stack == null ? 0 : stack.getItem().getBurnTime(stack);
+    public static int heatLevelBelow(World world, int x, int y, int z) {
+        if (world == null || y <= 0) {
+            return HEAT_LEVEL_NONE;
+        }
+        int blockId = world.getBlockId(x, y - 1, z);
+        if (blockId <= 0 || blockId >= Block.blocksList.length) {
+            return HEAT_LEVEL_NONE;
+        }
+        Block block = Block.blocksList[blockId];
+        if (block == null) {
+            return HEAT_LEVEL_NONE;
+        }
+        if (block == Block.lavaStill || block == Block.lavaMoving) {
+            return HEAT_LEVEL_LAVA;
+        }
+        int metadata = world.getBlockMetadata(x, y - 1, z);
+        if (BlockMantleOrCore.isMantle(block, metadata)) {
+            return HEAT_LEVEL_MANTLE;
+        }
+        if (BlockMantleOrCore.isCore(block, metadata)) {
+            return HEAT_LEVEL_CORE;
+        }
+        return HEAT_LEVEL_NONE;
     }
 
-    public static int getItemHeatLevel(ItemStack stack) {
-        return stack == null ? 0 : stack.getItem().getHeatLevel(stack);
+    public static String heatSourceTranslationKey(int level) {
+        return switch (level) {
+            case HEAT_LEVEL_LAVA -> "mate.heat_source.lava";
+            case HEAT_LEVEL_MANTLE -> "mate.heat_source.mantle";
+            case HEAT_LEVEL_CORE -> "mate.heat_source.core";
+            default -> "mate.heat_source.none";
+        };
     }
 
-    public static boolean isItemFuel(ItemStack stack) {
-        int level = getItemHeatLevel(stack);
-        return getItemBurnTime(stack) > 0 && level > 0 && level <= MAX_HEAT_LEVEL;
+    public int refreshHeatLevel() {
+        if (worldObj != null && !worldObj.isRemote) {
+            heatLevel = heatLevelBelow(worldObj, xCoord, yCoord, zCoord);
+        }
+        return heatLevel;
     }
 
-    public boolean isBurning() {
-        return burnTime > 0;
-    }
-
-    public int getBurnTimeRemainingScaled(int scale) {
-        int total = currentItemBurnTime <= 0 ? DEFAULT_COOK_TIME : currentItemBurnTime;
-        return burnTime * scale / total;
+    public AlloyRecipeRegistry.MatchResult currentMatch() {
+        return AlloyRecipeRegistry.findMatch(new ItemStack[]{items[SLOT_INPUT_A], items[SLOT_INPUT_B]}, TIER);
     }
 
     public int getCookProgressScaled(int scale) {
@@ -80,31 +105,22 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
                     : 0;
             return;
         }
-        boolean wasBurning = isBurning();
         boolean dirty = false;
-
-        if (burnTime > 0) {
-            burnTime--;
-            if (burnTime == 0) {
-                heatLevel = 0;
+        if (legacyFuel != null) {
+            if (legacyFuel.stackSize > 0) {
+                worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D,
+                        legacyFuel.copy()));
             }
-        }
-
-        ItemStack[] inputSlots = new ItemStack[]{items[SLOT_INPUT_A], items[SLOT_INPUT_B]};
-        AlloyRecipeRegistry.MatchResult match = AlloyRecipeRegistry.findMatch(inputSlots, TIER);
-
-        if (burnTime == 0 && isItemFuel(items[SLOT_FUEL]) && canSmelt(match, getItemHeatLevel(items[SLOT_FUEL]))) {
-            burnTime = currentItemBurnTime = getItemBurnTime(items[SLOT_FUEL]);
-            heatLevel = getItemHeatLevel(items[SLOT_FUEL]);
-            items[SLOT_FUEL].stackSize--;
-            if (items[SLOT_FUEL].stackSize <= 0) {
-                Item containerItem = items[SLOT_FUEL].getItem().getContainerItem();
-                items[SLOT_FUEL] = containerItem != null ? new ItemStack(containerItem) : null;
-            }
+            legacyFuel = null;
             dirty = true;
         }
 
-        if (isBurning() && canSmelt(match, heatLevel)) {
+        boolean wasLit = BasicAlloyFurnaceBlock.isLit(worldObj.getBlockMetadata(xCoord, yCoord, zCoord));
+        heatLevel = heatLevelBelow(worldObj, xCoord, yCoord, zCoord);
+        AlloyRecipeRegistry.MatchResult match = currentMatch();
+        boolean smelting = canSmelt(match, heatLevel);
+
+        if (smelting) {
             cookTimeTotal = Math.max(1, match.recipe().durationTicks());
             cookTime++;
             if (cookTime >= cookTimeTotal) {
@@ -112,12 +128,13 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
                 smelt(match);
                 dirty = true;
             }
-        } else {
+        } else if (cookTime != 0) {
             cookTime = 0;
+            dirty = true;
         }
 
-        if (wasBurning != isBurning()) {
-            BasicAlloyFurnaceBlock.setLit(worldObj, xCoord, yCoord, zCoord, isBurning());
+        if (wasLit != smelting) {
+            BasicAlloyFurnaceBlock.setLit(worldObj, xCoord, yCoord, zCoord, smelting);
             dirty = true;
         }
 
@@ -176,6 +193,11 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
             }
             items[i] = null;
         }
+        if (legacyFuel != null && legacyFuel.stackSize > 0) {
+            worldObj.spawnEntityInWorld(new EntityItem(worldObj, xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D,
+                    legacyFuel.copy()));
+        }
+        legacyFuel = null;
     }
 
     @Override
@@ -252,26 +274,18 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        if (slot == SLOT_OUTPUT) {
-            return false;
-        }
-        if (slot == SLOT_FUEL) {
-            return isItemFuel(stack);
-        }
         return slot == SLOT_INPUT_A || slot == SLOT_INPUT_B;
     }
 
     @Override
     public void destroyInventory() {
         Arrays.fill(items, null);
+        legacyFuel = null;
     }
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
-        if (side == 0) {
-            return SLOTS_BOTTOM;
-        }
-        return side == 1 ? SLOTS_TOP : SLOTS_SIDES;
+        return SLOTS_ALL;
     }
 
     @Override
@@ -281,23 +295,33 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
-        return side != 0 || slot != SLOT_FUEL || !isItemFuel(stack);
+        return slot == SLOT_OUTPUT;
     }
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         Arrays.fill(items, null);
+        legacyFuel = null;
+        boolean legacyLayout = tag.getByte("SlotLayout") < SLOT_LAYOUT_NO_FUEL;
         NBTTagList list = tag.getTagList("Items");
         for (int i = 0; i < list.tagCount(); i++) {
             NBTTagCompound entry = (NBTTagCompound) list.tagAt(i);
             int slot = entry.getByte("Slot") & 255;
-            if (slot >= 0 && slot < items.length) {
-                items[slot] = ItemStack.loadItemStackFromNBT(entry);
+            ItemStack loaded = ItemStack.loadItemStackFromNBT(entry);
+            if (legacyLayout) {
+                switch (slot) {
+                    case 0 -> items[SLOT_INPUT_A] = loaded;
+                    case 1 -> items[SLOT_INPUT_B] = loaded;
+                    case 2 -> legacyFuel = loaded;
+                    case 3 -> items[SLOT_OUTPUT] = loaded;
+                    default -> {
+                    }
+                }
+            } else if (slot >= 0 && slot < items.length) {
+                items[slot] = loaded;
             }
         }
-        burnTime = Math.max(0, tag.getInteger("BurnTime"));
-        currentItemBurnTime = Math.max(0, tag.getInteger("BurnTimeTotal"));
         heatLevel = Math.max(0, tag.getInteger("HeatLevel"));
         cookTime = Math.max(0, tag.getInteger("CookTime"));
         int loadedTotal = tag.getInteger("CookTimeTotal");
@@ -307,6 +331,7 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        tag.setByte("SlotLayout", (byte) SLOT_LAYOUT_NO_FUEL);
         NBTTagList list = new NBTTagList();
         for (int slot = 0; slot < items.length; slot++) {
             if (items[slot] == null) {
@@ -318,8 +343,6 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
             list.appendTag(entry);
         }
         tag.setTag("Items", list);
-        tag.setInteger("BurnTime", burnTime);
-        tag.setInteger("BurnTimeTotal", currentItemBurnTime);
         tag.setInteger("HeatLevel", heatLevel);
         tag.setInteger("CookTime", cookTime);
         tag.setInteger("CookTimeTotal", cookTimeTotal);

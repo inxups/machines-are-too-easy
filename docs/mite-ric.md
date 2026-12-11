@@ -44,7 +44,9 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 
 - **基础机械结构。** 沿用原铁框架的方块 ID 和注册名称 `iron_frame`，使用钢材质。工作台配方用四块黄铜板放四角、四块钢板放四边，中心留空，产出两个。
 
-- **坠砧压板。** RIC 和 FML 没有下落方块砸中掉落物的扩展点。项目在 `EntityFallingSand.fall(float)` 中接入原版砧伤害判定，在服务端将命中的锭堆原地换成等量的板。将金属锭丢在地上，从至少两格高的位置放落任意金属砧。坠砧配方与加工站共用同一组锭和板的注册数据。验证时检查整堆压制、旁边的金属锭、普通沙砾坠落以及原版砧的改名操作。
+- **基础合金炉热源与存档。** [BasicAlloyFurnaceTile](../src/main/java/com/pixulse/machines/machine/BasicAlloyFurnaceTile.java) 不再消耗燃料槽物品，直接检测下方一格的方块决定热量等级：熔岩（`Block.lavaStill` / `Block.lavaMoving`）为 `1`、地幔（`BlockMantleOrCore.isMantle`）为 `2`、地狱地核（`BlockMantleOrCore.isCore`）为 `3`，其余为 `0`。现有黄铜锭、黄铜粒与钢锭配方均要求最低热量等级 `2`（地幔）。容器通过 `SlotLayout=2` 迁移为 3 槽布局（两个输入槽与一个输出槽），读取旧存档时将原槽位 `3` 迁至输出槽、原槽位 `2` 的残留燃料在实体 tick 中掉落。
+
+- **坠砧压板。** RIC 和 FML 没有下落方块砸中掉落物的扩展点。项目在 `EntityFallingSand.fall(float)` 中接入原版砧伤害判定，在服务端对命中的金属锭按配方概率逐个结算：金属板配方默认仅有 50% 成功率，未命中的锭直接消失；当整堆均未命中时，直接标记掉落物实体死亡并调用 `tryRemoveFromWorldUniques()`（全部失败即变为空气）。将金属锭丢在地上，从至少两格高的位置放落任意金属砧。坠砧配方与加工站共用同一组锭和板的注册数据，EMI 通过输出栈 `EmiStack#setChance`（槽位概率标记、悬停提示与配方树换算）及配方卡片文本行展示成功率。验证时检查单个与整堆压制、全部失败消失、旁边的金属锭、普通沙砾坠落、原版砧改名以及 EMI 概率展示。
 
 - **EMI 配方。** [MATEEmiPlugin](../src/main/java/com/pixulse/machines/client/emi/MATEEmiPlugin.java) 由 EMI 客户端通过 FML 的 `emi` 入口加载。每次 EMI 重载都读取实际配方注册表，注册基础合金炉、金属加工站、坠砧压板、装配机和流体容器（`fluid_container`）分类及对应工作站，并向 EMI 侧边栏注册 `MATEFluid`（水/岩浆/牛奶/石油）。通过 [FluidEmiStack](../src/main/java/com/pixulse/machines/client/emi/FluidEmiStack.java)（使用 MITE 原生动态方块纹理平铺渲染并注册 `mate_fluid` 序列化器）、[FluidTankSlotWidget](../src/main/java/com/pixulse/machines/client/emi/FluidTankSlotWidget.java) 及 [AssemblerGui](../src/main/java/com/pixulse/machines/client/gui/AssemblerGui.java) 的 `EmiStackProvider` 实现流体的可搜索、可点击 `R`/`U` 查询用途与来源以及收藏功能。验证时从黄铜锭查看合金配方、从铜锭查看加工用途、从电动马达/粗塑料/硅查看装配配方、从水/岩浆/牛奶/石油或各金属流体桶查看流体容器与用途，核对物品数量、流体量、耗时、RE 消耗及合金炉热量要求。
 
