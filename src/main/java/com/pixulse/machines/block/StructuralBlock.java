@@ -6,6 +6,7 @@ import com.pixulse.machines.machine.CrusherStructure;
 import com.pixulse.machines.machine.CrusherTile;
 import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.FoundryStructure;
+import com.pixulse.machines.machine.MachineFrames;
 import com.pixulse.machines.machine.RefineryStructure;
 import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
@@ -51,7 +52,7 @@ public final class StructuralBlock extends Block {
                     || FoundryStructure.isFormedPart(world, x, y, z, this)) {
                 return true;
             }
-            if (this == MATEBlocks.basicMachineStructure) {
+            if (MachineFrames.isFrame(this)) {
                 return AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)
                         || SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F');
             }

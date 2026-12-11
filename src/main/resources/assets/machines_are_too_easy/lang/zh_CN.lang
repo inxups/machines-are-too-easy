@@ -13,7 +13,7 @@ mate.generator.height_limit=结构超出建造高度，层高 Y=%s。
 mate.generator.mismatch=坐标 %s、%s、%s 缺少
 mate.generator.overlap=这座结构和另一台已成型的发电机共用了方块。
 mate.generator.part.controller=固体燃料发电机控制器
-mate.generator.part.basic_machine_structure=基础机械结构
+mate.generator.part.uniform_machine_frame=机械框架（全机统一使用基础或高级框架）
 mate.generator.part.refractory_bricks=耐火砖块
 mate.generator.part.power_outlet=电力输出口
 mate.generator.part.air=空气
@@ -107,7 +107,7 @@ mate.assembler.height_limit=结构超出建造高度，层高 Y=%s。
 mate.assembler.mismatch=坐标 %s、%s、%s 缺少
 mate.assembler.overlap=这座结构和另一台已成型的多方块机器共用了方块。
 mate.assembler.part.controller=装配控制器
-mate.assembler.part.basic_machine_structure=基础机械结构
+mate.assembler.part.uniform_machine_frame=机械框架（全机统一使用基础或高级框架）
 mate.fluid.water=水
 mate.fluid.lava=岩浆
 mate.fluid.milk=牛奶
@@ -161,13 +161,14 @@ tile.crusher.name=粉碎机控制器
 item.steel_dust.name=钢粉
 container.crusher=粉碎机
 emi.category.machines_are_too_easy.crusher=粉碎机
-mate.crusher.structure=面对控制器：在它正上方放置高级机械框架，右侧上下各放一个基础机械结构。
+mate.crusher.structure=面对控制器，在它正上方及右侧上下各放一块机械框架。三块框架须统一使用基础或高级框架。
 mate.crusher.unloaded=粉碎机有部件位于尚未加载的区块。
 mate.crusher.overlap=粉碎机和另一台已成型的机器共用了方块。
 
 tile.refinery_controller.name=精炼厂控制器
 container.refinery=精炼厂
 emi.category.machines_are_too_easy.refinery=石油精炼
+mate.refinery.uniform_frame=机械框架（基础或高级，全机同型）
 mate.refinery.structure=请在（%1$s）放置%2$s。
 mate.refinery.unloaded=（%1$s）需要%2$s，该区块尚未加载。
 mate.refinery.overlap=（%1$s）的%2$s已属于另一台机器。
@@ -181,7 +182,16 @@ mate.foundry.height_limit=结构超出建造高度，层高 Y=%s。
 mate.foundry.mismatch=坐标 %s、%s、%s 缺少
 mate.foundry.overlap=这座结构和另一台已成型的多方块机器共用了方块。
 mate.foundry.part.controller=熔铸厂控制器
-mate.foundry.part.basic_machine_structure=基础机械结构
+mate.foundry.part.uniform_machine_frame=机械框架（全机统一使用基础或高级框架）
 mate.foundry.part.refractory_bricks=耐火砖
 mate.gui.refinery.input_tank=输入储罐
 mate.gui.refinery.output_tank=输出储罐
+
+emi.category.machines_are_too_easy.multiblock=多方块结构
+mate.emi.multiblock.visible_layers=显示 %s/%s 层
+mate.emi.multiblock.rotate=拖动旋转
+mate.emi.multiblock.materials=整机材料
+mate.emi.multiblock.swap_frame=切换框架
+mate.emi.multiblock.uniform_frame=框架须统一
+mate.emi.multiblock.input_tank=输入罐
+mate.emi.multiblock.output_tank=输出罐

@@ -22,6 +22,7 @@ public final class ExtractorStructure {
     static final BlockPos LOWER_TANK = new BlockPos(-1, 0, 0);
     static final BlockPos UPPER_TANK = new BlockPos(-1, 1, 0);
     static final BlockPos LOG_TARGET = new BlockPos(1, 0, -1);
+    public static final List<List<String>> LAYERS = List.of(List.of("TCW"), List.of("TFF"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
     private static final List<BlockPos> TANK_OFFSETS = List.of(LOWER_TANK, UPPER_TANK);
     private static final List<BlockPos> FRAME_OFFSETS = List.of(new BlockPos(0, 1, 0), new BlockPos(1, 1, 0));
@@ -32,13 +33,14 @@ public final class ExtractorStructure {
     }
 
     public static void register() {
-        pattern = Multiblocks.registerPattern(ID, MultiblockPattern.builder()
-                .layer("TCW")
-                .layer("TFF")
-                .anchor('C')
+        var builder = MultiblockPattern.builder();
+        for (List<String> layer : LAYERS) {
+            builder.layer(layer.toArray(String[]::new));
+        }
+        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.extractorController.blockID).described("controller"))
                 .where('W', BlockMatcher.blockId(MATEBlocks.workBlock.blockID).described("work_block"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.advancedMachineFrame.blockID).described("frame"))
+                .where('F', MachineFrames.uniformMatcher())
                 .where('T', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
                         .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("tank"))
                 .build());
@@ -62,7 +64,7 @@ public final class ExtractorStructure {
 
     public static BlockPos findFormedController(IBlockAccess access, int x, int y, int z, Block part) {
         List<BlockPos> offsets;
-        if (part == MATEBlocks.advancedMachineFrame) {
+        if (MachineFrames.isFrame(part)) {
             offsets = FRAME_OFFSETS;
         } else if (part == MATEBlocks.workBlock) {
             offsets = WORK_OFFSETS;

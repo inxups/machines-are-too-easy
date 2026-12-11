@@ -1,6 +1,7 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.world.MATEOreGeneration;
 import com.pixulse.machines.world.OilDepositGenerator;
 import huix.glacier.api.entrypoint.IGameRegistry;
 import huix.glacier.api.registry.MinecraftRegistry;
@@ -21,6 +22,7 @@ public class MATERegistryInit implements IGameRegistry {
         MATEBlocks.registerRefinery(REGISTRY, tab);
         MATEBlocks.registerFoundry(REGISTRY, tab);
         MATEItems.registerOilResidue(REGISTRY, tab);
+        MATEOreGeneration.register(MATEBlocks.tinOre);
         OilDepositGenerator.register(MATEBlocks.oil.still());
         MATERecipes.register();
     }

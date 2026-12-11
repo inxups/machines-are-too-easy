@@ -196,7 +196,7 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
             }
             String key = !withinWorld ? "mate.refinery.height_limit"
                     : unloaded ? "mate.refinery.unloaded" : "mate.refinery.structure";
-            return structureMessage(key, pos, RefineryStructure.expectedBlock(failure.localPos()));
+            return structureMessage(key, pos, RefineryStructure.expectedPartName(failure.localPos()));
         }
         for (BlockPos pos : match.positions()) {
             if (MultiblockTracker.findAt(worldObj, pos).stream().anyMatch(other -> other.owner() != this)) {
@@ -234,8 +234,12 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     }
 
     private static ChatMessageComponent structureMessage(String key, BlockPos pos, Block block) {
+        return structureMessage(key, pos, block.getUnlocalizedName() + ".name");
+    }
+
+    private static ChatMessageComponent structureMessage(String key, BlockPos pos, String partName) {
         return ChatMessageComponent.createFromTranslationWithSubstitutions(key, pos.toShortString(),
-                ChatMessageComponent.createFromTranslationKey(block.getUnlocalizedName() + ".name"));
+                ChatMessageComponent.createFromTranslationKey(partName));
     }
 
     @Override

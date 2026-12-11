@@ -18,6 +18,7 @@ import net.minecraft.World;
 public final class CrusherBlock extends MachineBlock {
     public CrusherBlock(int id) {
         super(id, Material.iron, new BlockConstants());
+        setLightOpacity(0);
         setHardness(3.5F);
         setResistance(10.0F);
         setStepSound(soundMetalFootstep);

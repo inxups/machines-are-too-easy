@@ -1,6 +1,7 @@
 package com.pixulse.machines.block;
 
 import com.pixulse.machines.machine.AssemblerStructure;
+import com.pixulse.machines.machine.MachineFrames;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.pipe.PipeFluidProvider;
 import com.pixulse.machines.pipe.PipeNetworks;
@@ -134,7 +135,7 @@ public final class PipeBlock extends Block {
                 || block == MATEBlocks.assemblerController) {
             return true;
         }
-        if (block == MATEBlocks.basicMachineStructure) {
+        if (MachineFrames.isFrame(block)) {
             return AssemblerStructure.isPartOfFormedAssembler(world, x, y, z);
         }
         if (block == MATEBlocks.powerOutlet) {

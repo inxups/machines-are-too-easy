@@ -20,7 +20,7 @@ public final class AssemblerStructure {
     public static final int FORMED = 4;
     public static final int RUNNING = 8;
     // Vertical 2x2: bottom row CF, top row FF.
-    private static final List<List<String>> LAYERS = List.of(List.of("CF"), List.of("FF"));
+    public static final List<List<String>> LAYERS = List.of(List.of("CF"), List.of("FF"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
     private static final List<BlockPos> FRAME_OFFSETS = offsets('F');
     private static MultiblockPattern pattern;
@@ -35,8 +35,7 @@ public final class AssemblerStructure {
         }
         pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.assemblerController.blockID).described("controller"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.basicMachineStructure.blockID)
-                        .described("basic_machine_structure"))
+                .where('F', MachineFrames.uniformMatcher())
                 .build());
     }
 

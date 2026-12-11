@@ -13,7 +13,7 @@ mate.generator.height_limit=The structure exceeds the build height at Y=%s.
 mate.generator.mismatch=At %s, %s, %s, expected 
 mate.generator.overlap=This structure shares blocks with an assembled generator.
 mate.generator.part.controller=Solid Fuel Generator Controller
-mate.generator.part.basic_machine_structure=Basic Machine Structure
+mate.generator.part.uniform_machine_frame=Machine Frame (use either basic or advanced frames throughout)
 mate.generator.part.refractory_bricks=Refractory Bricks
 mate.generator.part.power_outlet=Power Outlet
 mate.generator.part.air=air
@@ -107,7 +107,7 @@ mate.assembler.height_limit=The structure exceeds the build height at Y=%s.
 mate.assembler.mismatch=At %s, %s, %s, expected 
 mate.assembler.overlap=This structure shares blocks with another assembled multiblock.
 mate.assembler.part.controller=Assembler Controller
-mate.assembler.part.basic_machine_structure=Basic Machine Structure
+mate.assembler.part.uniform_machine_frame=Machine Frame (use either basic or advanced frames throughout)
 mate.fluid.water=Water
 mate.fluid.lava=Lava
 mate.fluid.milk=Milk
@@ -161,13 +161,14 @@ tile.crusher.name=Crusher Controller
 item.steel_dust.name=Steel Dust
 container.crusher=Crusher
 emi.category.machines_are_too_easy.crusher=Crushing
-mate.crusher.structure=Facing the controller: place an Advanced Machine Frame above it and two Basic Machine Structures to its right.
+mate.crusher.structure=Facing the controller, place a machine frame above it and two to its right. Use either basic or advanced frames for all three.
 mate.crusher.unloaded=Part of the crusher is in an unloaded chunk.
 mate.crusher.overlap=The crusher shares a block with another formed machine.
 
 tile.refinery_controller.name=Refinery Controller
 container.refinery=Refinery
 emi.category.machines_are_too_easy.refinery=Oil Refining
+mate.refinery.uniform_frame=a machine frame (basic or advanced, same type throughout)
 mate.refinery.structure=Place %2$s at (%1$s).
 mate.refinery.unloaded=%2$s at (%1$s) is in an unloaded chunk.
 mate.refinery.overlap=%2$s at (%1$s) already belongs to another machine.
@@ -181,7 +182,16 @@ mate.foundry.height_limit=The structure exceeds the build height at Y=%s.
 mate.foundry.mismatch=At %s, %s, %s, expected
 mate.foundry.overlap=This structure shares blocks with another formed multiblock.
 mate.foundry.part.controller=Foundry Controller
-mate.foundry.part.basic_machine_structure=Basic Machine Structure
+mate.foundry.part.uniform_machine_frame=Machine Frame (use either basic or advanced frames throughout)
 mate.foundry.part.refractory_bricks=Refractory Bricks
 mate.gui.refinery.input_tank=Input Tank
 mate.gui.refinery.output_tank=Output Tank
+
+emi.category.machines_are_too_easy.multiblock=Multiblock Structures
+mate.emi.multiblock.visible_layers=Layers %s/%s
+mate.emi.multiblock.rotate=Drag to rotate
+mate.emi.multiblock.materials=Total materials
+mate.emi.multiblock.swap_frame=Swap frame
+mate.emi.multiblock.uniform_frame=Match frames
+mate.emi.multiblock.input_tank=Input tank
+mate.emi.multiblock.output_tank=Output tank

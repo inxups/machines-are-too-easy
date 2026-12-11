@@ -20,24 +20,23 @@ public final class CrusherStructure {
     public static final int FORMED = 4;
     public static final int RUNNING = 8;
     static final int FACING_MASK = 3;
+    public static final List<List<String>> LAYERS = List.of(List.of("FC"), List.of("FF"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
-    private static final List<BlockPos> BASIC_FRAME_OFFSETS = List.of(new BlockPos(-1, 0, 0), new BlockPos(-1, 1, 0));
-    private static final List<BlockPos> ADVANCED_FRAME_OFFSETS = List.of(new BlockPos(0, 1, 0));
+    private static final List<BlockPos> FRAME_OFFSETS = List.of(
+            new BlockPos(-1, 0, 0), new BlockPos(-1, 1, 0), new BlockPos(0, 1, 0));
     private static MultiblockPattern pattern;
 
     private CrusherStructure() {
     }
 
     public static void register() {
-        pattern = Multiblocks.registerPattern(ID, MultiblockPattern.builder()
-                .layer("FC")
-                .layer("FA")
-                .anchor('C')
+        var builder = MultiblockPattern.builder();
+        for (List<String> layer : LAYERS) {
+            builder.layer(layer.toArray(String[]::new));
+        }
+        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.crusher.blockID).described("crusher_controller"))
-                .where('A', BlockMatcher.blockId(MATEBlocks.advancedMachineFrame.blockID)
-                        .described("advanced_machine_frame"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.basicMachineStructure.blockID)
-                        .described("basic_machine_structure"))
+                .where('F', MachineFrames.uniformMatcher())
                 .build());
     }
 
@@ -54,16 +53,11 @@ public final class CrusherStructure {
     }
 
     public static boolean isFormedPart(IBlockAccess access, int x, int y, int z, Block part) {
-        List<BlockPos> offsets;
-        if (part == MATEBlocks.basicMachineStructure) {
-            offsets = BASIC_FRAME_OFFSETS;
-        } else if (part == MATEBlocks.advancedMachineFrame) {
-            offsets = ADVANCED_FRAME_OFFSETS;
-        } else {
+        if (!MachineFrames.isFrame(part)) {
             return false;
         }
         for (StructureRotation rotation : ROTATIONS) {
-            for (BlockPos offset : offsets) {
+            for (BlockPos offset : FRAME_OFFSETS) {
                 BlockPos delta = rotation.rotate(offset);
                 int cx = x - delta.x(), cy = y - delta.y(), cz = z - delta.z();
                 if (cy < 0 || cy >= 256 || (access instanceof World world && !world.blockExists(cx, cy, cz))) {

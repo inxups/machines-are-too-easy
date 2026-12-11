@@ -114,15 +114,21 @@ public final class MATEModels implements IJsonModelListener {
     }
 
     private void registerMachineStructure(JsonModelRegistry registry) {
-        registry.registerBlockState(MATEBlocks.basicMachineStructure, id("basic_machine_structure"));
-        registry.registerItemModel(MATEBlocks.basicMachineStructure, id("block/basic_machine_structure"));
-        registry.registerBlockStateProperties(MATEBlocks.basicMachineStructure, (owner, world, x, y, z, metadata, properties) ->
+        registerMachineFrame(registry, MATEBlocks.basicMachineStructure, "basic_machine_structure");
+        registerMachineFrame(registry, MATEBlocks.advancedMachineFrame, "advanced_machine_frame");
+    }
+
+    private void registerMachineFrame(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockState(block, id(name));
+        registry.registerItemModel(block, id("block/" + name));
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
                 properties.put("formed", Boolean.toString(world != null
                         && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F')
                         || AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)
-                        || FoundryStructure.isFormedPart(world, x, y, z, MATEBlocks.basicMachineStructure)
-                        || RefineryStructure.isFormedPart(world, x, y, z, MATEBlocks.basicMachineStructure)
-                        || CrusherStructure.isFormedPart(world, x, y, z, MATEBlocks.basicMachineStructure)))));
+                        || FoundryStructure.isFormedPart(world, x, y, z, block)
+                        || ExtractorStructure.isFormedPart(world, x, y, z, block)
+                        || RefineryStructure.isFormedPart(world, x, y, z, block)
+                        || CrusherStructure.isFormedPart(world, x, y, z, block)))));
     }
 
     private void registerGeneratorModels(JsonModelRegistry registry) {
@@ -163,7 +169,6 @@ public final class MATEModels implements IJsonModelListener {
             properties.put("facing", ExtractorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
             properties.put("formed", Boolean.toString((metadata & ExtractorStructure.FORMED) != 0));
         });
-        registerMachinePart(registry, MATEBlocks.advancedMachineFrame, "advanced_machine_frame");
         registerMachinePart(registry, MATEBlocks.workBlock, "work_block");
         registerMachinePart(registry, MATEBlocks.kineticMithrilFluidTank, "kinetic_mithril_fluid_tank");
     }

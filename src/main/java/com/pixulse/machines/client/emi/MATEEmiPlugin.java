@@ -5,9 +5,15 @@ import com.pixulse.machines.client.gui.AssemblerGui;
 import com.pixulse.machines.client.gui.RefineryGui;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.CrusherStructure;
 import com.pixulse.machines.machine.CrusherTile;
+import com.pixulse.machines.machine.ExtractorStructure;
+import com.pixulse.machines.machine.FoundryStructure;
 import com.pixulse.machines.machine.FoundryTile;
+import com.pixulse.machines.machine.RefineryStructure;
+import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
@@ -42,6 +48,7 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public final class MATEEmiPlugin implements EmiPlugin {
     @Override
@@ -126,6 +133,8 @@ public final class MATEEmiPlugin implements EmiPlugin {
             registry.addRecipe(new RefineryEmiRecipe(refinery, recipe));
         }
 
+        registerMultiblocks(registry);
+
         EmiRecipeCategory fluidContainer = new EmiRecipeCategory(
                 id("fluid_container"), FluidEmiStack.of(MATEFluid.WATER, FluidBuckets.BUCKET_VOLUME));
         registry.addCategory(fluidContainer);
@@ -136,6 +145,29 @@ public final class MATEEmiPlugin implements EmiPlugin {
                 registry.addRecipe(new FluidBucketEmiRecipe(fluidContainer, fluid, EmiIngredient.of(buckets)));
             }
         }
+    }
+
+    private static void registerMultiblocks(EmiRegistry registry) {
+        EmiRecipeCategory category = new EmiRecipeCategory(id("multiblock"), EmiStack.of(MATEBlocks.basicMachineStructure));
+        registry.addCategory(category);
+        registry.addRecipe(new MultiblockEmiRecipe(category, SolidFuelGeneratorStructure.ID,
+                MATEBlocks.generatorController, SolidFuelGeneratorStructure.LAYERS,
+                Map.of('B', MATEBlocks.refractoryBricks, 'O', MATEBlocks.powerOutlet), Map.of()));
+        registry.addRecipe(new MultiblockEmiRecipe(category, AssemblerStructure.ID,
+                MATEBlocks.assemblerController, AssemblerStructure.LAYERS, Map.of(), Map.of()));
+        registry.addRecipe(new MultiblockEmiRecipe(category, CrusherStructure.ID,
+                MATEBlocks.crusher, CrusherStructure.LAYERS, Map.of(), Map.of()));
+        registry.addRecipe(new MultiblockEmiRecipe(category, ExtractorStructure.ID,
+                MATEBlocks.extractorController, ExtractorStructure.LAYERS,
+                Map.of('T', MATEBlocks.kineticMithrilFluidTank, 'W', MATEBlocks.workBlock), Map.of()));
+        registry.addRecipe(new MultiblockEmiRecipe(category, RefineryStructure.ID,
+                MATEBlocks.refineryController, RefineryStructure.LAYERS,
+                Map.of('T', MATEBlocks.kineticMithrilFluidTank, 'O', MATEBlocks.kineticMithrilFluidTank),
+                Map.of('T', Text.translatable("mate.emi.multiblock.input_tank"),
+                        'O', Text.translatable("mate.emi.multiblock.output_tank"))));
+        registry.addRecipe(new MultiblockEmiRecipe(category, FoundryStructure.ID,
+                MATEBlocks.foundryController, FoundryStructure.LAYERS,
+                Map.of('B', MATEBlocks.refractoryBricks), Map.of()));
     }
 
     private static List<EmiStack> findFluidBuckets(MATEFluid fluid) {

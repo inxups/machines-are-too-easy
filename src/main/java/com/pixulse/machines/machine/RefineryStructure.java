@@ -24,14 +24,13 @@ public final class RefineryStructure {
 
     // North-facing template in world coordinates (west to east), bottom to top.
     // A player facing the controller reads each row in reverse.
-    private static final List<List<String>> LAYERS = List.of(
+    public static final List<List<String>> LAYERS = List.of(
             List.of("TC", "OF"),
-            List.of("FA", "AF"),
-            List.of("AA", "FF"));
+            List.of("FF", "FF"),
+            List.of("FF", "FF"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
     private static final int ANCHOR_X = LAYERS.get(0).get(0).indexOf('C');
-    private static final List<BlockPos> BASIC_OFFSETS = offsets('F');
-    private static final List<BlockPos> ADVANCED_OFFSETS = offsets('A');
+    private static final List<BlockPos> FRAME_OFFSETS = offsets('F');
     static final BlockPos INPUT_TANK = offsets('T').get(0);
     static final BlockPos OUTPUT_TANK = offsets('O').get(0);
     private static final List<BlockPos> TANK_OFFSETS = List.of(INPUT_TANK, OUTPUT_TANK);
@@ -47,10 +46,7 @@ public final class RefineryStructure {
         }
         pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.refineryController.blockID).described("controller"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.basicMachineStructure.blockID)
-                        .described("basic_machine_structure"))
-                .where('A', BlockMatcher.blockId(MATEBlocks.advancedMachineFrame.blockID)
-                        .described("advanced_machine_frame"))
+                .where('F', MachineFrames.uniformMatcher())
                 .where('T', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
                         .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("input_tank"))
                 .where('O', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
@@ -58,13 +54,12 @@ public final class RefineryStructure {
                 .build());
     }
 
-    static Block expectedBlock(BlockPos localPos) {
+    static String expectedPartName(BlockPos localPos) {
         char symbol = LAYERS.get(localPos.y()).get(localPos.z()).charAt(localPos.x() + ANCHOR_X);
         return switch (symbol) {
-            case 'C' -> MATEBlocks.refineryController;
-            case 'F' -> MATEBlocks.basicMachineStructure;
-            case 'A' -> MATEBlocks.advancedMachineFrame;
-            case 'T', 'O' -> MATEBlocks.kineticMithrilFluidTank;
+            case 'C' -> MATEBlocks.refineryController.getUnlocalizedName() + ".name";
+            case 'F' -> "mate.refinery.uniform_frame";
+            case 'T', 'O' -> MATEBlocks.kineticMithrilFluidTank.getUnlocalizedName() + ".name";
             default -> throw new IllegalArgumentException("Unknown refinery part: " + symbol);
         };
     }
@@ -83,10 +78,8 @@ public final class RefineryStructure {
 
     public static boolean isFormedPart(IBlockAccess access, int x, int y, int z, Block part) {
         List<BlockPos> offsets;
-        if (part == MATEBlocks.basicMachineStructure) {
-            offsets = BASIC_OFFSETS;
-        } else if (part == MATEBlocks.advancedMachineFrame) {
-            offsets = ADVANCED_OFFSETS;
+        if (MachineFrames.isFrame(part)) {
+            offsets = FRAME_OFFSETS;
         } else if (part == MATEBlocks.kineticMithrilFluidTank) {
             offsets = TANK_OFFSETS;
         } else {

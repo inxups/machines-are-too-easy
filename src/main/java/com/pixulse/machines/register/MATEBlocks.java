@@ -141,7 +141,8 @@ public final class MATEBlocks {
         AssemblerStructure.register();
         ExtractorStructure.register();
         RustedEnergy.SIDED.registerForBlocks(SolidFuelGeneratorTile::findOutletStorage, powerOutlet);
-        RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage, basicMachineStructure);
+        RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage,
+                basicMachineStructure, advancedMachineFrame);
     }
 
     static void registerCrusher(MinecraftRegistry registry, CreativeTabs tab) {

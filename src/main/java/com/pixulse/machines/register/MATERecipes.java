@@ -145,7 +145,7 @@ final class MATERecipes {
 
     private static void registerMetalSet(String metalKey, Item ingot, Item plate, Item wire, Item rod) {
         AnvilPlateRecipes.register(metalKey, ingot, plate, AnvilPlateRecipes.PLATE_CHANCE);
-        int duration = ProcessingRecipeRegistry.durationTicksForIngot(ingot);
+        int duration = ProcessingRecipeRegistry.durationTicksForIngot(ingot) * 10;
         ProcessingRecipeRegistry.register(
                 new ProcessingRecipe(metalKey + "_plate", ingot, -1, 1, new ItemStack(plate, 1), duration));
         if (wire != null) {
@@ -227,7 +227,7 @@ final class MATERecipes {
                 100,
                 new ItemStack(MATEItems.electricMotor, 1),
                 1200,
-                80));
+                12));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "ceramic_insulator",
                 List.of(new AlloyIngredient(Item.brick, 1), new AlloyIngredient(MATEItems.steelNugget, 1)),
@@ -235,7 +235,7 @@ final class MATERecipes {
                 150,
                 new ItemStack(MATEItems.ceramicInsulator, 2),
                 1000,
-                8));
+                4));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "work_block",
                 List.of(

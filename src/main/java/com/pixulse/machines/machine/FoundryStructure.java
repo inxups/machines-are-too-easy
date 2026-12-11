@@ -19,7 +19,7 @@ public final class FoundryStructure {
     public static final ResourceLocation ID = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "foundry");
 
     // North-facing rows in world order (west to east), with the front row first.
-    private static final List<List<String>> LAYERS = List.of(List.of("FFC", "BBB"), List.of("BBB", "FFF"));
+    public static final List<List<String>> LAYERS = List.of(List.of("FFC", "BBB"), List.of("BBB", "FFF"));
     private static final int ANCHOR_X = LAYERS.get(0).get(0).indexOf('C');
     private static final List<BlockPos> FRAME_OFFSETS = offsets('F');
     private static final List<BlockPos> BRICK_OFFSETS = offsets('B');
@@ -37,8 +37,7 @@ public final class FoundryStructure {
         pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.foundryController.blockID).described("controller"))
                 .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.basicMachineStructure.blockID)
-                        .described("basic_machine_structure"))
+                .where('F', MachineFrames.uniformMatcher())
                 .build());
     }
 
@@ -48,7 +47,7 @@ public final class FoundryStructure {
 
     public static boolean isFormedPart(IBlockAccess access, int x, int y, int z, Block part) {
         List<BlockPos> offsets;
-        if (part == MATEBlocks.basicMachineStructure) {
+        if (MachineFrames.isFrame(part)) {
             offsets = FRAME_OFFSETS;
         } else if (part == MATEBlocks.refractoryBricks) {
             offsets = BRICK_OFFSETS;

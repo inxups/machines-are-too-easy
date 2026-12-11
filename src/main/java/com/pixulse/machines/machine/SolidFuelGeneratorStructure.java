@@ -22,7 +22,7 @@ public final class SolidFuelGeneratorStructure {
     public static final int RUNNING = 8;
     public static final BlockPos OUTLET = new BlockPos(2, 0, 1);
     // Rows run from the furnace door (north) to the power outlet (south).
-    private static final List<List<String>> LAYERS = List.of(List.of("CFF", "BFO"), List.of("B.F", "B.F"));
+    public static final List<List<String>> LAYERS = List.of(List.of("CFF", "BFO"), List.of("B.F", "B.F"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
     private static final List<BlockPos> OUTLET_OFFSETS = List.of(OUTLET);
     private static final List<BlockPos> FRAME_OFFSETS = offsets('F');
@@ -39,7 +39,7 @@ public final class SolidFuelGeneratorStructure {
         }
         pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
                 .where('C', BlockMatcher.blockId(MATEBlocks.generatorController.blockID).described("controller"))
-                .where('F', BlockMatcher.blockId(MATEBlocks.basicMachineStructure.blockID).described("basic_machine_structure"))
+                .where('F', MachineFrames.uniformMatcher())
                 .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
                 .where('O', BlockMatcher.blockId(MATEBlocks.powerOutlet.blockID).described("power_outlet"))
                 .where('.', BlockMatcher.air().described("air"))
