@@ -9,6 +9,8 @@
 		"PipeChunkTrackingMixin"
 	],
 	"client": [
+		"client.DisplayMixin",
+		"client.ViewportMixin",
 		"client.EmiFluidSearchMixin",
 		"client.EmiItemTooltipMixin"
 	],

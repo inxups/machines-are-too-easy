@@ -105,6 +105,6 @@ public final class ExtractorGui extends MateContainerGui {
     }
 
     private void drawLabel(String text, int x, int y, int color) {
-        fontRenderer.drawString(text, x - fontRenderer.getStringWidth(text) / 2, y, color);
+        guiFont.drawString(text, x - guiFont.getStringWidth(text) / 2, y, color);
     }
 }

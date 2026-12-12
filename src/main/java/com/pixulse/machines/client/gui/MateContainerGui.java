@@ -1,9 +1,11 @@
 package com.pixulse.machines.client.gui;
 
+import com.pixulse.machines.client.MateDisplay;
 import net.minecraft.Container;
 import net.minecraft.GuiContainer;
 import net.minecraft.I18n;
 import net.minecraft.RenderHelper;
+import net.minecraft.ScaledResolution;
 import net.minecraft.Slot;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -11,6 +13,12 @@ import org.lwjgl.opengl.GL12;
 import java.util.List;
 
 public abstract class MateContainerGui extends GuiContainer {
+    protected final MateGuiFont guiFont = new MateGuiFont();
+
+    private int guiScale;
+    private boolean pixelScaleAvailable;
+    private float pixelScale;
+
     public enum SlotStyle {
         NORMAL,
         OUTPUT,
@@ -21,6 +29,26 @@ public abstract class MateContainerGui extends GuiContainer {
         super(container);
         this.xSize = xSize;
         this.ySize = ySize;
+    }
+
+    @Override
+    public void initGui() {
+        super.initGui();
+        ScaledResolution resolution = new ScaledResolution(mc.gameSettings, mc.displayWidth, mc.displayHeight);
+        guiScale = resolution.getScaleFactor();
+        updateFontScale();
+    }
+
+    private void updateFontScale() {
+        pixelScaleAvailable = MateDisplay.hasPixelScale();
+        pixelScale = MateDisplay.scale();
+        guiFont.init(fontRenderer, MateDisplay.pixels(guiScale));
+    }
+
+    @Override
+    public void onGuiClosed() {
+        guiFont.close();
+        super.onGuiClosed();
     }
 
     @Override
@@ -44,6 +72,10 @@ public abstract class MateContainerGui extends GuiContainer {
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        // Moving the window to another display need not trigger a resize.
+        if (pixelScale != MateDisplay.scale() || pixelScaleAvailable != MateDisplay.hasPixelScale()) {
+            updateFontScale();
+        }
         super.drawScreen(mouseX, mouseY, partialTicks);
         if (mc != null && mc.thePlayer != null && mc.thePlayer.inventory.getItemStack() == null) {
             Slot hovered = getSlotThatMouseIsOver(mouseX, mouseY);
@@ -86,10 +118,10 @@ public abstract class MateContainerGui extends GuiContainer {
     protected final void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         String title = getGuiTitle();
         if (title != null && !title.isEmpty()) {
-            fontRenderer.drawString(title, 8, 7, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(title, 8, 7, MateGuiTheme.TEXT_PRIMARY);
         }
         if (showInventoryLabel()) {
-            fontRenderer.drawString(I18n.getString("container.inventory"), 8, getInventoryLabelY(),
+            guiFont.drawString(I18n.getString("container.inventory"), 8, getInventoryLabelY(),
                     MateGuiTheme.TEXT_MUTED);
         }
         drawMachineForeground(mouseX, mouseY);
@@ -109,7 +141,7 @@ public abstract class MateContainerGui extends GuiContainer {
 
         int maxWidth = 0;
         for (Object lineObj : lines) {
-            int lineWidth = fontRenderer.getStringWidth(String.valueOf(lineObj));
+            int lineWidth = guiFont.getStringWidth(String.valueOf(lineObj));
             if (lineWidth > maxWidth) {
                 maxWidth = lineWidth;
             }
@@ -145,7 +177,7 @@ public abstract class MateContainerGui extends GuiContainer {
         int lineY = ty;
         for (int i = 0; i < lines.size(); i++) {
             String text = String.valueOf(lines.get(i));
-            fontRenderer.drawStringWithShadow(text, tx, lineY, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawStringWithShadow(text, tx, lineY, MateGuiTheme.TEXT_PRIMARY);
             if (i == 0 && firstLineGap) {
                 lineY += 2;
             }

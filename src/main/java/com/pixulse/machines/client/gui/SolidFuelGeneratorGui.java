@@ -51,14 +51,14 @@ public final class SolidFuelGeneratorGui extends MateContainerGui {
         if (generator.usesOil()) {
             String amount = generator.wrongFluid() ? I18n.getString("mate.generator.wrong_fluid")
                     : generator.oilAmount() + " / " + FluidTankTile.CAPACITY + " mB";
-            fontRenderer.drawString(amount, 33, 25, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(amount, 33, 25, MateGuiTheme.TEXT_PRIMARY);
             int rate = generator.isGenerating() ? RefinedOilGeneratorTile.RATE : 0;
-            fontRenderer.drawString(rate + " RE/t", 33, 44, MateGuiTheme.TEXT_BRIGHT);
-            fontRenderer.drawString(I18n.getString("mate.generator.oil_rate"), 10, 64, MateGuiTheme.TEXT_MUTED);
+            guiFont.drawString(rate + " RE/t", 33, 44, MateGuiTheme.TEXT_BRIGHT);
+            guiFont.drawString(I18n.getString("mate.generator.oil_rate"), 10, 64, MateGuiTheme.TEXT_MUTED);
             return;
         }
         String status = generator.isGenerating() ? "generating" : (generator.hasFuel() ? "paused" : "idle");
-        fontRenderer.drawString(I18n.getString("mate.gui." + status), 38, 42, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(I18n.getString("mate.gui." + status), 38, 42, MateGuiTheme.TEXT_PRIMARY);
     }
 
     @Override

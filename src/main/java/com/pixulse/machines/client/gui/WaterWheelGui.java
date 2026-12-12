@@ -30,7 +30,7 @@ public final class WaterWheelGui extends MateContainerGui {
     protected void drawMachineForeground(int mouseX, int mouseY) {
         if (rotor.radius() == 0) {
             for (int i = 0; i < 3; i++) {
-                fontRenderer.drawString(I18n.getString("mate.wheel.build" + i), 8, 24 + i * 17, MateGuiTheme.TEXT_PRIMARY);
+                guiFont.drawString(I18n.getString("mate.wheel.build" + i), 8, 24 + i * 17, MateGuiTheme.TEXT_PRIMARY);
             }
             return;
         }
@@ -40,7 +40,7 @@ public final class WaterWheelGui extends MateContainerGui {
     }
 
     private void drawReading(String key, String value, int y) {
-        fontRenderer.drawString(I18n.getString(key), 8, y, MateGuiTheme.TEXT_MUTED);
-        fontRenderer.drawString(value, xSize - 8 - fontRenderer.getStringWidth(value), y, MateGuiTheme.TEXT_BRIGHT);
+        guiFont.drawString(I18n.getString(key), 8, y, MateGuiTheme.TEXT_MUTED);
+        guiFont.drawString(value, xSize - 8 - guiFont.getStringWidth(value), y, MateGuiTheme.TEXT_BRIGHT);
     }
 }

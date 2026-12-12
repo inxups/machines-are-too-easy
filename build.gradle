@@ -9,8 +9,26 @@ base {
     archivesName = project.archives_base_name
 }
 
+// Keep LWJGL Java libraries and Loom's platform-specific natives on the same
+// version. The published mod still uses the player's launcher libraries.
+def useLwjgl293 = providers.gradleProperty('mateLwjgl293')
+        .orElse(providers.gradleProperty('mateRetina')) // legacy development switch
+        .getOrElse('true').toBoolean()
+if (useLwjgl293) {
+    configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'org.lwjgl.lwjgl') {
+                details.useVersion '2.9.3'
+            }
+        }
+    }
+}
+
 repositories {
     mavenLocal()
+    if (useLwjgl293) {
+        mavenCentral { content { includeGroup("org.lwjgl.lwjgl") } }
+    }
     // Add repositories to retrieve artifacts from in here.
     // Only declare repositories required by this project because Loom provides
     // the repositories needed for Minecraft and its libraries automatically.
@@ -18,7 +36,7 @@ repositories {
     // for more information about repository declarations.
     maven {
         name = "Spongepowered"
-        // Let Loom resolve the legacy LWJGL libraries and natives from Mojang.
+        // Resolve LWJGL via Maven Central or the original Mojang repository.
         content { excludeGroup("org.lwjgl.lwjgl") }
         url = "https://repo.spongepowered.org/repository/maven-public/"
     }// Dependency library(FastUtil, Gson, etc) download source

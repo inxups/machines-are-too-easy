@@ -82,7 +82,7 @@ public final class BasicAlloyFurnaceGui extends MateContainerGui {
         } else {
             color = MateGuiTheme.TEXT_PRIMARY;
         }
-        fontRenderer.drawString(status, 36, 58, color);
+        guiFont.drawString(status, 36, 58, color);
     }
 
     @Override

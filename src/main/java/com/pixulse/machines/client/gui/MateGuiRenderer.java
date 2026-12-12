@@ -1,5 +1,6 @@
 package com.pixulse.machines.client.gui;
 
+import com.pixulse.machines.client.MateDisplay;
 import net.minecraft.Minecraft;
 import net.minecraft.ScaledResolution;
 import org.lwjgl.opengl.GL11;
@@ -268,11 +269,12 @@ public final class MateGuiRenderer {
             return;
         }
         ScaledResolution sr = new ScaledResolution(mc.gameSettings, mc.displayWidth, mc.displayHeight);
-        int scale = Math.max(1, sr.getScaleFactor());
+        float scale = Math.max(1, sr.getScaleFactor()) * MateDisplay.scale();
+        int framebufferHeight = MateDisplay.pixels(mc.displayHeight);
         int sx = Math.max(0, (int) Math.floor(screenX * scale));
-        int sy = Math.max(0, mc.displayHeight - (int) Math.ceil((screenY + h) * scale));
+        int sy = Math.max(0, framebufferHeight - (int) Math.ceil((screenY + h) * scale));
         int sw = Math.max(0, (int) Math.ceil((screenX + w) * scale) - sx);
-        int sh = Math.max(0, mc.displayHeight - (int) Math.floor(screenY * scale) - sy);
+        int sh = Math.max(0, framebufferHeight - (int) Math.floor(screenY * scale) - sy);
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
         GL11.glScissor(sx, sy, sw, sh);
     }

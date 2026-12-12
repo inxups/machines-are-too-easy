@@ -117,9 +117,9 @@ public final class ProcessingStationGui extends MateContainerGui {
 
         if (recipes.isEmpty()) {
             String hint = I18n.getString("mate.gui.insert_ingot");
-            int textWidth = fontRenderer.getStringWidth(hint);
+            int textWidth = guiFont.getStringWidth(hint);
             if (textWidth <= BOX_W - 4) {
-                fontRenderer.drawString(hint, BOX_X + (BOX_W - textWidth) / 2, BOX_Y + (BOX_H - 8) / 2,
+                guiFont.drawString(hint, BOX_X + (BOX_W - textWidth) / 2, BOX_Y + (BOX_H - 8) / 2,
                         MateGuiTheme.TEXT_MUTED);
             }
             return;

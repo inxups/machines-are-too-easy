@@ -19,7 +19,7 @@ public final class MateGuiTheme {
     public static final float SLOT_RADIUS = 2.5F;
 
     public static final int TEXT_PRIMARY = 0xECECE9;
-    public static final int TEXT_MUTED = 0x8E8E93;
+    public static final int TEXT_MUTED = 0xADADB3;
     public static final int TEXT_BRIGHT = 0xF5F5F2;
 
     public static final int TRACK_BG = 0x22FFFFFF;
