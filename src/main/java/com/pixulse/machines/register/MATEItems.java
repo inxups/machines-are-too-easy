@@ -1,6 +1,7 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.gravitic.GraviticLinkCardItem;
 import huix.glacier.api.extension.item.GlacierItem;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.fluid.Fluids;
@@ -75,6 +76,9 @@ public final class MATEItems {
     public static Item kineticMithrilRod;
     public static ItemBucket ancientMetalOilBucket;
     public static ItemBucket ancientMetalRefinedOilBucket;
+    public static Item graviticLinkCard;
+    public static Item graviticAlloyIngot;
+    public static Item singularityCore;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
@@ -179,6 +183,16 @@ public final class MATEItems {
                 "ancient_metal_refined_oil_bucket");
         registerBucket(MATEBlocks.refinedOil, tab, Item.bucketMithrilEmpty, "mithril_refined_oil_bucket");
         registerBucket(MATEBlocks.refinedOil, tab, Item.bucketAdamantiumEmpty, "adamantium_refined_oil_bucket");
+    }
+
+    static void registerGraviticItems(MinecraftRegistry registry, CreativeTabs tab) {
+        graviticLinkCard = new GraviticLinkCardItem(registry, IdUtil.getNextItemID(), Material.iron,
+                MachinesAreTooEasy.NAMESPACE + ":gravitic_link_card")
+                .setUnlocalizedName("gravitic_link_card")
+                .setCreativeTab(tab);
+        graviticAlloyIngot = registerComponent(registry, tab, "gravitic_alloy_ingot", Material.adamantium);
+        singularityCore = registerComponent(registry, tab, "singularity_core", Material.adamantium)
+                .setMaxStackSize(16);
     }
 
     private static ItemBucket registerBucket(RegisteredFluid fluid, CreativeTabs tab, ItemBucket empty, String name) {

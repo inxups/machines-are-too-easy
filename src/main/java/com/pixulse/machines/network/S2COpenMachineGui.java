@@ -16,6 +16,9 @@ public final class S2COpenMachineGui implements Packet {
     public static final int GUI_REFINERY = 6;
     public static final int GUI_WINDMILL = 7;
     public static final int GUI_WATER_WHEEL = 8;
+    public static final int GUI_GRAVITIC_COLLAPSER = 9;
+    public static final int GUI_GRAVITIC_PYLON = 10;
+    public static final int GUI_GRAVITIC_TRANSMITTER = 11;
 
     private final int guiId;
     private final int windowId;

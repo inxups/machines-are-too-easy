@@ -1,6 +1,9 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.block.PipeBlock;
+import com.pixulse.machines.gravitic.GraviticRecipe;
+import com.pixulse.machines.gravitic.GraviticRecipeRegistry;
+import com.pixulse.machines.gravitic.GraviticTier;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
 import com.pixulse.machines.recipe.AlloyIngredient;
@@ -113,6 +116,8 @@ final class MATERecipes {
         registerProcessingRecipes();
         registerAssemblerRecipes();
         registerRefineryRecipes();
+        registerGraviticPlaceholderCrafting(event);
+        registerGraviticRecipes();
     }
 
     private static void registerPipeRecipes(CraftingRecipeRegisterEvent event) {
@@ -276,6 +281,143 @@ final class MATERecipes {
                 500,
                 200,
                 16));
+    }
+
+    private static void registerGraviticPlaceholderCrafting(CraftingRecipeRegisterEvent event) {
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticCasing, 4), true,
+                "AOA", "KFK", "AOA",
+                'A', MATEItems.adamantiumPlate,
+                'O', Block.obsidian,
+                'K', MATEItems.kineticMithrilPlate,
+                'F', MATEBlocks.advancedMachineFrame);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticCoil, 2), true,
+                "KWK", "SRS", "KWK",
+                'K', MATEItems.kineticMithrilWire,
+                'W', MATEItems.copperCoil,
+                'S', MATEItems.silicon,
+                'R', MATEItems.kineticMithrilRod);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticFocalPole), true,
+                " A ", "KDK", "ACA",
+                'A', MATEItems.adamantiumPlate,
+                'K', MATEItems.kineticMithrilRod,
+                'D', Item.diamond,
+                'C', MATEBlocks.graviticCoil);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticEnergyHatch), true,
+                "KPK", "CHC", "KPK",
+                'K', MATEItems.kineticMithrilWire,
+                'P', MATEItems.kineticMithrilPlate,
+                'C', MATEItems.copperCoil,
+                'H', MATEBlocks.graviticCasing);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticItemHatch), true,
+                "SPS", "BHB", "SPS",
+                'S', MATEItems.steelPlate,
+                'P', MATEItems.rawPlastic,
+                'B', Block.hopperBlock,
+                'H', MATEBlocks.graviticCasing);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticFluidHatch), true,
+                " P ", "THT", " P ",
+                'P', MATEItems.kineticMithrilPlate,
+                'T', MATEBlocks.kineticMithrilFluidTank,
+                'H', MATEBlocks.graviticCasing);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticPylonController), true,
+                "KPK", "EME", "AHA",
+                'K', MATEItems.kineticMithrilPlate,
+                'P', MATEBlocks.graviticFocalPole,
+                'E', MATEBlocks.graviticCoil,
+                'M', MATEItems.electricMotor,
+                'A', MATEItems.adamantiumPlate,
+                'H', MATEBlocks.graviticCasing);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticCollapserController), true,
+                "CPC", "DFD", "EME",
+                'C', MATEBlocks.graviticCoil,
+                'P', MATEBlocks.graviticFocalPole,
+                'D', Item.diamond,
+                'F', MATEBlocks.graviticCasing,
+                'E', MATEItems.electricMotor,
+                'M', MATEItems.kineticMithrilPlate);
+    }
+
+    private static void registerGraviticRecipes() {
+        GraviticRecipeRegistry.clear();
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "press_steel_plates",
+                List.of(new AlloyIngredient(MATEItems.steelIngot, 8)),
+                MATEFluid.WATER,
+                250,
+                List.of(new ItemStack(MATEItems.steelPlate, 8)),
+                GraviticTier.TIER_1,
+                8_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "press_mithril_plates",
+                List.of(new AlloyIngredient(Item.ingotMithril, 8)),
+                MATEFluid.WATER,
+                250,
+                List.of(new ItemStack(MATEItems.mithrilPlate, 8)),
+                GraviticTier.TIER_1,
+                8_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "press_adamantium_plates",
+                List.of(new AlloyIngredient(Item.ingotAdamantium, 8)),
+                MATEFluid.WATER,
+                250,
+                List.of(new ItemStack(MATEItems.adamantiumPlate, 8)),
+                GraviticTier.TIER_1,
+                8_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "residue_diamond",
+                List.of(
+                        new AlloyIngredient(MATEItems.oilResidue, 16),
+                        new AlloyIngredient(Item.coal, 0, 16)),
+                MATEFluid.REFINED_OIL,
+                500,
+                List.of(new ItemStack(Item.diamond, 1)),
+                GraviticTier.TIER_1,
+                20_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "gravitic_link_card",
+                List.of(
+                        new AlloyIngredient(MATEItems.silicon, 1),
+                        new AlloyIngredient(MATEItems.kineticMithrilWire, 2),
+                        new AlloyIngredient(Item.redstone, 4)),
+                MATEFluid.LIQUID_RUBBER,
+                250,
+                List.of(new ItemStack(MATEItems.graviticLinkCard, 1)),
+                GraviticTier.TIER_1,
+                12_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "gravitic_transmitter",
+                List.of(
+                        new AlloyIngredient(Item.getItem(MATEBlocks.advancedMachineFrame), 1),
+                        new AlloyIngredient(MATEItems.kineticMithrilPlate, 2),
+                        new AlloyIngredient(MATEItems.silicon, 4),
+                        new AlloyIngredient(Item.redstone, 8)),
+                MATEFluid.LIQUID_RUBBER,
+                500,
+                List.of(new ItemStack(MATEBlocks.graviticTransmitter, 1)),
+                GraviticTier.TIER_1,
+                35_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "gravitic_alloy_ingot",
+                List.of(
+                        new AlloyIngredient(Item.ingotAdamantium, 4),
+                        new AlloyIngredient(MATEItems.kineticMithrilIngot, 4),
+                        new AlloyIngredient(Item.getItem(Block.obsidian), 8)),
+                MATEFluid.REFINED_OIL,
+                1_000,
+                List.of(new ItemStack(MATEItems.graviticAlloyIngot, 2)),
+                GraviticTier.TIER_2,
+                60_000));
+        GraviticRecipeRegistry.register(new GraviticRecipe(
+                "singularity_core",
+                List.of(
+                        new AlloyIngredient(MATEItems.graviticAlloyIngot, 4),
+                        new AlloyIngredient(Item.diamond, 4),
+                        new AlloyIngredient(MATEItems.kineticMithrilIngot, 16)),
+                MATEFluid.LAVA,
+                2_000,
+                List.of(new ItemStack(MATEItems.singularityCore, 1)),
+                GraviticTier.TIER_3,
+                160_000));
     }
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {

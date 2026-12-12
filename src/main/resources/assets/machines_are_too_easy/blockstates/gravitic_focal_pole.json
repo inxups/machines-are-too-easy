@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=true": {
+      "model": "machines_are_too_easy:block/formed_machine_part"
+    },
+    "formed=false": {
+      "model": "machines_are_too_easy:block/gravitic_focal_pole"
+    }
+  }
+}

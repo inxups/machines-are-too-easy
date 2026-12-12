@@ -12,7 +12,9 @@
 		"client.DisplayMixin",
 		"client.ViewportMixin",
 		"client.EmiFluidSearchMixin",
-		"client.EmiItemTooltipMixin"
+		"client.EmiItemTooltipMixin",
+		"client.BlueprintWorldRenderMixin",
+		"client.BlueprintHudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

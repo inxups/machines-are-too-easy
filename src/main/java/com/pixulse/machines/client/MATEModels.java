@@ -4,7 +4,18 @@ import com.pixulse.machines.machine.RefinedOilGeneratorTile;
 
 import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.client.blueprint.MultiblockBlueprintManager;
 import com.pixulse.machines.block.PipeBlock;
+import com.pixulse.machines.client.gui.GraviticCollapserGui;
+import com.pixulse.machines.client.gui.GraviticPylonGui;
+import com.pixulse.machines.client.gui.GraviticTransmitterGui;
+import com.pixulse.machines.gravitic.GraviticCollapserStructure;
+import com.pixulse.machines.gravitic.GraviticCollapserTile;
+import com.pixulse.machines.gravitic.GraviticFluidHatchTile;
+import com.pixulse.machines.gravitic.GraviticPylonStructure;
+import com.pixulse.machines.gravitic.GraviticPylonTile;
+import com.pixulse.machines.gravitic.GraviticTransmitterStructure;
+import com.pixulse.machines.gravitic.GraviticTransmitterTile;
 import com.pixulse.machines.block.WindmillRotorBlock;
 import com.pixulse.machines.block.WaterWheelBlock;
 import com.pixulse.machines.client.gui.AssemblerGui;
@@ -55,6 +66,7 @@ public final class MATEModels implements IJsonModelListener {
         Handlers.JsonModel.register(models);
         MITEEvents.MITE_EVENT_BUS.register(models);
         MATENetwork.registerClient(MATEModels::openMachineGui);
+        MultiblockBlueprintManager.register();
     }
 
     @Override
@@ -101,6 +113,7 @@ public final class MATEModels implements IJsonModelListener {
             properties.put("facing", CrusherStructure.front(metadata).name().toLowerCase(Locale.ROOT));
             properties.put("formed", Boolean.toString((metadata & CrusherStructure.FORMED) != 0));
         });
+        registerGraviticModels(registry);
     }
 
     @Subscribe
@@ -124,6 +137,10 @@ public final class MATEModels implements IJsonModelListener {
                 RefineryStructure.FORMED, RefineryStructure.RUNNING, RefineryStructure::rotation));
         event.register(CrusherTile.class, new MultiblockMachineRenderer("crusher",
                 CrusherStructure.FORMED, CrusherStructure.RUNNING, CrusherStructure::rotation));
+        event.register(GraviticCollapserTile.class, new GraviticCollapserRenderer());
+        event.register(GraviticPylonTile.class, new GraviticPylonRenderer());
+        event.register(GraviticTransmitterTile.class, new GraviticTransmitterRenderer());
+        event.register(GraviticFluidHatchTile.class, new GraviticFluidHatchRenderer());
     }
 
     private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
@@ -212,6 +229,55 @@ public final class MATEModels implements IJsonModelListener {
                         || CrusherStructure.isFormedPart(world, x, y, z, block)))));
     }
 
+    private void registerGraviticModels(JsonModelRegistry registry) {
+        registerGraviticPart(registry, MATEBlocks.graviticCasing, "gravitic_casing");
+        registerGraviticPart(registry, MATEBlocks.graviticCoil, "gravitic_coil");
+        registerGraviticPart(registry, MATEBlocks.graviticFocalPole, "gravitic_focal_pole");
+
+        for (var entry : List.of(
+                MapEntry.of(MATEBlocks.graviticEnergyHatch, "gravitic_energy_hatch"),
+                MapEntry.of(MATEBlocks.graviticItemHatch, "gravitic_item_hatch"),
+                MapEntry.of(MATEBlocks.graviticFluidHatch, "gravitic_fluid_hatch"))) {
+            registry.registerBlockState(entry.block(), id(entry.name()));
+            registry.registerItemModel(entry.block(), id("block/" + entry.name()));
+        }
+
+        registry.registerBlockState(MATEBlocks.graviticCollapserController, id("gravitic_collapser_controller"));
+        registry.registerItemModel(MATEBlocks.graviticCollapserController, id("block/gravitic_collapser_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.graviticCollapserController, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", GraviticCollapserStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & GraviticCollapserStructure.FORMED) != 0));
+        });
+
+        registry.registerBlockState(MATEBlocks.graviticPylonController, id("gravitic_pylon_controller"));
+        registry.registerItemModel(MATEBlocks.graviticPylonController, id("block/gravitic_pylon_controller"));
+        registry.registerBlockStateProperties(MATEBlocks.graviticPylonController, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("formed", Boolean.toString((metadata & GraviticPylonStructure.FORMED) != 0)));
+
+        registry.registerBlockState(MATEBlocks.graviticTransmitter, id("gravitic_transmitter"));
+        registry.registerItemModel(MATEBlocks.graviticTransmitter, id("block/gravitic_transmitter"));
+        registry.registerBlockStateProperties(MATEBlocks.graviticTransmitter, (owner, world, x, y, z, metadata, properties) -> {
+            properties.put("facing", GraviticTransmitterStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+            properties.put("formed", Boolean.toString((metadata & GraviticTransmitterStructure.FORMED) != 0));
+        });
+    }
+
+    private void registerGraviticPart(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockState(block, id(name));
+        registry.registerItemModel(block, id("block/" + name));
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("formed", Boolean.toString(world != null
+                        && (GraviticCollapserStructure.shouldHideWhenFormed(world, x, y, z, block)
+                        || GraviticPylonStructure.isFormedPart(world, x, y, z, block)
+                        || GraviticTransmitterStructure.isFormedPart(world, x, y, z, block)))));
+    }
+
+    private record MapEntry(Block block, String name) {
+        static MapEntry of(Block block, String name) {
+            return new MapEntry(block, name);
+        }
+    }
+
     private void registerPipe(JsonModelRegistry registry, PipeBlock pipe) {
         String name = pipe.registryName();
         registry.registerBlockState(pipe, id(name));
@@ -297,6 +363,30 @@ public final class MATEModels implements IJsonModelListener {
             case S2COpenMachineGui.GUI_WATER_WHEEL -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof WaterWheelTile tile) {
                     Minecraft.getMinecraft().displayGuiScreen(new WaterWheelGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_GRAVITIC_COLLAPSER -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof GraviticCollapserTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new GraviticCollapserGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_GRAVITIC_PYLON -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof GraviticPylonTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new GraviticPylonGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_GRAVITIC_TRANSMITTER -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof GraviticTransmitterTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new GraviticTransmitterGui(player, tile));
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }

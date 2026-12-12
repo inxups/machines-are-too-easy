@@ -1,5 +1,11 @@
 package com.pixulse.machines.block;
 
+import com.pixulse.machines.gravitic.GraviticCollapserStructure;
+import com.pixulse.machines.gravitic.GraviticCollapserTile;
+import com.pixulse.machines.gravitic.GraviticPylonStructure;
+import com.pixulse.machines.gravitic.GraviticPylonTile;
+import com.pixulse.machines.gravitic.GraviticTransmitterStructure;
+import com.pixulse.machines.gravitic.GraviticTransmitterTile;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.CrusherStructure;
@@ -12,6 +18,7 @@ import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.register.MATEBlocks;
+import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import net.minecraft.Block;
 import net.minecraft.BlockConstants;
@@ -24,17 +31,29 @@ import net.minecraft.World;
 
 public final class StructuralBlock extends Block {
     public StructuralBlock(int id, Material material, StepSound sound, boolean openFrame) {
+        this(id, material, sound, openFrame, 2.0F, 6.0F);
+    }
+
+    public StructuralBlock(int id, Material material, StepSound sound, boolean openFrame,
+                           float hardness, float resistance) {
         super(id, material, openFrame ? new BlockConstants().setNeverHidesAdjacentFaces() : new BlockConstants());
         if (openFrame) {
             setLightOpacity(0);
         }
-        setHardness(2.0F);
-        setResistance(6.0F);
+        setHardness(hardness);
+        setResistance(resistance);
         setStepSound(sound);
     }
 
     @Override
     public boolean hidesAdjacentSide(IBlockAccess access, int x, int y, int z, Block adjacent, int side) {
+        if (this == MATEBlocks.graviticCasing || this == MATEBlocks.graviticCoil || this == MATEBlocks.graviticFocalPole) {
+            if (GraviticCollapserStructure.shouldHideWhenFormed(access, x, y, z, this)
+                    || GraviticPylonStructure.isFormedPart(access, x, y, z, this)
+                    || GraviticTransmitterStructure.isFormedPart(access, x, y, z, this)) {
+                return false;
+            }
+        }
         return (this != MATEBlocks.powerOutlet || SolidFuelGeneratorStructure.outletFacing(access, x, y, z) < 0)
                 && (this != MATEBlocks.workBlock || !ExtractorStructure.isFormedPart(access, x, y, z, this))
                 && super.hidesAdjacentSide(access, x, y, z, adjacent, side);
@@ -47,6 +66,11 @@ public final class StructuralBlock extends Block {
             return false;
         }
         if (world.isRemote) {
+            if (this == MATEBlocks.graviticCasing || this == MATEBlocks.graviticCoil || this == MATEBlocks.graviticFocalPole) {
+                return GraviticCollapserStructure.isFormedPart(world, x, y, z, this)
+                        || GraviticPylonStructure.isFormedPart(world, x, y, z, this)
+                        || GraviticTransmitterStructure.isFormedPart(world, x, y, z, this);
+            }
             if (CrusherStructure.isFormedPart(world, x, y, z, this)
                     || RefineryStructure.isFormedPart(world, x, y, z, this)
                     || FoundryStructure.isFormedPart(world, x, y, z, this)) {
@@ -63,6 +87,15 @@ public final class StructuralBlock extends Block {
         }
 
         for (var structure : MultiblockTracker.findAt(world, x, y, z)) {
+            if (structure.owner() instanceof GraviticCollapserTile collapser && collapser.openGui(player)) {
+                return true;
+            }
+            if (structure.owner() instanceof GraviticPylonTile pylon && pylon.openGui(player)) {
+                return true;
+            }
+            if (structure.owner() instanceof GraviticTransmitterTile transmitter && transmitter.openGui(player)) {
+                return true;
+            }
             if (structure.owner() instanceof RefineryTile refinery && refinery.openGui(player)) {
                 return true;
             }
@@ -74,6 +107,23 @@ public final class StructuralBlock extends Block {
             }
             if (structure.owner() instanceof SolidFuelGeneratorTile generator && generator.openGui(player)) {
                 return true;
+            }
+        }
+        if (this == MATEBlocks.graviticCasing || this == MATEBlocks.graviticCoil || this == MATEBlocks.graviticFocalPole) {
+            if (GraviticCollapserStructure.activateFormedPart(world, x, y, z, this, player)) {
+                return true;
+            }
+            BlockPos pylonPos = GraviticPylonStructure.findFormedController(world, x, y, z, this);
+            if (pylonPos != null
+                    && world.getBlockTileEntity(pylonPos.x(), pylonPos.y(), pylonPos.z()) instanceof GraviticPylonTile pylon) {
+                pylon.interact(player);
+                return pylon.isFormed();
+            }
+            BlockPos txPos = GraviticTransmitterStructure.findFormedController(world, x, y, z, this);
+            if (txPos != null
+                    && world.getBlockTileEntity(txPos.x(), txPos.y(), txPos.z()) instanceof GraviticTransmitterTile transmitter) {
+                transmitter.interact(player);
+                return transmitter.isFormed();
             }
         }
         return false;

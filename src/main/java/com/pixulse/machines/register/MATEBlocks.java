@@ -2,6 +2,21 @@ package com.pixulse.machines.register;
 
 import com.pixulse.machines.machine.RefinedOilGeneratorTile;
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.gravitic.GraviticCollapserControllerBlock;
+import com.pixulse.machines.gravitic.GraviticCollapserStructure;
+import com.pixulse.machines.gravitic.GraviticCollapserTile;
+import com.pixulse.machines.gravitic.GraviticEnergyHatchBlock;
+import com.pixulse.machines.gravitic.GraviticEnergyHatchTile;
+import com.pixulse.machines.gravitic.GraviticFluidHatchBlock;
+import com.pixulse.machines.gravitic.GraviticFluidHatchTile;
+import com.pixulse.machines.gravitic.GraviticItemHatchBlock;
+import com.pixulse.machines.gravitic.GraviticItemHatchTile;
+import com.pixulse.machines.gravitic.GraviticPylonControllerBlock;
+import com.pixulse.machines.gravitic.GraviticPylonStructure;
+import com.pixulse.machines.gravitic.GraviticPylonTile;
+import com.pixulse.machines.gravitic.GraviticTransmitterBlock;
+import com.pixulse.machines.gravitic.GraviticTransmitterStructure;
+import com.pixulse.machines.gravitic.GraviticTransmitterTile;
 import com.pixulse.machines.block.AssemblerControllerBlock;
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
 import com.pixulse.machines.block.CrusherBlock;
@@ -77,6 +92,15 @@ public final class MATEBlocks {
     public static Block wheelPaddle;
     public static RegisteredFluid oil;
     public static RegisteredFluid refinedOil;
+    public static Block graviticCasing;
+    public static Block graviticCoil;
+    public static Block graviticFocalPole;
+    public static Block graviticEnergyHatch;
+    public static Block graviticItemHatch;
+    public static Block graviticFluidHatch;
+    public static Block graviticCollapserController;
+    public static Block graviticPylonController;
+    public static Block graviticTransmitter;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         // Leave the two retired cable IDs unused so saved block and ItemBlock IDs stay stable.
@@ -207,6 +231,50 @@ public final class MATEBlocks {
         RicRegistry.getInstance().registerTileEntity(WaterWheelTile.class,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "water_wheel"));
         RicRegistry.getInstance().registerTileEntityData(WaterWheelTile.class);
+    }
+
+    static void registerGraviticBlocks(MinecraftRegistry registry, CreativeTabs tab) {
+        graviticCasing = registerBlock(registry, tab, "gravitic_casing",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.KINETIC_MITHRIL,
+                        Block.soundMetalFootstep, true, 5.0F, 30.0F));
+        graviticCoil = registerBlock(registry, tab, "gravitic_coil",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.KINETIC_MITHRIL,
+                        Block.soundMetalFootstep, true, 5.0F, 30.0F));
+        graviticFocalPole = registerBlock(registry, tab, "gravitic_focal_pole",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.KINETIC_MITHRIL,
+                        Block.soundMetalFootstep, true, 5.0F, 30.0F));
+        graviticEnergyHatch = registerBlock(registry, tab, "gravitic_energy_hatch",
+                new GraviticEnergyHatchBlock(IdUtil.getNextBlockID()));
+        graviticItemHatch = registerBlock(registry, tab, "gravitic_item_hatch",
+                new GraviticItemHatchBlock(IdUtil.getNextBlockID()));
+        graviticFluidHatch = registerBlock(registry, tab, "gravitic_fluid_hatch",
+                new GraviticFluidHatchBlock(IdUtil.getNextBlockID()));
+        graviticCollapserController = registerBlock(registry, tab, "gravitic_collapser_controller",
+                new GraviticCollapserControllerBlock(IdUtil.getNextBlockID()));
+        graviticPylonController = registerBlock(registry, tab, "gravitic_pylon_controller",
+                new GraviticPylonControllerBlock(IdUtil.getNextBlockID()));
+        graviticTransmitter = registerBlock(registry, tab, "gravitic_transmitter",
+                new GraviticTransmitterBlock(IdUtil.getNextBlockID()));
+
+        RicRegistry ric = RicRegistry.getInstance();
+        ric.registerTileEntity(GraviticCollapserTile.class, GraviticCollapserStructure.ID);
+        ric.registerTileEntity(GraviticPylonTile.class, GraviticPylonStructure.ID);
+        ric.registerTileEntity(GraviticTransmitterTile.class, GraviticTransmitterStructure.ID);
+        ric.registerTileEntity(GraviticEnergyHatchTile.class,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "gravitic_energy_hatch"));
+        ric.registerTileEntity(GraviticItemHatchTile.class,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "gravitic_item_hatch"));
+        ric.registerTileEntity(GraviticFluidHatchTile.class,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "gravitic_fluid_hatch"));
+
+        ric.registerTileEntityData(GraviticCollapserTile.class);
+        ric.registerTileEntityData(GraviticPylonTile.class);
+        ric.registerTileEntityData(GraviticTransmitterTile.class);
+        ric.registerTileEntityData(GraviticFluidHatchTile.class);
+
+        GraviticCollapserStructure.register();
+        GraviticPylonStructure.register();
+        GraviticTransmitterStructure.register();
     }
 
     private static final List<PipeBlock> PIPES = new ArrayList<>(6);

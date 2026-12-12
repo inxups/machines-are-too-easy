@@ -2,6 +2,13 @@ package com.pixulse.machines.client.emi;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.client.gui.AssemblerGui;
+import com.pixulse.machines.client.gui.GraviticCollapserGui;
+import com.pixulse.machines.gravitic.GraviticCollapserStructure;
+import com.pixulse.machines.gravitic.GraviticPylonStructure;
+import com.pixulse.machines.gravitic.GraviticRecipe;
+import com.pixulse.machines.gravitic.GraviticRecipeRegistry;
+import com.pixulse.machines.gravitic.GraviticTier;
+import com.pixulse.machines.gravitic.GraviticTransmitterStructure;
 import com.pixulse.machines.client.gui.RefineryGui;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.MATEFluid;
@@ -35,6 +42,7 @@ import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.stack.EmiStackInteraction;
+import dev.emi.emi.api.widget.SlotWidget;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.Block;
 import net.minecraft.BlockAnvil;
@@ -72,6 +80,15 @@ public final class MATEEmiPlugin implements EmiPlugin {
         });
 
         registry.addStackProvider(RefineryGui.class, (screen, mouseX, mouseY) -> {
+            MATEFluid fluid = screen.hoveredTankFluid(mouseX, mouseY);
+            int amount = screen.hoveredTankFluidAmount(mouseX, mouseY);
+            if (fluid != null && amount > 0) {
+                return new EmiStackInteraction(FluidEmiStack.of(fluid, amount), null, false);
+            }
+            return EmiStackInteraction.EMPTY;
+        });
+
+        registry.addStackProvider(GraviticCollapserGui.class, (screen, mouseX, mouseY) -> {
             MATEFluid fluid = screen.hoveredTankFluid(mouseX, mouseY);
             int amount = screen.hoveredTankFluidAmount(mouseX, mouseY);
             if (fluid != null && amount > 0) {
@@ -133,6 +150,13 @@ public final class MATEEmiPlugin implements EmiPlugin {
             registry.addRecipe(new RefineryEmiRecipe(refinery, recipe));
         }
 
+        EmiRecipeCategory gravitic = registerCategory(registry, "gravitic_collapser", MATEBlocks.graviticCollapserController);
+        registry.addWorkstation(gravitic, EmiStack.of(MATEBlocks.graviticPylonController));
+        registry.addWorkstation(gravitic, EmiStack.of(MATEBlocks.graviticTransmitter));
+        for (GraviticRecipe recipe : GraviticRecipeRegistry.recipes()) {
+            registry.addRecipe(new GraviticEmiRecipe(gravitic, recipe));
+        }
+
         registerMultiblocks(registry);
 
         EmiRecipeCategory fluidContainer = new EmiRecipeCategory(
@@ -180,6 +204,31 @@ public final class MATEEmiPlugin implements EmiPlugin {
                     Map.of('C', Text.translatable("mate.emi.multiblock.assemble"))));
         }
         registry.addRecipe(new WindmillEmiRecipe(category, id("/multiblock/windmill_rotor")));
+        registry.addRecipe(new MultiblockEmiRecipe(category, GraviticCollapserStructure.ID,
+                MATEBlocks.graviticCollapserController, GraviticCollapserStructure.EMI_LAYERS,
+                Map.of('H', MATEBlocks.graviticCasing,
+                        'M', MATEBlocks.graviticCoil,
+                        'P', MATEBlocks.graviticFocalPole,
+                        'E', MATEBlocks.graviticEnergyHatch,
+                        'I', MATEBlocks.graviticItemHatch,
+                        'L', MATEBlocks.graviticFluidHatch),
+                Map.of('E', Text.translatable("mate.emi.gravitic.hatch_hint"),
+                        'I', Text.translatable("mate.emi.gravitic.hatch_hint"),
+                        'L', Text.translatable("mate.emi.gravitic.hatch_hint"))));
+        registry.addRecipe(new MultiblockEmiRecipe(category, GraviticPylonStructure.ID,
+                MATEBlocks.graviticPylonController, GraviticPylonStructure.LAYERS,
+                Map.of('S', MATEBlocks.graviticPylonController,
+                        'H', MATEBlocks.graviticCasing,
+                        'M', MATEBlocks.graviticCoil,
+                        'P', MATEBlocks.graviticFocalPole),
+                Map.of('S', Text.translatable("mate.emi.gravitic.pylon_hint"))));
+        registry.addRecipe(new MultiblockEmiRecipe(category, GraviticTransmitterStructure.ID,
+                MATEBlocks.graviticTransmitter, GraviticTransmitterStructure.LAYERS,
+                Map.of('T', MATEBlocks.graviticTransmitter,
+                        'H', MATEBlocks.graviticCasing,
+                        'M', MATEBlocks.graviticCoil,
+                        'P', MATEBlocks.graviticFocalPole),
+                Map.of('T', Text.translatable("mate.emi.gravitic.transmitter_hint"))));
     }
 
     private static List<EmiStack> findFluidBuckets(MATEFluid fluid) {
@@ -297,6 +346,66 @@ public final class MATEEmiPlugin implements EmiPlugin {
                         : Text.translatable("mate.emi.min_heat", minHeatLevel);
                 widgets.addText(heatText, 2, 36, -1, true);
             }
+        }
+    }
+
+    private static final class GraviticEmiRecipe extends BasicEmiRecipe {
+        private final List<EmiIngredient> itemInputs;
+        private final EmiStack fluidStack;
+        private final int fluidAmount;
+        private final List<EmiStack> itemOutputs;
+        private final int minTier;
+        private final int totalEnergy;
+
+        private GraviticEmiRecipe(EmiRecipeCategory category, GraviticRecipe recipe) {
+            super(category, id("/gravitic/" + recipe.id()), 150, 66);
+            List<EmiIngredient> items = new ArrayList<>();
+            for (AlloyIngredient input : recipe.inputs()) {
+                items.add(ingredient(input.item(), input.subtype(), input.count()));
+            }
+            itemInputs = List.copyOf(items);
+            fluidAmount = recipe.fluidAmount();
+            fluidStack = recipe.fluidInput() == null ? null : FluidEmiStack.of(recipe.fluidInput(), fluidAmount);
+            itemOutputs = recipe.outputCopies().stream().map(EmiStack::of).toList();
+            minTier = recipe.minTier();
+            totalEnergy = recipe.totalEnergy();
+
+            List<EmiIngredient> allInputs = new ArrayList<>(itemInputs);
+            if (fluidStack != null) {
+                allInputs.add(fluidStack);
+            }
+            inputs = List.copyOf(allInputs);
+            outputs = List.copyOf(itemOutputs);
+        }
+
+        @Override
+        public void addWidgets(WidgetHolder widgets) {
+            EmiIngredient tankContent = fluidStack == null ? EmiStack.EMPTY : fluidStack;
+            widgets.add(new FluidTankSlotWidget(
+                    tankContent, 2, 2, 16, 42, Math.max(FluidBuckets.BUCKET_VOLUME, fluidAmount)));
+
+            for (int slot = 0; slot < 4; slot++) {
+                int sx = 24 + (slot % 2) * 18;
+                int sy = 4 + (slot / 2) * 18;
+                widgets.addSlot(slot < itemInputs.size() ? itemInputs.get(slot) : EmiStack.EMPTY, sx, sy);
+            }
+
+            widgets.addFillingArrow(66, 15, 2500);
+
+            for (int outIdx = 0; outIdx < 2; outIdx++) {
+                int sy = itemOutputs.size() == 1 ? 10 : 4 + outIdx * 18;
+                if (outIdx < itemOutputs.size()) {
+                    SlotWidget w = widgets.addSlot(itemOutputs.get(outIdx), 96, sy).recipeContext(this);
+                    if (itemOutputs.size() == 1) {
+                        w.large(true);
+                    }
+                }
+            }
+
+            widgets.addText(Text.translatable(GraviticTier.translationKey(minTier)),
+                    2, 47, GraviticTier.glowColorArgb(minTier), true);
+            widgets.addText(Text.translatable("mate.emi.gravitic.energy", totalEnergy),
+                    2, 57, -1, true);
         }
     }
 

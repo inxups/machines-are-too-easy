@@ -1,5 +1,11 @@
 package com.pixulse.machines.network;
 
+import com.pixulse.machines.gravitic.GraviticCollapserContainer;
+import com.pixulse.machines.gravitic.GraviticCollapserTile;
+import com.pixulse.machines.gravitic.GraviticPylonContainer;
+import com.pixulse.machines.gravitic.GraviticPylonTile;
+import com.pixulse.machines.gravitic.GraviticTransmitterContainer;
+import com.pixulse.machines.gravitic.GraviticTransmitterTile;
 import com.pixulse.machines.machine.AssemblerContainer;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
@@ -90,6 +96,21 @@ public final class MATENetwork {
             openMachineContainer(player, S2COpenMachineGui.GUI_WATER_WHEEL,
                     tile.xCoord, tile.yCoord, tile.zCoord, container);
         }
+    }
+
+    public static void openGraviticCollapser(ServerPlayer player, GraviticCollapserTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_GRAVITIC_COLLAPSER,
+                tile.xCoord, tile.yCoord, tile.zCoord, new GraviticCollapserContainer(player, tile));
+    }
+
+    public static void openGraviticPylon(ServerPlayer player, GraviticPylonTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_GRAVITIC_PYLON,
+                tile.xCoord, tile.yCoord, tile.zCoord, new GraviticPylonContainer(player, tile));
+    }
+
+    public static void openGraviticTransmitter(ServerPlayer player, GraviticTransmitterTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_GRAVITIC_TRANSMITTER,
+                tile.xCoord, tile.yCoord, tile.zCoord, new GraviticTransmitterContainer(player, tile));
     }
 
     private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {
