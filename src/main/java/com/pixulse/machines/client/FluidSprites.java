@@ -13,7 +13,8 @@ public final class FluidSprites {
         return switch (fluid) {
             case WATER -> Block.waterStill.getIcon(0, 0);
             case LAVA -> Block.lavaStill.getIcon(0, 0);
-            case MILK, LIQUID_RUBBER, REFINED_OIL -> null;
+            case MILK, LIQUID_RUBBER -> null;
+            case REFINED_OIL -> MATEBlocks.refinedOil.still().getIcon(0, 0);
             case OIL -> MATEBlocks.oil.still().getIcon(0, 0);
         };
     }

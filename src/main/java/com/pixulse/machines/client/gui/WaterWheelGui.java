@@ -1,0 +1,46 @@
+package com.pixulse.machines.client.gui;
+
+import com.pixulse.machines.machine.WindmillRotorContainer;
+import com.pixulse.machines.machine.WaterWheelTile;
+import net.minecraft.EntityPlayer;
+import net.minecraft.I18n;
+
+public final class WaterWheelGui extends MateContainerGui {
+    private final WaterWheelTile rotor;
+
+    public WaterWheelGui(EntityPlayer player, WaterWheelTile rotor) {
+        super(new WindmillRotorContainer(player, rotor), 176, 176);
+        this.rotor = rotor;
+    }
+
+    @Override
+    protected String getGuiTitle() {
+        return I18n.getString("tile.water_wheel.name");
+    }
+
+    @Override
+    protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
+        if (rotor.radius() == 0) return;
+        float ratio = rotor.generationRate() / (float) rotor.capacity();
+        MateGuiRenderer.drawRoundedRect(guiLeft + 8, guiTop + 40, 160, 6, 2, MateGuiTheme.TRACK_BG);
+        MateGuiRenderer.drawRoundedRect(guiLeft + 8, guiTop + 40, 160 * ratio, 6, 2, MateGuiTheme.ENERGY_FILL);
+    }
+
+    @Override
+    protected void drawMachineForeground(int mouseX, int mouseY) {
+        if (rotor.radius() == 0) {
+            for (int i = 0; i < 3; i++) {
+                fontRenderer.drawString(I18n.getString("mate.wheel.build" + i), 8, 24 + i * 17, MateGuiTheme.TEXT_PRIMARY);
+            }
+            return;
+        }
+        int size = 2 * rotor.radius() + 1;
+        drawReading("mate.wheel.size", size + " x " + size, 24);
+        drawReading("mate.wheel." + rotor.state(), rotor.generationRate() + " RE/t", 56);
+    }
+
+    private void drawReading(String key, String value, int y) {
+        fontRenderer.drawString(I18n.getString(key), 8, y, MateGuiTheme.TEXT_MUTED);
+        fontRenderer.drawString(value, xSize - 8 - fontRenderer.getStringWidth(value), y, MateGuiTheme.TEXT_BRIGHT);
+    }
+}

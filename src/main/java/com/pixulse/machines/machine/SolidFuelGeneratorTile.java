@@ -2,7 +2,6 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.pipe.PipeNetworks;
 import com.pixulse.machines.network.MATENetwork;
-import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
 import moddedmite.rustedironcore.api.energy.RustedEnergyStorage;
 import moddedmite.rustedironcore.api.energy.SimpleRustedEnergyStorage;
@@ -31,7 +30,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Set;
 
-public final class SolidFuelGeneratorTile extends TileEntity implements MultiblockListener {
+public class SolidFuelGeneratorTile extends TileEntity implements MultiblockListener {
     private static final int OUTPUT_PER_TICK = 16;
     private static final int ENERGY_BUFFER_CAPACITY = 10_000;
     private static final int ENERGY_PER_HEAT_LEVEL = 4;
@@ -39,30 +38,42 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
     private static final int FURNACE_TICKS_PER_GENERATING_TICK = 4;
     static final int FUEL_CAPACITY = 64;
 
-    private final SimpleRustedEnergyStorage buffer =
-            new SimpleRustedEnergyStorage(ENERGY_BUFFER_CAPACITY, 0, OUTPUT_PER_TICK, 0, this::markDirty);
-    private final RustedEnergyStorage output = new SimpleRustedEnergyStorage(
-            buffer.getMaxEnergyStored(), 0, OUTPUT_PER_TICK) {
-        @Override
-        public int getEnergyStored() {
-            return formed ? buffer.getEnergyStored() : 0;
-        }
+    private final int outputLimit;
+    protected final SimpleRustedEnergyStorage buffer;
+    private final RustedEnergyStorage output;
 
-        @Override
-        public int extractEnergy(int amount, boolean simulate) {
-            if (!formed || isInvalid() || worldObj == null || worldObj.isRemote) {
-                return 0;
+    public SolidFuelGeneratorTile() {
+        this(OUTPUT_PER_TICK);
+    }
+
+    protected SolidFuelGeneratorTile(int outputLimit) {
+        this.outputLimit = outputLimit;
+        this.buffer =
+                new SimpleRustedEnergyStorage(ENERGY_BUFFER_CAPACITY, 0, outputLimit, 0, this::markDirty);
+        this.output = new SimpleRustedEnergyStorage(
+                buffer.getMaxEnergyStored(), 0, outputLimit) {
+            @Override
+            public int getEnergyStored() {
+                return formed ? buffer.getEnergyStored() : 0;
             }
-            long tick = worldObj.getTotalWorldTime();
-            int remaining = lastOutputTick == tick ? OUTPUT_PER_TICK - outputThisTick : OUTPUT_PER_TICK;
-            int extracted = buffer.extractEnergy(Math.min(amount, remaining), simulate);
-            if (!simulate && extracted > 0) {
-                outputThisTick = OUTPUT_PER_TICK - remaining + extracted;
-                lastOutputTick = tick;
+
+            @Override
+            public int extractEnergy(int amount, boolean simulate) {
+                if (!formed || isInvalid() || worldObj == null || worldObj.isRemote) {
+                    return 0;
+                }
+                long tick = worldObj.getTotalWorldTime();
+                int remaining = lastOutputTick == tick ? outputLimit - outputThisTick : outputLimit;
+                int extracted = buffer.extractEnergy(Math.min(amount, remaining), simulate);
+                if (!simulate && extracted > 0) {
+                    outputThisTick = outputLimit - remaining + extracted;
+                    lastOutputTick = tick;
+                }
+                return extracted;
             }
-            return extracted;
-        }
-    };
+        };
+    }
+
     private MultiblockHandle<SolidFuelGeneratorTile> handle;
     private boolean requestedFormation;
     private boolean formed;
@@ -174,28 +185,38 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         }
 
         int space = buffer.getMaxEnergyStored() - buffer.getEnergyStored();
-        if (burnTicks == 0) {
-            startNextFuel(space);
-        }
-        if (burnTicks > 0 && burnHeatLevel <= space / ENERGY_PER_HEAT_LEVEL) {
-            burnTicks--;
-            generating = buffer.receiveEnergyInternal(ENERGY_PER_HEAT_LEVEL * burnHeatLevel, false) > 0;
-            if (!generating) {
-                markDirty();
-            }
-        }
+        generating = generate(space);
         var rotation = SolidFuelGeneratorStructure.rotation(worldObj.getBlockMetadata(xCoord, yCoord, zCoord));
         var offset = rotation.rotate(SolidFuelGeneratorStructure.OUTLET);
         var outlet = new BlockPos(xCoord + offset.x(), yCoord, zCoord + offset.z());
         EnumFace outputSide = rotation.rotate(EnumFace.SOUTH);
         if (!output.isEmpty() && !PipeNetworks.managesEnergy(worldObj, outlet.offset(outputSide))) {
-            RustedEnergy.pushToSide(worldObj, outlet.x(), outlet.y(), outlet.z(), outputSide, output, OUTPUT_PER_TICK);
+            RustedEnergy.pushToSide(worldObj, outlet.x(), outlet.y(), outlet.z(), outputSide, output, outputLimit);
         }
-        setVisualState(generating || lastOutputTick == worldObj.getTotalWorldTime());
+        // Discharging stored energy does not drive the oil engine.
+        setVisualState(generating || (!(this instanceof RefinedOilGeneratorTile)
+                && lastOutputTick == worldObj.getTotalWorldTime()));
+    }
+
+    protected boolean generate(int space) {
+        if (burnTicks == 0) {
+            startNextFuel(space);
+        }
+        if (burnTicks > 0 && burnHeatLevel <= space / ENERGY_PER_HEAT_LEVEL) {
+            burnTicks--;
+            boolean generated = buffer.receiveEnergyInternal(ENERGY_PER_HEAT_LEVEL * burnHeatLevel, false) > 0;
+            if (!generated) {
+                markDirty();
+            }
+            return generated;
+        }
+        return false;
     }
 
     private void checkStructure(EntityPlayer player) {
-        var match = SolidFuelGeneratorStructure.pattern().match(worldObj, xCoord, yCoord, zCoord,
+        boolean oil = this instanceof RefinedOilGeneratorTile;
+        var pattern = oil ? SolidFuelGeneratorStructure.oilPattern() : SolidFuelGeneratorStructure.pattern();
+        var match = pattern.match(worldObj, xCoord, yCoord, zCoord,
                 SolidFuelGeneratorStructure.front(worldObj.getBlockMetadata(xCoord, yCoord, zCoord)));
         if (!match.isSuccess()) {
             var failure = match.failure();
@@ -233,7 +254,7 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
             }
         }
         if (handle == null || !handle.isRegistered()) {
-            handle = MultiblockTracker.register(worldObj, this, SolidFuelGeneratorStructure.ID, match, this);
+            handle = MultiblockTracker.register(worldObj, this, oil ? SolidFuelGeneratorStructure.OIL_ID : SolidFuelGeneratorStructure.ID, match, this);
         } else if (!handle.positions().equals(match.positions())) {
             handle.updatePositions(match.positions());
         }
@@ -242,7 +263,7 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         markDirty();
         setVisualState(false);
         if (player != null) {
-            tell(player, "formed");
+            tell(player, oil ? "oil_formed" : "formed");
         }
     }
 
@@ -297,7 +318,7 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
     }
 
     private void setVisualState(boolean running) {
-        if (worldObj.getBlock(xCoord, yCoord, zCoord) != MATEBlocks.generatorController) {
+        if (!SolidFuelGeneratorStructure.isController(worldObj.getBlockId(xCoord, yCoord, zCoord))) {
             return;
         }
         int old = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
@@ -316,7 +337,7 @@ public final class SolidFuelGeneratorTile extends TileEntity implements Multiblo
         var rotation = StructureRotation.fromHorizontalFace(side.getOpposite());
         var offset = rotation.rotate(SolidFuelGeneratorStructure.OUTLET);
         int cx = x - offset.x(), cz = z - offset.z();
-        if (!world.blockExists(cx, y, cz) || world.getBlock(cx, y, cz) != MATEBlocks.generatorController
+        if (!world.blockExists(cx, y, cz) || !SolidFuelGeneratorStructure.isController(world.getBlockId(cx, y, cz))
                 || !(world.getBlockTileEntity(cx, y, cz) instanceof SolidFuelGeneratorTile owner)
                 || !owner.formed || owner.isInvalid()
                 || SolidFuelGeneratorStructure.rotation(world.getBlockMetadata(cx, y, cz)) != rotation) {

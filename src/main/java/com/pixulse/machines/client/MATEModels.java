@@ -1,8 +1,12 @@
 package com.pixulse.machines.client;
 
+import com.pixulse.machines.machine.RefinedOilGeneratorTile;
+
 import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.PipeBlock;
+import com.pixulse.machines.block.WindmillRotorBlock;
+import com.pixulse.machines.block.WaterWheelBlock;
 import com.pixulse.machines.client.gui.AssemblerGui;
 import com.pixulse.machines.client.gui.BasicAlloyFurnaceGui;
 import com.pixulse.machines.client.gui.CrusherGui;
@@ -10,6 +14,8 @@ import com.pixulse.machines.client.gui.ExtractorGui;
 import com.pixulse.machines.client.gui.RefineryGui;
 import com.pixulse.machines.client.gui.ProcessingStationGui;
 import com.pixulse.machines.client.gui.SolidFuelGeneratorGui;
+import com.pixulse.machines.client.gui.WindmillRotorGui;
+import com.pixulse.machines.client.gui.WaterWheelGui;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
@@ -25,6 +31,8 @@ import com.pixulse.machines.machine.FluidTankTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
+import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.WaterWheelTile;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.network.S2COpenMachineGui;
 import com.pixulse.machines.register.MATEBlocks;
@@ -38,6 +46,7 @@ import net.minecraft.Minecraft;
 import net.xiaoyu233.fml.reload.event.MITEEvents;
 import net.xiaoyu233.fml.reload.event.TileEntityRendererRegisterEvent;
 
+import java.util.List;
 import java.util.Locale;
 
 public final class MATEModels implements IJsonModelListener {
@@ -55,6 +64,18 @@ public final class MATEModels implements IJsonModelListener {
         }
         registerMachineStructure(registry);
         registerGeneratorModels(registry);
+        registry.registerBlockState(MATEBlocks.windmillRotor, id("windmill_rotor"));
+        registry.registerItemModel(MATEBlocks.windmillRotor, id("block/windmill_rotor"));
+        registry.registerBlockStateProperties(MATEBlocks.windmillRotor, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("facing", WindmillRotorBlock.front(metadata).name().toLowerCase(Locale.ROOT)));
+        registry.registerBlockState(MATEBlocks.waterWheel, id("water_wheel"));
+        registry.registerItemModel(MATEBlocks.waterWheel, id("block/water_wheel"));
+        registry.registerBlockStateProperties(MATEBlocks.waterWheel, (owner, world, x, y, z, metadata, properties) ->
+                properties.put("facing", WaterWheelBlock.front(metadata).name().toLowerCase(Locale.ROOT)));
+        registry.registerBlockModel(MATEBlocks.wheelSpoke, id("block/wheel_spoke"));
+        registry.registerItemModel(MATEBlocks.wheelSpoke, id("block/wheel_spoke"));
+        registry.registerBlockModel(MATEBlocks.wheelPaddle, id("block/wheel_paddle"));
+        registry.registerItemModel(MATEBlocks.wheelPaddle, id("block/wheel_paddle"));
         registry.registerBlockModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registry.registerBlockModel(MATEBlocks.industrialLampLit, id("block/industrial_lamp_lit"));
         registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
@@ -84,9 +105,13 @@ public final class MATEModels implements IJsonModelListener {
 
     @Subscribe
     public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
+        event.register(WindmillRotorTile.class, new WindmillRotorRenderer());
+        event.register(WaterWheelTile.class, new WaterWheelRenderer());
         event.register(FluidTankTile.class, new FluidTankRenderer());
         event.register(BasicAlloyFurnaceTile.class, new BasicAlloyFurnaceRenderer());
         event.register(ProcessingStationTile.class, new ProcessingStationRenderer());
+        event.register(RefinedOilGeneratorTile.class, new MultiblockMachineRenderer("liquid_fuel_generator",
+                SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
         event.register(SolidFuelGeneratorTile.class, new MultiblockMachineRenderer("solid_fuel_generator",
                 SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
         event.register(AssemblerTile.class, new MultiblockMachineRenderer("assembler",
@@ -138,13 +163,15 @@ public final class MATEModels implements IJsonModelListener {
                 properties.put("formed", Boolean.toString(world != null
                         && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'B')
                         || FoundryStructure.isFormedPart(world, x, y, z, MATEBlocks.refractoryBricks)))));
-        registry.registerBlockState(MATEBlocks.generatorController, id("generator_controller"));
-        registry.registerItemModel(MATEBlocks.generatorController, id("block/generator_controller"));
-        registry.registerBlockStateProperties(MATEBlocks.generatorController, (owner, world, x, y, z, metadata, properties) -> {
-            properties.put("facing", SolidFuelGeneratorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
-            properties.put("formed", Boolean.toString((metadata & SolidFuelGeneratorStructure.FORMED) != 0));
-            properties.put("running", Boolean.toString((metadata & SolidFuelGeneratorStructure.RUNNING) != 0));
-        });
+        for (Block controller : List.of(MATEBlocks.generatorController, MATEBlocks.oilGeneratorController)) {
+            registry.registerBlockState(controller, id("generator_controller"));
+            registry.registerItemModel(controller, id("block/generator_controller"));
+            registry.registerBlockStateProperties(controller, (owner, world, x, y, z, metadata, properties) -> {
+                properties.put("facing", SolidFuelGeneratorStructure.front(metadata).name().toLowerCase(Locale.ROOT));
+                properties.put("formed", Boolean.toString((metadata & SolidFuelGeneratorStructure.FORMED) != 0));
+                properties.put("running", Boolean.toString((metadata & SolidFuelGeneratorStructure.RUNNING) != 0));
+            });
+        }
         registry.registerBlockState(MATEBlocks.powerOutlet, id("power_outlet"));
         registry.registerItemModel(MATEBlocks.powerOutlet, id("block/power_outlet"));
         registry.registerBlockStateProperties(MATEBlocks.powerOutlet, (owner, world, x, y, z, metadata, properties) -> {
@@ -180,6 +207,8 @@ public final class MATEModels implements IJsonModelListener {
                 properties.put("formed", Boolean.toString(world != null
                         && (ExtractorStructure.isFormedPart(world, x, y, z, block)
                         || RefineryStructure.isFormedPart(world, x, y, z, block)
+                        || (block == MATEBlocks.kineticMithrilFluidTank
+                            && SolidFuelGeneratorStructure.isOilTank(world, x, y, z))
                         || CrusherStructure.isFormedPart(world, x, y, z, block)))));
     }
 
@@ -252,6 +281,22 @@ public final class MATEModels implements IJsonModelListener {
             case S2COpenMachineGui.GUI_REFINERY -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof RefineryTile tile) {
                     Minecraft.getMinecraft().displayGuiScreen(new RefineryGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_WINDMILL -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof WindmillRotorTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new WindmillRotorGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_WATER_WHEEL -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof WaterWheelTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new WaterWheelGui(player, tile));
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }

@@ -18,6 +18,8 @@ repositories {
     // for more information about repository declarations.
     maven {
         name = "Spongepowered"
+        // Let Loom resolve the legacy LWJGL libraries and natives from Mojang.
+        content { excludeGroup("org.lwjgl.lwjgl") }
         url = "https://repo.spongepowered.org/repository/maven-public/"
     }// Dependency library(FastUtil, Gson, etc) download source
     maven {

@@ -14,6 +14,9 @@ import com.pixulse.machines.machine.RefineryContainer;
 import com.pixulse.machines.machine.RefineryTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorContainer;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
+import com.pixulse.machines.machine.WindmillRotorContainer;
+import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.WaterWheelTile;
 import com.pixulse.machines.pipe.PipePortSync;
 import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.PacketReader;
@@ -71,6 +74,22 @@ public final class MATENetwork {
     public static void openRefinery(ServerPlayer player, RefineryTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_REFINERY,
                 tile.xCoord, tile.yCoord, tile.zCoord, new RefineryContainer(player, tile));
+    }
+
+    public static void openWindmill(ServerPlayer player, WindmillRotorTile tile) {
+        WindmillRotorContainer container = new WindmillRotorContainer(player, tile);
+        if (container.canInteractWith(player)) {
+            openMachineContainer(player, S2COpenMachineGui.GUI_WINDMILL,
+                    tile.xCoord, tile.yCoord, tile.zCoord, container);
+        }
+    }
+
+    public static void openWaterWheel(ServerPlayer player, WaterWheelTile tile) {
+        WindmillRotorContainer container = new WindmillRotorContainer(player, tile);
+        if (container.canInteractWith(player)) {
+            openMachineContainer(player, S2COpenMachineGui.GUI_WATER_WHEEL,
+                    tile.xCoord, tile.yCoord, tile.zCoord, container);
+        }
     }
 
     private static void openMachineContainer(ServerPlayer player, int guiId, int x, int y, int z, Container container) {

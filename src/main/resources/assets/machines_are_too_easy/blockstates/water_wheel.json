@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "machines_are_too_easy:block/water_wheel"
+    },
+    "facing=east": {
+      "model": "machines_are_too_easy:block/water_wheel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "machines_are_too_easy:block/water_wheel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "machines_are_too_easy:block/water_wheel",
+      "y": 270
+    }
+  }
+}

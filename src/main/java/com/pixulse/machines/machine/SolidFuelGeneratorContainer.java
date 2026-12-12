@@ -1,5 +1,6 @@
 package com.pixulse.machines.machine;
 
+import com.pixulse.machines.fluid.MATEFluid;
 import moddedmite.rustedironcore.api.energy.RustedEnergyContainerSync;
 import moddedmite.rustedironcore.api.energy.RustedEnergySyncTracker;
 import net.minecraft.Container;
@@ -26,24 +27,32 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
     private boolean generating;
     private int energy;
     private int capacity;
+    private int oilAmount;
+    private boolean wrongFluid;
+
+    public boolean usesOil() { return tile instanceof RefinedOilGeneratorTile; }
+    public int oilAmount() { return oilAmount; }
+    public boolean wrongFluid() { return wrongFluid; }
 
     public SolidFuelGeneratorContainer(EntityPlayer player, SolidFuelGeneratorTile tile) {
         super(player);
         this.tile = tile;
         energySync = new RustedEnergySyncTracker().addStorage(ENERGY_BUFFER, tile.energyBuffer());
-        addSlotToContainer(new Slot(tile.fuelInput(), FUEL_SLOT, 12, 38) {
-            @Override
-            public int getSlotStackLimit() {
-                return world.isRemote ? inputLimit : tile.fuelInputLimit();
-            }
+        if (!usesOil()) {
+            addSlotToContainer(new Slot(tile.fuelInput(), FUEL_SLOT, 12, 38) {
+                @Override
+                public int getSlotStackLimit() {
+                    return world.isRemote ? inputLimit : tile.fuelInputLimit();
+                }
 
-            @Override
-            public boolean isItemValid(ItemStack stack) {
-                // MITE's number-key swap bypasses the slot limit. Cursor clicks and drags apply it.
-                return getSlotStackLimit() > 0 && SolidFuelGeneratorTile.isSolidFuel(stack)
-                        && (stack == player.inventory.getItemStack() || stack.stackSize <= getSlotStackLimit());
-            }
-        });
+                @Override
+                public boolean isItemValid(ItemStack stack) {
+                    // MITE's number-key swap bypasses the slot limit. Cursor clicks and drags apply it.
+                    return getSlotStackLimit() > 0 && SolidFuelGeneratorTile.isSolidFuel(stack)
+                            && (stack == player.inventory.getItemStack() || stack.stackSize <= getSlotStackLimit());
+                }
+            });
+        }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 addSlotToContainer(new Slot(player.inventory, col + row * 9 + 9, 8 + col * 18, 95 + row * 18));
@@ -60,8 +69,17 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
         if (crafters.isEmpty()) {
             return;
         }
-        int fuelState = (tile.fuelInputLimit() << STATE_BITS) | (tile.isGenerating() ? GENERATING : 0)
-                | (tile.hasFuel() ? HAS_FUEL : 0);
+        int fuelState;
+        if (tile instanceof RefinedOilGeneratorTile oil) {
+            var tank = oil.fuelTank();
+            int amount = tank == null ? 0 : tank.getAmount();
+            boolean wrong = amount > 0 && tank.getFluid() != MATEFluid.REFINED_OIL;
+            // Keep the 16,000 mB reading and run flag inside a signed short.
+            fuelState = wrong ? -2 : (amount << 1) | (tile.isGenerating() ? GENERATING : 0);
+        } else {
+            fuelState = (tile.fuelInputLimit() << STATE_BITS) | (tile.isGenerating() ? GENERATING : 0)
+                    | (tile.hasFuel() ? HAS_FUEL : 0);
+        }
         if (lastFuelState != fuelState) {
             for (Object viewer : crafters) {
                 ((ICrafting) viewer).sendProgressBarUpdate(this, FUEL_STATE, fuelState);
@@ -74,6 +92,13 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
     @Override
     public void updateProgressBar(int id, int value) {
         if (id == FUEL_STATE) {
+            if (usesOil()) {
+                wrongFluid = (short) value == -2;
+                oilAmount = wrongFluid ? 0 : (value & 0xFFFF) >>> 1;
+                generating = (value & GENERATING) != 0;
+                hasFuel = oilAmount > 0;
+                return;
+            }
             inputLimit = value >>> STATE_BITS;
             generating = (value & GENERATING) != 0;
             hasFuel = (value & HAS_FUEL) != 0;
@@ -117,7 +142,9 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
         }
         ItemStack stack = source.getStack();
         ItemStack original = stack.copy();
-        if (index == FUEL_SLOT) {
+        if (usesOil()) {
+            if (!mergeItemStack(stack, index < 27 ? 27 : 0, index < 27 ? 36 : 27, false)) return null;
+        } else if (index == FUEL_SLOT) {
             if (!mergeItemStack(stack, PLAYER_START, PLAYER_END, true)) {
                 return null;
             }

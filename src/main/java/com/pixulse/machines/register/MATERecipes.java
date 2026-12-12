@@ -44,9 +44,24 @@ final class MATERecipes {
                 "CCC", "SSS", "CCC",
                 'C', MATEItems.copperCoil,
                 'S', MATEItems.steelRod);
+        event.registerShapedRecipe(new ItemStack(MATEItems.rotor), true,
+                "BSB", 'B', MATEItems.brassPlate, 'S', MATEItems.steelRod);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.waterWheel), true,
+                " B ", "RFR", " W ", 'B', MATEItems.brassPlate, 'R', MATEItems.rotor,
+                'F', MATEBlocks.basicMachineStructure, 'W', MATEItems.brassWire);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.wheelSpoke, 4), true,
+                "SBS", 'S', MATEItems.steelRod, 'B', MATEItems.brassPlate);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.wheelPaddle, 4), true,
+                "PPP", " R ", 'P', Block.planks, 'R', MATEItems.brassRod);
+        event.registerShapedRecipe(new ItemStack(MATEItems.woolSail), true,
+                "SW", " W", 'S', MATEItems.brassRod, 'W', Block.cloth);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.oilGeneratorController), true,
+                "SRS", "MGM", "SFS", 'S', MATEItems.steelPlate, 'R', MATEItems.rotor,
+                'M', MATEItems.electricMotor, 'G', MATEBlocks.generatorController,
+                'F', MATEBlocks.advancedMachineFrame);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.generatorController), true,
-                "IBI", "BCB", "IFI", 'I', MATEItems.ironPlate, 'B', MATEBlocks.refractoryBricks,
-                'C', MATEItems.brassWire, 'F', MATEBlocks.basicMachineStructure);
+                "IBI", "BRB", "IFI", 'I', MATEItems.ironPlate, 'B', MATEBlocks.refractoryBricks,
+                'R', MATEItems.rotor, 'F', MATEBlocks.basicMachineStructure);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.powerOutlet), true,
                 "ICI", "ASA", "IFI", 'I', MATEItems.ironPlate, 'C', MATEItems.brassWire,
                 'A', MATEItems.ceramicInsulator, 'S', Item.ingotCopper, 'F', MATEBlocks.basicMachineStructure);

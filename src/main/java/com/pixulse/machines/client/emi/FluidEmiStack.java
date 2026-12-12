@@ -89,7 +89,8 @@ public final class FluidEmiStack extends EmiStack {
             case LAVA -> new ItemStack(Item.bucketIronLava);
             case MILK -> new ItemStack(Item.bucketIronMilk);
             case OIL -> new ItemStack(MATEItems.ancientMetalOilBucket);
-            case LIQUID_RUBBER, REFINED_OIL -> super.getItemStack();
+            case REFINED_OIL -> new ItemStack(MATEItems.ancientMetalRefinedOilBucket);
+            case LIQUID_RUBBER -> super.getItemStack();
         };
     }
 

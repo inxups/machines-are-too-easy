@@ -4,6 +4,7 @@ import com.pixulse.machines.MachinesAreTooEasy;
 import huix.glacier.api.extension.item.GlacierItem;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.fluid.Fluids;
+import moddedmite.rustedironcore.api.fluid.RegisteredFluid;
 import moddedmite.rustedironcore.api.item.IngotItem;
 import moddedmite.rustedironcore.api.item.NuggetItem;
 import net.minecraft.CreativeTabs;
@@ -60,6 +61,8 @@ public final class MATEItems {
     public static Item steelRod;
 
     public static Item copperCoil;
+    public static Item rotor;
+    public static Item woolSail;
     public static Item electricMotor;
     public static Item silicon;
     public static Item rawPlastic;
@@ -71,6 +74,7 @@ public final class MATEItems {
     public static Item kineticMithrilWire;
     public static Item kineticMithrilRod;
     public static ItemBucket ancientMetalOilBucket;
+    public static ItemBucket ancientMetalRefinedOilBucket;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
@@ -154,15 +158,32 @@ public final class MATEItems {
         oilResidue = registerComponent(registry, tab, "oil_residue", Material.clay);
     }
 
-    static void registerOilBuckets(CreativeTabs tab) {
-        ancientMetalOilBucket = registerOilBucket(tab, Item.bucketAncientMetalEmpty, "ancient_metal_oil_bucket");
-        registerOilBucket(tab, Item.bucketMithrilEmpty, "mithril_oil_bucket");
-        registerOilBucket(tab, Item.bucketAdamantiumEmpty, "adamantium_oil_bucket");
+    static void registerRotor(MinecraftRegistry registry, CreativeTabs tab) {
+        rotor = registerComponent(registry, tab, "rotor", MATEMaterials.STEEL)
+                .setCraftingDifficultyAsComponent(2.0F * brassPlate.getCraftingDifficultyAsComponent(null)
+                        + steelRod.getCraftingDifficultyAsComponent(null));
     }
 
-    private static ItemBucket registerOilBucket(CreativeTabs tab, ItemBucket empty, String name) {
+    static void registerWoolSail(MinecraftRegistry registry, CreativeTabs tab) {
+        woolSail = registerComponent(registry, tab, "wool_sail", Material.cloth).setMaxStackSize(4);
+    }
+
+    static void registerOilBuckets(CreativeTabs tab) {
+        ancientMetalOilBucket = registerBucket(MATEBlocks.oil, tab, Item.bucketAncientMetalEmpty, "ancient_metal_oil_bucket");
+        registerBucket(MATEBlocks.oil, tab, Item.bucketMithrilEmpty, "mithril_oil_bucket");
+        registerBucket(MATEBlocks.oil, tab, Item.bucketAdamantiumEmpty, "adamantium_oil_bucket");
+    }
+
+    static void registerRefinedOilBuckets(CreativeTabs tab) {
+        ancientMetalRefinedOilBucket = registerBucket(MATEBlocks.refinedOil, tab, Item.bucketAncientMetalEmpty,
+                "ancient_metal_refined_oil_bucket");
+        registerBucket(MATEBlocks.refinedOil, tab, Item.bucketMithrilEmpty, "mithril_refined_oil_bucket");
+        registerBucket(MATEBlocks.refinedOil, tab, Item.bucketAdamantiumEmpty, "adamantium_refined_oil_bucket");
+    }
+
+    private static ItemBucket registerBucket(RegisteredFluid fluid, CreativeTabs tab, ItemBucket empty, String name) {
         ResourceLocation id = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, name);
-        return Fluids.registerBucket(MATEBlocks.oil, empty, id, id, tab);
+        return Fluids.registerBucket(fluid, empty, id, id, tab);
     }
 
     private static Item registerPlate(MinecraftRegistry registry, CreativeTabs tab, String name, Material material, Item ingot) {

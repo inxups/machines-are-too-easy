@@ -39,6 +39,22 @@ final class MultiblockEmiRecipe extends BasicEmiRecipe {
     private final List<EmiStack> materials;
     private final FrameStacks frames;
 
+    // Match the eight equal-length rays checked by WaterWheelTile.assemble.
+    static List<List<String>> wheelLayers(int radius) {
+        List<List<String>> result = new ArrayList<>();
+        for (int y = -radius; y <= radius; y++) {
+            StringBuilder row = new StringBuilder();
+            for (int x = -radius; x <= radius; x++) {
+                int distance = Math.max(Math.abs(x), Math.abs(y));
+                if (distance == 0) row.append('C');
+                else if (x != 0 && y != 0 && Math.abs(x) != Math.abs(y)) row.append('.');
+                else row.append(distance == radius ? 'P' : 'S');
+            }
+            result.add(List.of(row.toString()));
+        }
+        return result;
+    }
+
     MultiblockEmiRecipe(EmiRecipeCategory category, ResourceLocation structureId, Block controller,
                         List<List<String>> layers, Map<Character, Block> blocks, Map<Character, Text> cellHints) {
         super(category, new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "/multiblock/" + structureId.getResourcePath()),
@@ -57,19 +73,21 @@ final class MultiblockEmiRecipe extends BasicEmiRecipe {
                 for (char symbol : row.toCharArray()) {
                     if (symbol == 'F') {
                         frameCount++;
-                    } else if (symbol != '.') {
+                    } else if (symbol != '.' && symbol != ' ') {
                         counts.merge(parts.get(symbol), 1, Integer::sum);
                     }
                 }
             }
         }
-        frames = new FrameStacks(EmiStack.of(MATEBlocks.basicMachineStructure, frameCount),
+        frames = frameCount == 0 ? null : new FrameStacks(EmiStack.of(MATEBlocks.basicMachineStructure, frameCount),
                 EmiStack.of(MATEBlocks.advancedMachineFrame, frameCount));
         materials = counts.entrySet().stream()
                 .map(entry -> EmiStack.of(entry.getKey(), entry.getValue()))
                 .toList();
         List<EmiIngredient> ingredients = new ArrayList<>(materials);
-        ingredients.add(EmiIngredient.of(List.of(frames.basicCell(), frames.advancedCell()), frameCount));
+        if (frames != null) {
+            ingredients.add(EmiIngredient.of(List.of(frames.basicCell(), frames.advancedCell()), frameCount));
+        }
         inputs = List.copyOf(ingredients);
     }
 
@@ -81,7 +99,9 @@ final class MultiblockEmiRecipe extends BasicEmiRecipe {
     @Override
     public void addWidgets(WidgetHolder widgets) {
         MultiblockPreviewWidget preview = widgets.add(new MultiblockPreviewWidget(PREVIEW, layers, parts, cellHints));
-        widgets.addText(controller.getName(), width / 2, 1, -1, true)
+        boolean wheel = parts.get('C') == MATEBlocks.waterWheel;
+        Text title = wheel ? Text.translatable(TEXT + "wheel_size", layers.size(), layers.size()) : controller.getName();
+        widgets.addText(title, width / 2, 1, -1, true)
                 .horizontalAlign(TextWidget.Alignment.CENTER);
 
         widgets.add(new ControlButton(PREVIEW.x(), LAYER_Y, 14, Text.literal("-"),
@@ -93,14 +113,29 @@ final class MultiblockEmiRecipe extends BasicEmiRecipe {
                         Text.translatable(TEXT + "visible_layers", preview.visibleLayers(), layers.size()),
                         (PREVIEW.width() - 28) / 2, 3));
 
-        widgets.addText(Text.translatable(TEXT + "materials"), MATERIALS_CENTER, 32, -1, true)
+        widgets.addText(Text.translatable(TEXT + "materials"), MATERIALS_CENTER, wheel || materials.size() > 3 ? 17 : 32, -1, true)
                 .horizontalAlign(TextWidget.Alignment.CENTER);
-        int materialX = MATERIALS_CENTER - (materials.size() + 1) * SLOT / 2;
+        int count = materials.size() + (frames == null ? 0 : 1);
+        boolean twoRows = count > 4;
+        int materialX = MATERIALS_CENTER - (twoRows ? 3 : count) * SLOT / 2;
+        int materialY = wheel ? 29 : twoRows ? 29 : SLOT_Y;
+        int placed = 0;
         for (EmiStack material : materials) {
-            widgets.addSlot(material, materialX, SLOT_Y);
+            if (twoRows && placed++ == 3) {
+                materialX = MATERIALS_CENTER - (count - 3) * SLOT / 2;
+                materialY += SLOT;
+            }
+            widgets.addSlot(material, materialX, materialY);
             materialX += SLOT;
         }
-        widgets.add(new SlotWidget(EmiStack.EMPTY, materialX, SLOT_Y) {
+        if (wheel) {
+            for (int i = 0; i < 6; i++) {
+                widgets.addText(Text.translatable(TEXT + "wheel_" + i), MATERIALS_CENTER, 50 + 12 * i, -1, true)
+                        .horizontalAlign(TextWidget.Alignment.CENTER);
+            }
+        }
+        if (frames == null) return;
+        widgets.add(new SlotWidget(EmiStack.EMPTY, materialX, materialY) {
             @Override
             public EmiStack getStack() {
                 return preview.advancedFrame() ? frames.advanced() : frames.basic();
@@ -108,6 +143,12 @@ final class MultiblockEmiRecipe extends BasicEmiRecipe {
         });
         widgets.add(new ControlButton(MATERIALS_CENTER - 36, 67, 72, Text.translatable(TEXT + "swap_frame"),
                 () -> true, preview::swapFrame));
+        if (parts.get('C') == MATEBlocks.oilGeneratorController) {
+            widgets.addText(Text.translatable("mate.fluid.refined_oil"), MATERIALS_CENTER, 97, -1, true)
+                    .horizontalAlign(TextWidget.Alignment.CENTER);
+            widgets.addText(Text.literal("128 RE/t"), MATERIALS_CENTER, 109, -1, true)
+                    .horizontalAlign(TextWidget.Alignment.CENTER);
+        }
         widgets.addText(Text.translatable(TEXT + "uniform_frame"), MATERIALS_CENTER, 85, -1, true)
                 .horizontalAlign(TextWidget.Alignment.CENTER);
     }

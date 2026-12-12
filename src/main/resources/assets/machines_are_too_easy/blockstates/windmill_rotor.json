@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "machines_are_too_easy:block/windmill_rotor"
+    },
+    "facing=east": {
+      "model": "machines_are_too_easy:block/windmill_rotor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "machines_are_too_easy:block/windmill_rotor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "machines_are_too_easy:block/windmill_rotor",
+      "y": 270
+    }
+  }
+}

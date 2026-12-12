@@ -25,9 +25,16 @@ public final class SolidFuelGeneratorStructure {
     public static final List<List<String>> LAYERS = List.of(List.of("CFF", "BFO"), List.of("B.F", "B.F"));
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
     private static final List<BlockPos> OUTLET_OFFSETS = List.of(OUTLET);
-    private static final List<BlockPos> FRAME_OFFSETS = offsets('F');
-    private static final List<BlockPos> BRICK_OFFSETS = offsets('B');
+    private static final List<BlockPos> FRAME_OFFSETS = offsets(LAYERS, 'F');
+    private static final List<BlockPos> BRICK_OFFSETS = offsets(LAYERS, 'B');
+    public static final ResourceLocation OIL_ID = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil_generator");
+    public static final BlockPos OIL_TANK = new BlockPos(0, 1, 0);
+    // Tank above controller, clearance above outlet.
+    public static final List<List<String>> OIL_LAYERS = List.of(List.of("CBF", "FFO"), List.of("TBF", "BF."));
+    private static final List<BlockPos> OIL_FRAMES = offsets(OIL_LAYERS, 'F');
+    private static final List<BlockPos> OIL_BRICKS = offsets(OIL_LAYERS, 'B');
     private static MultiblockPattern pattern;
+    private static MultiblockPattern oilPattern;
 
     private SolidFuelGeneratorStructure() {
     }
@@ -50,6 +57,34 @@ public final class SolidFuelGeneratorStructure {
         return pattern;
     }
 
+    public static void registerOil() {
+        var builder = MultiblockPattern.builder();
+        for (List<String> layer : OIL_LAYERS) {
+            builder.layer(layer.toArray(String[]::new));
+        }
+        oilPattern = Multiblocks.registerPattern(OIL_ID, builder.anchor('C')
+                .where('C', BlockMatcher.blockId(MATEBlocks.oilGeneratorController.blockID).described("oil_controller"))
+                .where('T', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
+                        .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("oil_tank"))
+                .where('F', MachineFrames.uniformMatcher())
+                .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
+                .where('O', BlockMatcher.blockId(MATEBlocks.powerOutlet.blockID).described("power_outlet"))
+                .where('.', BlockMatcher.air().described("air"))
+                .build());
+    }
+
+    static MultiblockPattern oilPattern() {
+        return oilPattern;
+    }
+
+    public static boolean isController(int id) {
+        return id == MATEBlocks.generatorController.blockID || id == MATEBlocks.oilGeneratorController.blockID;
+    }
+
+    public static boolean isOilTank(IBlockAccess access, int x, int y, int z) {
+        return controllerMetadata(access, x, y, z, List.of(OIL_TANK), true) >= 0;
+    }
+
     public static StructureRotation rotation(int metadata) {
         return ROTATIONS.get(metadata & 3);
     }
@@ -68,10 +103,15 @@ public final class SolidFuelGeneratorStructure {
             case 'B' -> BRICK_OFFSETS;
             default -> throw new IllegalArgumentException("Unknown generator part: " + part);
         };
-        return controllerMetadata(access, x, y, z, offsets) >= 0;
+        return controllerMetadata(access, x, y, z, offsets, false) >= 0
+                || controllerMetadata(access, x, y, z, part == 'F' ? OIL_FRAMES : OIL_BRICKS, true) >= 0;
     }
 
     private static int controllerMetadata(IBlockAccess access, int x, int y, int z, List<BlockPos> offsets) {
+        return controllerMetadata(access, x, y, z, offsets, null);
+    }
+
+    private static int controllerMetadata(IBlockAccess access, int x, int y, int z, List<BlockPos> offsets, Boolean oilOnly) {
         for (StructureRotation rotation : ROTATIONS) {
             for (BlockPos offset : offsets) {
                 BlockPos delta = rotation.rotate(offset);
@@ -79,7 +119,8 @@ public final class SolidFuelGeneratorStructure {
                 if (access instanceof World world && !world.blockExists(cx, cy, cz)) {
                     continue;
                 }
-                if (access.getBlockId(cx, cy, cz) != MATEBlocks.generatorController.blockID) {
+                int id = access.getBlockId(cx, cy, cz);
+                if (!isController(id) || (oilOnly != null && oilOnly != (id == MATEBlocks.oilGeneratorController.blockID))) {
                     continue;
                 }
                 int metadata = access.getBlockMetadata(cx, cy, cz);
@@ -91,10 +132,10 @@ public final class SolidFuelGeneratorStructure {
         return -1;
     }
 
-    private static List<BlockPos> offsets(char part) {
+    private static List<BlockPos> offsets(List<List<String>> layers, char part) {
         List<BlockPos> offsets = new ArrayList<>();
-        for (int y = 0; y < LAYERS.size(); y++) {
-            var layer = LAYERS.get(y);
+        for (int y = 0; y < layers.size(); y++) {
+            var layer = layers.get(y);
             for (int z = 0; z < layer.size(); z++) {
                 String row = layer.get(z);
                 for (int x = 0; x < row.length(); x++) {

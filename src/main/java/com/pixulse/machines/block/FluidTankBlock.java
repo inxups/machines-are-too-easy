@@ -1,5 +1,7 @@
 package com.pixulse.machines.block;
 
+import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.RefinedOilGeneratorTile;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.MATEFluid;
@@ -44,7 +46,8 @@ public final class FluidTankBlock extends MachineBlock {
                 return false;
             }
             if (world.isRemote) {
-                return ExtractorStructure.isFormedPart(world, x, y, z, this)
+                return SolidFuelGeneratorStructure.isOilTank(world, x, y, z)
+                        || ExtractorStructure.isFormedPart(world, x, y, z, this)
                         || RefineryStructure.isFormedPart(world, x, y, z, this);
             }
             if (world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
@@ -53,6 +56,9 @@ public final class FluidTankBlock extends MachineBlock {
                     return extractor.openGui(player);
                 }
                 for (var structure : MultiblockTracker.findAt(world, x, y, z)) {
+                    if (structure.owner() instanceof RefinedOilGeneratorTile generator && generator.openGui(player)) {
+                        return true;
+                    }
                     if (structure.owner() instanceof RefineryTile refinery && refinery.openGui(player)) {
                         return true;
                     }
@@ -65,6 +71,8 @@ public final class FluidTankBlock extends MachineBlock {
         }
         if (!world.isRemote && player.canPlayerEdit(x, y, z, held)
                 && world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
+            MATEFluid incoming = FluidBuckets.getFluid(held);
+            if (incoming != null && incoming != MATEFluid.REFINED_OIL && tile.isGeneratorTank()) return false;
             exchangeBucket(player, held, tile.storage(), !tile.isRefineryOutputTank());
         }
         return true;

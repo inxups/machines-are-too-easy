@@ -1,5 +1,6 @@
 package com.pixulse.machines.register;
 
+import com.pixulse.machines.machine.RefinedOilGeneratorTile;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.block.AssemblerControllerBlock;
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
@@ -12,6 +13,8 @@ import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.block.ProcessingStationBlock;
 import com.pixulse.machines.block.RefineryControllerBlock;
 import com.pixulse.machines.block.StructuralBlock;
+import com.pixulse.machines.block.WindmillRotorBlock;
+import com.pixulse.machines.block.WaterWheelBlock;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
@@ -28,6 +31,8 @@ import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.machine.IndustrialLampTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
+import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.WaterWheelTile;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.RicRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
@@ -49,6 +54,7 @@ public final class MATEBlocks {
     public static Block basicMachineStructure;
     public static Block refractoryBricks;
     public static Block generatorController;
+    public static Block oilGeneratorController;
     public static Block powerOutlet;
     public static Block industrialLamp;
     public static Block industrialLampLit;
@@ -65,7 +71,12 @@ public final class MATEBlocks {
     public static Block crusher;
     public static Block refineryController;
     public static Block foundryController;
+    public static Block windmillRotor;
+    public static Block waterWheel;
+    public static Block wheelSpoke;
+    public static Block wheelPaddle;
     public static RegisteredFluid oil;
+    public static RegisteredFluid refinedOil;
 
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         // Leave the two retired cable IDs unused so saved block and ItemBlock IDs stay stable.
@@ -166,6 +177,38 @@ public final class MATEBlocks {
         FoundryStructure.register();
     }
 
+    static void registerWindmillRotor(MinecraftRegistry registry, CreativeTabs tab) {
+        windmillRotor = registerBlock(registry, tab, "windmill_rotor", new WindmillRotorBlock(IdUtil.getNextBlockID()));
+        RicRegistry.getInstance().registerTileEntity(WindmillRotorTile.class,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "windmill_rotor"));
+        RicRegistry.getInstance().registerTileEntityData(WindmillRotorTile.class);
+    }
+
+    static void registerRefinedOil() {
+        refinedOil = Fluids.register(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil"),
+                MATEMaterials.REFINED_OIL,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil_still"),
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil_flow"), 20);
+    }
+
+    static void registerOilGenerator(MinecraftRegistry registry, CreativeTabs tab) {
+        oilGeneratorController = registerBlock(registry, tab, "oil_generator_controller",
+                new GeneratorControllerBlock(IdUtil.getNextBlockID(), true));
+        RicRegistry.getInstance().registerTileEntity(RefinedOilGeneratorTile.class, SolidFuelGeneratorStructure.OIL_ID);
+        SolidFuelGeneratorStructure.registerOil();
+    }
+
+    static void registerWaterWheel(MinecraftRegistry registry, CreativeTabs tab) {
+        wheelSpoke = registerBlock(registry, tab, "wheel_spoke",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        wheelPaddle = registerBlock(registry, tab, "wheel_paddle",
+                new StructuralBlock(IdUtil.getNextBlockID(), Material.wood, Block.soundWoodFootstep, true));
+        waterWheel = registerBlock(registry, tab, "water_wheel", new WaterWheelBlock(IdUtil.getNextBlockID()));
+        RicRegistry.getInstance().registerTileEntity(WaterWheelTile.class,
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "water_wheel"));
+        RicRegistry.getInstance().registerTileEntityData(WaterWheelTile.class);
+    }
+
     private static final List<PipeBlock> PIPES = new ArrayList<>(6);
 
     public static List<PipeBlock> pipes() {
@@ -174,7 +217,14 @@ public final class MATEBlocks {
 
     private static Block registerBlock(MinecraftRegistry registry, CreativeTabs tab, String name, Block block) {
         block.setCreativeTab(tab);
-        registry.registerBlock(block, MachinesAreTooEasy.NAMESPACE + ":" + name, name);
+        String texture = switch (name) {
+            case "oil_generator_controller" -> "generator_controller";
+            case "water_wheel" -> "windmill_rotor";
+            case "wheel_spoke" -> "iron_frame";
+            case "wheel_paddle" -> "generator_casing";
+            default -> name;
+        };
+        registry.registerBlock(block, MachinesAreTooEasy.NAMESPACE + ":" + texture, name);
         return block;
     }
 

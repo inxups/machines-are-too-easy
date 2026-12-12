@@ -2,6 +2,7 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.FluidTank;
+import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.pipe.PipeFluidProvider;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
@@ -12,7 +13,8 @@ import net.minecraft.Packet132TileEntityData;
 import net.minecraft.TileEntity;
 
 public final class FluidTankTile extends TileEntity implements PipeFluidProvider {
-    private final FluidTank tank = new FluidTank(16_000, this::markDirty);
+    public static final int CAPACITY = 16_000;
+    private final FluidTank tank = new FluidTank(CAPACITY, this::markDirty);
 
     public FluidTank tank() {
         return tank;
@@ -24,6 +26,21 @@ public final class FluidTankTile extends TileEntity implements PipeFluidProvider
             return null;
         }
         return storage();
+    }
+
+    public boolean isGeneratorTank() {
+        if (worldObj == null || worldObj.isRemote) return false;
+        for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {
+            if (structure.owner() instanceof RefinedOilGeneratorTile generator && generator.fuelTank() == tank) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean acceptsPipeFluid(MATEFluid fluid) {
+        return fluid == MATEFluid.REFINED_OIL || !isGeneratorTank();
     }
 
     public boolean isRefineryOutputTank() {

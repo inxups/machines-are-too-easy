@@ -28,7 +28,7 @@
 - Glacier `huix.glacier.api.registry.sync.RegistryHelper` 用 `Identifier` 绑定名字并提供 `getBlock()`、`getItem()` 查询。`registerBlock()` 单独负责方块映射。当前 `glacier.mixins.json` 未配置负责保存 ID 表的 `SaveHandlerMixin` 和登录发送 ID 表的 `entity.ServerConfigurationManagerMixin`。新内容涉及存档或联机兼容时，按实际启用的映射路径验证。
 - 常见形状和材料可复用 RIC 的 `SlabBlock`、`StairsBlock`、`PaneBlock`、`WallBlock`、`DoorBlock`、`BedBlock`、`WorkbenchBlock`、`IngotItem`、`NuggetItem` 等。创造栏看 `GlacierCreativeTabs`，方块掉落与中键拾取看 `BlockDrops.dropStack(BlockBreakInfo, ItemStack)` 和 `PickBlock`。源码入口是 RIC 的 `api/block`、`api/item` 和 Glacier 的 `api/extension`。
 
-- `MATERegistryInit.onGameRegistry()` 先加载 `MATECreativeTabs` 中的创造栏，再依次注册 `MATEItems`、`MATEBlocks`、石油桶、钢粉、粉碎机、精炼厂、熔铸厂、石油废渣和 `MATERecipes`。物品和方块共用同一个 Glacier 注册器，贴图名显式带命名空间。`GlacierItem` 构造器已设置物品命名空间，随后直接设置物品名称。可获取的内容统一放进项目的 `GlacierCreativeTabs` 创造栏。合成监听在材料注册完成后接入 RIC，依靠启动期配方收集和重放兼容两种预加载路径。
+- `MATERegistryInit.onGameRegistry()` 先加载 `MATECreativeTabs` 中的创造栏，再依次注册 `MATEItems`、`MATEBlocks`、石油桶、钢粉、粉碎机、精炼厂、熔铸厂、石油废渣、转子、风车转体、羊毛风帆、水车部件和 `MATERecipes`。物品和方块共用同一个 Glacier 注册器，贴图名显式带命名空间。`GlacierItem` 构造器已设置物品命名空间，随后直接设置物品名称。可获取的内容统一放进项目的 `GlacierCreativeTabs` 创造栏。合成监听在材料注册完成后接入 RIC，依靠启动期配方收集和重放兼容两种预加载路径。
 - [MATEBlocks](../src/main/java/com/pixulse/machines/register/MATEBlocks.java) 在方块分配完成后注册发电机和工业灯的 TileEntity，并接入发电机结构和输出口的 RE 查找。新方块追加在已有方块后面。原铜线和绝缘铜缆的两个数字 ID 留空，以保持后续方块和方块物品的 ID 稳定。旧存档中的这两种方块和对应物品会在读取时被移除。工业灯的亮态有独立方块 ID，掉落和中键拾取都给玩家灭态方块。
 
 ## 事件和配方
@@ -43,6 +43,10 @@
 RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发 `Consumer<T>`。`Initialization`、`Tick`、`Tooltip` 等 handler 使用各自的监听接口。两种订阅方式的入口见 `moddedmite.rustedironcore.api.event.Handlers`。
 
 - **基础机械结构。** 沿用原铁框架的方块 ID 和注册名称 `iron_frame`，使用钢材质。工作台配方用四块黄铜板放四角、四块钢板放四边，中心留空，产出两个。
+
+- **转子。** 工作台同一行依次放黄铜板、钢棒和黄铜板，产出一个转子。固体燃料发电机控制器的配方中央使用转子。
+
+- **风车。** 用转子、基础机械结构和黄铜线无序合成风车转体。用两块羊毛在工作台竖排，在左上放一根木棍，合成一个羊毛风帆，每组最多堆叠 4 个。手持风帆右键转体正面的轴承可逐个安装，空手潜行右键取回一个，拆掉转体会掉落其中的风帆。空手普通右键正面打开风车状态界面，显示已安装的风帆数量和发电功率，装拆不再发送聊天提示。已安装的风帆在旋转平面内放大至原来的 2 倍。旋转模型使用转体正前方的天空光和方块光。
 
 - **基础合金炉热源与存档。** [BasicAlloyFurnaceTile](../src/main/java/com/pixulse/machines/machine/BasicAlloyFurnaceTile.java) 不再消耗燃料槽物品，直接检测下方一格的方块决定热量等级：熔岩（`Block.lavaStill` / `Block.lavaMoving`）为 `1`、地幔（`BlockMantleOrCore.isMantle`）为 `2`、地狱地核（`BlockMantleOrCore.isCore`）为 `3`，其余为 `0`。现有黄铜锭、黄铜粒与钢锭配方均要求最低热量等级 `2`（地幔）。容器通过 `SlotLayout=2` 迁移为 3 槽布局（两个输入槽与一个输出槽），读取旧存档时将原槽位 `3` 迁至输出槽、原槽位 `2` 的残留燃料在实体 tick 中掉落。
 
@@ -68,17 +72,20 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 - **查找顺序。** `RustedEnergy.find(world, x, y, z, side)` 查询 `SIDED`，`find(stack)` 查询 `ITEM`。方块 Lookup 先查按 Block 注册的 provider，再查按 TileEntity **精确运行时类**注册的 provider，最后依次试 fallback，取第一个非空结果。物品 Lookup 先查对应 Item，再尝试 fallback。给已有对象接能力时用 `registerForBlocks()`、`registerForBlockEntity()` 或 `registerForItems()`。
 - **传输。** `pushToSide()` 和 `pushToNeighbors()` 面向服务端相邻方块，检查可用位置并用相反的 `EnumFace` 查询接收端。`move()` 先模拟供能和受能，再执行扣除和接收。它没有回滚路径，provider 必须保证模拟无副作用，并在本次传输中如实报告可提交数量。调用方按返回的实际转移量更新机器逻辑。
 - **MATE 电力。** 发电机可以从输出口朝外的一面直接给相邻设备供电。连接陶瓷电力管道时，由管网按扳手配置从输出口抽取 RE。工业灯每 tick 接受 4 RE，两种亮度用原生方块 ID 切换，使默认配置下的世界光照也能正常传播。当前 RIC 的 `DynamicLightBlock` 世界传播钩子受默认关闭的 `UseCustomDimension` 控制。
+- **水车。** 放下水车轮毂，在与正面平行的竖直平面内沿上、下、左、右和四条对角线各放 0、1 或 2 根水车支撑杆，每条末端放一块木制桨叶。八向等长，斜向每步横纵各移一格。空手右键轮毂将材料收进轮毂并打开状态界面，形成直径 3、5 或 7 格的水车。潜行空手右键拆卸，破坏轮毂掉落材料。轮面需要留空或容纳水，入水前拆除搭建脚手架。每 5 tick 检查轮缘水流，按有符号力矩合计，反向抵消，全浸减半。水平底流目标为 32/64/128 RE/t，侧边落水上限 64/128/256 RE/t。轮毂朝向一致，沿轴线紧贴排列，从最后一个背面输出，最多汇集 4 轮。界面显示单轮功率。材料已收入轮毂，成型后没有永久成员方块，由轮毂保存半径、检查旋转净空并同步状态。验证四朝向、三尺寸、缺件、逆流、静水、堵转、串联抽取、区块重载和拆卸返还。
+- **风车输出。** [WindmillRotorTile](../src/main/java/com/pixulse/machines/machine/WindmillRotorTile.java) 在转体 Y ≤ 128 时每面风帆提供 8 RE/tick，超过 128 后每升高一格每面增加 1 RE/tick（Y = 129 时四帆合计 36 RE/tick），直连设备和管道抽取共用当 tick 的额度。输出位于转体背面，连接电力管道时用扳手将管道朝向转体的一端设为抽取。转体的朝向存于 metadata，风帆数量通过 NBT 持久化并用 RIC 的方块实体描述包同步客户端。验证时检查四个朝向、满载后交互、取回及掉落、区块重载、已安装风帆的旋转，以及直连和管道输出上限。
 - **容器同步。** 服务端容器持有 `RustedEnergySyncTracker`，用 `addStorage()` 或 `addValues()` 配置逻辑槽，在 `detectAndSendChanges()` 里传入当前容器和 `crafters`。客户端容器实现 `RustedEnergyContainerSync.ric$onRustedEnergySync(slotId, energy, capacity)` 更新显示值。RIC 仅在当前窗口 ID 匹配时交付包，容量与余量均为 32 位值。逻辑槽由调用方分配，两端一致即可。
 
 ## 多方块
 
 - **定义和查询。** `MultiblockPattern.builder()` 提供 `layer()`、`repeatableLayer()`、`where()`、`anchor()`。用 `BlockMatcher` 匹配方块、metadata 或方块实体，可选 `matchHorizontal()`、`matchHorizontalMirrored()` 或指定朝向的 `match()`。按 ID 管理的结构用 `Multiblocks.registerPattern()`。结果含命中坐标、变换和匹配上下文，失败对象可区分区块未加载。
-- **EMI 搭建图。** 在控制器或结构材料上悬停按 `U`，进入「多方块结构」分类。六台机器的搭建图读取各自的成型模板，通过 RIC 渲染未成型的方块模型。默认显示完整结构，按住左键拖动可旋转，点击 `−` / `+` 从顶部隐藏或恢复楼层。发电机留空位显示为缺口，精炼厂悬停格子可区分进油和出液罐。切换框架会同时更新模型与整机材料栏。游戏内验证时从控制器和两种框架打开搭建图，检查旋转、层数边界、控制器朝向、发电机留空位及精炼厂储罐合计。
+- **EMI 搭建图。** 在控制器或结构材料上悬停按 `U`，进入「多方块结构」分类。水车轮毂和木制桨叶可查三种尺寸，支撑杆可查 5×5 和 7×7。水车图默认正视，不显示框架选项。风车转体和羊毛风帆可查安装、拆卸、背面接电和高度加成。原有六台机器的搭建图读取各自的成型模板，通过 RIC 渲染未成型的方块模型。默认显示完整结构，按住左键拖动可旋转，点击 `−` / `+` 从顶部隐藏或恢复楼层。发电机留空位显示为缺口，精炼厂悬停格子可区分进油和出液罐。切换框架会同时更新模型与整机材料栏。游戏内验证时从控制器和两种框架打开搭建图，检查旋转、层数边界、控制器朝向、发电机留空位及精炼厂储罐合计。
 - **追踪和重检。** 在服务端匹配后，用命中坐标和 `MultiblockListener` 注册 `MultiblockTracker`。获取的 `MultiblockHandle` 支持更新坐标和取消注册。RIC 监听方块 ID 和 metadata 的变化，对受影响的结构立即发出 `onBlockChanged`，然后在服务端 tick 末尾合并通知 `onDirty`。在 `onDirty` 重检结构，避免在每次方块更新或每个机器 tick 扫描完整结构。
 - **生命周期。** 监听 `onChunkLoaded`、`onChunkUnloaded`，区分暂时缺块的结构和已被拆除的结构。由机器管理形成状态、持久化和控制器失效时的 `handle.unregister()`。区块加载和存档重开后按实际状态重建追踪。`Multiblocks` 有坐标、变换和匹配摘要的 NBT 助手。调试可用 `/ricmultiblock patterns`、`check`、`at`、`stats`。
 
 - **框架选型。** 六种多方块机器的模板均用 `F` 标记机械框架槽位。每台机器可全部使用基础机械框架（`basic_machine_structure`）或全部使用高级机械框架（`advanced_machine_frame`）。RIC 的 `MatchContext` 在每次匹配中记录第一块框架的方块 ID，其余框架须使用相同 ID。旧粉碎机和精炼厂若按原混搭模板建造，加载复检时会解除成型。统一框架类型并右键控制器即可恢复运行。验证时分别用全基础、全高级和单块异型框架测试成型，并在成型后替换一块框架、跨区块重载，复检拆解及装配机框架供电。
 
+- **液体燃料发电机。** 独立控制器注册在水车后，存档与 RIC 结构 ID 为 `machines_are_too_easy:refined_oil_generator`。升级配方为 `SRS / MGM / SFS`，S 钢板、R 转子、M 电动马达、G 固体燃料发电机控制器、F 高级机械框架。正对控制器从左到右读，底层近排 `FBC`、远排 `OFF`，上层近排 `FBT`、远排 `.FB`。储罐在控制器正上方，左后角输出口上方留空。源码模板按世界坐标排列，控制器朝北时从西向东读，与玩家正视图左右相反。成型后使用 `liquid_fuel_generator.bbmodel`，罐壳、供油管和机身一体渲染，隐藏对应储罐的独立外壳，液位仍由储罐按实际油量渲染，T 是动力秘银流体储罐，可从顶部接管。空手右键控制器正面成型。从精炼厂输出罐用流体管道向 T 输送精炼石油。每 tick 消耗 1 mB 并生成 128 RE，剩余空间不足 128 RE 时停烧。储罐独立存档，直连与管道合计最多 128 RE/t。单个黄铜、动力秘银管道端口各限 16、64 RE/t，需要满速时直连能接收 128 RE/t 的设备。验证四朝向、空罐、误装流体、满电、拆卸、读档和框架互斥。EMI 在控制器上按 U 查看搭建图。
 - **固体燃料发电机。** [SolidFuelGeneratorStructure](../src/main/java/com/pixulse/machines/machine/SolidFuelGeneratorStructure.java) 定义朝北的模板。以控制器为前排左下角，底层前后两排是 `CFF`、`BFO`，上层是 `B.F`、`B.F`。`C` 为控制器，`F` 为机械框架，`B` 为耐火砖，`O` 为输出口，`.` 为空气。两处空气也参与追踪。炉门朝向由控制器放置时确定。空手右键炉门成型并打开界面。成型后，右键控制器任意一面、机械框架、耐火砖或输出口均可打开同一个界面。燃料通过界面的燃料槽投入，可用普通点击或 Shift 点击存取。燃料槽和原有待烧队列共用 64 个物品的容量，先烧队列中较早投入的燃料。接受 MITE 燃烧时长为正的物品，排除所有材质的岩浆桶。燃料有返还容器时，容器在点火时从控制器处掉落。拆件后修好并重新成型，暂时卸载的结构在所需区块重新可用时复检。发电速率为 `8 × MITE 燃料热等级` RE/t，输出口合计上限为 16 RE/t。燃烧时长取 MITE 炉用时长的四分之一，向下取整且至少为 1 tick。煤炭和木炭各燃烧 400 tick，分别发电 6,400 RE 和 3,200 RE。5,000 RE 缓冲空间不足以接收下一 tick 的发电量时暂停燃烧。TileEntity 沿用 `coal_generator` 存档 ID，读取旧存档时将 `Coal` 数量迁移到燃料队列并保留 `BurnTicks`。当前燃料热等级存为 `BurnHeatLevel`，缺少此键的旧存档按热等级 2 继续烧完当前燃料。界面燃料槽使用独立的 `FuelInput` NBT 键，拆除控制器时与队列一起掉落。
 
 - **多方块装配机。** [AssemblerStructure](../src/main/java/com/pixulse/machines/machine/AssemblerStructure.java) 定义竖直 2×2 的朝北模板：底层 `CF`、上层 `FF`，`C` 为装配控制器（[AssemblerControllerBlock](../src/main/java/com/pixulse/machines/block/AssemblerControllerBlock.java)），`F` 为 3 个机械框架。控制器朝向由放置方向决定，并与固体燃料发电机通过 `MultiblockTracker.findAt()` 互斥共用方块。右键控制器成型并经 `S2COpenMachineGui.GUI_ASSEMBLER` 打开 [AssemblerGui](../src/main/java/com/pixulse/machines/client/gui/AssemblerGui.java)。成型后，右键控制器或任意一个所属机械框架均可打开同一个界面。控制器与已成型的 3 个机械框架均可接收 RE（10,000 RE 缓冲，输入上限 32 RE/t）。流体系统位于 `com.pixulse.machines.fluid`（`MATEFluid`、`FluidTank`、`FluidBuckets`），通过 GUI 的流体桶输入/输出槽位转移 1,000 mB MITE 金属桶（水/岩浆/牛奶/石油），亦可通过流体管道进出装配机储罐；储罐容量 4,000 mB。物品输入为 9 格（3×3），匹配 [AssemblerRecipeRegistry](../src/main/java/com/pixulse/machines/recipe/AssemblerRecipeRegistry.java) 中的配方（含物品、流体与每 tick 能耗），控制器 metadata 的成型位和运行位分别控制整机渲染与状态灯。
@@ -143,6 +150,8 @@ RIC 的 `EventHandler<T>` 按 `registerPre`、`register`、`registerPost` 分发
 
 
 ## 石油与流体桶
+
+- 精炼石油桶有远古金属、秘银和艾德曼三种。手持对应空桶右键精炼厂输出罐取出 1,000 mB，再右键液体燃料发电机顶部储罐注入，返还同材质空桶。金黄色为精炼石油，深色为原油。精炼石油可放置和回收，不参与油囊生成。
 
 - [MATEBlocks](../src/main/java/com/pixulse/machines/register/MATEBlocks.java) 通过 RIC 1.6.2 的 `Fluids.register` 注册石油源方块和流动方块。[MATEItems](../src/main/java/com/pixulse/machines/register/MATEItems.java) 随后调用 `Fluids.registerBucket` 为远古金属、秘银和艾德曼注册满桶。RIC 负责方块数字 ID、流动更新、贴图及世界中手持桶的交互，`FluidBuckets` 沿用桶变体查询在储罐与装配机间转移每桶 1,000 mB。石油可以经流体管道运输，存档 ID 为 `oil`。
 - [OilDepositGenerator](../src/main/java/com/pixulse/machines/world/OilDepositGenerator.java) 通过 RIC 的 `Handlers.BiomeDecoration` 在主世界和地下世界新生成的区块中放置油囊。每个区块的装饰阶段有 1/32 的概率尝试生成，主世界位于 Y=10–24，地下世界位于 Y=10–120，分两层，共 10 或 16 个源方块。生成前检查油囊范围及外侧一层均为普通石头，保留矿石、洞穴与基岩。已有存档可探索新生成区块寻找石油。

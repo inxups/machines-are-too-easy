@@ -1,0 +1,1013 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "windmill_sails",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "Steel shaft",
+      "type": "cube",
+      "uuid": "88922ce6-0092-59a6-b455-cd486d84f3ec",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        6,
+        6,
+        -4
+      ],
+      "to": [
+        10,
+        10,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            0,
+            9,
+            4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            14,
+            4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            15,
+            0,
+            19,
+            4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            0,
+            24,
+            4
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "Brass clamp",
+      "type": "cube",
+      "uuid": "b6f87e6f-1e03-56d8-a500-6b6e445d7138",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        5,
+        5,
+        -5
+      ],
+      "to": [
+        11,
+        11,
+        -4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            0,
+            31,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            38,
+            6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            0,
+            40,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            41,
+            0,
+            42,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            43,
+            0,
+            49,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50,
+            0,
+            56,
+            1
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "sail_1 wooden spar",
+      "type": "cube",
+      "uuid": "107ed52e-388c-5296-9882-25f7896583f9",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        10,
+        -4
+      ],
+      "to": [
+        9,
+        26,
+        -2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            0,
+            59,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            0,
+            62,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            17,
+            2,
+            33
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            17,
+            5,
+            33
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            17,
+            8,
+            19
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "sail_1 wool sail",
+      "type": "cube",
+      "uuid": "5747e0e6-90f6-5f4d-91e2-c97cdc33adb9",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        9,
+        13,
+        -4
+      ],
+      "to": [
+        16,
+        25,
+        -3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            17,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            17,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            17,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            27,
+            17,
+            34,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            17,
+            42,
+            18
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "sail_1 brass collar",
+      "type": "cube",
+      "uuid": "29f014c5-f4ac-5c3c-b55c-cef90d7038d8",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        11,
+        -5
+      ],
+      "to": [
+        9,
+        13,
+        -4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            17,
+            45,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            17,
+            47,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            17,
+            49,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            17,
+            52,
+            18
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "sail_2 wooden spar",
+      "type": "cube",
+      "uuid": "8e01e0ff-2ad6-5448-81d8-ef954cc75d17",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        10,
+        -4
+      ],
+      "to": [
+        9,
+        26,
+        -2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            0,
+            59,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            0,
+            62,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            17,
+            2,
+            33
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            17,
+            5,
+            33
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            17,
+            8,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "name": "sail_2 wool sail",
+      "type": "cube",
+      "uuid": "3de7df0d-3d1e-5adc-a12e-43e39770e76c",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        9,
+        13,
+        -4
+      ],
+      "to": [
+        16,
+        25,
+        -3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            17,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            17,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            17,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            27,
+            17,
+            34,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            17,
+            42,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "name": "sail_2 brass collar",
+      "type": "cube",
+      "uuid": "1634dd41-c6e9-564b-b76f-7eac9d138b8c",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        11,
+        -5
+      ],
+      "to": [
+        9,
+        13,
+        -4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            17,
+            45,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            17,
+            47,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            17,
+            49,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            17,
+            52,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "name": "sail_3 wooden spar",
+      "type": "cube",
+      "uuid": "2f1e56e7-6a9c-518a-8aef-06a7d3702129",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        10,
+        -4
+      ],
+      "to": [
+        9,
+        26,
+        -2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            0,
+            59,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            0,
+            62,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            17,
+            2,
+            33
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            17,
+            5,
+            33
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            17,
+            8,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "sail_3 wool sail",
+      "type": "cube",
+      "uuid": "a660b66a-dfed-5649-84f2-47f4f88ea28a",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        9,
+        13,
+        -4
+      ],
+      "to": [
+        16,
+        25,
+        -3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            17,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            17,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            17,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            27,
+            17,
+            34,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            17,
+            42,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "sail_3 brass collar",
+      "type": "cube",
+      "uuid": "03115a9d-c26c-5586-9108-fdf445f412c2",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        11,
+        -5
+      ],
+      "to": [
+        9,
+        13,
+        -4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            17,
+            45,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            17,
+            47,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            17,
+            49,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            17,
+            52,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "sail_4 wooden spar",
+      "type": "cube",
+      "uuid": "53c5161f-5f25-5668-a925-0592a631016c",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        10,
+        -4
+      ],
+      "to": [
+        9,
+        26,
+        -2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            0,
+            59,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            0,
+            62,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            17,
+            2,
+            33
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            17,
+            5,
+            33
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            17,
+            8,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "name": "sail_4 wool sail",
+      "type": "cube",
+      "uuid": "63da5a19-169e-54e2-9a6f-452535df747b",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        9,
+        13,
+        -4
+      ],
+      "to": [
+        16,
+        25,
+        -3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            17,
+            16,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            17,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            25,
+            17,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            27,
+            17,
+            34,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            17,
+            42,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "name": "sail_4 brass collar",
+      "type": "cube",
+      "uuid": "fff5599c-9aa8-5250-956e-c339f3b04f71",
+      "origin": [
+        8,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "from": [
+        7,
+        11,
+        -5
+      ],
+      "to": [
+        9,
+        13,
+        -4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            17,
+            45,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            46,
+            17,
+            47,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            17,
+            49,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            17,
+            52,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "rotation": [
+        0,
+        0,
+        -90
+      ]
+    }
+  ],
+  "outliner": [
+    "88922ce6-0092-59a6-b455-cd486d84f3ec",
+    "b6f87e6f-1e03-56d8-a500-6b6e445d7138",
+    "107ed52e-388c-5296-9882-25f7896583f9",
+    "5747e0e6-90f6-5f4d-91e2-c97cdc33adb9",
+    "29f014c5-f4ac-5c3c-b55c-cef90d7038d8",
+    "8e01e0ff-2ad6-5448-81d8-ef954cc75d17",
+    "3de7df0d-3d1e-5adc-a12e-43e39770e76c",
+    "1634dd41-c6e9-564b-b76f-7eac9d138b8c",
+    "2f1e56e7-6a9c-518a-8aef-06a7d3702129",
+    "a660b66a-dfed-5649-84f2-47f4f88ea28a",
+    "03115a9d-c26c-5586-9108-fdf445f412c2",
+    "53c5161f-5f25-5668-a925-0592a631016c",
+    "63da5a19-169e-54e2-9a6f-452535df747b",
+    "fff5599c-9aa8-5250-956e-c339f3b04f71"
+  ],
+  "textures": [
+    {
+      "name": "windmill_sails.png",
+      "id": "0",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABaElEQVR42u2YsUoDQRRF9wOsU1iJoCB2YmEhAYtU9mohCinSa/IFEqzsRPwCCzsrsbcVrG2t/Iund+GFyTAbNjruKjkHLpm8N9nMnGQXdouD/pmFKb5I1fYPBxZmnnnvzyeWinqv9z1LxT/nc35ynIerI1M0vujvmFI4WuRgNC7jC07Vtnd7k5rG88zTQnyx8eJuhhuTnsaecOP+/ruEmx52V02ZEqB0llemBMQ1bUZRLRRQZ55veG1zq0wsQPFe4wL8iz2/UfvTAppg1vkZ/u1bOQWa4Li7ZKnU6YWv/1ZA2yAAAQhAAAIQgAAELKyAvfWOKfEYZj0sCOsfb49WFfVfnm6tKt7PcZzwAUjVw5Js50dY90X4YjW+uz63y9Fp2ddY8b6/D/s57ypz3inWukBoA/EvkhIQJ7eA1q6QCEAAAhCAAAQgYHEFaCNVqdvnVhEBCOBhAQAAAAAAAAAAAAAAAAAAALTCJ7wJu0Ar8xavAAAAAElFTkSuQmCC",
+      "uuid": "49854b2b-a725-5c9c-9e65-e1be3bf2aee5",
+      "internal": true
+    }
+  ]
+}

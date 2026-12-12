@@ -35,7 +35,7 @@ final class PipeTransfer {
             case ITEM -> output instanceof IInventory from && input instanceof IInventory to
                     ? moveItems(from, source.side.ordinal(), to, target.side.ordinal(), limit) : 0;
             case FLUID -> output instanceof PipeFluidProvider from && input instanceof PipeFluidProvider to
-                    ? moveFluid(from.getPipeTank(source.side, true), to.getPipeTank(target.side, false), limit) : 0;
+                    ? moveFluid(from.getPipeTank(source.side, true), to.getPipeTank(target.side, false), to, limit) : 0;
             case ENERGY -> throw new AssertionError(medium);
         };
     }
@@ -44,11 +44,12 @@ final class PipeTransfer {
         return world.getBlockTileEntity(port.pos.x(), port.pos.y(), port.pos.z());
     }
 
-    private static int moveFluid(FluidStorage output, FluidStorage input, int limit) {
+    private static int moveFluid(FluidStorage output, FluidStorage input, PipeFluidProvider target, int limit) {
         if (output == null || input == null || output == input || output.isEmpty()) {
             return 0;
         }
         var fluid = output.getFluid();
+        if (!target.acceptsPipeFluid(fluid)) return 0;
         int amount = input.fill(fluid, output.drain(fluid, limit, true), true);
         if (amount == 0) {
             return 0;

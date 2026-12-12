@@ -1,5 +1,6 @@
 package com.pixulse.machines.block;
 
+import com.pixulse.machines.machine.RefinedOilGeneratorTile;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
@@ -17,8 +18,15 @@ import net.minecraft.TileEntity;
 import net.minecraft.World;
 
 public final class GeneratorControllerBlock extends BlockContainer {
+    private final boolean refinedOil;
+
     public GeneratorControllerBlock(int id) {
+        this(id, false);
+    }
+
+    public GeneratorControllerBlock(int id, boolean refinedOil) {
         super(id, Material.iron, new BlockConstants());
+        this.refinedOil = refinedOil;
         setHardness(2.0F);
         setResistance(6.0F);
         setStepSound(soundMetalFootstep);
@@ -26,7 +34,7 @@ public final class GeneratorControllerBlock extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World world) {
-        return new SolidFuelGeneratorTile();
+        return refinedOil ? new RefinedOilGeneratorTile() : new SolidFuelGeneratorTile();
     }
 
     @Override

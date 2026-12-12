@@ -153,6 +153,11 @@ public final class MATEEmiPlugin implements EmiPlugin {
         registry.addRecipe(new MultiblockEmiRecipe(category, SolidFuelGeneratorStructure.ID,
                 MATEBlocks.generatorController, SolidFuelGeneratorStructure.LAYERS,
                 Map.of('B', MATEBlocks.refractoryBricks, 'O', MATEBlocks.powerOutlet), Map.of()));
+        registry.addRecipe(new MultiblockEmiRecipe(category, SolidFuelGeneratorStructure.OIL_ID,
+                MATEBlocks.oilGeneratorController, SolidFuelGeneratorStructure.OIL_LAYERS,
+                Map.of('B', MATEBlocks.refractoryBricks, 'O', MATEBlocks.powerOutlet,
+                        'T', MATEBlocks.kineticMithrilFluidTank),
+                Map.of('T', Text.translatable("mate.generator.oil_rate"))));
         registry.addRecipe(new MultiblockEmiRecipe(category, AssemblerStructure.ID,
                 MATEBlocks.assemblerController, AssemblerStructure.LAYERS, Map.of(), Map.of()));
         registry.addRecipe(new MultiblockEmiRecipe(category, CrusherStructure.ID,
@@ -168,6 +173,13 @@ public final class MATEEmiPlugin implements EmiPlugin {
         registry.addRecipe(new MultiblockEmiRecipe(category, FoundryStructure.ID,
                 MATEBlocks.foundryController, FoundryStructure.LAYERS,
                 Map.of('B', MATEBlocks.refractoryBricks), Map.of()));
+        for (int radius = 1; radius <= 3; radius++) {
+            registry.addRecipe(new MultiblockEmiRecipe(category, id("water_wheel_" + radius),
+                    MATEBlocks.waterWheel, MultiblockEmiRecipe.wheelLayers(radius),
+                    Map.of('P', MATEBlocks.wheelPaddle, 'S', MATEBlocks.wheelSpoke),
+                    Map.of('C', Text.translatable("mate.emi.multiblock.assemble"))));
+        }
+        registry.addRecipe(new WindmillEmiRecipe(category, id("/multiblock/windmill_rotor")));
     }
 
     private static List<EmiStack> findFluidBuckets(MATEFluid fluid) {

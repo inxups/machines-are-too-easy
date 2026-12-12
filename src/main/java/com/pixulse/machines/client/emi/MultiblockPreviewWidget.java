@@ -1,5 +1,7 @@
 package com.pixulse.machines.client.emi;
 
+import com.pixulse.machines.client.WindmillRotorRenderer;
+import com.pixulse.machines.machine.WindmillRotorTile;
 import com.pixulse.machines.register.MATEBlocks;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Bounds;
@@ -43,13 +45,19 @@ final class MultiblockPreviewWidget extends Widget {
     MultiblockPreviewWidget(Bounds bounds, List<List<String>> layers, Map<Character, Block> parts,
                             Map<Character, Text> cellHints) {
         this.bounds = bounds;
+        if (parts.get('C') == MATEBlocks.waterWheel) {
+            yaw = 180;
+            pitch = 0;
+        }
         height = layers.size();
         visibleLayers = height;
         int depth = layers.get(0).size();
         int width = layers.get(0).get(0).length();
         halfWidth = width * 0.5F;
         halfDepth = depth * 0.5F;
-        scale = (Math.min(bounds.width(), bounds.height() - 12) - 6)
+        // The installed sails extend beyond the one-block rotor in both axes.
+        scale = parts.get('C') == MATEBlocks.windmillRotor ? (bounds.height() - 16) / 5.2F
+                : (Math.min(bounds.width(), bounds.height() - 12) - 6)
                 / (float) Math.sqrt(width * width + height * height + depth * depth);
 
         for (int y = 0; y < height; y++) {
@@ -58,7 +66,7 @@ final class MultiblockPreviewWidget extends Widget {
                 String row = layer.get(z);
                 for (int x = 0; x < width; x++) {
                     char symbol = row.charAt(x);
-                    if (symbol != '.') {
+                    if (symbol != '.' && symbol != ' ') {
                         cells.add(new Cell(x, y, z, symbol == 'F', parts.get(symbol), cellHints.get(symbol),
                                 AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1)));
                     }
@@ -143,7 +151,14 @@ final class MultiblockPreviewWidget extends Widget {
                 glPushMatrix();
                 try {
                     glTranslatef(cell.x(), cell.y(), cell.z());
-                    JsonBlockModelManager.INSTANCE.renderBlockAsItemGeometry(block(cell), 0, 1);
+                    Block part = block(cell);
+                    if (part == MATEBlocks.wheelSpoke || part == MATEBlocks.wheelPaddle) {
+                        alignWheelPart(cell, part);
+                    }
+                    JsonBlockModelManager.INSTANCE.renderBlockAsItemGeometry(part, 0, 1);
+                    if (part == MATEBlocks.windmillRotor) {
+                        WindmillRotorRenderer.renderSails(0, 0, 0, 0, 20, 0xF000F0, WindmillRotorTile.MAX_SAILS);
+                    }
                 } finally {
                     glPopMatrix();
                 }
@@ -152,6 +167,26 @@ final class MultiblockPreviewWidget extends Widget {
             glPopMatrix();
             glPopAttrib();
         }
+    }
+
+    private void alignWheelPart(Cell cell, Block part) {
+        int dx = Integer.signum(cell.x() - height / 2);
+        int dy = Integer.signum(cell.y() - height / 2);
+        float step = (float) Math.hypot(dx, dy);
+        glTranslatef(0.5F, 0.5F, 0.5F);
+        glRotatef((float) Math.toDegrees(Math.atan2(-dx, dy)), 0, 0, 1);
+        // Diagonal cells are sqrt(2) apart. The paddle body spans only 12 of 16 pixels.
+        if (part == MATEBlocks.wheelPaddle) {
+            glTranslatef(0, -0.125F * step, 0);
+        }
+        // Bridge the space between the inner cell boundary and the six-pixel axle.
+        if (Math.max(Math.abs(cell.x() - height / 2), Math.abs(cell.y() - height / 2)) == 1) {
+            float extension = step * 0.5F - 0.125F;
+            glTranslatef(0, -extension / 2, 0);
+            step += extension * (part == MATEBlocks.wheelPaddle ? 4F / 3F : 1F);
+        }
+        glScalef(1, step, 1);
+        glTranslatef(-0.5F, -0.5F, -0.5F);
     }
 
     @Override
