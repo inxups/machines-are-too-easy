@@ -23,6 +23,8 @@ import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.machine.WindmillRotorContainer;
 import com.pixulse.machines.machine.WindmillRotorTile;
 import com.pixulse.machines.machine.WaterWheelTile;
+import com.pixulse.machines.machine.KineticFlywheelContainer;
+import com.pixulse.machines.machine.KineticFlywheelTile;
 import com.pixulse.machines.pipe.PipePortSync;
 import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.PacketReader;
@@ -86,6 +88,14 @@ public final class MATENetwork {
         WindmillRotorContainer container = new WindmillRotorContainer(player, tile);
         if (container.canInteractWith(player)) {
             openMachineContainer(player, S2COpenMachineGui.GUI_WINDMILL,
+                    tile.xCoord, tile.yCoord, tile.zCoord, container);
+        }
+    }
+
+    public static void openKineticFlywheel(ServerPlayer player, KineticFlywheelTile tile) {
+        KineticFlywheelContainer container = new KineticFlywheelContainer(player, tile);
+        if (container.canInteractWith(player)) {
+            openMachineContainer(player, S2COpenMachineGui.GUI_KINETIC_FLYWHEEL,
                     tile.xCoord, tile.yCoord, tile.zCoord, container);
         }
     }

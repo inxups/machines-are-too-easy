@@ -2,10 +2,8 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.register.MATEBlocks;
-import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.IBlockAccess;
@@ -30,15 +28,11 @@ public final class FoundryStructure {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
-                .where('C', BlockMatcher.blockId(MATEBlocks.foundryController.blockID).described("controller"))
-                .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
-                .where('F', MachineFrames.uniformMatcher())
-                .build());
+        pattern = MachinePattern.of(ID, LAYERS, 'C')
+                .block('C', MATEBlocks.foundryController, "controller")
+                .block('B', MATEBlocks.refractoryBricks, "refractory_bricks")
+                .frames()
+                .register();
     }
 
     static MultiblockPattern pattern() {

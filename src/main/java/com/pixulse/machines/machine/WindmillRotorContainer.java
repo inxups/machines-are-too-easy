@@ -6,19 +6,23 @@ import net.minecraft.ItemStack;
 import net.minecraft.Slot;
 import net.minecraft.TileEntity;
 
-public final class WindmillRotorContainer extends Container {
+public class WindmillRotorContainer extends Container {
     private final TileEntity tile;
 
     public WindmillRotorContainer(EntityPlayer player, TileEntity tile) {
+        this(player, tile, 0);
+    }
+
+    protected WindmillRotorContainer(EntityPlayer player, TileEntity tile, int inventoryOffset) {
         super(player);
         this.tile = tile;
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlotToContainer(new Slot(player.inventory, col + row * 9 + 9, 8 + col * 18, 95 + row * 18));
+                addSlotToContainer(new Slot(player.inventory, col + row * 9 + 9, 8 + col * 18, 95 + inventoryOffset + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlotToContainer(new Slot(player.inventory, col, 8 + col * 18, 152));
+            addSlotToContainer(new Slot(player.inventory, col, 8 + col * 18, 152 + inventoryOffset));
         }
     }
 

@@ -638,23 +638,15 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
         }
         int meta = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
         StructureRotation rot = GraviticCollapserStructure.rotation(meta);
-        List<String> bottom = GraviticCollapserStructure.LAYERS.get(0);
-        int anchorX = bottom.get(0).indexOf('C');
-        for (int z = 0; z < bottom.size(); z++) {
-            String row = bottom.get(z);
-            for (int x = 0; x < row.length(); x++) {
-                if (row.charAt(x) != 'R') {
-                    continue;
-                }
-                BlockPos delta = rot.rotate(x - anchorX, 0, z);
-                int wx = xCoord + delta.x();
-                int wy = yCoord + delta.y();
-                int wz = zCoord + delta.z();
-                if (worldObj.blockExists(wx, wy, wz)
-                        && worldObj.getBlockTileEntity(wx, wy, wz) instanceof GraviticItemHatchTile hatch
-                        && !hatch.isInvalid()) {
-                    return hatch;
-                }
+        for (BlockPos offset : GraviticCollapserStructure.RING_OFFSETS) {
+            BlockPos delta = rot.rotate(offset);
+            int wx = xCoord + delta.x();
+            int wy = yCoord + delta.y();
+            int wz = zCoord + delta.z();
+            if (worldObj.blockExists(wx, wy, wz)
+                    && worldObj.getBlockTileEntity(wx, wy, wz) instanceof GraviticItemHatchTile hatch
+                    && !hatch.isInvalid()) {
+                return hatch;
             }
         }
         return null;

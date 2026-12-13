@@ -35,7 +35,7 @@ public final class WaterWheelTile extends TileEntity implements RustedEnergyProv
 
     public int radius() { return radius; }
     public int generationRate() { return Math.abs(power); }
-    public int capacity() { return radius == 0 ? 0 : 64 << (radius - 1); }
+    public int capacity() { return WaterWheelStructure.capacity(radius); }
     public String state() { return blocked ? "blocked" : power == 0 ? "idle" : "rate"; }
 
     private float speed() {
@@ -69,16 +69,13 @@ public final class WaterWheelTile extends TileEntity implements RustedEnergyProv
     public void assemble(EntityPlayer player) {
         if (worldObj.isRemote || radius != 0) return;
         List<Part> parts = new ArrayList<>();
-        for (int r = 1; r <= 3; r++) {
+        for (int r = 1; r <= WaterWheelStructure.MAX_RADIUS; r++) {
             int expected = id(at(0, r));
             if (expected != MATEBlocks.wheelSpoke.blockID && expected != MATEBlocks.wheelPaddle.blockID) return;
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dy = -1; dy <= 1; dy++) {
-                    if (dx == 0 && dy == 0) continue;
-                    BlockPos p = at(dx * r, dy * r);
-                    if (id(p) != expected || !player.canPlayerEdit(p.x(), p.y(), p.z(), null)) return;
-                    parts.add(new Part(p, expected));
-                }
+            for (WaterWheelStructure.Ray ray : WaterWheelStructure.RAYS) {
+                BlockPos p = at(ray.x() * r, ray.y() * r);
+                if (id(p) != expected || !player.canPlayerEdit(p.x(), p.y(), p.z(), null)) return;
+                parts.add(new Part(p, expected));
             }
             if (expected != MATEBlocks.wheelPaddle.blockID) continue;
             // Each removed block is now represented by the stored wheel size.
@@ -105,11 +102,11 @@ public final class WaterWheelTile extends TileEntity implements RustedEnergyProv
 
     public void dismantle(EntityPlayer player) {
         if (worldObj.isRemote || radius == 0) return;
-        int spokes = (radius - 1) * 8;
+        int spokes = (radius - 1) * WaterWheelStructure.RAYS.size();
         radius = power = 0;
         blocked = false;
         if (player != null) sync();
-        give(player, new ItemStack(MATEBlocks.wheelPaddle, 8));
+        give(player, new ItemStack(MATEBlocks.wheelPaddle, WaterWheelStructure.RAYS.size()));
         if (spokes > 0) give(player, new ItemStack(MATEBlocks.wheelSpoke, spokes));
     }
 
@@ -222,7 +219,7 @@ public final class WaterWheelTile extends TileEntity implements RustedEnergyProv
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
-        radius = Math.max(0, Math.min(3, tag.getInteger("WheelRadius")));
+        radius = Math.max(0, Math.min(WaterWheelStructure.MAX_RADIUS, tag.getInteger("WheelRadius")));
         power = Math.max(-capacity(), Math.min(capacity(), tag.getInteger("WheelPower")));
         blocked = tag.getBoolean("WheelBlocked");
     }

@@ -1,11 +1,11 @@
 package com.pixulse.machines.gravitic;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import net.minecraft.Block;
@@ -32,16 +32,8 @@ public final class GraviticCollapserStructure {
     public static final int MAX_HATCHES_PER_TYPE = 4;
 
     public static final List<List<String>> LAYERS = List.of(
-            List.of("RRCRR", "RMMMR", "RMPMR", "RMMMR", "RRRRR"),
-            List.of("H...H", ".....", ".....", ".....", "H...H"),
-            List.of("M...M", ".....", ".....", ".....", "M...M"),
-            List.of("M...M", ".....", ".....", ".....", "M...M"),
-            List.of("H...H", ".....", ".....", ".....", "H...H"),
-            List.of("HHHHH", "HMMMH", "HMPMH", "HMMMH", "HHHHH")
-    );
-
-    public static final List<List<String>> EMI_LAYERS = List.of(
-            List.of("EHCIL", "HMMMH", "HMPMH", "HMMMH", "HHHHH"),
+            // E, I and L illustrate hatch positions. All four ring symbols accept any port or casing.
+            List.of("ERCIL", "RMMMR", "RMPMR", "RMMMR", "RRRRR"),
             List.of("H...H", ".....", ".....", ".....", "H...H"),
             List.of("M...M", ".....", ".....", ".....", "M...M"),
             List.of("M...M", ".....", ".....", ".....", "M...M"),
@@ -51,20 +43,17 @@ public final class GraviticCollapserStructure {
 
     private static final List<StructureRotation> ROTATIONS = List.of(StructureRotation.values());
     private static final int ANCHOR_X = LAYERS.get(0).get(0).indexOf('C');
-    private static final List<BlockPos> CASING_OFFSETS = offsets('H');
-    private static final List<BlockPos> RING_OFFSETS = offsets('R');
-    private static final List<BlockPos> COIL_OFFSETS = offsets('M');
-    private static final List<BlockPos> POLE_OFFSETS = offsets('P');
+    private static final List<BlockPos> CASING_OFFSETS = offsets("H");
+    private static final String RING_SYMBOLS = "REIL";
+    static final List<BlockPos> RING_OFFSETS = offsets(RING_SYMBOLS);
+    private static final List<BlockPos> COIL_OFFSETS = offsets("M");
+    private static final List<BlockPos> POLE_OFFSETS = offsets("P");
     private static MultiblockPattern pattern;
 
     private GraviticCollapserStructure() {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
         BlockMatcher ringMatcher = BlockMatcher.blocks(
                         MATEBlocks.graviticCasing,
                         MATEBlocks.graviticEnergyHatch,
@@ -82,17 +71,22 @@ public final class GraviticCollapserStructure {
                 })
                 .described("ring_port");
 
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
-                .where('C', BlockMatcher.blockId(MATEBlocks.graviticCollapserController.blockID).described("controller"))
-                .where('R', ringMatcher)
-                .where('H', BlockMatcher.blockId(MATEBlocks.graviticCasing.blockID).described("casing"))
-                .where('M', BlockMatcher.blockId(MATEBlocks.graviticCoil.blockID).described("coil"))
-                .where('P', BlockMatcher.blockId(MATEBlocks.graviticFocalPole.blockID).described("focal_pole"))
-                .where('.', BlockMatcher.air().described("air"))
+        pattern = MachinePattern.of(ID, LAYERS, 'C')
+                .block('C', MATEBlocks.graviticCollapserController, "controller")
+                .where('R', MATEBlocks.graviticCasing, ringMatcher)
+                .where('E', MATEBlocks.graviticEnergyHatch, ringMatcher)
+                .where('I', MATEBlocks.graviticItemHatch, ringMatcher)
+                .where('L', MATEBlocks.graviticFluidHatch, ringMatcher)
+                .hint('E', "mate.emi.gravitic.hatch_hint")
+                .hint('I', "mate.emi.gravitic.hatch_hint")
+                .hint('L', "mate.emi.gravitic.hatch_hint")
+                .block('H', MATEBlocks.graviticCasing, "casing")
+                .block('M', MATEBlocks.graviticCoil, "coil")
+                .block('P', MATEBlocks.graviticFocalPole, "focal_pole")
                 .whereContext(ctx -> validCount(ctx.getPositions(KEY_ENERGY_HATCHES).size()), "energy_hatch_count")
                 .whereContext(ctx -> validCount(ctx.getPositions(KEY_ITEM_HATCHES).size()), "item_hatch_count")
                 .whereContext(ctx -> validCount(ctx.getPositions(KEY_FLUID_HATCHES).size()), "fluid_hatch_count")
-                .build());
+                .register();
     }
 
     private static boolean validCount(int count) {
@@ -123,7 +117,7 @@ public final class GraviticCollapserStructure {
 
     /**
      * Returns true if this block should hide its own JSON block mesh when the main well is formed.
-     * Y=0 outer ring ('R') blocks keep their block mesh so variable hatch placements never z-fight.
+     * Y=0 outer ring blocks keep their block mesh so variable hatch placements never z-fight.
      */
     public static boolean shouldHideWhenFormed(IBlockAccess access, int x, int y, int z, Block part) {
         if (part == MATEBlocks.graviticCasing) {
@@ -206,14 +200,18 @@ public final class GraviticCollapserStructure {
         return null;
     }
 
-    private static List<BlockPos> offsets(char symbol) {
+    public static boolean isRing(char symbol) {
+        return RING_SYMBOLS.indexOf(symbol) >= 0;
+    }
+
+    private static List<BlockPos> offsets(String symbols) {
         List<BlockPos> result = new ArrayList<>();
         for (int y = 0; y < LAYERS.size(); y++) {
             List<String> layer = LAYERS.get(y);
             for (int z = 0; z < layer.size(); z++) {
                 String row = layer.get(z);
                 for (int x = 0; x < row.length(); x++) {
-                    if (row.charAt(x) == symbol) {
+                    if (symbols.indexOf(row.charAt(x)) >= 0) {
                         result.add(new BlockPos(x - ANCHOR_X, y, z));
                     }
                 }

@@ -30,6 +30,7 @@ import com.pixulse.machines.block.RefineryControllerBlock;
 import com.pixulse.machines.block.StructuralBlock;
 import com.pixulse.machines.block.WindmillRotorBlock;
 import com.pixulse.machines.block.WaterWheelBlock;
+import com.pixulse.machines.block.KineticFlywheelBlock;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
@@ -47,7 +48,10 @@ import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.machine.IndustrialLampTile;
 import com.pixulse.machines.machine.ProcessingStationTile;
 import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.WaterWheelStructure;
 import com.pixulse.machines.machine.WaterWheelTile;
+import com.pixulse.machines.machine.KineticFlywheelStructure;
+import com.pixulse.machines.machine.KineticFlywheelTile;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.RicRegistry;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
@@ -88,6 +92,13 @@ public final class MATEBlocks {
     public static Block foundryController;
     public static Block windmillRotor;
     public static Block waterWheel;
+    public static Block kineticFlywheel;
+    public static Block steelFlyweight;
+    public static Block flywheelShaft;
+    public static Block heavyBearing;
+    public static Block steelBeam;
+    public static Block electromagneticCoil;
+    public static Block powerInlet;
     public static Block wheelSpoke;
     public static Block wheelPaddle;
     public static RegisteredFluid oil;
@@ -175,7 +186,10 @@ public final class MATEBlocks {
         SolidFuelGeneratorStructure.register();
         AssemblerStructure.register();
         ExtractorStructure.register();
-        RustedEnergy.SIDED.registerForBlocks(SolidFuelGeneratorTile::findOutletStorage, powerOutlet);
+        RustedEnergy.SIDED.registerForBlocks((world, x, y, z, block, meta, tile, side) -> {
+            var generator = SolidFuelGeneratorTile.findOutletStorage(world, x, y, z, block, meta, tile, side);
+            return generator != null ? generator : KineticFlywheelTile.findPort(world, x, y, z, block, meta, tile, side);
+        }, powerOutlet);
         RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage,
                 basicMachineStructure, advancedMachineFrame);
     }
@@ -222,12 +236,37 @@ public final class MATEBlocks {
         SolidFuelGeneratorStructure.registerOil();
     }
 
+    static void registerKineticFlywheel(MinecraftRegistry registry, CreativeTabs tab) {
+        kineticFlywheel = registerBlock(registry, tab, "kinetic_flywheel",
+                new KineticFlywheelBlock(IdUtil.getNextBlockID()));
+        steelFlyweight = registerBlock(registry, tab, "steel_flyweight",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        // Preserve the IDs of shafts and later blocks in existing worlds.
+        IdUtil.getNextBlockID();
+        IdUtil.getNextBlockID();
+        flywheelShaft = registerBlock(registry, tab, "flywheel_shaft",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        heavyBearing = registerBlock(registry, tab, "heavy_bearing",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        steelBeam = registerBlock(registry, tab, "steel_beam",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        electromagneticCoil = registerBlock(registry, tab, "electromagnetic_coil",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        powerInlet = registerBlock(registry, tab, "power_inlet",
+                new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
+        RustedEnergy.SIDED.registerForBlocks(KineticFlywheelTile::findPort, powerInlet);
+        KineticFlywheelStructure.register();
+        RicRegistry.getInstance().registerTileEntity(KineticFlywheelTile.class, KineticFlywheelStructure.ID);
+        RicRegistry.getInstance().registerTileEntityData(KineticFlywheelTile.class);
+    }
+
     static void registerWaterWheel(MinecraftRegistry registry, CreativeTabs tab) {
         wheelSpoke = registerBlock(registry, tab, "wheel_spoke",
                 new StructuralBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL, Block.soundMetalFootstep, true));
         wheelPaddle = registerBlock(registry, tab, "wheel_paddle",
                 new StructuralBlock(IdUtil.getNextBlockID(), Material.wood, Block.soundWoodFootstep, true));
         waterWheel = registerBlock(registry, tab, "water_wheel", new WaterWheelBlock(IdUtil.getNextBlockID()));
+        WaterWheelStructure.register();
         RicRegistry.getInstance().registerTileEntity(WaterWheelTile.class,
                 new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "water_wheel"));
         RicRegistry.getInstance().registerTileEntityData(WaterWheelTile.class);

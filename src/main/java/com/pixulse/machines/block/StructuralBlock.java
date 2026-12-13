@@ -12,6 +12,8 @@ import com.pixulse.machines.machine.CrusherStructure;
 import com.pixulse.machines.machine.CrusherTile;
 import com.pixulse.machines.machine.ExtractorStructure;
 import com.pixulse.machines.machine.FoundryStructure;
+import com.pixulse.machines.machine.KineticFlywheelStructure;
+import com.pixulse.machines.machine.KineticFlywheelTile;
 import com.pixulse.machines.machine.MachineFrames;
 import com.pixulse.machines.machine.RefineryStructure;
 import com.pixulse.machines.machine.RefineryTile;
@@ -54,6 +56,9 @@ public final class StructuralBlock extends Block {
                 return false;
             }
         }
+        if (this == MATEBlocks.powerOutlet && KineticFlywheelStructure.controllerMetadata(access, x, y, z, this) >= 0) {
+            return false;
+        }
         return (this != MATEBlocks.powerOutlet || SolidFuelGeneratorStructure.outletFacing(access, x, y, z) < 0)
                 && (this != MATEBlocks.workBlock || !ExtractorStructure.isFormedPart(access, x, y, z, this))
                 && super.hidesAdjacentSide(access, x, y, z, adjacent, side);
@@ -66,6 +71,9 @@ public final class StructuralBlock extends Block {
             return false;
         }
         if (world.isRemote) {
+            if (KineticFlywheelStructure.controllerMetadata(world, x, y, z, this) >= 0) {
+                return player.getHeldItemStack() == null;
+            }
             if (this == MATEBlocks.graviticCasing || this == MATEBlocks.graviticCoil || this == MATEBlocks.graviticFocalPole) {
                 return GraviticCollapserStructure.isFormedPart(world, x, y, z, this)
                         || GraviticPylonStructure.isFormedPart(world, x, y, z, this)
@@ -87,6 +95,9 @@ public final class StructuralBlock extends Block {
         }
 
         for (var structure : MultiblockTracker.findAt(world, x, y, z)) {
+            if (structure.owner() instanceof KineticFlywheelTile wheel) {
+                return wheel.openGui(player);
+            }
             if (structure.owner() instanceof GraviticCollapserTile collapser && collapser.openGui(player)) {
                 return true;
             }

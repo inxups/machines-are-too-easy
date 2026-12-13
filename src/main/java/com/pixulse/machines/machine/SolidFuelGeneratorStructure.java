@@ -2,10 +2,8 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.register.MATEBlocks;
-import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.EnumFace;
 import net.minecraft.IBlockAccess;
@@ -40,17 +38,12 @@ public final class SolidFuelGeneratorStructure {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
-                .where('C', BlockMatcher.blockId(MATEBlocks.generatorController.blockID).described("controller"))
-                .where('F', MachineFrames.uniformMatcher())
-                .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
-                .where('O', BlockMatcher.blockId(MATEBlocks.powerOutlet.blockID).described("power_outlet"))
-                .where('.', BlockMatcher.air().described("air"))
-                .build());
+        pattern = MachinePattern.of(ID, LAYERS, 'C')
+                .block('C', MATEBlocks.generatorController, "controller")
+                .frames()
+                .block('B', MATEBlocks.refractoryBricks, "refractory_bricks")
+                .block('O', MATEBlocks.powerOutlet, "power_outlet")
+                .register();
     }
 
     public static MultiblockPattern pattern() {
@@ -58,19 +51,14 @@ public final class SolidFuelGeneratorStructure {
     }
 
     public static void registerOil() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : OIL_LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        oilPattern = Multiblocks.registerPattern(OIL_ID, builder.anchor('C')
-                .where('C', BlockMatcher.blockId(MATEBlocks.oilGeneratorController.blockID).described("oil_controller"))
-                .where('T', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
-                        .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("oil_tank"))
-                .where('F', MachineFrames.uniformMatcher())
-                .where('B', BlockMatcher.blockId(MATEBlocks.refractoryBricks.blockID).described("refractory_bricks"))
-                .where('O', BlockMatcher.blockId(MATEBlocks.powerOutlet.blockID).described("power_outlet"))
-                .where('.', BlockMatcher.air().described("air"))
-                .build());
+        oilPattern = MachinePattern.of(OIL_ID, OIL_LAYERS, 'C')
+                .block('C', MATEBlocks.oilGeneratorController, "oil_controller")
+                .tank('T', "oil_tank")
+                .hint('T', "mate.generator.oil_rate")
+                .frames()
+                .block('B', MATEBlocks.refractoryBricks, "refractory_bricks")
+                .block('O', MATEBlocks.powerOutlet, "power_outlet")
+                .register();
     }
 
     static MultiblockPattern oilPattern() {

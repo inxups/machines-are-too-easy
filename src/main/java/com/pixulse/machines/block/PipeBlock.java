@@ -1,6 +1,7 @@
 package com.pixulse.machines.block;
 
 import com.pixulse.machines.machine.AssemblerStructure;
+import com.pixulse.machines.machine.KineticFlywheelStructure;
 import com.pixulse.machines.machine.MachineFrames;
 import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.pipe.PipeFluidProvider;
@@ -138,7 +139,13 @@ public final class PipeBlock extends Block {
         if (MachineFrames.isFrame(block)) {
             return AssemblerStructure.isPartOfFormedAssembler(world, x, y, z);
         }
-        if (block == MATEBlocks.powerOutlet) {
+        if (block == MATEBlocks.powerOutlet || block == MATEBlocks.powerInlet) {
+            int meta = KineticFlywheelStructure.controllerMetadata(world, x, y, z, block);
+            if (meta >= 0) {
+                EnumFace front = KineticFlywheelStructure.front(meta);
+                return side.getOpposite() == (block == MATEBlocks.powerInlet ? front.getOpposite() : front);
+            }
+            if (block == MATEBlocks.powerInlet) return false;
             int metadata = SolidFuelGeneratorStructure.outletFacing(world, x, y, z);
             return metadata >= 0 && SolidFuelGeneratorStructure.front(metadata) == side;
         }

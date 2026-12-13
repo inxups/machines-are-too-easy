@@ -2,10 +2,8 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.register.MATEBlocks;
-import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.EnumFace;
@@ -30,14 +28,10 @@ public final class CrusherStructure {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
-                .where('C', BlockMatcher.blockId(MATEBlocks.crusher.blockID).described("crusher_controller"))
-                .where('F', MachineFrames.uniformMatcher())
-                .build());
+        pattern = MachinePattern.of(ID, LAYERS, 'C')
+                .block('C', MATEBlocks.crusher, "crusher_controller")
+                .frames()
+                .register();
     }
 
     static MultiblockPattern pattern() {

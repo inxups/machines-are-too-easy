@@ -81,7 +81,7 @@ public final class GraviticPylonRenderer extends TileEntitySpecialRenderer {
         }
     }
 
-    private record PylonAppearance(boolean hasTarget, int tier) implements BlockbenchAppearance {
+    record PylonAppearance(boolean hasTarget, int tier) implements BlockbenchAppearance {
         @Override
         public boolean isVisible(BlockbenchNode node) {
             String name = node.name();

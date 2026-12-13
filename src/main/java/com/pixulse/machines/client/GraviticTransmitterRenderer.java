@@ -78,7 +78,7 @@ public final class GraviticTransmitterRenderer extends TileEntitySpecialRenderer
         }
     }
 
-    private record TransmitterAppearance(boolean anchored, int tier) implements BlockbenchAppearance {
+    record TransmitterAppearance(boolean anchored, int tier) implements BlockbenchAppearance {
         @Override
         public boolean isVisible(BlockbenchNode node) {
             String name = node.name();

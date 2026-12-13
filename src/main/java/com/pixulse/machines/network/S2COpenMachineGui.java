@@ -19,6 +19,7 @@ public final class S2COpenMachineGui implements Packet {
     public static final int GUI_GRAVITIC_COLLAPSER = 9;
     public static final int GUI_GRAVITIC_PYLON = 10;
     public static final int GUI_GRAVITIC_TRANSMITTER = 11;
+    public static final int GUI_KINETIC_FLYWHEEL = 12;
 
     private final int guiId;
     private final int windowId;

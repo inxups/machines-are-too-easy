@@ -45,8 +45,24 @@ final class MATERecipes {
         event.registerShapedRecipe(new ItemStack(MATEBlocks.refractoryBricks, 2), true, "BB", "BB", 'B', MATEItems.ceramicInsulator);
         event.registerShapedRecipe(new ItemStack(MATEItems.copperCoil, 2), true,
                 "CCC", "SSS", "CCC",
-                'C', MATEItems.copperCoil,
+                'C', MATEItems.copperRod,
                 'S', MATEItems.steelRod);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.kineticFlywheel), true,
+                "SPS", "CBC", "SPS", 'S', MATEItems.steelPlate, 'P', MATEItems.copperPlate,
+                'C', MATEItems.copperCoil, 'B', MATEBlocks.heavyBearing);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.steelFlyweight, 2), true,
+                "PPP", "SSS", "PPP", 'P', MATEItems.copperPlate, 'S', MATEItems.steelIngot);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.flywheelShaft), true,
+                "CSC", " I ", "CSC", 'C', MATEItems.copperPlate, 'S', MATEItems.steelRod, 'I', MATEItems.steelIngot);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.heavyBearing, 2), true,
+                "PSP", "C C", "PSP", 'P', MATEItems.steelPlate, 'C', Item.ingotCopper, 'S', MATEItems.steelRod);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.steelBeam, 2), true,
+                "PPP", " R ", "PPP", 'P', MATEItems.steelPlate, 'R', MATEItems.steelRod);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.electromagneticCoil), true,
+                "SSS", "CCC", "SSS", 'S', MATEItems.steelPlate, 'C', MATEItems.copperCoil);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.powerInlet), true,
+                "RCR", "SPS", 'R', MATEItems.copperRod, 'C', MATEItems.copperCoil,
+                'S', MATEItems.steelPlate, 'P', MATEItems.copperPlate);
         event.registerShapedRecipe(new ItemStack(MATEItems.rotor), true,
                 "BSB", 'B', MATEItems.brassPlate, 'S', MATEItems.steelRod);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.waterWheel), true,

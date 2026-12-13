@@ -1,11 +1,10 @@
 package com.pixulse.machines.gravitic;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
-import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.EnumFace;
@@ -41,17 +40,13 @@ public final class GraviticTransmitterStructure {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('T')
-                .where('T', BlockMatcher.blockId(MATEBlocks.graviticTransmitter.blockID).described("transmitter"))
-                .where('H', BlockMatcher.blockId(MATEBlocks.graviticCasing.blockID).described("casing"))
-                .where('M', BlockMatcher.blockId(MATEBlocks.graviticCoil.blockID).described("coil"))
-                .where('P', BlockMatcher.blockId(MATEBlocks.graviticFocalPole.blockID).described("focal_pole"))
-                .where('.', BlockMatcher.air().described("air"))
-                .build());
+        pattern = MachinePattern.of(ID, LAYERS, 'T')
+                .block('T', MATEBlocks.graviticTransmitter, "transmitter")
+                .block('H', MATEBlocks.graviticCasing, "casing")
+                .block('M', MATEBlocks.graviticCoil, "coil")
+                .block('P', MATEBlocks.graviticFocalPole, "focal_pole")
+                .hint('T', "mate.emi.gravitic.transmitter_hint")
+                .register();
     }
 
     public static MultiblockPattern pattern() {

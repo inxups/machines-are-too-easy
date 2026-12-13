@@ -2,10 +2,8 @@ package com.pixulse.machines.machine;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.register.MATEBlocks;
-import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.EnumFace;
@@ -33,17 +31,12 @@ public final class ExtractorStructure {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('C')
-                .where('C', BlockMatcher.blockId(MATEBlocks.extractorController.blockID).described("controller"))
-                .where('W', BlockMatcher.blockId(MATEBlocks.workBlock.blockID).described("work_block"))
-                .where('F', MachineFrames.uniformMatcher())
-                .where('T', BlockMatcher.blockId(MATEBlocks.kineticMithrilFluidTank.blockID)
-                        .and(BlockMatcher.tileEntity(FluidTankTile.class)).described("tank"))
-                .build());
+        pattern = MachinePattern.of(ID, LAYERS, 'C')
+                .block('C', MATEBlocks.extractorController, "controller")
+                .block('W', MATEBlocks.workBlock, "work_block")
+                .frames()
+                .tank('T', "tank")
+                .register();
     }
 
     static MultiblockPattern pattern() {

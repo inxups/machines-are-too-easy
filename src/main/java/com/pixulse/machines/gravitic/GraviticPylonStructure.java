@@ -1,11 +1,10 @@
 package com.pixulse.machines.gravitic;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
-import moddedmite.rustedironcore.api.multiblock.BlockMatcher;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
-import moddedmite.rustedironcore.api.multiblock.Multiblocks;
 import net.minecraft.Block;
 import net.minecraft.IBlockAccess;
 import net.minecraft.ResourceLocation;
@@ -32,16 +31,13 @@ public final class GraviticPylonStructure {
     }
 
     public static void register() {
-        var builder = MultiblockPattern.builder();
-        for (List<String> layer : LAYERS) {
-            builder.layer(layer.toArray(String[]::new));
-        }
-        pattern = Multiblocks.registerPattern(ID, builder.anchor('S')
-                .where('S', BlockMatcher.blockId(MATEBlocks.graviticPylonController.blockID).described("pylon_controller"))
-                .where('H', BlockMatcher.blockId(MATEBlocks.graviticCasing.blockID).described("casing"))
-                .where('M', BlockMatcher.blockId(MATEBlocks.graviticCoil.blockID).described("coil"))
-                .where('P', BlockMatcher.blockId(MATEBlocks.graviticFocalPole.blockID).described("focal_pole"))
-                .build());
+        pattern = MachinePattern.of(ID, LAYERS, 'S')
+                .block('S', MATEBlocks.graviticPylonController, "pylon_controller")
+                .block('H', MATEBlocks.graviticCasing, "casing")
+                .block('M', MATEBlocks.graviticCoil, "coil")
+                .block('P', MATEBlocks.graviticFocalPole, "focal_pole")
+                .hint('S', "mate.emi.gravitic.pylon_hint")
+                .register();
     }
 
     public static MultiblockPattern pattern() {

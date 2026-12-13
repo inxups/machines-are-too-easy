@@ -1,5 +1,7 @@
 package com.pixulse.machines.client.blueprint;
 
+import com.pixulse.machines.gravitic.GraviticCollapserStructure;
+import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
@@ -8,7 +10,6 @@ import net.minecraft.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public final class MultiblockBlueprint {
     public record Cell(
@@ -94,15 +95,11 @@ public final class MultiblockBlueprint {
         this.cells = cells;
     }
 
-    public static MultiblockBlueprint from(
-            ResourceLocation structureId,
-            String title,
-            Block controller,
-            List<List<String>> layers,
-            Map<Character, Block> parts,
-            boolean hasFrames,
-            boolean advancedFrame
-    ) {
+    public static MultiblockBlueprint from(MachinePattern.Layout layout, String title, boolean advancedFrame) {
+        ResourceLocation structureId = layout.id();
+        Block controller = layout.controller();
+        List<List<String>> layers = layout.layers();
+        boolean hasFrames = layout.uniformFrames();
         int height = layers.size();
         int depth = layers.get(0).size();
         int width = layers.get(0).get(0).length();
@@ -118,7 +115,7 @@ public final class MultiblockBlueprint {
                 String row = layer.get(z);
                 for (int x = 0; x < width; x++) {
                     char symbol = row.charAt(x);
-                    if (parts.get(symbol) == controller) {
+                    if (symbol == layout.anchor()) {
                         foundAnchorX = x;
                         foundAnchorY = y;
                         foundAnchorZ = z;
@@ -158,12 +155,11 @@ public final class MultiblockBlueprint {
                     }
 
                     boolean isController = anchorFound && x == foundAnchorX && y == foundAnchorY && z == foundAnchorZ;
-                    boolean isFrame = symbol == 'F';
-                    boolean isFlexibleRing = isCollapser && y == 0 && !isController
-                            && (x == 0 || x == width - 1 || z == 0 || z == depth - 1);
+                    boolean isFrame = layout.isFrame(symbol);
+                    boolean isFlexibleRing = isCollapser && GraviticCollapserStructure.isRing(symbol);
                     Block displayBlock = isFrame
                             ? (advancedFrame ? MATEBlocks.advancedMachineFrame : MATEBlocks.basicMachineStructure)
-                            : parts.get(symbol);
+                            : layout.parts().get(symbol);
 
                     built.add(new Cell(
                             lx, ly, lz, y, x, y, symbol, displayBlock,

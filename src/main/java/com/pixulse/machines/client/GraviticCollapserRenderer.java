@@ -86,7 +86,7 @@ public final class GraviticCollapserRenderer extends TileEntitySpecialRenderer {
         }
     }
 
-    private record CollapserAppearance(boolean lit, boolean hideCoreCube, int tier) implements BlockbenchAppearance {
+    record CollapserAppearance(boolean lit, boolean hideCoreCube, int tier) implements BlockbenchAppearance {
         @Override
         public boolean isVisible(BlockbenchNode node) {
             String name = node.name();

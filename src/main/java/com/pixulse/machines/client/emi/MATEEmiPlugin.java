@@ -3,24 +3,16 @@ package com.pixulse.machines.client.emi;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.client.gui.AssemblerGui;
 import com.pixulse.machines.client.gui.GraviticCollapserGui;
-import com.pixulse.machines.gravitic.GraviticCollapserStructure;
-import com.pixulse.machines.gravitic.GraviticPylonStructure;
-import com.pixulse.machines.gravitic.GraviticRecipe;
-import com.pixulse.machines.gravitic.GraviticRecipeRegistry;
-import com.pixulse.machines.gravitic.GraviticTier;
-import com.pixulse.machines.gravitic.GraviticTransmitterStructure;
 import com.pixulse.machines.client.gui.RefineryGui;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.AssemblerStructure;
+import com.pixulse.machines.gravitic.GraviticRecipe;
+import com.pixulse.machines.gravitic.GraviticRecipeRegistry;
+import com.pixulse.machines.gravitic.GraviticTier;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
-import com.pixulse.machines.machine.CrusherStructure;
 import com.pixulse.machines.machine.CrusherTile;
-import com.pixulse.machines.machine.ExtractorStructure;
-import com.pixulse.machines.machine.FoundryStructure;
 import com.pixulse.machines.machine.FoundryTile;
-import com.pixulse.machines.machine.RefineryStructure;
-import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
@@ -54,9 +46,10 @@ import shims.java.net.minecraft.text.Text;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.stream.Collectors;
 
 public final class MATEEmiPlugin implements EmiPlugin {
     @Override
@@ -174,61 +167,17 @@ public final class MATEEmiPlugin implements EmiPlugin {
     private static void registerMultiblocks(EmiRegistry registry) {
         EmiRecipeCategory category = new EmiRecipeCategory(id("multiblock"), EmiStack.of(MATEBlocks.basicMachineStructure));
         registry.addCategory(category);
-        registry.addRecipe(new MultiblockEmiRecipe(category, SolidFuelGeneratorStructure.ID,
-                MATEBlocks.generatorController, SolidFuelGeneratorStructure.LAYERS,
-                Map.of('B', MATEBlocks.refractoryBricks, 'O', MATEBlocks.powerOutlet), Map.of()));
-        registry.addRecipe(new MultiblockEmiRecipe(category, SolidFuelGeneratorStructure.OIL_ID,
-                MATEBlocks.oilGeneratorController, SolidFuelGeneratorStructure.OIL_LAYERS,
-                Map.of('B', MATEBlocks.refractoryBricks, 'O', MATEBlocks.powerOutlet,
-                        'T', MATEBlocks.kineticMithrilFluidTank),
-                Map.of('T', Text.translatable("mate.generator.oil_rate"))));
-        registry.addRecipe(new MultiblockEmiRecipe(category, AssemblerStructure.ID,
-                MATEBlocks.assemblerController, AssemblerStructure.LAYERS, Map.of(), Map.of()));
-        registry.addRecipe(new MultiblockEmiRecipe(category, CrusherStructure.ID,
-                MATEBlocks.crusher, CrusherStructure.LAYERS, Map.of(), Map.of()));
-        registry.addRecipe(new MultiblockEmiRecipe(category, ExtractorStructure.ID,
-                MATEBlocks.extractorController, ExtractorStructure.LAYERS,
-                Map.of('T', MATEBlocks.kineticMithrilFluidTank, 'W', MATEBlocks.workBlock), Map.of()));
-        registry.addRecipe(new MultiblockEmiRecipe(category, RefineryStructure.ID,
-                MATEBlocks.refineryController, RefineryStructure.LAYERS,
-                Map.of('T', MATEBlocks.kineticMithrilFluidTank, 'O', MATEBlocks.kineticMithrilFluidTank),
-                Map.of('T', Text.translatable("mate.emi.multiblock.input_tank"),
-                        'O', Text.translatable("mate.emi.multiblock.output_tank"))));
-        registry.addRecipe(new MultiblockEmiRecipe(category, FoundryStructure.ID,
-                MATEBlocks.foundryController, FoundryStructure.LAYERS,
-                Map.of('B', MATEBlocks.refractoryBricks), Map.of()));
-        for (int radius = 1; radius <= 3; radius++) {
-            registry.addRecipe(new MultiblockEmiRecipe(category, id("water_wheel_" + radius),
-                    MATEBlocks.waterWheel, MultiblockEmiRecipe.wheelLayers(radius),
-                    Map.of('P', MATEBlocks.wheelPaddle, 'S', MATEBlocks.wheelSpoke),
-                    Map.of('C', Text.translatable("mate.emi.multiblock.assemble"))));
+        var groups = MachinePattern.registered().stream().collect(Collectors.groupingBy(
+                MachinePattern.Layout::controller, LinkedHashMap::new, Collectors.toList()));
+        for (var layouts : groups.values()) {
+            if (layouts.get(0).controller() == MATEBlocks.waterWheel) {
+                registry.addRecipe(new WaterWheelEmiRecipe(category, layouts));
+            } else {
+                for (var layout : layouts) registry.addRecipe(new MultiblockEmiRecipe(category, layout));
+            }
         }
+        // Sails are items fitted to a single rotor, so this guide has its own widgets.
         registry.addRecipe(new WindmillEmiRecipe(category, id("/multiblock/windmill_rotor")));
-        registry.addRecipe(new MultiblockEmiRecipe(category, GraviticCollapserStructure.ID,
-                MATEBlocks.graviticCollapserController, GraviticCollapserStructure.EMI_LAYERS,
-                Map.of('H', MATEBlocks.graviticCasing,
-                        'M', MATEBlocks.graviticCoil,
-                        'P', MATEBlocks.graviticFocalPole,
-                        'E', MATEBlocks.graviticEnergyHatch,
-                        'I', MATEBlocks.graviticItemHatch,
-                        'L', MATEBlocks.graviticFluidHatch),
-                Map.of('E', Text.translatable("mate.emi.gravitic.hatch_hint"),
-                        'I', Text.translatable("mate.emi.gravitic.hatch_hint"),
-                        'L', Text.translatable("mate.emi.gravitic.hatch_hint"))));
-        registry.addRecipe(new MultiblockEmiRecipe(category, GraviticPylonStructure.ID,
-                MATEBlocks.graviticPylonController, GraviticPylonStructure.LAYERS,
-                Map.of('S', MATEBlocks.graviticPylonController,
-                        'H', MATEBlocks.graviticCasing,
-                        'M', MATEBlocks.graviticCoil,
-                        'P', MATEBlocks.graviticFocalPole),
-                Map.of('S', Text.translatable("mate.emi.gravitic.pylon_hint"))));
-        registry.addRecipe(new MultiblockEmiRecipe(category, GraviticTransmitterStructure.ID,
-                MATEBlocks.graviticTransmitter, GraviticTransmitterStructure.LAYERS,
-                Map.of('T', MATEBlocks.graviticTransmitter,
-                        'H', MATEBlocks.graviticCasing,
-                        'M', MATEBlocks.graviticCoil,
-                        'P', MATEBlocks.graviticFocalPole),
-                Map.of('T', Text.translatable("mate.emi.gravitic.transmitter_hint"))));
     }
 
     private static List<EmiStack> findFluidBuckets(MATEFluid fluid) {

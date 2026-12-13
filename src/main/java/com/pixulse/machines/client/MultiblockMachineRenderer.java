@@ -1,7 +1,9 @@
 package com.pixulse.machines.client;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.gravitic.GraviticTier;
 import com.pixulse.machines.machine.AssemblerTile;
+import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import huix.glacier.util.Identifier;
 import moddedmite.rustedironcore.api.model.JsonModelRenderType;
 import moddedmite.rustedironcore.api.model.blockbench.BlockbenchAnimationSample;
@@ -13,6 +15,7 @@ import moddedmite.rustedironcore.api.model.blockbench.BlockbenchModels;
 import moddedmite.rustedironcore.api.model.blockbench.BlockbenchNode;
 import moddedmite.rustedironcore.api.model.blockbench.BlockbenchPose;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
+import net.minecraft.ResourceLocation;
 import net.minecraft.TileEntity;
 import net.minecraft.TileEntitySpecialRenderer;
 import org.lwjgl.opengl.GL11;
@@ -21,7 +24,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.function.IntFunction;
 
-final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
+public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
     private static final BlockbenchAppearance IDLE = hideParts("lit_");
     private static final BlockbenchAppearance RUNNING = hideParts("idle_");
     private final Identifier modelId;
@@ -30,11 +33,52 @@ final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
     private final IntFunction<StructureRotation> rotation;
     private boolean reportedLoadFailure;
 
-    MultiblockMachineRenderer(String name, int formedMask, int runningMask, IntFunction<StructureRotation> rotation) {
-        this.modelId = new Identifier(MachinesAreTooEasy.NAMESPACE + ":models/animated/" + name + ".bbmodel");
+    MultiblockMachineRenderer(ResourceLocation structure, int formedMask, int runningMask, IntFunction<StructureRotation> rotation) {
+        this.modelId = modelId(structure);
         this.formedMask = formedMask;
         this.runningMask = runningMask;
         this.rotation = rotation;
+    }
+
+    private static Identifier modelId(ResourceLocation structure) {
+        String name = structure.equals(SolidFuelGeneratorStructure.ID) ? "solid_fuel_generator"
+                : structure.equals(SolidFuelGeneratorStructure.OIL_ID) ? "liquid_fuel_generator"
+                : structure.getResourcePath();
+        return new Identifier(MachinesAreTooEasy.NAMESPACE + ":models/animated/" + name + ".bbmodel");
+    }
+
+    /** Draw at the controller origin. New structures without an animated asset use their blocks. */
+    public static final class Preview {
+        private final Identifier id;
+        private final BlockbenchAppearance appearance;
+        private boolean missing;
+
+        public Preview(ResourceLocation structure) {
+            id = modelId(structure);
+            appearance = switch (structure.getResourcePath()) {
+                case "gravitic_pylon" -> new GraviticPylonRenderer.PylonAppearance(true, GraviticTier.TIER_1);
+                case "gravitic_collapser" -> new GraviticCollapserRenderer.CollapserAppearance(true, false, GraviticTier.TIER_1);
+                case "gravitic_transmitter" -> new GraviticTransmitterRenderer.TransmitterAppearance(true, GraviticTier.TIER_2);
+                default -> RUNNING;
+            };
+        }
+
+        public boolean render(double seconds) {
+            if (missing) return false;
+            BlockbenchModel model;
+            try {
+                model = BlockbenchModels.INSTANCE.load(id);
+            } catch (IOException e) {
+                missing = true;
+                return false;
+            }
+            BlockbenchPose pose = model.animations().containsKey("run")
+                    ? BlockbenchPose.evaluate(model, "run", seconds, BlockbenchExpressionEvaluator.NUMBERS)
+                    : model.bindPose();
+            BlockbenchModelRenderer.render(model, pose, BlockbenchModels.INSTANCE.textures(model),
+                    JsonModelRenderType.CUTOUT, 0xF000F0, index -> 0xFFFFFF, appearance);
+            return true;
+        }
     }
 
     @Override

@@ -27,6 +27,7 @@ import com.pixulse.machines.client.gui.ProcessingStationGui;
 import com.pixulse.machines.client.gui.SolidFuelGeneratorGui;
 import com.pixulse.machines.client.gui.WindmillRotorGui;
 import com.pixulse.machines.client.gui.WaterWheelGui;
+import com.pixulse.machines.client.gui.KineticFlywheelGui;
 import com.pixulse.machines.machine.AssemblerStructure;
 import com.pixulse.machines.machine.AssemblerTile;
 import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
@@ -44,6 +45,8 @@ import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.SolidFuelGeneratorTile;
 import com.pixulse.machines.machine.WindmillRotorTile;
 import com.pixulse.machines.machine.WaterWheelTile;
+import com.pixulse.machines.machine.KineticFlywheelStructure;
+import com.pixulse.machines.machine.KineticFlywheelTile;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.network.S2COpenMachineGui;
 import com.pixulse.machines.register.MATEBlocks;
@@ -91,8 +94,9 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBlockModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
         registry.registerBlockModel(MATEBlocks.industrialLampLit, id("block/industrial_lamp_lit"));
         registry.registerItemModel(MATEBlocks.industrialLamp, id("block/industrial_lamp"));
-        registerAlloyFurnace(registry, MATEBlocks.basicAlloyFurnace, "basic_alloy_furnace");
-        registerProcessingStation(registry, MATEBlocks.processingStation, "processing_station");
+        registerAnimatedMachine(registry, MATEBlocks.basicAlloyFurnace, "basic_alloy_furnace", BasicAlloyFurnaceRenderer.ITEM_RENDERER);
+        registerAnimatedMachine(registry, MATEBlocks.processingStation, "processing_station", ProcessingStationRenderer.ITEM_RENDERER);
+        registerFlywheel(registry);
         registerAssemblerModels(registry);
         registry.registerBlockState(MATEBlocks.foundryController, id("foundry_controller"));
         registry.registerItemModel(MATEBlocks.foundryController, id("block/foundry_controller"));
@@ -119,23 +123,24 @@ public final class MATEModels implements IJsonModelListener {
     @Subscribe
     public void onTileEntityRenderers(TileEntityRendererRegisterEvent event) {
         event.register(WindmillRotorTile.class, new WindmillRotorRenderer());
+        event.register(KineticFlywheelTile.class, new KineticFlywheelRenderer());
         event.register(WaterWheelTile.class, new WaterWheelRenderer());
         event.register(FluidTankTile.class, new FluidTankRenderer());
         event.register(BasicAlloyFurnaceTile.class, new BasicAlloyFurnaceRenderer());
         event.register(ProcessingStationTile.class, new ProcessingStationRenderer());
-        event.register(RefinedOilGeneratorTile.class, new MultiblockMachineRenderer("liquid_fuel_generator",
+        event.register(RefinedOilGeneratorTile.class, new MultiblockMachineRenderer(SolidFuelGeneratorStructure.OIL_ID,
                 SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
-        event.register(SolidFuelGeneratorTile.class, new MultiblockMachineRenderer("solid_fuel_generator",
+        event.register(SolidFuelGeneratorTile.class, new MultiblockMachineRenderer(SolidFuelGeneratorStructure.ID,
                 SolidFuelGeneratorStructure.FORMED, SolidFuelGeneratorStructure.RUNNING, SolidFuelGeneratorStructure::rotation));
-        event.register(AssemblerTile.class, new MultiblockMachineRenderer("assembler",
+        event.register(AssemblerTile.class, new MultiblockMachineRenderer(AssemblerStructure.ID,
                 AssemblerStructure.FORMED, AssemblerStructure.RUNNING, AssemblerStructure::rotation));
-        event.register(FoundryTile.class, new MultiblockMachineRenderer("foundry",
+        event.register(FoundryTile.class, new MultiblockMachineRenderer(FoundryStructure.ID,
                 AssemblerStructure.FORMED, AssemblerStructure.RUNNING, AssemblerStructure::rotation));
-        event.register(ExtractorTile.class, new MultiblockMachineRenderer("extractor",
+        event.register(ExtractorTile.class, new MultiblockMachineRenderer(ExtractorStructure.ID,
                 ExtractorStructure.FORMED, ExtractorStructure.RUNNING, ExtractorStructure::rotation));
-        event.register(RefineryTile.class, new MultiblockMachineRenderer("refinery",
+        event.register(RefineryTile.class, new MultiblockMachineRenderer(RefineryStructure.ID,
                 RefineryStructure.FORMED, RefineryStructure.RUNNING, RefineryStructure::rotation));
-        event.register(CrusherTile.class, new MultiblockMachineRenderer("crusher",
+        event.register(CrusherTile.class, new MultiblockMachineRenderer(CrusherStructure.ID,
                 CrusherStructure.FORMED, CrusherStructure.RUNNING, CrusherStructure::rotation));
         event.register(GraviticCollapserTile.class, new GraviticCollapserRenderer());
         event.register(GraviticPylonTile.class, new GraviticPylonRenderer());
@@ -143,16 +148,32 @@ public final class MATEModels implements IJsonModelListener {
         event.register(GraviticFluidHatchTile.class, new GraviticFluidHatchRenderer());
     }
 
-    private void registerProcessingStation(JsonModelRegistry registry, Block block, String name) {
+    private void registerAnimatedMachine(JsonModelRegistry registry, Block block, String name, MachineItemRenderer renderer) {
         registry.registerBlockModel(block, id("block/" + name));
         registry.registerItemModel(block, id("item/" + name));
-        registry.registerBuiltInRenderer(block, ProcessingStationRenderer.ITEM_RENDERER);
+        registry.registerBuiltInRenderer(block, renderer);
     }
 
-    private void registerAlloyFurnace(JsonModelRegistry registry, Block block, String name) {
-        registry.registerBlockModel(block, id("block/" + name));
-        registry.registerItemModel(block, id("item/" + name));
-        registry.registerBuiltInRenderer(block, BasicAlloyFurnaceRenderer.ITEM_RENDERER);
+    private void registerFlywheel(JsonModelRegistry registry) {
+        registry.registerBlockState(MATEBlocks.kineticFlywheel, id("kinetic_flywheel"));
+        registry.registerItemModel(MATEBlocks.kineticFlywheel, id("block/kinetic_flywheel"));
+        registry.registerBlockStateProperties(MATEBlocks.kineticFlywheel, (owner, world, x, y, z, meta, props) -> {
+            props.put("facing", KineticFlywheelStructure.front(meta).name().toLowerCase(Locale.ROOT));
+            props.put("formed", Boolean.toString((meta & KineticFlywheelStructure.FORMED) != 0));
+        });
+        registerFlywheelPart(registry, MATEBlocks.steelFlyweight, "steel_flyweight");
+        registerFlywheelPart(registry, MATEBlocks.flywheelShaft, "flywheel_shaft");
+        registerFlywheelPart(registry, MATEBlocks.heavyBearing, "heavy_bearing");
+        registerFlywheelPart(registry, MATEBlocks.steelBeam, "steel_beam");
+        registerFlywheelPart(registry, MATEBlocks.electromagneticCoil, "electromagnetic_coil");
+        registerFlywheelPart(registry, MATEBlocks.powerInlet, "power_inlet");
+    }
+
+    private void registerFlywheelPart(JsonModelRegistry registry, Block block, String name) {
+        registry.registerBlockState(block, id(name));
+        registry.registerItemModel(block, id("block/" + name));
+        registry.registerBlockStateProperties(block, (owner, world, x, y, z, meta, props) ->
+                props.put("formed", Boolean.toString(KineticFlywheelStructure.controllerMetadata(world, x, y, z, block) >= 0)));
     }
 
     private void registerMachineStructure(JsonModelRegistry registry) {
@@ -165,7 +186,8 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerItemModel(block, id("block/" + name));
         registry.registerBlockStateProperties(block, (owner, world, x, y, z, metadata, properties) ->
                 properties.put("formed", Boolean.toString(world != null
-                        && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F')
+                        && (KineticFlywheelStructure.controllerMetadata(world, x, y, z, block) >= 0
+                        || SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F')
                         || AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)
                         || FoundryStructure.isFormedPart(world, x, y, z, block)
                         || ExtractorStructure.isFormedPart(world, x, y, z, block)
@@ -193,7 +215,8 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerItemModel(MATEBlocks.powerOutlet, id("block/power_outlet"));
         registry.registerBlockStateProperties(MATEBlocks.powerOutlet, (owner, world, x, y, z, metadata, properties) -> {
             int controller = world == null ? -1 : SolidFuelGeneratorStructure.outletFacing(world, x, y, z);
-            properties.put("formed", Boolean.toString(controller >= 0));
+            properties.put("formed", Boolean.toString(controller >= 0
+                    || KineticFlywheelStructure.controllerMetadata(world, x, y, z, MATEBlocks.powerOutlet) >= 0));
         });
     }
 
@@ -355,6 +378,14 @@ public final class MATEModels implements IJsonModelListener {
             case S2COpenMachineGui.GUI_WINDMILL -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof WindmillRotorTile tile) {
                     Minecraft.getMinecraft().displayGuiScreen(new WindmillRotorGui(player, tile));
+                    if (player.openContainer != null) {
+                        player.openContainer.windowId = windowId;
+                    }
+                }
+            }
+            case S2COpenMachineGui.GUI_KINETIC_FLYWHEEL -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof KineticFlywheelTile tile) {
+                    Minecraft.getMinecraft().displayGuiScreen(new KineticFlywheelGui(player, tile));
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }
