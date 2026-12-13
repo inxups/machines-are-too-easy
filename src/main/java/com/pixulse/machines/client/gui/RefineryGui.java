@@ -1,8 +1,8 @@
 package com.pixulse.machines.client.gui;
 
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.RefineryContainer;
-import com.pixulse.machines.machine.RefineryTile;
+import com.pixulse.machines.machine.refinery.RefineryContainer;
+import com.pixulse.machines.machine.refinery.RefineryTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;

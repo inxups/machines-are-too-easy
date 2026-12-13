@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.machine.ProcessingStationContainer;
-import com.pixulse.machines.machine.ProcessingStationTile;
+import com.pixulse.machines.machine.processingstation.ProcessingStationContainer;
+import com.pixulse.machines.machine.processingstation.ProcessingStationTile;
 import com.pixulse.machines.recipe.ProcessingRecipe;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;

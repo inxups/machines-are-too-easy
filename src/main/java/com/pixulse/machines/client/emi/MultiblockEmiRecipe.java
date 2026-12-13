@@ -3,7 +3,7 @@ package com.pixulse.machines.client.emi;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.client.blueprint.MultiblockBlueprint;
 import com.pixulse.machines.client.blueprint.MultiblockBlueprintManager;
-import com.pixulse.machines.machine.KineticFlywheelTile;
+import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelTile;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;

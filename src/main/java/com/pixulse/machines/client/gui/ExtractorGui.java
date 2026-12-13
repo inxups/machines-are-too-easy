@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.machine.ExtractorContainer;
-import com.pixulse.machines.machine.ExtractorTile;
+import com.pixulse.machines.machine.extractor.ExtractorContainer;
+import com.pixulse.machines.machine.extractor.ExtractorTile;
 import com.pixulse.machines.recipe.ExtractionRecipe;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;

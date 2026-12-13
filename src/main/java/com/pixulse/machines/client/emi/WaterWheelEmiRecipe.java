@@ -2,7 +2,7 @@ package com.pixulse.machines.client.emi;
 
 import com.pixulse.machines.client.blueprint.MultiblockBlueprintManager;
 import com.pixulse.machines.machine.MachinePattern;
-import com.pixulse.machines.machine.WaterWheelStructure;
+import com.pixulse.machines.machine.waterwheel.WaterWheelStructure;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Bounds;

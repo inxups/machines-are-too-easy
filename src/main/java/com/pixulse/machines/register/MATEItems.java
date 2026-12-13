@@ -1,7 +1,7 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.gravitic.GraviticLinkCardItem;
+import com.pixulse.machines.machine.gravitic.GraviticLinkCardItem;
 import huix.glacier.api.extension.item.GlacierItem;
 import huix.glacier.api.registry.MinecraftRegistry;
 import moddedmite.rustedironcore.api.fluid.Fluids;

@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.machine.KineticFlywheelContainer;
-import com.pixulse.machines.machine.KineticFlywheelTile;
+import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelContainer;
+import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import org.lwjgl.opengl.GL11;

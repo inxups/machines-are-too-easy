@@ -1,6 +1,6 @@
 package com.pixulse.machines.client.blueprint;
 
-import com.pixulse.machines.gravitic.GraviticCollapserStructure;
+import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserStructure;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;

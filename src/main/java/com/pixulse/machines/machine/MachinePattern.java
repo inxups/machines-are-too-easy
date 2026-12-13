@@ -13,6 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
+import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 
 /**
  * Register machine structures here so matching, material lists and projections share one definition.

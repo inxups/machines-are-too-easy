@@ -1,6 +1,6 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.windmillrotor.WindmillRotorTile;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.register.MATEItems;
 import com.pixulse.machines.register.MATEMaterials;

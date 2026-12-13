@@ -1,9 +1,9 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.AssemblerStructure;
-import com.pixulse.machines.machine.KineticFlywheelStructure;
+import com.pixulse.machines.machine.assembler.AssemblerStructure;
+import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelStructure;
 import com.pixulse.machines.machine.MachineFrames;
-import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructure;
 import com.pixulse.machines.pipe.PipeFluidProvider;
 import com.pixulse.machines.pipe.PipeNetworks;
 import com.pixulse.machines.pipe.PipeSettings;

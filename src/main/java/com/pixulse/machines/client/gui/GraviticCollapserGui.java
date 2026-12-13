@@ -1,10 +1,10 @@
 package com.pixulse.machines.client.gui;
 
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.gravitic.GraviticCollapserContainer;
-import com.pixulse.machines.gravitic.GraviticCollapserTile;
-import com.pixulse.machines.gravitic.GraviticItemHatchTile;
-import com.pixulse.machines.gravitic.GraviticTier;
+import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserContainer;
+import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserTile;
+import com.pixulse.machines.machine.gravitic.hatch.GraviticItemHatchTile;
+import com.pixulse.machines.machine.gravitic.GraviticTier;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;

@@ -1,14 +1,14 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
-import com.pixulse.machines.machine.RefinedOilGeneratorTile;
+import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.ExtractorStructure;
-import com.pixulse.machines.machine.FluidTankTile;
-import com.pixulse.machines.machine.RefineryStructure;
-import com.pixulse.machines.machine.RefineryTile;
+import com.pixulse.machines.machine.extractor.ExtractorStructure;
+import com.pixulse.machines.machine.fluidtank.FluidTankTile;
+import com.pixulse.machines.machine.refinery.RefineryStructure;
+import com.pixulse.machines.machine.refinery.RefineryTile;
 import com.pixulse.machines.register.MATEMaterials;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import net.minecraft.BlockConstants;

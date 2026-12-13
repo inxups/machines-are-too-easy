@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.machine.BasicAlloyFurnaceContainer;
-import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceContainer;
+import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceTile;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;

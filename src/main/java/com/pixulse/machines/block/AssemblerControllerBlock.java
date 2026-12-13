@@ -1,7 +1,7 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.AssemblerStructure;
-import com.pixulse.machines.machine.AssemblerTile;
+import com.pixulse.machines.machine.assembler.AssemblerStructure;
+import com.pixulse.machines.machine.assembler.AssemblerTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.BlockConstants;

@@ -1,7 +1,7 @@
 package com.pixulse.machines.client;
 
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.gravitic.GraviticTier;
+import com.pixulse.machines.machine.gravitic.GraviticTier;
 import net.minecraft.Minecraft;
 import net.minecraft.OpenGlHelper;
 import net.minecraft.RenderManager;

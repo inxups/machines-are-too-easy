@@ -1,7 +1,7 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.RefineryStructure;
-import com.pixulse.machines.machine.RefineryTile;
+import com.pixulse.machines.machine.refinery.RefineryStructure;
+import com.pixulse.machines.machine.refinery.RefineryTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.BlockConstants;

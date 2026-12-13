@@ -1,7 +1,7 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.ExtractorStructure;
-import com.pixulse.machines.machine.ExtractorTile;
+import com.pixulse.machines.machine.extractor.ExtractorStructure;
+import com.pixulse.machines.machine.extractor.ExtractorTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.BlockConstants;

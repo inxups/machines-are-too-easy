@@ -1,11 +1,11 @@
 package com.pixulse.machines.register;
 
 import com.pixulse.machines.block.PipeBlock;
-import com.pixulse.machines.gravitic.GraviticRecipe;
-import com.pixulse.machines.gravitic.GraviticRecipeRegistry;
-import com.pixulse.machines.gravitic.GraviticTier;
+import com.pixulse.machines.machine.gravitic.GraviticRecipe;
+import com.pixulse.machines.machine.gravitic.GraviticRecipeRegistry;
+import com.pixulse.machines.machine.gravitic.GraviticTier;
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.BasicAlloyFurnaceTile;
+import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceTile;
 import com.pixulse.machines.recipe.AlloyIngredient;
 import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;

@@ -1,8 +1,8 @@
 package com.pixulse.machines.client.gui;
 
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.AssemblerContainer;
-import com.pixulse.machines.machine.AssemblerTile;
+import com.pixulse.machines.machine.assembler.AssemblerContainer;
+import com.pixulse.machines.machine.assembler.AssemblerTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;

@@ -1,8 +1,8 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.RefinedOilGeneratorTile;
-import com.pixulse.machines.machine.SolidFuelGeneratorStructure;
-import com.pixulse.machines.machine.SolidFuelGeneratorTile;
+import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
+import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructure;
+import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.BlockConstants;

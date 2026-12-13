@@ -1,10 +1,10 @@
 package com.pixulse.machines.client.gui;
 
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.FluidTankTile;
-import com.pixulse.machines.machine.RefinedOilGeneratorTile;
-import com.pixulse.machines.machine.SolidFuelGeneratorContainer;
-import com.pixulse.machines.machine.SolidFuelGeneratorTile;
+import com.pixulse.machines.machine.fluidtank.FluidTankTile;
+import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
+import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorContainer;
+import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;

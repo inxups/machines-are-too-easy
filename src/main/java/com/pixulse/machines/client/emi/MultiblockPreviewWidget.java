@@ -1,12 +1,12 @@
 package com.pixulse.machines.client.emi;
 
-import com.pixulse.machines.client.KineticFlywheelRenderer;
-import com.pixulse.machines.client.MultiblockMachineRenderer;
-import com.pixulse.machines.client.WaterWheelRenderer;
-import com.pixulse.machines.client.WindmillRotorRenderer;
+import com.pixulse.machines.client.renderer.KineticFlywheelRenderer;
+import com.pixulse.machines.client.renderer.MultiblockMachineRenderer;
+import com.pixulse.machines.client.renderer.WaterWheelRenderer;
+import com.pixulse.machines.client.renderer.WindmillRotorRenderer;
 import com.pixulse.machines.client.blueprint.MultiblockBlueprint;
 import com.pixulse.machines.machine.MachinePattern;
-import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.windmillrotor.WindmillRotorTile;
 import com.pixulse.machines.register.MATEBlocks;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Bounds;

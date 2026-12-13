@@ -1,7 +1,7 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.CrusherStructure;
-import com.pixulse.machines.machine.CrusherTile;
+import com.pixulse.machines.machine.crusher.CrusherStructure;
+import com.pixulse.machines.machine.crusher.CrusherTile;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.Block;
 import net.minecraft.BlockConstants;

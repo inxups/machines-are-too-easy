@@ -1,6 +1,6 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.IndustrialLampTile;
+import com.pixulse.machines.machine.industriallamp.IndustrialLampTile;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.block.PickBlock;
 import net.minecraft.BlockConstants;

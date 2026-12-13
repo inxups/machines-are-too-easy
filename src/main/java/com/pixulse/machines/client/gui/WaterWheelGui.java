@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.machine.WindmillRotorContainer;
-import com.pixulse.machines.machine.WaterWheelTile;
+import com.pixulse.machines.machine.windmillrotor.WindmillRotorContainer;
+import com.pixulse.machines.machine.waterwheel.WaterWheelTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 

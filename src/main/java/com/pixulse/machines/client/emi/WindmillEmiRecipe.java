@@ -2,7 +2,7 @@ package com.pixulse.machines.client.emi;
 
 import com.pixulse.machines.client.emi.MultiblockEmiRecipe.ControlButton;
 import com.pixulse.machines.machine.MachinePattern;
-import com.pixulse.machines.machine.WindmillRotorTile;
+import com.pixulse.machines.machine.windmillrotor.WindmillRotorTile;
 import com.pixulse.machines.register.MATEBlocks;
 import com.pixulse.machines.register.MATEItems;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;

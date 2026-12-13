@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.blueprint;
 
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.machine.WaterWheelTile;
+import com.pixulse.machines.machine.waterwheel.WaterWheelTile;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.listener.ITickListener;

@@ -1,8 +1,8 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.gravitic.GraviticTier;
-import com.pixulse.machines.gravitic.GraviticTransmitterContainer;
-import com.pixulse.machines.gravitic.GraviticTransmitterTile;
+import com.pixulse.machines.machine.gravitic.GraviticTier;
+import com.pixulse.machines.machine.gravitic.transmitter.GraviticTransmitterContainer;
+import com.pixulse.machines.machine.gravitic.transmitter.GraviticTransmitterTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;

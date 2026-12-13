@@ -1,6 +1,6 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.ProcessingStationTile;
+import com.pixulse.machines.machine.processingstation.ProcessingStationTile;
 import com.pixulse.machines.network.MATENetwork;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.BlockConstants;

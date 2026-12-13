@@ -1,7 +1,7 @@
 package com.pixulse.machines.client.gui;
 
-import com.pixulse.machines.machine.CrusherContainer;
-import com.pixulse.machines.machine.CrusherTile;
+import com.pixulse.machines.machine.crusher.CrusherContainer;
+import com.pixulse.machines.machine.crusher.CrusherTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;

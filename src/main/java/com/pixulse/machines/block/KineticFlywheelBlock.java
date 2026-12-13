@@ -1,6 +1,6 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.KineticFlywheelTile;
+import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelTile;
 import com.pixulse.machines.register.MATEMaterials;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
 import net.minecraft.BlockConstants;

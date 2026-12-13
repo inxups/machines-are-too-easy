@@ -1,6 +1,6 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.WaterWheelTile;
+import com.pixulse.machines.machine.waterwheel.WaterWheelTile;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.register.MATEMaterials;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
