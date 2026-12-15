@@ -587,9 +587,12 @@ public final class GraviticPylonTile extends TileEntity implements IInventory, R
         }
     }
 
+    private final RustedEnergyStorage ratedInput =
+            new com.pixulse.machines.machine.energy.VoltageInput(insertOnly, 8192);
+
     @Override
     public RustedEnergyStorage getEnergyStorage(EnumFace face) {
-        return face == null || isInvalid() || !hasFormedPorts() ? null : insertOnly;
+        return face == null || isInvalid() || !hasFormedPorts() ? null : ratedInput;
     }
 
     private boolean hasFormedPorts() {

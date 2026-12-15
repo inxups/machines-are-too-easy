@@ -18,6 +18,29 @@ public final class PipeSettings extends WorldSavedData {
     }
 
     private static final Mode[] MODES = Mode.values();
+    private final Map<BlockPos, Map<EnumFace, PortFilter>> filters = new HashMap<>();
+
+    PortFilter filter(BlockPos pos, EnumFace side) {
+        var sides = filters.get(pos);
+        return sides == null ? PortFilter.OPEN : sides.getOrDefault(side, PortFilter.OPEN);
+    }
+
+    void setFilter(BlockPos pos, EnumFace side, PortFilter filter) {
+        if (filter.equals(PortFilter.OPEN)) {
+            var sides = filters.get(pos);
+            if (sides == null) return;
+            sides.remove(side);
+            if (sides.isEmpty()) {
+                filters.remove(pos);
+                if (mask(pos) == 0) remove(pos);
+            }
+        } else {
+            filters.computeIfAbsent(pos, key -> new java.util.EnumMap<>(EnumFace.class)).put(side, filter);
+            put(pos, mask(pos));
+        }
+        markDirty();
+    }
+
     private final Map<BlockPos, Integer> settings = new HashMap<>();
     private final Map<Long, Set<BlockPos>> chunks = new HashMap<>();
 
@@ -55,7 +78,7 @@ public final class PipeSettings extends WorldSavedData {
     void setMode(BlockPos pos, EnumFace face, Mode mode) {
         int shift = face.ordinal() * 2;
         int updated = (mask(pos) & ~(3 << shift)) | (mode.ordinal() << shift);
-        if (updated == 0) {
+        if (updated == 0 && !filters.containsKey(pos)) {
             remove(pos);
         } else {
             put(pos, updated);
@@ -64,6 +87,7 @@ public final class PipeSettings extends WorldSavedData {
     }
 
     boolean remove(BlockPos pos) {
+        filters.remove(pos);
         if (settings.remove(pos) != null) {
             long key = chunk(pos.x() >> 4, pos.z() >> 4);
             Set<BlockPos> entries = chunks.get(key);
@@ -96,6 +120,7 @@ public final class PipeSettings extends WorldSavedData {
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
+        filters.clear();
         settings.clear();
         chunks.clear();
         NBTTagList list = tag.getTagList("Ports");
@@ -105,9 +130,14 @@ public final class PipeSettings extends WorldSavedData {
         for (int i = 0; i < list.tagCount(); i++) {
             if (list.tagAt(i) instanceof NBTTagCompound entry) {
                 int mask = entry.getShort("Modes") & 0xfff;
-                if (mask != 0) {
-                    put(new BlockPos(entry.getInteger("X"), entry.getInteger("Y"), entry.getInteger("Z")), mask);
+                BlockPos pos = new BlockPos(entry.getInteger("X"), entry.getInteger("Y"), entry.getInteger("Z"));
+                for (var face : EnumFace.values()) {
+                    if (entry.hasKey(face.name())) {
+                        filters.computeIfAbsent(pos, key -> new java.util.EnumMap<>(EnumFace.class))
+                                .put(face, PortFilter.load(entry.getCompoundTag(face.name())));
+                    }
                 }
+                if (mask != 0 || filters.containsKey(pos)) put(pos, mask);
             }
         }
     }
@@ -121,6 +151,12 @@ public final class PipeSettings extends WorldSavedData {
             entry.setInteger("Y", pos.y());
             entry.setInteger("Z", pos.z());
             entry.setShort("Modes", modes.shortValue());
+            var sides = filters.get(pos);
+            if (sides != null) sides.forEach((face, filter) -> {
+                var data = new NBTTagCompound();
+                filter.save(data);
+                entry.setTag(face.name(), data);
+            });
             list.appendTag(entry);
         });
         tag.setTag("Ports", list);

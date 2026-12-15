@@ -33,9 +33,10 @@ public class MATERegistryInit implements IGameRegistry {
         MATEBlocks.registerGraviticBlocks(REGISTRY, tab);
         MATEBlocks.registerKineticFlywheel(REGISTRY, tab);
         MATEItems.registerAlloys(REGISTRY, tab);
-        IndustrialPart.register(REGISTRY, tab);
+        IndustrialPart.register(REGISTRY, tab, false);
         MATEBlocks.registerIndustrialTank(REGISTRY, tab);
         IndustrialMachine.register(REGISTRY, tab);
+        MATEBlocks.registerConveyor(REGISTRY, tab);
         MATEOreGeneration.register(MATEBlocks.tinOre);
         OilDepositGenerator.register(MATEBlocks.oil.still());
         MATERecipes.register();

@@ -137,7 +137,7 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerItemModel(MATEBlocks.industrialTank, id("block/industrial_tank"));
         for (var part : IndustrialPart.values()) {
             if (part.block == null) continue;
-            if (IndustrialPart.isFrame(part.block)) {
+            if (IndustrialPart.isFrame(part.block) || IndustrialPart.gridPart(part.block)) {
                 registry.registerBlockState(part.block, id(part.key));
                 registry.registerBlockStateProperties(part.block, (owner, world, x, y, z, meta, props) ->
                         props.put("formed", Boolean.toString(AssemblerStructure.industrialPart(world, x, y, z, part.block))));
@@ -357,6 +357,15 @@ public final class MATEModels implements IJsonModelListener {
         if (player.worldObj == null) {
             return;
         }
+        int side = guiId - S2COpenMachineGui.GUI_FILTER;
+        if (side >= 0 && side < EnumFace.values().length
+                && player.worldObj.getBlock(x, y, z) instanceof PipeBlock pipe) {
+            var menu = new com.pixulse.machines.pipe.FilterContainer(player,
+                    new moddedmite.rustedironcore.api.multiblock.BlockPos(x, y, z), EnumFace.values()[side], pipe);
+            Minecraft.getMinecraft().displayGuiScreen(new com.pixulse.machines.client.gui.FilterGui(menu));
+            player.openContainer.windowId = windowId;
+            return;
+        }
         switch (guiId) {
             case S2COpenMachineGui.GUI_BASIC_ALLOY_FURNACE -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof BasicAlloyFurnaceTile tile) {
@@ -380,6 +389,12 @@ public final class MATEModels implements IJsonModelListener {
                     if (player.openContainer != null) {
                         player.openContainer.windowId = windowId;
                     }
+                }
+            }
+            case S2COpenMachineGui.GUI_POWER -> {
+                if (player.worldObj.getBlockTileEntity(x, y, z) instanceof AssemblerTile tile && tile.powerUnit() != null) {
+                    Minecraft.getMinecraft().displayGuiScreen(new com.pixulse.machines.client.gui.PowerGui(player, tile));
+                    player.openContainer.windowId = windowId;
                 }
             }
             case S2COpenMachineGui.GUI_ASSEMBLER -> {

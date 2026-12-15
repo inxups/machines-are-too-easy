@@ -14,7 +14,7 @@ public final class OilDepositGenerator extends WorldGenerator {
     private static final int OVERWORLD_MAX_Y = 24;
     private static final int UNDERWORLD_MIN_Y = 10;
     private static final int UNDERWORLD_MAX_Y = 120;
-    private static final int CHUNK_CHANCE = 32;
+    private static final int CHUNK_CHANCE = 12;
     private static final int LONG_RADIUS = 2;
     private static final int SHORT_RADIUS = 1;
 
@@ -40,6 +40,16 @@ public final class OilDepositGenerator extends WorldGenerator {
 
     @Override
     public boolean generate(World world, Random random, int x, int y, int z) {
+        // Give fragmented stone layers a few chances, still at most one sealed deposit per attempt.
+        int maxY = world.isUnderworld() ? UNDERWORLD_MAX_Y : OVERWORLD_MAX_Y;
+        for (int attempt = 0; attempt < 4; attempt++) {
+            if (placePocket(world, random, x, y, z)) return true;
+            y = 10 + random.nextInt(maxY - 10);
+        }
+        return false;
+    }
+
+    private boolean placePocket(World world, Random random, int x, int y, int z) {
         boolean alongX = random.nextBoolean();
         int xRadius = alongX ? LONG_RADIUS : SHORT_RADIUS;
         int zRadius = alongX ? SHORT_RADIUS : LONG_RADIUS;

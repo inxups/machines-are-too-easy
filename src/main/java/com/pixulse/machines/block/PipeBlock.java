@@ -4,6 +4,10 @@ import com.pixulse.machines.machine.assembler.AssemblerStructure;
 import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelStructure;
 import com.pixulse.machines.machine.MachineFrames;
 import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructure;
+import com.pixulse.machines.pipe.FilterContainer;
+import com.pixulse.machines.network.MATENetwork;
+import com.pixulse.machines.register.IndustrialPart;
+import net.minecraft.ChatMessageComponent;
 import com.pixulse.machines.pipe.PipeFluidProvider;
 import com.pixulse.machines.pipe.PipeNetworks;
 import com.pixulse.machines.pipe.PipeSettings;
@@ -61,12 +65,13 @@ public final class PipeBlock extends Block {
     private static final double COLLAR_DEPTH = 2.0 / 16.0;
 
     private final Medium medium;
-    private final boolean mithril;
+    public enum Core { BRASS, MITHRIL, BUS, HIGH, CONVEYOR }
+    private final Core core;
 
-    public PipeBlock(int id, Medium medium, boolean mithril) {
+    public PipeBlock(int id, Medium medium, Core core) {
         super(id, Material.hardened_clay, new BlockConstants().setNeverHidesAdjacentFaces());
         this.medium = medium;
-        this.mithril = mithril;
+        this.core = core;
         setHardness(0.8F);
         setResistance(2.0F);
         setStepSound(soundStoneFootstep);
@@ -78,15 +83,31 @@ public final class PipeBlock extends Block {
     }
 
     public boolean mithril() {
-        return mithril;
+        return core == Core.MITHRIL;
+    }
+
+    public int insulation() {
+        return switch (core) {
+            case BRASS -> 32;
+            case MITHRIL -> 128;
+            case BUS -> 512;
+            case HIGH -> 8192;
+            case CONVEYOR -> 0;
+        };
     }
 
     public int transferLimit() {
-        return mithril ? medium.mithrilRate : medium.brassRate;
+        if (core == Core.CONVEYOR) return 64;
+        if (core == Core.HIGH) return 512;
+        if (core == Core.BUS) return 128;
+        return mithril() ? medium.mithrilRate : medium.brassRate;
     }
 
     public String registryName() {
-        return (mithril ? "kinetic_mithril_" : "brass_") + medium.name().toLowerCase(Locale.ROOT) + "_pipe";
+        if (core == Core.CONVEYOR) return "enclosed_conveyor";
+        if (core == Core.HIGH) return "high_voltage_bus";
+        if (core == Core.BUS) return "industrial_bus";
+        return (mithril() ? "kinetic_mithril_" : "brass_") + medium.name().toLowerCase(Locale.ROOT) + "_pipe";
     }
 
     @Override
@@ -132,7 +153,8 @@ public final class PipeBlock extends Block {
     }
 
     private static boolean hasEnergyEndpoint(IBlockAccess world, int x, int y, int z, Block block, EnumFace side) {
-        if (block instanceof AssemblerControllerBlock || com.pixulse.machines.register.IndustrialPart.isFrame(block)) return true;
+        if (block == IndustrialPart.GRID_IN.block || block == IndustrialPart.GRID_OUT.block
+                || block instanceof AssemblerControllerBlock || IndustrialPart.isFrame(block)) return true;
         if (block == MATEBlocks.industrialLamp || block == MATEBlocks.industrialLampLit) {
             return true;
         }
@@ -208,6 +230,22 @@ public final class PipeBlock extends Block {
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player,
                                     EnumFace face, float hitX, float hitY, float hitZ) {
         ItemStack held = player.getHeldItemStack();
+        if (held != null && held.getItem() == IndustrialPart.GRID_PROBE.item) {
+            if (!world.isRemote && player instanceof ServerPlayer server)
+                PipeNetworks.inspect(world, new BlockPos(x, y, z), server);
+            return true;
+        }
+        if (medium != Medium.ENERGY && held != null
+                && held.getItem() == IndustrialPart.WASHER.item
+                && player.canPlayerEdit(x, y, z, held)) {
+            if (!world.isRemote && player instanceof ServerPlayer server) {
+                var menu = new FilterContainer(player, new BlockPos(x, y, z),
+                        clickedPort(face, hitX, hitY, hitZ), this);
+                if (menu.canInteractWith(player)) MATENetwork.openFilter(server, menu);
+                else server.sendChatToPlayer(ChatMessageComponent.createFromTranslationKey("mate.filter.endpoint"));
+            }
+            return true;
+        }
         if (held == null || held.getItem() != MATEItems.pipeWrench || !player.canPlayerEdit(x, y, z, held)) {
             return false;
         }

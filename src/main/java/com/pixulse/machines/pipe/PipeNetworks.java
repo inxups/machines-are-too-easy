@@ -1,5 +1,8 @@
 package com.pixulse.machines.pipe;
 
+import com.pixulse.machines.machine.energy.StoragePort;
+import com.pixulse.machines.machine.energy.VoltageInput;
+
 import com.pixulse.machines.block.PipeBlock;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.listener.IChunkLoadListener;
@@ -26,7 +29,7 @@ import java.util.WeakHashMap;
 public final class PipeNetworks {
     private static final EnumFace[] FACES = EnumFace.values();
     private static final int TOPOLOGY_BUDGET = 256;
-    private static final int NETWORKS_PER_TICK = 64;
+    private static final int LOGISTICS_BUDGET = 128;
     private static final int PAIRS_PER_NETWORK = 16;
     private static final Map<World, PipeNetworks> WORLDS = new WeakHashMap<>();
 
@@ -34,7 +37,9 @@ public final class PipeNetworks {
     private final Map<BlockPos, Network> membership = new HashMap<>();
     private final Map<Long, Set<Network>> watchers = new HashMap<>();
     private final Set<BlockPos> pending = new LinkedHashSet<>();
-    private final ArrayDeque<Network> active = new ArrayDeque<>();
+    private final ArrayDeque<Network> power = new ArrayDeque<>();
+    private final ArrayDeque<Network> fluids = new ArrayDeque<>();
+    private final ArrayDeque<Network> items = new ArrayDeque<>();
     private final ArrayDeque<Network> retired = new ArrayDeque<>();
     private Network building;
 
@@ -122,6 +127,12 @@ public final class PipeNetworks {
         PipePortSync.sendChunk(player, chunk, settings);
     }
 
+    static void filter(World world, BlockPos pos, EnumFace face, PortFilter filter) {
+        var networks = networks(world);
+        networks.settings.setFilter(pos, face, filter);
+        networks.invalidateNear(pos);
+    }
+
     public static void changed(World world, BlockPos pos) {
         PipeNetworks networks = WORLDS.get(world);
         if (!world.isRemote && networks != null) {
@@ -181,11 +192,21 @@ public final class PipeNetworks {
             // Both removal and flood filling share the same per-world budget.
         }
         long tick = world.getTotalWorldTime();
-        int count = Math.min(NETWORKS_PER_TICK, active.size());
-        for (int i = 0; i < count; i++) {
+        dispatch(power, world, tick, power.size());
+        dispatch(fluids, world, tick, LOGISTICS_BUDGET);
+        dispatch(items, world, tick, LOGISTICS_BUDGET);
+    }
+
+    // Visit each queued grid once. Sleeping logistics networks consume no transfer budget.
+    private static void dispatch(ArrayDeque<Network> active, World world, long tick, int budget) {
+        int count = active.size();
+        for (int i = 0; i < count && budget > 0; i++) {
             Network network = active.removeFirst();
             if (network.valid) {
-                network.transfer(world, tick);
+                if (tick >= network.nextTransferTick) {
+                    network.transfer(world, tick);
+                    budget--;
+                }
                 if (network.valid) {
                     active.addLast(network);
                 }
@@ -271,15 +292,69 @@ public final class PipeNetworks {
                 }
             } else if (network.pipe.hasEndpoint(world, next.x(), next.y(), next.z(), neighbor, face)) {
                 List<Port> ports = mode == PipeSettings.Mode.EXTRACT ? network.sources : network.targets;
-                ports.add(new Port(next, endpointSide));
+                ports.add(new Port(next, endpointSide, settings.filter(pos, face)));
             }
         }
         if (network.frontier.isEmpty()) {
             building = null;
             if (!network.sources.isEmpty() && !network.targets.isEmpty()) {
-                active.addLast(network);
+                switch (network.pipe.medium()) {
+                    case ENERGY -> power.addLast(network);
+                    case ITEM -> items.addLast(network);
+                    case FLUID -> fluids.addLast(network);
+                }
             }
         }
+    }
+
+    /** Only walk the already-built component. Never request chunks to take a reading. */
+    public static void inspect(World world, BlockPos pos, ServerPlayer player) {
+        Network n = networks(world).membership.get(pos);
+        if (n == null || !n.valid || !n.frontier.isEmpty()) {
+            player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationKey("mate.grid.offline"));
+            return;
+        }
+        var banks = new HashSet<Object>();
+        long energy = 0, capacity = 0;
+        int inputs = 0, outputs = 0, busy = 0, supply = 0, required = 0;
+        if (n.pipe.medium() != PipeBlock.Medium.ENERGY) {
+            player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationWithSubstitutions(
+                    "mate.grid.logistics", n.sources.size(), n.targets.size(), n.input,
+                    n.pipe.medium() == PipeBlock.Medium.ITEM ? "items" : "mB"));
+            return;
+        }
+        long tick = world.getTotalWorldTime();
+        for (var ports : List.of(n.sources, n.targets)) {
+            for (var port : ports) {
+                var loc = port.pos;
+                if (!loaded(world, loc)) continue;
+                var end = moddedmite.rustedironcore.api.energy.RustedEnergy.find(world, loc.x(), loc.y(), loc.z(), port.side);
+                if (end == null) continue;
+                if (ports == n.sources && end.canExtract()) {
+                    inputs++;
+                    supply = Math.max(supply, VoltageInput.delivered(end, n.pipe.insulation()));
+                } else if (ports == n.targets && end.canReceive()) {
+                    outputs++;
+                    required = Math.max(required, end instanceof VoltageInput gate ? gate.required() : 32);
+                }
+                else continue;
+                if (port.period >= tick - 1 && port.moved >= n.pipe.transferLimit()) busy++;
+                Object bank = StoragePort.bankOf(end);
+                if (bank != null && banks.add(bank)) {
+                    energy += end.getEnergyStored();
+                    capacity += end.getMaxEnergyStored();
+                }
+            }
+        }
+        player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationWithSubstitutions(
+                "mate.grid.flow", n.pipe.transferLimit(), inputs, outputs, busy, n.pipe.insulation()));
+        player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationWithSubstitutions(
+                "mate.grid.voltage", supply, required, n.liveVoltage));
+        if (supply < required)
+            player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationKey(
+                    n.pipe.insulation() < required ? "mate.grid.weakCable" : "mate.grid.weakSource"));
+        player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationWithSubstitutions(
+                "mate.grid.stats", n.input, n.output, n.input - n.output, energy, capacity));
     }
 
     public static boolean managesEnergy(World world, BlockPos pos) {
@@ -313,14 +388,23 @@ public final class PipeNetworks {
         private int targetIndex;
         private int targetsTried;
         private long nextTransferTick;
+        private long sampleStart = -1;
+        private long supply, load, input, output;
+        private int voltage, liveVoltage;
 
         private Network(PipeBlock pipe) {
             this.pipe = pipe;
         }
 
         private void transfer(World world, long tick) {
-            if (tick < nextTransferTick) {
-                return;
+            if (sampleStart < 0) sampleStart = tick;
+            if (tick - sampleStart >= 20) {
+                input = supply * (pipe.medium() == PipeBlock.Medium.ENERGY ? 1 : 20) / (tick - sampleStart);
+                liveVoltage = voltage;
+                voltage = 0;
+                output = load / (tick - sampleStart);
+                supply = load = 0;
+                sampleStart = tick;
             }
             boolean progressed = false;
             long period = pipe.medium() == PipeBlock.Medium.ITEM ? Math.floorDiv(tick, 10) : tick;
@@ -331,7 +415,12 @@ public final class PipeNetworks {
                 Port target = targets.get(targetIndex);
                 int allowed = Math.min(source.remaining(period, limit), target.remaining(period, limit));
                 if (allowed > 0 && !source.pos.equals(target.pos)) {
-                    int moved = PipeTransfer.move(world, pipe.medium(), source, target, allowed);
+                    int moved = PipeTransfer.move(world, pipe, source, target, allowed);
+                    if (pipe.medium() == PipeBlock.Medium.ENERGY) {
+                        if (moved > 0) voltage = Math.max(voltage, source.voltage);
+                        if (!source.bank) supply += moved;
+                        if (!target.bank) load += moved;
+                    } else supply += moved;
                     source.moved += moved;
                     target.moved += moved;
                     progressed |= moved > 0;
@@ -343,7 +432,7 @@ public final class PipeNetworks {
                     targetsTried = 0;
                 }
             }
-            nextTransferTick = tick + (progressed ? 1 : 4);
+            nextTransferTick = tick + (progressed || pipe.medium() == PipeBlock.Medium.ENERGY ? 1 : 4);
         }
     }
 
@@ -352,8 +441,13 @@ public final class PipeNetworks {
         final EnumFace side;
         private long period = Long.MIN_VALUE;
         private int moved;
+        boolean bank;
+        int voltage;
 
-        private Port(BlockPos pos, EnumFace side) {
+        final PortFilter filter;
+
+        private Port(BlockPos pos, EnumFace side, PortFilter filter) {
+            this.filter = filter;
             this.pos = pos;
             this.side = side;
         }

@@ -1,5 +1,6 @@
 package com.pixulse.machines.machine.kineticflywheel;
 
+import com.pixulse.machines.machine.energy.StoragePort;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.pipe.PipeNetworks;
 import com.pixulse.machines.register.MATEBlocks;
@@ -200,7 +201,8 @@ public final class KineticFlywheelTile extends TileEntity implements MultiblockL
         return inlet ? wheel.input : wheel.output;
     }
 
-    private final class Port implements RustedEnergyStorage {
+    private final class Port implements StoragePort {
+        @Override public Object bank() { return KineticFlywheelTile.this; }
         private final boolean receiving;
         private long tick = Long.MIN_VALUE;
         private int moved;

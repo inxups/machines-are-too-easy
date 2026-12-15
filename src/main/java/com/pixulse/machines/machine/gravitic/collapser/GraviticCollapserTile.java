@@ -51,7 +51,7 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
     private static final int MAX_DY = 2;
 
     private final SimpleRustedEnergyStorage energy =
-            new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 2_048, 2_048, 0, this::markChanged);
+            new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 8_192, 8_192, 0, this::markChanged);
 
     private MultiblockHandle<GraviticCollapserTile> handle;
     private boolean formed;

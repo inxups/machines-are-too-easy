@@ -38,7 +38,7 @@ final class IndustrialAlloyRecipes {
         mix(MATEItems.steelIngot, 4, MATEItems.chromiumDust, 1, CHROMIUM_STEEL, 4, HEAT_LEVEL_CORE, 25);
         mix(MATEItems.nickelDust, 3, MATEItems.chromiumDust, 1, NICHROME, 4, HEAT_LEVEL_CORE, 25);
         mix(CUPRONICKEL.ingot, 2, MATEItems.nickelDust, 1, CONSTANTAN, 3, HEAT_LEVEL_CORE, 25);
-        mix(MATEItems.steelIngot, 3, Item.ingotAncientMetal, 1, ANCIENT_STEEL, 4, HEAT_LEVEL_CORE, 25);
+        mix(IndustrialPart.REFINED_STEEL_INGOT.item, 3, Item.ingotAncientMetal, 1, ANCIENT_STEEL, 4, HEAT_LEVEL_CORE, 25);
 
         mix(CHROMIUM_STEEL.ingot, 4, MATEItems.nickelDust, 1, STAINLESS_STEEL, 4, HEAT_LEVEL_NONE, 50);
         mix(CHROMIUM_STEEL.ingot, 4, MATEItems.silicon, 1, HEAT_RESISTANT_STEEL, 4, HEAT_LEVEL_NONE, 50);
@@ -46,12 +46,14 @@ final class IndustrialAlloyRecipes {
         mix(Item.ingotCopper, 3, MATEItems.aluminumDust, 1, ALUMINUM_BRONZE, 4, HEAT_LEVEL_NONE, 25);
         mix(MATEItems.aluminumDust, 4, Item.copperNugget, 2, DURALUMIN, 4, HEAT_LEVEL_NONE, 50);
         mix(CHROMIUM_STEEL.ingot, 4, MATEItems.molybdenumDust, 1, CHROMOLY_STEEL, 4, HEAT_LEVEL_NONE, 75);
-        mix(CHROMIUM_STEEL.ingot, 4, MATEItems.tungstenDust, 1, HIGH_SPEED_STEEL, 4, HEAT_LEVEL_NONE, 75);
+        electric(HIGH_SPEED_STEEL.key, List.of(new AlloyIngredient(IndustrialPart.REFINED_STEEL_INGOT.item, 4),
+                new AlloyIngredient(MATEItems.chromiumDust, 1), new AlloyIngredient(MATEItems.tungstenDust, 1)),
+                HIGH_SPEED_STEEL.ingot, 4, MATEFluid.MOLTEN_HIGH_SPEED_STEEL, 75);
         mix(Item.ingotCopper, 3, Item.ingotMithril, 1, MITHRIL_COPPER, 4, HEAT_LEVEL_NONE, 75);
 
         // These three charges require industrial melting and casting.
-        mix(MATEItems.steelIngot, 3, Item.ingotMithril, 1, MITHRIL_STEEL, 4, HEAT_LEVEL_NONE, null);
-        mix(MATEItems.steelIngot, 3, Item.ingotAdamantium, 1, ADAMANTIUM_STEEL, 4, HEAT_LEVEL_NONE, null);
+        mix(IndustrialPart.REFINED_STEEL_INGOT.item, 3, Item.ingotMithril, 1, MITHRIL_STEEL, 4, HEAT_LEVEL_NONE, null);
+        mix(IndustrialPart.REFINED_STEEL_INGOT.item, 3, Item.ingotAdamantium, 1, ADAMANTIUM_STEEL, 4, HEAT_LEVEL_NONE, null);
         mix(Item.ingotAdamantium, 1, MATEItems.tungstenDust, 1, ADAMANTIUM_TUNGSTEN, 2, HEAT_LEVEL_NONE, null);
 
         var zinc = List.of(new AlloyIngredient(Item.ingotCopper, 3), new AlloyIngredient(MATEItems.zincDust, 1));
@@ -93,6 +95,6 @@ final class IndustrialAlloyRecipes {
                                   MATEFluid melt, int heat) {
         IndustrialMachine.INDUCTION_FURNACE.recipes.add(new AssemblerRecipe(id, inputs, null, 0, null,
                 List.of(new ItemStack(output, count)), List.of(), 480 + 4 * heat, heat == 0 ? 16 : 24, 0, null,
-                new AssemblerRecipe.Induction(melt, heat)));
+                new AssemblerRecipe.Induction(melt, heat), AssemblerRecipe.Conditions.NONE));
     }
 }

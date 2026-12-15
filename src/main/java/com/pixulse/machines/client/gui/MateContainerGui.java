@@ -195,6 +195,25 @@ public abstract class MateContainerGui extends GuiContainer {
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
     }
 
+    protected String fitLabel(String text, int width) {
+        if (guiFont.getStringWidth(text) <= width) return text;
+        int n = text.length();
+        while (n > 0 && guiFont.getStringWidth(text.substring(0, n) + "...") > width) n--;
+        return text.substring(0, n) + "...";
+    }
+
+    protected void menuButton(int x, int y, int w, int h, String text, boolean selected, int mx, int my) {
+        MateGuiRenderer.drawButton(mc, guiLeft + x, guiTop + y, w, h,
+                isMouseInLocalRect(x, y, w, h, mx, my), selected);
+        String label = fitLabel(text, w - 4);
+        guiFont.drawString(label, guiLeft + x + (w - guiFont.getStringWidth(label)) / 2,
+                guiTop + y + (h - 8) / 2, selected ? 0x7CE4CF : MateGuiTheme.TEXT_PRIMARY);
+    }
+
+    protected void sendButton(int action) {
+        mc.playerController.sendEnchantPacket(inventorySlots.windowId, action);
+    }
+
     protected abstract String getGuiTitle();
 
     protected boolean showInventoryLabel() {

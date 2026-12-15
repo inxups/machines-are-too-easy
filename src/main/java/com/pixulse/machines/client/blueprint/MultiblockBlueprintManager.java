@@ -55,6 +55,7 @@ public final class MultiblockBlueprintManager {
     private static LayerMode layerMode = LayerMode.ALL;
     private static int selectedLayer;
 
+    static final java.util.Map<net.minecraft.Block, Integer> missing = new java.util.LinkedHashMap<>();
     private static int totalParts;
     private static int placedParts;
     private static int wrongParts;
@@ -424,6 +425,7 @@ public final class MultiblockBlueprintManager {
         int countItem = 0;
         int countFluid = 0;
         HoveredInfo foundHover = null;
+        missing.clear();
 
         for (MultiblockBlueprint.Cell cell : active.cells()) {
             BlockPos wp = active.toWorld(anchorX, anchorY, anchorZ, rotation,
@@ -436,6 +438,10 @@ public final class MultiblockBlueprintManager {
 
             if (!cell.airRequired()) {
                 countTotal++;
+                if (!matched) {
+                    var expected = active.expectedBlock(cell, active.advancedFrame());
+                    if (expected != null) missing.merge(expected, 1, Integer::sum);
+                }
                 if (matched) {
                     countPlaced++;
                     if (cell.flexibleRing()) {

@@ -9,11 +9,11 @@ import net.minecraft.TileEntity;
 
 public final class GraviticEnergyHatchTile extends TileEntity implements RustedEnergyProvider {
     public static final int BUFFER_CAPACITY = 4_096;
-    public static final int MAX_RECEIVE = 256;
+    public static final int MAX_RECEIVE = 2048;
 
     private final SimpleRustedEnergyStorage energy =
             new SimpleRustedEnergyStorage(BUFFER_CAPACITY, MAX_RECEIVE, MAX_RECEIVE, 0, this::markChanged);
-    private final RustedEnergyStorage insertOnly = energy.asInsertOnly();
+    private final RustedEnergyStorage insertOnly = new com.pixulse.machines.machine.energy.VoltageInput(energy.asInsertOnly(), 8192);
 
     public int drainBuffer(int maxAmount) {
         return energy.extractEnergy(Math.max(0, maxAmount), false);

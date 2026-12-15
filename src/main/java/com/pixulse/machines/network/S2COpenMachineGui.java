@@ -21,6 +21,10 @@ public final class S2COpenMachineGui implements Packet {
     public static final int GUI_GRAVITIC_TRANSMITTER = 11;
     public static final int GUI_KINETIC_FLYWHEEL = 12;
 
+    // Six consecutive GUI ids encode the selected pipe face.
+    public static final int GUI_FILTER = 13;
+    public static final int GUI_POWER = 19;
+
     private final int guiId;
     private final int windowId;
     private final int x;

@@ -121,6 +121,11 @@ final class MATERecipes {
                 'C', MATEItems.copperCoil,
                 'F', MATEBlocks.basicMachineStructure,
                 'W', MATEBlocks.brassEnergyPipe);
+        for (var part : IndustrialPart.values()) {
+            if (part.current() != part) {
+                event.registerShapelessRecipe(new ItemStack(part.current().block), true, part.block);
+            }
+        }
         registerPipeRecipes(event);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.kineticMithrilFluidTank), true,
                 "MIM", "IBI", "MIM",
@@ -137,7 +142,7 @@ final class MATERecipes {
         registerProcessingRecipes();
         registerAssemblerRecipes();
         registerRefineryRecipes();
-        registerGraviticPlaceholderCrafting(event);
+        registerGraviticHatches(event);
         registerGraviticRecipes();
         IndustrialRecipes.register();
     }
@@ -146,6 +151,7 @@ final class MATERecipes {
         event.registerShapedRecipe(new ItemStack(MATEItems.pipeWrench), true,
                 "P P", " P ", " R ", 'P', MATEItems.ironPlate, 'R', MATEItems.ironRod);
         for (PipeBlock pipe : MATEBlocks.pipes()) {
+            if (pipe == MATEBlocks.industrialBus || pipe == MATEBlocks.highVoltageBus || pipe == MATEBlocks.conveyor) continue;
             Item core = switch (pipe.medium()) {
                 case ITEM -> pipe.mithril() ? MATEItems.kineticMithrilRod : MATEItems.brassRod;
                 case FLUID -> pipe.mithril() ? MATEItems.kineticMithrilPlate : MATEItems.brassPlate;
@@ -308,27 +314,10 @@ final class MATERecipes {
                 16));
     }
 
-    private static void registerGraviticPlaceholderCrafting(CraftingRecipeRegisterEvent event) {
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticCasing, 4), true,
-                "AOA", "KFK", "AOA",
-                'A', MATEItems.adamantiumPlate,
-                'O', Block.obsidian,
-                'K', MATEItems.kineticMithrilPlate,
-                'F', MATEBlocks.advancedMachineFrame);
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticCoil, 2), true,
-                "KWK", "SRS", "KWK",
-                'K', MATEItems.kineticMithrilWire,
-                'W', MATEItems.copperCoil,
-                'S', MATEItems.silicon,
-                'R', MATEItems.kineticMithrilRod);
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticFocalPole), true,
-                " A ", "KDK", "ACA",
-                'A', MATEItems.adamantiumPlate,
-                'K', MATEItems.kineticMithrilRod,
-                'D', Item.diamond,
-                'C', MATEBlocks.graviticCoil);
+    private static void registerGraviticHatches(CraftingRecipeRegisterEvent event) {
         event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticEnergyHatch), true,
-                "KPK", "CHC", "KPK",
+                "KPK", "CHC", "KBK",
+                'B', IndustrialPart.BREAKER_STACK.item,
                 'K', MATEItems.kineticMithrilWire,
                 'P', MATEItems.kineticMithrilPlate,
                 'C', MATEItems.copperCoil,
@@ -344,22 +333,6 @@ final class MATERecipes {
                 'P', MATEItems.kineticMithrilPlate,
                 'T', MATEBlocks.kineticMithrilFluidTank,
                 'H', MATEBlocks.graviticCasing);
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticPylonController), true,
-                "KPK", "EME", "AHA",
-                'K', MATEItems.kineticMithrilPlate,
-                'P', MATEBlocks.graviticFocalPole,
-                'E', MATEBlocks.graviticCoil,
-                'M', MATEItems.electricMotor,
-                'A', MATEItems.adamantiumPlate,
-                'H', MATEBlocks.graviticCasing);
-        event.registerShapedRecipe(new ItemStack(MATEBlocks.graviticCollapserController), true,
-                "CPC", "DFD", "EME",
-                'C', MATEBlocks.graviticCoil,
-                'P', MATEBlocks.graviticFocalPole,
-                'D', Item.diamond,
-                'F', MATEBlocks.graviticCasing,
-                'E', MATEItems.electricMotor,
-                'M', MATEItems.kineticMithrilPlate);
     }
 
     private static void registerGraviticRecipes() {
@@ -431,7 +404,7 @@ final class MATERecipes {
                 1_000,
                 List.of(new ItemStack(MATEItems.graviticAlloyIngot, 2)),
                 GraviticTier.TIER_2,
-                60_000));
+                245_760));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "singularity_core",
                 List.of(
@@ -442,7 +415,7 @@ final class MATERecipes {
                 2_000,
                 List.of(new ItemStack(MATEItems.singularityCore, 1)),
                 GraviticTier.TIER_3,
-                160_000));
+                983_040));
     }
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {

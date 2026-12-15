@@ -1,6 +1,9 @@
 package com.pixulse.machines.machine.assembler;
 
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.recipe.AssemblerRecipe;
+import java.util.List;
+import com.pixulse.machines.register.IndustrialMachine;
 import moddedmite.rustedironcore.api.energy.RustedEnergyContainerSync;
 import moddedmite.rustedironcore.api.energy.RustedEnergySyncTracker;
 import net.minecraft.Container;
@@ -22,6 +25,86 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
     private static final int ACTIVE_ENERGY_PER_TICK = 5;
 
     private static final int FURNACE_HEAT = 6;
+    private static final int TELEMETRY = 7;
+    private static final int FEED = 20;
+    public static final int STOCK = 110;
+    public static final int TURBINE = 115;
+    public boolean turbine() { return tile.industrialMachine() == IndustrialMachine.STEAM_TURBINE; }
+    public int turbineMode() { return readings[5] & 3; }
+    public boolean hasBrake() { return readings[5] >= 4; }
+    private int feed, lastFeed = -1;
+
+    public List<AssemblerRecipe> programs() { return tile.programs(); }
+    public int program() { return feed & 255; }
+    public int batches() { return Math.max(1, feed >>> 8); }
+    private int feedState() { return tile.program() | tile.batches() << 8; }
+
+    @Override
+    public boolean enchantItem(EntityPlayer player, int button) {
+        return !world.isRemote && player.openContainer == this && tile.canUseGui(player) && tile.configureFeed(button);
+    }
+    // Each progress update travels as a signed short, so negative readings encode sub-kPa pressures in Pa.
+    private final int[] readings = new int[13];
+    private final int[] previous = new int[readings.length];
+
+    public boolean hasPanel() {
+        return tile.control != null && !induction();
+    }
+
+    private void sample() {
+        var c = tile.control;
+        readings[0] = c.temperature();
+        readings[1] = c.pressureReading();
+        readings[2] = c.target.kelvin();
+        readings[3] = c.target.pascal() == 0 ? -1 : c.target.pascal() / 1000;
+        readings[4] = c.target.volts();
+        readings[5] = turbine() ? tile.turbineSetting() : c.setting();
+        readings[6] = c.blockedPort;
+        readings[7] = tile.inputRate;
+        readings[8] = c.startupSeconds();
+        readings[9] = tile.cooling == null ? 0 : tile.cooling.alarm;
+        readings[10] = tile.cooling == null ? 0 : tile.cooling.heat;
+        readings[11] = tile.cooling == null ? 0 : tile.cooling.starter.getEnergyStored();
+        readings[12] = tile.cooling == null ? 0 : tile.cooling.rate;
+    }
+
+    private void sendReadings(ICrafting viewer, boolean initial) {
+        for (int i = 0; i < readings.length; i++) {
+            if (initial || previous[i] != readings[i]) viewer.sendProgressBarUpdate(this, TELEMETRY + i, readings[i]);
+        }
+    }
+
+    public String modeKey() {
+        if (tile.control == null || !tile.control.adjustable()) return null;
+        return program() == 0 || tile.control.ventControl() ? tile.control.label(readings[5]) : null;
+    }
+    public int alarm() { return readings[9]; }
+    public int heatLoad() { return readings[10]; }
+    public int starter() { return readings[11]; }
+    public IndustrialMachine type() { return tile.industrialMachine(); }
+    public int coolingRate() { return readings[12]; }
+    public int blockedPort() { return readings[6]; }
+    public int inputRate() { return readings[7]; }
+    public int startupSeconds() { return readings[8]; }
+
+    public String conditions() {
+        StringBuilder text = new StringBuilder();
+        if (readings[2] != 0 || readings[0] != 300) text.append(readings[0]).append(" K  ");
+        if (readings[3] >= 0 || readings[1] != 100) {
+            if (readings[1] < 0) text.append(-readings[1]).append(" Pa  ");
+            else text.append(readings[1]).append(" kPa  ");
+        }
+        if (type() == IndustrialMachine.GAS_TURBINE) return "RE " + starter() + "/1600";
+        int volts = type().supplyVoltage() > 32 ? type().supplyVoltage() : readings[4];
+        if (volts > 0) text.append(volts).append(" V");
+        return text.toString().trim();
+    }
+
+    public String targets() {
+        return (readings[2] == 0 ? "" : readings[2] + " K  ")
+                + (readings[3] < 0 ? "" : readings[3] == 0 ? "100 Pa" : readings[3] + " kPa");
+    }
+
     private int heatState;
     private int lastHeat = -1;
 
@@ -137,6 +220,11 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
     @Override
     public void addCraftingToCrafters(ICrafting crafter) {
         super.addCraftingToCrafters(crafter);
+        crafter.sendProgressBarUpdate(this, FEED, feedState());
+        if (hasPanel()) {
+            sample();
+            sendReadings(crafter, true);
+        }
         if (induction()) crafter.sendProgressBarUpdate(this, FURNACE_HEAT, heatState());
         int fluidOrd = tile.fluidTank().getFluid() == null ? -1 : tile.fluidTank().getFluid().ordinal();
         int flags = stateFlags(tile);
@@ -154,6 +242,8 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
         if (crafters.isEmpty()) {
             return;
         }
+        if (hasPanel()) sample();
+        int curFeed = feedState();
         int curHeat = heatState();
         int curProgress = tile.progress();
         int curTotal = tile.progressTotal();
@@ -166,6 +256,8 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
             if (!(obj instanceof ICrafting crafter)) {
                 continue;
             }
+            if (lastFeed != curFeed) crafter.sendProgressBarUpdate(this, FEED, curFeed);
+            if (hasPanel()) sendReadings(crafter, false);
             if (induction() && lastHeat != curHeat) crafter.sendProgressBarUpdate(this, FURNACE_HEAT, curHeat);
             if (lastProgress != curProgress) {
                 crafter.sendProgressBarUpdate(this, PROGRESS, curProgress);
@@ -187,6 +279,8 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
             }
         }
 
+        if (hasPanel()) System.arraycopy(readings, 0, previous, 0, readings.length);
+        lastFeed = curFeed;
         lastHeat = curHeat;
         lastProgress = curProgress;
         lastProgressTotal = curTotal;
@@ -205,7 +299,12 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
 
     @Override
     public void updateProgressBar(int id, int value) {
+        if (id >= TELEMETRY && id < TELEMETRY + readings.length) {
+            readings[id - TELEMETRY] = value;
+            return;
+        }
         switch (id) {
+            case FEED -> feed = value;
             case FURNACE_HEAT -> heatState = value;
             case PROGRESS -> progress = Math.max(0, value);
             case PROGRESS_TOTAL -> progressTotal = Math.max(1, value);

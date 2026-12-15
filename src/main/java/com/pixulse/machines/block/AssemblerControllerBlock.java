@@ -19,6 +19,7 @@ import net.minecraft.World;
 import java.util.function.Supplier;
 
 public final class AssemblerControllerBlock extends BlockContainer {
+    private final boolean electrical;
     private final Supplier<? extends AssemblerTile> createTile;
 
     public AssemblerControllerBlock(int id) {
@@ -26,7 +27,12 @@ public final class AssemblerControllerBlock extends BlockContainer {
     }
 
     public AssemblerControllerBlock(int id, Supplier<? extends AssemblerTile> createTile) {
+        this(id, createTile, false);
+    }
+
+    public AssemblerControllerBlock(int id, Supplier<? extends AssemblerTile> createTile, boolean electrical) {
         super(id, Material.iron, new BlockConstants());
+        this.electrical = electrical;
         this.createTile = createTile;
         setHardness(2.5F);
         setResistance(8.0F);
@@ -75,6 +81,16 @@ public final class AssemblerControllerBlock extends BlockContainer {
             assembler.interact(player);
         }
         return true;
+    }
+
+    @Override
+    public boolean hasComparatorInputOverride() { return electrical || super.hasComparatorInputOverride(); }
+
+    @Override
+    public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
+        if (world.getBlockTileEntity(x, y, z) instanceof AssemblerTile tile && tile.powerUnit() != null)
+            return tile.comparator();
+        return super.getComparatorInputOverride(world, x, y, z, side);
     }
 
     @Override

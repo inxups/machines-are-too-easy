@@ -2,6 +2,7 @@ package com.pixulse.machines.client.blueprint;
 
 import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserStructure;
 import com.pixulse.machines.machine.MachinePattern;
+import com.pixulse.machines.register.IndustrialPart;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
@@ -288,7 +289,11 @@ public final class MultiblockBlueprint {
             Block expected = useAdvancedFrame ? MATEBlocks.advancedMachineFrame : MATEBlocks.basicMachineStructure;
             return blockId == expected.blockID;
         }
-        return cell.displayBlock() != null && blockId == cell.displayBlock().blockID;
+        Block expected = cell.displayBlock();
+        if (expected == null) return false;
+        if (blockId == expected.blockID) return true;
+        Block legacy = IndustrialPart.legacyFrame(expected);
+        return legacy != null && blockId == legacy.blockID;
     }
 
     public BlockPos toWorld(int worldAnchorX, int worldAnchorY, int worldAnchorZ,

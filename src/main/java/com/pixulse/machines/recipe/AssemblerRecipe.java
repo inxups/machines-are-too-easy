@@ -12,8 +12,41 @@ public record AssemblerRecipe(
         String id, List<AlloyIngredient> itemInputs, MATEFluid fluidInput, int fluidAmount,
         Volume secondary, List<ItemStack> products, List<Volume> fluids,
         int durationTicks, int energyPerTick, int generatedEnergy, Block sourceBelow,
-        Induction induction
+        Induction induction, Conditions conditions
 ) {
+    /** Pressure in absolute Pa. A zero target leaves that axis uncontrolled. */
+    public record Conditions(int kelvin, int pascal, int volts) {
+        public static final Conditions NONE = new Conditions(0, 0, 0);
+
+        public Conditions {
+            if (kelvin < 0 || kelvin > 3000 || pascal < 0 || pascal > 15_000_000
+                    || volts != 0 && volts != 512 && volts != 2048) throw new IllegalArgumentException();
+        }
+
+        public boolean active() { return kelvin != 0 || pascal != 0 || volts != 0; }
+
+        public int temperatureStep() {
+            if (kelvin < 300) return 2;
+            if (kelvin <= 1100) return 4;
+            return kelvin <= 1800 ? 8 : 12;
+        }
+
+        public int pressureStep() {
+            if (pascal < 100_000) return 250;
+            return pascal <= 800_000 ? 5000 : 25000;
+        }
+
+        public int startupTicks() { return ticksFrom(300 * 4, 100_000); }
+
+        public int ticksFrom(int quarterKelvin, int pressure) {
+            int thermalGap = kelvin == 0 ? 0 : Math.max(0, kelvin < 300
+                    ? quarterKelvin - kelvin * 4 : kelvin * 4 - quarterKelvin);
+            int pressureGap = pascal == 0 ? 0 : Math.abs(pascal - pressure);
+            return (thermalGap + temperatureStep() - 1) / temperatureStep()
+                    + (pressureGap + pressureStep() - 1) / pressureStep();
+        }
+    }
+
     public record Induction(MATEFluid melt, int minimumHeat) {
         public Induction {
             Objects.requireNonNull(melt);
@@ -24,7 +57,7 @@ public record AssemblerRecipe(
     public AssemblerRecipe(String id, List<AlloyIngredient> items, MATEFluid fluid, int amount,
                            Volume secondary, List<ItemStack> products, List<Volume> fluids,
                            int ticks, int rate, int generated, Block source) {
-        this(id, items, fluid, amount, secondary, products, fluids, ticks, rate, generated, source, null);
+        this(id, items, fluid, amount, secondary, products, fluids, ticks, rate, generated, source, null, Conditions.NONE);
     }
 
     public static final int MAX_ITEM_INPUTS = 9;
@@ -45,9 +78,9 @@ public record AssemblerRecipe(
         if (id == null || id.isBlank() || itemInputs.size() > MAX_ITEM_INPUTS
                 || fluidAmount < 0 || fluidAmount > 4000 || (fluidInput == null) != (fluidAmount == 0)
                 || products.size() > 3 || fluids.size() > 5
-                || products.isEmpty() && fluids.isEmpty() && generatedEnergy == 0
-                || durationTicks < 1 || energyPerTick < 0 || energyPerTick > 32
-                || generatedEnergy < 0 || generatedEnergy > 10000
+                || products.isEmpty() && fluids.isEmpty() && generatedEnergy == 0 && !(fluidInput != null && id.equals("flare_" + fluidInput.id()))
+                || durationTicks < 1 || energyPerTick < 0 || energyPerTick > (conditions.volts() == 2048 ? 256 : conditions.active() ? 128 : 32)
+                || generatedEnergy < 0 || generatedEnergy > 32000
                 || generatedEnergy > 0 && energyPerTick != 0
                 || itemInputs.isEmpty() && fluidInput == null && secondary == null && sourceBelow == null
                    && (energyPerTick == 0 || generatedEnergy > 0)) {

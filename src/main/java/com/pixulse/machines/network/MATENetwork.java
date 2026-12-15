@@ -64,6 +64,17 @@ public final class MATENetwork {
                 tile.xCoord, tile.yCoord, tile.zCoord, new SolidFuelGeneratorContainer(player, tile));
     }
 
+    public static void openFilter(ServerPlayer player, com.pixulse.machines.pipe.FilterContainer menu) {
+        var pos = menu.position();
+        openMachineContainer(player, S2COpenMachineGui.GUI_FILTER + menu.face().ordinal(),
+                pos.x(), pos.y(), pos.z(), menu);
+    }
+
+    public static void openPower(ServerPlayer player, AssemblerTile tile) {
+        openMachineContainer(player, S2COpenMachineGui.GUI_POWER, tile.xCoord, tile.yCoord, tile.zCoord,
+                new com.pixulse.machines.machine.energy.PowerContainer(player, tile));
+    }
+
     public static void openAssembler(ServerPlayer player, AssemblerTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_ASSEMBLER,
                 tile.xCoord, tile.yCoord, tile.zCoord, new AssemblerContainer(player, tile));

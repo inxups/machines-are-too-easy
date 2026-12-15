@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极端工况 · 第二阶段工程图</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3efe4;--dim:#b3c2ca;--edge:#36434a;--green:#80dac2;--orange:#efaf73}
+body{margin:0 auto;max-width:1120px;padding:32px 24px 60px;background:#12191e;color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.2}
+h2{font-size:23px;margin-top:32px}
+h3{font-size:18px}
+p,small,td{color:var(--dim)}
+b,small,strong{color:var(--orange)}
+header{border-top:4px solid var(--orange);padding:16px 0}
+header small{display:block;letter-spacing:2px;margin-bottom:12px}
+button,select{font:inherit;color:inherit;border:1px solid #53626b;background:#222d35;padding:7px 12px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--orange)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#142826;font-weight:700}
+nav,.options{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section,article,.card{border:1px solid var(--edge);background:#1b252c;padding:18px;border-radius:10px}
+#route{margin:14px 0 20px;min-height:84px;border-left:3px solid var(--green)}
+.flow{display:grid;grid-template-columns:1fr 30px 1.15fr 30px 1fr 30px 1fr;align-items:center}
+.branch{display:grid;gap:9px}
+.flow article{padding:14px}
+.flow article p{margin:0;font-size:14px}
+.flow i{color:var(--green);font:22px system-ui;text-align:center}
+.flow article b{display:block;font-size:14px;margin-bottom:6px}
+.flow article.main{border-color:var(--green)}
+.flow article.dim{border-style:dashed}
+.main b,.stats strong{color:var(--green)}
+.layout{display:grid;grid-template-columns:2fr 3fr;gap:14px;align-items:start}
+.options label{color:var(--dim);font-size:14px}
+select{margin-left:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stats div{background:#121c22;border-radius:6px;padding:10px;font-size:14px}
+.stats strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid var(--edge);padding:8px 0}
+th:first-child,td:first-child{text-align:left}
+svg{display:block;width:100%;margin:auto;max-width:395px}
+#stock{display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:7px}
+#stock label{padding:9px;background:#202d35;border-radius:5px;cursor:pointer;font-size:14px}
+#stock label:has(:checked){opacity:.5;text-decoration:line-through}
+#stock b{float:right}
+input{accent-color:var(--green);vertical-align:middle}
+summary{cursor:pointer;color:var(--orange);margin-bottom:10px}
+details{margin-top:16px}
+@media(max-width:820px){body{padding:16px}.flow,.layout{grid-template-columns:1fr}.flow i{transform:rotate(90deg)}.stats{gap:4px}.stats div{padding:7px}article,section,.card{padding:12px}}
+</style>
+<header><small>MACHINES ARE TOO EASY　 /　 Ⅱ　 ·　 工业路线图</small>
+<h1>极端工况</h1>
+<p>从第一条 128 RE/t 母线，到一口主井与八座投射塔。选一种开局，查看建议的扩建顺序。</p></header>
+<nav aria-label="开局资源">
+<button aria-pressed="true">旧区块 · 外运原油</button><button aria-pressed="false">沿海油田</button><button aria-pressed="false">煤铁矿区</button><button aria-pressed="false">电力富余</button>
+</nav>
+<section id="route" aria-live="polite"></section>
+<div class="flow">
+<article><b>Ⅱ-A　工业升级</b><h3>工业母线 ×8</h3><p>高纯铜锭 ×4<br>聚乙烯 ×2<br>氮气 750 mB<br>陶瓷绝缘件 ×4</p></article><i>→</i>
+<div class="branch">
+<article id="b"><b>Ⅱ-B　冶金</b><h3>铝板与电极</h3><p>碱浸 → 煅烧 → 电解铝</p></article>
+<article id="c"><b>Ⅱ-C　合成与制冷</b><h3>氩气与氮气</h3><p>制氨 → 冷箱 → 空分</p></article>
+<article id="d" class="dim"><b>Ⅱ-D　必需深加工</b><h3>甲醇、馏分油与真空密封件</h3><p id="organic"></p></article>
+</div><i>→</i>
+<article><b>Ⅱ-E　精密制造</b><h3>三种关键件</h3><p>真空焊接腔体<br>精密绕线<br>硅提纯与制板</p></article><i>→</i>
+<article><b>Ⅱ-F　引力工程</b><h3>主井与八塔</h3><p>连接 8/8<br>钢板试车 → 空间频率卡<br>交付跨维引力发射器</p></article>
+</div>
+<h2>01　阵列布置和第一批订单</h2>
+<p>蓝绿色框标出建议优先扩建的分支。下表按现有结构和精密装配机配方计算用料。</p>
+<div class="layout">
+<article>
+<h3>主世界 · 俯视示意</h3>
+<svg viewBox="-8 -8 16 16" role="img" aria-label="主井占地五乘五，正方向六格和对角各偏四格处各放一座塔">
+<defs><pattern id="grid" width="1" height="1" x="-.5" y="-.5" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#435158" stroke-width=".045"/></pattern></defs>
+<rect x="-8" y="-8" width="16" height="16" fill="url(#grid)"/>
+<circle r="5.75" stroke="#80dac2" stroke-opacity=".09" stroke-width="3.5" fill="none"/>
+<rect x="-2.5" y="-2.5" width="5" height="5" fill="#394852" stroke="#b3c2ca" stroke-width=".08"/>
+<rect x="-1.5" y="-1.5" width="3" height="3" fill="#1b252c"/>
+<g id="beams"></g><circle r=".45" fill="#efaf73"/></svg>
+<p>每格 1 方块。正向塔距中心 6 格，斜向塔在两个方向各偏 4 格。八座塔同高，塔尖与中心间留空。</p>
+<small>主井 5×5×6　/　投射塔 1×1×5</small>
+</article>
+<section>
+<h3>调整主井底层的三类仓</h3>
+<div id="ports" class="options"></div>
+<table><thead><tr><th>结构件</th><th>摆放</th><th>制造批数</th><th>余量</th></tr></thead><tbody id="blocks"></tbody></table>
+<p id="note"></p>
+<div class="options"><label>腔体材料<select id="metal"><option>不锈钢</option><option>钛</option></select></label>
+<label>聚焦极晶体<select id="crystal"><option>钻石</option><option>蓝宝石</option></select></label></div>
+<div class="stats" id="stats" aria-live="polite"></div><p id="runs"></p>
+</section>
+</div>
+<h2>02　引力阵列领料单</h2>
+<p>供电先建联合循环、大型变电站和工业储能阵列。按整批合并上面的五种结构件、三类仓和三种关键件。以硅片、板棒线、框架等库存为起点，不含厂房、供电线路和开机试料。更改阵列选项会重置勾选。</p>
+<div id="stock"></div>
+<h2>03　试车与跨维设备交付</h2>
+<article><h3>先用水试车，再换液态橡胶</h3>
+<p>工业储能阵列经高压输电母线给能源仓送入 8,192 V。主井连满八塔，用钢锭 8 个、水 250 mB 和 8,000 RE 试压 8 张钢板。用空阻尼液仓，再送入液态橡胶。</p>
+<p>另备硅 5、动力秘银线 2、动力秘银板 2、红石 12、高级机械框架 1、液态橡胶 750 mB。分两批消耗 47,000 RE，交付空间频率卡 1 张和跨维引力发射器 1 台。</p>
+<small>这两笔开机订单单独备料，未计入上方阵列领料单。</small></article>
+<details><summary>计算依据与范围</summary>
+<p>主井占 66 个方块，每座塔占 5 个。换装一只仓会少摆一个外壳，但仓本身吃掉一个外壳。默认从零库存制造 48 个，剩 1 个。用钛板焊接每批出 3 个腔体，不锈钢每批出 2 个。蓝宝石若由本厂制造，还需另外备氧化铝和氩气。</p>
+<p>加工时间按满功率计算。首次升温、建压和制冷另计。用管钳右键已成型的控制器可切换支持的工艺或排放设置。</p>
+</details>
+<script>
+const $ = id => document.getElementById(id)
+const starts = [
+  ['c','从新区运入含盐原油，保留精密加工供油。先建制气机给转炉供氧。8 个小麦发酵的乙醇足够第一批母线。用黏土离心的高岭土出铝，木焦油制树脂，天然橡胶制密封圈。','先用木焦油和天然橡胶，后接深加工'],
+  ['d','先让常压塔跑两桶脱盐原油，石脑油配蒸汽制乙烯。再攒四桶的重油做减压分馏，先给真空焊接留油，再选润滑油或轻质燃料。','重油分馏、深裂解与重整'],
+  ['d','用乙醇做首批母线，焦炉煤气回收氢气。气化炉把煤变成合成气，甲醇路线补齐丁二烯。把氧气留给转炉。','煤气化、甲醇与烯烃分离'],
+  ['b','先做高纯铜和高压水电解。母线投运后先接升压变压器，再用 512 V 扩建电解铝，氢气分给合成氨和直接还原铁，给冷箱另拉一路电。','按需求补充，优先保留氢气']
+]
+const buttons = [...document.querySelectorAll('nav button')]
+function route(i) {
+  const [id, info, organic] = starts[i]
+  buttons.forEach((v,j) => v.setAttribute('aria-pressed',j===i))
+  for (const k of ['b','c','d']) $(k).classList.toggle('main',k===id)
+  $('route').textContent = info + " 毕业前建成气化炉、裂解气分离塔和减压蒸馏塔。"
+  $('organic').textContent = organic
+}
+buttons.forEach((btn,i) => btn.onclick=()=>route(i))
+route(0)
+for (const [x,y] of [[6,0],[-6,0],[0,6],[0,-6],[4,4],[4,-4],[-4,4],[-4,-4]]) {
+  $('beams').innerHTML += `<path d="M0 0L${x} ${y}" stroke="#80dac2" stroke-width=".065"/><rect x="${x-.5}" y="${y-.5}" width="1" height="1" fill="#80dac2"/>`
+}
+const portNames = ['能源仓','物料仓','阻尼液仓']
+$('ports').innerHTML = portNames.map((name,i)=>`<label>${name}<select id="port${i}"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>`).join('')
+function calculate(e,m,l,titanium,crystal) {
+  const ports=e+m+l, stock={}, rows=[]
+  function add(n,goods) {
+    for(const [k,q] of Object.entries(goods)) stock[k]=(stock[k]||0)+q*n
+  }
+  function block(name,placed,used,batch,inputs) {
+    const n=Math.ceil((placed+used)/batch)
+    rows.push([name,placed,n,n*batch-placed-used])
+    add(n,inputs)
+  }
+  block('外壳',47-ports,ports,4,{真空腔体:1,艾德曼板:2,动力秘银板:2,高级机械框架:1})
+  block('约束线圈',40,0,4,{精密线圈:2,动力秘银线:4,陶瓷绝缘件:4})
+  block('聚焦极',10,0,2,{真空腔体:1,工业控制板:1,动力秘银棒:2,[crystal]:1})
+  block('塔基座',8,0,2,{精密线圈:1,工业控制板:1,电动机:2,承压框架:2})
+  block('主井控制器',1,0,1,{真空腔体:1,工业控制板:2,高压变压器:1,精密框架:2,高纯钢锭:4})
+  block('能源仓',e,0,1,{动力秘银线:4,动力秘银板:1,铜线圈:2,高压开关组件:1})
+  block('物料仓',m,0,1,{钢板:4,粗塑料:2,漏斗:2})
+  block('阻尼液仓',l,0,1,{动力秘银板:2,动力秘银流体储罐:2})
+  const parts=['真空腔体','精密线圈','工业控制板'].map(k=>[k,stock[k]])
+  const batches=parts.map(([k,n],i)=>Math.ceil(n/[titanium?3:2,2,4][i]))
+  for(const [k] of parts) delete stock[k]
+  add(batches[0],{[titanium?'钛板':'不锈钢板']:titanium?2:4,铝板:2,减压馏分油:100,精密轴:1})
+  add(Math.ceil(batches[0]/2),{工业密封件:4,聚丙烯:2,丁二烯:200})
+  add(batches[1],{高纯铜锭:2,秘银铜丝:2,酚醛绝缘件:2,氮气:250})
+  add(batches[2],{硅片:4,绝缘基板:4,高纯铜锭:1,焊料:2,电阻:4,盐酸:100,甲醇:125,氩气:100})
+  return {rows,stock,parts,batches,ports}
+}
+function render() {
+  const {rows,stock,parts,batches,ports}=calculate(...portNames.map((_,i)=>Number($('port'+i).value)),$('metal').value==='钛',$('crystal').value)
+  $('blocks').innerHTML=rows.map(row=>'<tr><td>'+row.join('</td><td>')+'</td></tr>').join('')
+  $('note').textContent=`共 106 块。另有 ${ports} 个外壳用于造仓。`
+  $('stats').innerHTML=parts.map(([k,n])=>`<div>${k}<strong>${n}</strong></div>`).join('')
+  $('runs').textContent=`真空焊接 ${batches[0]} 批，绕线 ${batches[1]} 批，制板 ${batches[2]} 批。另清洗硅片 ${batches[2]} 批，制密封件 ${Math.ceil(batches[0]/2)} 批。剩余 1 块控制板。`
+  $('stock').innerHTML=Object.entries(stock).map(([k,n])=>`<label><input type="checkbox"> ${k}<b>${n}${['氮气','盐酸','甲醇','氩气','丁二烯','减压馏分油'].includes(k)?' mB':''}</b></label>`).join('')
+}
+for (const select of document.querySelectorAll('select')) select.onchange=render
+render()
+</script>
+</html>

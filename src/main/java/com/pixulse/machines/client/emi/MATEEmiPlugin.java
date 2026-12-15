@@ -12,6 +12,7 @@ import com.pixulse.machines.machine.gravitic.GraviticTier;
 import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.crusher.CrusherTile;
 import com.pixulse.machines.register.IndustrialMachine;
+import com.pixulse.machines.register.IndustrialPart;
 import com.pixulse.machines.machine.foundry.FoundryTile;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.recipe.AlloyIngredient;
@@ -60,6 +61,9 @@ public final class MATEEmiPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        for (var part : IndustrialPart.values()) {
+            if (part.current() != part) registry.removeEmiStacks(EmiStack.of(part.block));
+        }
         for (MATEFluid fluid : MATEFluid.values()) {
             registry.addEmiStack(FluidEmiStack.of(fluid, FluidBuckets.BUCKET_VOLUME));
         }
@@ -136,6 +140,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
         EmiRecipeCategory foundry = registerCategory(registry, "foundry", MATEBlocks.foundryController);
         for (var recipe : FoundryTile.RECIPES) registry.addRecipe(new AssemblerEmiRecipe(foundry, "foundry", recipe));
         for (var machine : IndustrialMachine.values()) {
+            if (machine.electrical()) continue;
             var category = registerCategory(registry, machine.key, machine.controller);
             for (var recipe : machine.recipes) registry.addRecipe(new AssemblerEmiRecipe(category, machine.key, recipe));
         }
@@ -375,7 +380,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
         private final int inputSlots;
 
         private AssemblerEmiRecipe(EmiRecipeCategory category, String machine, AssemblerRecipe recipe) {
-            super(category, id("/" + machine + "/" + recipe.id()), 166, 82);
+            super(category, id("/" + machine + "/" + recipe.id()), 166, recipe.conditions().active() ? 106 : 82);
             this.process = recipe;
             inputSlots = recipe.induction() != null ? 3 : machine.equals(IndustrialMachine.ALLOY_SMELTER.key) ? 6 : 9;
             List<EmiIngredient> items = new ArrayList<>();
@@ -428,6 +433,22 @@ public final class MATEEmiPlugin implements EmiPlugin {
             }
             for (int i = 0; i < outputs.size(); i++) {
                 widgets.addSlot(outputs.get(i), 108 + (i % 3) * 18, induction ? 20 : 2 + (i / 3) * 18).recipeContext(this);
+            }
+            if (process.id().startsWith("flare_"))
+                widgets.addText(Text.translatable("mate.factory.vent"), 108, 20, -1, true);
+            var c = process.conditions();
+            if (c.active()) {
+                String conditions = (c.kelvin() == 0 ? "" : c.kelvin() + " K  ")
+                        + (c.pascal() == 0 ? "" : c.pascal() < 1000 ? c.pascal() + " Pa  " : c.pascal() / 1000 + " kPa  ")
+                        + (c.volts() == 0 ? "" : c.volts() + " V");
+                widgets.addText(Text.translatable("mate.phase.target", conditions), 2, 82, -1, true);
+                if (c.startupTicks() > 0) widgets.addText(Text.translatable("mate.phase.start",
+                        c.startupTicks(), c.startupTicks() * 16), 2, 94, -1, true);
+                if (c.kelvin() == 77 || c.kelvin() == 90) {
+                    widgets.addSlot(FluidEmiStack.of(MATEFluid.LIQUID_NITROGEN, 250), 82, 2);
+                    widgets.addText(Text.translatable("mate.phase.coolant"), 2, 70, -1, true);
+                }
+                if (c.volts() == 2048 && process.id().equals("diamond")) widgets.addText(Text.translatable("mate.phase.reuse"), 2, 70, -1, true);
             }
             if (induction) {
                 widgets.addText(Text.translatable("mate.emi.induction", process.induction().minimumHeat()),

@@ -19,7 +19,7 @@ public final class MATEOreGeneration {
     public static void register(Block tinOre) {
         int blockId = tinOre.blockID;
         Handlers.OreGeneration.register(event -> {
-            for (var rock : java.util.List.of(LIMESTONE, ROCK_SALT, KAOLIN, SULFUR_ORE, LATERITE, BAUXITE, CHROMITE)) {
+            for (var rock : java.util.List.of(LIMESTONE, ROCK_SALT, KAOLIN, SULFUR_ORE, LATERITE, BAUXITE, CHROMITE, LEAD_ORE)) {
                 boolean common = rock == LIMESTONE || rock == ROCK_SALT || rock == KAOLIN;
                 var vein = new MinableWorldGen(rock.block.blockID, common ? 9 : 5)
                         .setMinVeinHeight(MinableWorldGen.BOTTOM_HEIGHT)

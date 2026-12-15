@@ -49,6 +49,8 @@ public final class StructuralBlock extends Block {
 
     @Override
     public boolean hidesAdjacentSide(IBlockAccess access, int x, int y, int z, Block adjacent, int side) {
+        if (com.pixulse.machines.register.IndustrialPart.gridPart(this)
+                && AssemblerStructure.industrialPart(access, x, y, z, this)) return false;
         if (this == MATEBlocks.graviticCasing || this == MATEBlocks.graviticCoil || this == MATEBlocks.graviticFocalPole) {
             if (GraviticCollapserStructure.shouldHideWhenFormed(access, x, y, z, this)
                     || GraviticPylonStructure.isFormedPart(access, x, y, z, this)
@@ -84,6 +86,8 @@ public final class StructuralBlock extends Block {
                     || FoundryStructure.isFormedPart(world, x, y, z, this)) {
                 return true;
             }
+            if (com.pixulse.machines.register.IndustrialPart.gridPart(this))
+                return AssemblerStructure.industrialPart(world, x, y, z, this);
             if (MachineFrames.isFrame(this)) {
                 return AssemblerStructure.isPartOfFormedAssembler(world, x, y, z)
                         || SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'F');

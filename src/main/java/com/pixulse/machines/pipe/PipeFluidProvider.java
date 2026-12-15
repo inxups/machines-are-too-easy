@@ -9,5 +9,9 @@ public interface PipeFluidProvider {
         return true;
     }
 
+    default int pipeFluidRoom(MATEFluid fluid) {
+        return acceptsPipeFluid(fluid) ? Integer.MAX_VALUE : 0;
+    }
+
     FluidStorage getPipeTank(EnumFace side, boolean extract);
 }

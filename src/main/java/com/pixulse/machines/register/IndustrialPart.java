@@ -87,7 +87,90 @@ public enum IndustrialPart {
     SILVER_TAILINGS,
     GOLD_CRUSHED,
     GOLD_CONCENTRATE,
-    GOLD_TAILINGS;
+    GOLD_TAILINGS,
+    PURE_COPPER_INGOT,
+    POLYETHYLENE,
+    ALUMINUM_HYDROXIDE,
+    ALUMINA,
+    ALUMINUM_INGOT,
+    ALUMINUM_PLATE,
+    SCRAP_STEEL,
+    REDUCED_IRON,
+    PURE_GRAPHITE,
+    UREA,
+    COOLING_UNIT,
+    PARAFFIN,
+    PETROLEUM_COKE,
+    POLYPROPYLENE,
+    INSULATING_BOARD,
+    PRECISION_COIL,
+    PURE_SILICON,
+    WAFER,
+    CONTROL_BOARD,
+    VACUUM_CHAMBER,
+    TUNGSTEN_BLANK,
+    TUNGSTEN_ROD,
+    POWER_MODULE,
+    TITANIUM_CONCENTRATE,
+    TITANIUM_PLATE,
+    PRECURSOR_FIBER,
+    CARBON_FIBER,
+    COMPOSITE_PLATE,
+    SAPPHIRE,
+    PRESSURE_DIE,
+
+    REFINED_STEEL_INGOT,
+    REFINED_STEEL_PLATE,
+    REFINED_STEEL_ROD,
+    PURE_STEEL_INGOT,
+    PICKLED_STEEL,
+    PICKLED_COPPER,
+    PICKLED_CHROME,
+    CLEAN_STEEL,
+    CLEAN_COPPER,
+    CLEAN_BEARING,
+    QUENCHED_ROD,
+    HARDENED_TOOL_STEEL,
+    TEMPERED_WIRE,
+    STEEL_GEAR_BLANK,
+    STEEL_BILLET,
+    HARDENED_BLANK,
+    HARDENED_GEAR,
+    CARBON_BLACK,
+    PHENOLIC_RESIN,
+    ENGINEERING_PLASTIC,
+    PHENOLIC_INSULATOR,
+    INDUSTRIAL_RUBBER,
+    INDUSTRIAL_SEAL,
+    PRECISION_BEARING,
+    PRECISION_WIRE,
+    PRECISION_MOTOR,
+    PRECISION_HOUSING,
+    PITCH_ELECTRODE,
+    OIL_PROBE,
+    LEAD_ORE(Kind.ROCK),
+    LEAD_CRUSHED,
+    LEAD_CONCENTRATE,
+    LEAD_INGOT,
+    LEAD_PLATE,
+    LEAD_GRID,
+    LEAD_OXIDE,
+    LEAD_CELL,
+    BATTERY_MODULE(Kind.FRAME),
+    CAPACITOR,
+    COPPER_BUSBAR,
+    RELAY,
+    FUSE,
+    BREAKER,
+    RESISTOR_BANK,
+    GRID_IN(Kind.FRAME),
+    GRID_OUT(Kind.FRAME),
+    GRID_PROBE,
+    BREAKER_STACK,
+    CERAMIC_BUSHING,
+    CAPACITOR_BANK,
+    VACUUM_GASKET,
+    CLEAN_WAFER;
 
     enum Kind { FRAME, ROCK, COMPONENT }
     private final Kind kind;
@@ -98,20 +181,46 @@ public enum IndustrialPart {
     IndustrialPart() { this(Kind.COMPONENT); }
     IndustrialPart(Kind kind) { this.kind = kind; }
 
+    // Keep retired entries in their original registration slots for existing worlds.
+    public IndustrialPart current() {
+        return switch (this) {
+            case CONDUCTIVE_FRAME -> MECHANICAL_FRAME;
+            case CHEMICAL_FRAME -> PRESSURE_FRAME;
+            default -> this;
+        };
+    }
+
+    public static Block legacyFrame(Block expected) {
+        if (expected == MECHANICAL_FRAME.block) return CONDUCTIVE_FRAME.block;
+        if (expected == PRESSURE_FRAME.block) return CHEMICAL_FRAME.block;
+        return null;
+    }
+
     public static boolean isFrame(Block block) {
         return block != null && (block == MECHANICAL_FRAME.block || block == CONDUCTIVE_FRAME.block
                 || block == THERMAL_FRAME.block || block == CHEMICAL_FRAME.block
                 || block == PRESSURE_FRAME.block || block == PRECISION_FRAME.block);
     }
 
-    static void register(MinecraftRegistry registry, CreativeTabs tab) {
+    public static boolean gridPart(Block block) {
+        return block != null && (block == GRID_IN.block || block == GRID_OUT.block || block == BATTERY_MODULE.block);
+    }
+
+    static void register(MinecraftRegistry registry, CreativeTabs tab, boolean grid) {
         for (var part : values()) {
-            if (part.kind == Kind.COMPONENT) {
+            if ((part.ordinal() >= LEAD_ORE.ordinal()) != grid) continue;
+            if (part == GRID_PROBE) {
+                part.item = MATEItems.registerComponent(registry, tab, part.key, MATEMaterials.STEEL)
+                        .setMaxStackSize(1).setCraftingDifficultyAsComponent(100);
+            } else if (part == OIL_PROBE) {
+                part.item = new OilProbe(registry, tab);
+            } else if (part.kind == Kind.COMPONENT) {
                 part.item = MATEItems.registerComponent(registry, tab, part.key, MATEMaterials.STEEL)
                         .setCraftingDifficultyAsComponent(100.0F);
             } else {
                 boolean frame = part.kind == Kind.FRAME;
-                part.block = MATEBlocks.registerBlock(registry, tab, part.key, new StructuralBlock(
+                CreativeTabs group = part.current() == part ? tab : null;
+                part.block = MATEBlocks.registerBlock(registry, group, part.key, new StructuralBlock(
                         IdUtil.getNextBlockID(), frame ? MATEMaterials.STEEL : Material.stone,
                         frame ? Block.soundMetalFootstep : Block.soundStoneFootstep, false));
                 part.item = Item.getItem(part.block);

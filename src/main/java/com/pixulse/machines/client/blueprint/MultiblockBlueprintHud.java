@@ -118,6 +118,13 @@ public final class MultiblockBlueprintHud {
             }
         }
 
+        var missing = MultiblockBlueprintManager.missing;
+        if (hintText == null && !missing.isEmpty() && !MultiblockBlueprintManager.isFormed()) {
+            int index = (mc.thePlayer.ticksExisted / 40) % missing.size();
+            var entry = missing.entrySet().stream().skip(index).findFirst().orElseThrow();
+            hintText = I18n.getStringParams("mate.factory.missing", index + 1, missing.size(),
+                    entry.getKey().getLocalizedName(), entry.getValue());
+        }
         String kLock = keyLabel(MultiblockBlueprintManager.keyLock());
         String kRot = keyLabel(MultiblockBlueprintManager.keyRotate());
         String kUp = keyLabel(MultiblockBlueprintManager.keyLayerUp());

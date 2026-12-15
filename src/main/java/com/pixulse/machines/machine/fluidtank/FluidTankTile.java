@@ -52,6 +52,18 @@ public final class FluidTankTile extends TileEntity implements PipeFluidProvider
         return RefinedOilGeneratorTile.accepts(fluid) || !isGeneratorTank();
     }
 
+    @Override
+    public int pipeFluidRoom(MATEFluid fluid) {
+        int room = Integer.MAX_VALUE;
+        if (worldObj != null && !worldObj.isRemote) {
+            for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {
+                if (structure.owner() instanceof AssemblerTile owner)
+                    room = Math.min(room, owner.secondaryRoom(tank, fluid));
+            }
+        }
+        return RefinedOilGeneratorTile.accepts(fluid) || !isGeneratorTank() ? room : 0;
+    }
+
     public boolean isRefineryOutputTank() {
         if (worldObj != null && !worldObj.isRemote) {
             for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {

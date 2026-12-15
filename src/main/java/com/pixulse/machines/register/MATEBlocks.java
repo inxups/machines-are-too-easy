@@ -83,6 +83,19 @@ public final class MATEBlocks {
     public static Block advancedMachineFrame;
     public static Block industrialTank;
     public static Block assemblerController;
+    public static PipeBlock industrialBus, highVoltageBus, conveyor;
+
+    static void registerConveyor(MinecraftRegistry registry, CreativeTabs tab) {
+        conveyor = new PipeBlock(IdUtil.getNextBlockID(), PipeBlock.Medium.ITEM, PipeBlock.Core.CONVEYOR);
+        registerBlock(registry, tab, conveyor.registryName(), conveyor);
+        PIPES.add(conveyor);
+    }
+
+    static void registerHighVoltage(MinecraftRegistry registry, CreativeTabs tab) {
+        highVoltageBus = new PipeBlock(IdUtil.getNextBlockID(), PipeBlock.Medium.ENERGY, PipeBlock.Core.HIGH);
+        registerBlock(registry, tab, highVoltageBus.registryName(), highVoltageBus);
+        PIPES.add(highVoltageBus);
+    }
     public static PipeBlock brassEnergyPipe;
     public static PipeBlock brassFluidPipe;
     public static Block kineticMithrilFluidTank;
@@ -149,7 +162,7 @@ public final class MATEBlocks {
 
         for (boolean mithril : new boolean[]{false, true}) {
             for (PipeBlock.Medium medium : PipeBlock.Medium.values()) {
-                PipeBlock pipe = new PipeBlock(IdUtil.getNextBlockID(), medium, mithril);
+                PipeBlock pipe = new PipeBlock(IdUtil.getNextBlockID(), medium, mithril ? PipeBlock.Core.MITHRIL : PipeBlock.Core.BRASS);
                 registerBlock(registry, tab, pipe.registryName(), pipe);
                 PIPES.add(pipe);
                 if (!mithril && medium == PipeBlock.Medium.ENERGY) {
@@ -193,6 +206,12 @@ public final class MATEBlocks {
         }, powerOutlet);
         RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage,
                 basicMachineStructure, advancedMachineFrame);
+    }
+
+    static void registerBus(MinecraftRegistry registry, CreativeTabs tab) {
+        industrialBus = new PipeBlock(IdUtil.getNextBlockID(), PipeBlock.Medium.ENERGY, PipeBlock.Core.BUS);
+        registerBlock(registry, tab, industrialBus.registryName(), industrialBus);
+        PIPES.add(industrialBus);
     }
 
     static void registerIndustrialTank(MinecraftRegistry registry, CreativeTabs tab) {
