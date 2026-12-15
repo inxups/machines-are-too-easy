@@ -81,6 +81,7 @@ public final class MATEBlocks {
     public static Block basicAlloyFurnace;
     public static Block processingStation;
     public static Block advancedMachineFrame;
+    public static Block industrialTank;
     public static Block assemblerController;
     public static PipeBlock brassEnergyPipe;
     public static PipeBlock brassFluidPipe;
@@ -167,8 +168,8 @@ public final class MATEBlocks {
                 new ExtractorControllerBlock(IdUtil.getNextBlockID()));
 
         oil = Fluids.register(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil"), MATEMaterials.OIL,
-                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil_still"),
-                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "oil_flow"), 20);
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "fluids/oil"),
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "fluids/oil_flow"), 20);
 
         RicRegistry.getInstance().registerTileEntity(SolidFuelGeneratorTile.class, SolidFuelGeneratorStructure.ID);
         RicRegistry.getInstance().registerTileEntity(IndustrialLampTile.class,
@@ -192,6 +193,11 @@ public final class MATEBlocks {
         }, powerOutlet);
         RustedEnergy.SIDED.registerForBlocks(AssemblerTile::findFrameEnergyStorage,
                 basicMachineStructure, advancedMachineFrame);
+    }
+
+    static void registerIndustrialTank(MinecraftRegistry registry, CreativeTabs tab) {
+        industrialTank = registerBlock(registry, tab, "industrial_tank",
+                new FluidTankBlock(IdUtil.getNextBlockID(), MATEMaterials.STEEL));
     }
 
     static void registerCrusher(MinecraftRegistry registry, CreativeTabs tab) {
@@ -225,8 +231,8 @@ public final class MATEBlocks {
     static void registerRefinedOil() {
         refinedOil = Fluids.register(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil"),
                 MATEMaterials.REFINED_OIL,
-                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil_still"),
-                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "refined_oil_flow"), 20);
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "fluids/refined_oil"),
+                new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "fluids/refined_oil_flow"), 20);
     }
 
     static void registerOilGenerator(MinecraftRegistry registry, CreativeTabs tab) {
@@ -322,7 +328,7 @@ public final class MATEBlocks {
         return Collections.unmodifiableList(PIPES);
     }
 
-    private static Block registerBlock(MinecraftRegistry registry, CreativeTabs tab, String name, Block block) {
+    static Block registerBlock(MinecraftRegistry registry, CreativeTabs tab, String name, Block block) {
         block.setCreativeTab(tab);
         String texture = switch (name) {
             case "oil_generator_controller" -> "generator_controller";

@@ -11,6 +11,7 @@ import com.pixulse.machines.machine.gravitic.GraviticRecipeRegistry;
 import com.pixulse.machines.machine.gravitic.GraviticTier;
 import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceTile;
 import com.pixulse.machines.machine.crusher.CrusherTile;
+import com.pixulse.machines.register.IndustrialMachine;
 import com.pixulse.machines.machine.foundry.FoundryTile;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.recipe.AlloyIngredient;
@@ -113,7 +114,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
         }
 
         EmiRecipeCategory crusher = registerCategory(registry, "crusher", MATEBlocks.crusher);
-        registry.addRecipe(new CrushingEmiRecipe(crusher, CrusherTile.STEEL_DUST));
+        for (var recipe : CrusherTile.RECIPES) registry.addRecipe(new CrushingEmiRecipe(crusher, recipe));
 
         EmiStack anvil = EmiStack.of(Block.anvil);
         EmiRecipeCategory pressing = new EmiRecipeCategory(id("falling_anvil"), anvil);
@@ -133,7 +134,11 @@ public final class MATEEmiPlugin implements EmiPlugin {
         }
 
         EmiRecipeCategory foundry = registerCategory(registry, "foundry", MATEBlocks.foundryController);
-        registry.addRecipe(new AssemblerEmiRecipe(foundry, "foundry", FoundryTile.KINETIC_MITHRIL));
+        for (var recipe : FoundryTile.RECIPES) registry.addRecipe(new AssemblerEmiRecipe(foundry, "foundry", recipe));
+        for (var machine : IndustrialMachine.values()) {
+            var category = registerCategory(registry, machine.key, machine.controller);
+            for (var recipe : machine.recipes) registry.addRecipe(new AssemblerEmiRecipe(category, machine.key, recipe));
+        }
 
         EmiRecipeCategory extractor = registerCategory(registry, "extractor", MATEBlocks.extractorController);
         registry.addRecipe(new ExtractionEmiRecipe(extractor, ExtractionRecipe.RUBBER));
@@ -366,8 +371,13 @@ public final class MATEEmiPlugin implements EmiPlugin {
         private final int energyPerTick;
         private final int totalEnergy;
 
+        private final AssemblerRecipe process;
+        private final int inputSlots;
+
         private AssemblerEmiRecipe(EmiRecipeCategory category, String machine, AssemblerRecipe recipe) {
-            super(category, id("/" + machine + "/" + recipe.id()), 140, 70);
+            super(category, id("/" + machine + "/" + recipe.id()), 166, 82);
+            this.process = recipe;
+            inputSlots = recipe.induction() != null ? 3 : machine.equals(IndustrialMachine.ALLOY_SMELTER.key) ? 6 : 9;
             List<EmiIngredient> items = new ArrayList<>();
             for (AlloyIngredient input : recipe.itemInputs()) {
                 items.add(ingredient(input.item(), input.subtype(), input.count()));
@@ -382,8 +392,15 @@ public final class MATEEmiPlugin implements EmiPlugin {
             if (!fluidStack.isEmpty()) {
                 allInputs.add(fluidStack);
             }
+            if (recipe.secondary() != null) {
+                allInputs.add(FluidEmiStack.of(recipe.secondary().fluid(), recipe.secondary().amount()));
+            }
+            if (recipe.sourceBelow() != null) allInputs.add(EmiStack.of(recipe.sourceBelow()));
             this.inputs = List.copyOf(allInputs);
-            this.outputs = List.of(EmiStack.of(recipe.outputCopy()));
+            List<EmiStack> results = new ArrayList<>();
+            for (var product : recipe.products()) results.add(EmiStack.of(product.copy()));
+            for (var volume : recipe.fluids()) results.add(FluidEmiStack.of(volume.fluid(), volume.amount()));
+            this.outputs = List.copyOf(results);
             this.durationTicks = recipe.durationTicks();
             this.energyPerTick = recipe.energyPerTick();
             this.totalEnergy = recipe.totalEnergy();
@@ -391,21 +408,37 @@ public final class MATEEmiPlugin implements EmiPlugin {
 
         @Override
         public void addWidgets(WidgetHolder widgets) {
-            widgets.add(new FluidTankSlotWidget(
+            boolean induction = process.induction() != null;
+            if (!induction) widgets.add(new FluidTankSlotWidget(
                     fluidStack, 2, 2, 16, 54, Math.max(FluidBuckets.BUCKET_VOLUME, fluidAmount)));
 
-            for (int slot = 0; slot < 9; slot++) {
+            for (int slot = 0; slot < inputSlots; slot++) {
                 int sx = 22 + (slot % 3) * 18;
-                int sy = 2 + (slot / 3) * 18;
+                int sy = induction ? 20 : 2 + (slot / 3) * 18;
                 EmiIngredient stack = slot < itemInputs.size() ? itemInputs.get(slot) : EmiStack.EMPTY;
                 widgets.addSlot(stack, sx, sy);
             }
 
             int animationTime = (int) Math.min(durationTicks * 50L, Integer.MAX_VALUE);
             widgets.addFillingArrow(80, 20, animationTime);
-            widgets.addSlot(outputs.get(0), 110, 16).large(true).recipeContext(this);
-            widgets.addText(Text.translatable("mate.emi.assembler_energy",
-                    durationTicks, energyPerTick, totalEnergy), 2, 59, -1, true);
+            if (process.secondary() != null || process.sourceBelow() != null) {
+                widgets.addSlot(inputs.get(inputs.size() - 1), 82, 2);
+                widgets.addText(Text.translatable(process.secondary() != null ? "mate.emi.feed" : "mate.emi.below"),
+                        2, 70, -1, true);
+            }
+            for (int i = 0; i < outputs.size(); i++) {
+                widgets.addSlot(outputs.get(i), 108 + (i % 3) * 18, induction ? 20 : 2 + (i / 3) * 18).recipeContext(this);
+            }
+            if (induction) {
+                widgets.addText(Text.translatable("mate.emi.induction", process.induction().minimumHeat()),
+                        2, 48, -1, true);
+                widgets.addText(Text.translatable("mate.emi.nominal", durationTicks, energyPerTick), 2, 61, -1, true);
+            } else if (process.generatedEnergy() > 0) {
+                widgets.addText(Text.translatable("mate.emi.generated", durationTicks, process.generatedEnergy()), 2, 59, -1, true);
+            } else {
+                widgets.addText(Text.translatable("mate.emi.assembler_energy",
+                        durationTicks, energyPerTick, totalEnergy), 2, 59, -1, true);
+            }
         }
     }
 

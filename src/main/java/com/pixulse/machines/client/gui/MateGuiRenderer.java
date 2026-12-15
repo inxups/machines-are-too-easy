@@ -1,6 +1,8 @@
 package com.pixulse.machines.client.gui;
 
 import com.pixulse.machines.client.MateDisplay;
+import com.pixulse.machines.client.FluidSprites;
+import com.pixulse.machines.fluid.MATEFluid;
 import net.minecraft.Minecraft;
 import net.minecraft.ScaledResolution;
 import org.lwjgl.opengl.GL11;
@@ -171,7 +173,7 @@ public final class MateGuiRenderer {
     }
 
     public static void drawFluidBar(Minecraft mc, float x, float y, float w, float h,
-                                    float ratio, int fillArgb, int highlightArgb) {
+                                    float ratio, MATEFluid fluid) {
         if (w <= 2.0F || h <= 2.0F) {
             return;
         }
@@ -180,14 +182,15 @@ public final class MateGuiRenderer {
         drawRoundedRect(x, y, w, h, radius, MateGuiTheme.SLOT_BG);
 
         float clamped = clamp01(ratio);
-        if (clamped > 0.001F) {
+        if (fluid != null && clamped > 0.001F) {
             float innerH = h - 2.0F;
             float fillH = innerH * clamped;
-            float innerRadius = Math.max(0.5F, radius - 0.5F);
-            beginScissor(mc, x + 1.0F, y + 1.0F + innerH - fillH, w - 2.0F, fillH);
-            drawRoundedRect(x + 1.0F, y + 1.0F, w - 2.0F, innerH, innerRadius, fillArgb);
-            drawRoundedRect(x + 1.5F, y + 1.0F, Math.min(2.0F, w - 3.0F), innerH, 0.0F, highlightArgb);
-            endScissor();
+            beginScissor(mc, x + 1, y + 1 + innerH - fillH, w - 2, fillH);
+            try {
+                FluidSprites.drawTiled(mc, fluid, x + 1, y + 1, w - 2, innerH);
+            } finally {
+                endScissor();
+            }
         }
 
         float tickX = x + 2.0F;

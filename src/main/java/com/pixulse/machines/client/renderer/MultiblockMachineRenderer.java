@@ -1,6 +1,13 @@
 package com.pixulse.machines.client.renderer;
 
 import com.pixulse.machines.MachinesAreTooEasy;
+import com.pixulse.machines.client.FluidSprites;
+import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.machine.assembler.InductionHeat;
+import com.pixulse.machines.register.IndustrialMachine;
+import net.minecraft.Minecraft;
+import net.minecraft.Tessellator;
+import net.minecraft.TextureMap;
 import com.pixulse.machines.machine.gravitic.GraviticTier;
 import com.pixulse.machines.machine.assembler.AssemblerTile;
 import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructure;
@@ -21,12 +28,18 @@ import net.minecraft.TileEntitySpecialRenderer;
 import org.lwjgl.opengl.GL11;
 
 import java.io.IOException;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.function.IntFunction;
 
 public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
     private static final BlockbenchAppearance IDLE = hideParts("lit_");
     private static final BlockbenchAppearance RUNNING = hideParts("idle_");
+    private static final EnumMap<IndustrialMachine, Identifier> INDUSTRIAL =
+            new EnumMap<>(IndustrialMachine.class);
+    static {
+        for (var machine : IndustrialMachine.values()) INDUSTRIAL.put(machine, modelId(machine.id));
+    }
     private final Identifier modelId;
     private final int formedMask;
     private final int runningMask;
@@ -83,6 +96,12 @@ public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
 
     @Override
     public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTick) {
+        InductionHeat furnace = null;
+        Identifier asset = modelId;
+        if (tile instanceof AssemblerTile process && process.industrial()) {
+            asset = INDUSTRIAL.get(process.industrialMachine());
+            furnace = process.furnace();
+        }
         var world = tile.getWorldObj();
         if (world == null) {
             return;
@@ -93,11 +112,11 @@ public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
         }
         BlockbenchModel model;
         try {
-            model = BlockbenchModels.INSTANCE.load(modelId);
+            model = BlockbenchModels.INSTANCE.load(asset);
             reportedLoadFailure = false;
         } catch (IOException e) {
             if (!reportedLoadFailure) {
-                MachinesAreTooEasy.LOGGER.error("Could not load multiblock model {}", modelId, e);
+                MachinesAreTooEasy.LOGGER.error("Could not load multiblock model {}", asset, e);
                 reportedLoadFailure = true;
             }
             return;
@@ -123,8 +142,48 @@ public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
             GL11.glTranslated(-0.5, 0.0, -0.5);
             BlockbenchModelRenderer.render(model, pose, BlockbenchModels.INSTANCE.textures(model),
                     JsonModelRenderType.CUTOUT, light, index -> 0xFFFFFF, running ? RUNNING : IDLE);
+            if (furnace != null) renderPool(furnace);
         } finally {
             GL11.glPopMatrix();
+        }
+    }
+
+    /** Three strips follow the stepped firebrick lining without stretching the 16px sprite. */
+    private static void renderPool(InductionHeat furnace) {
+        boolean residual = furnace.melt() == null;
+        if (residual && furnace.percent() == 0) return;
+        var icon = FluidSprites.still(residual ? MATEFluid.MOLTEN_STEEL : furnace.melt());
+        if (icon == null) return;
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_CURRENT_BIT | GL11.GL_TEXTURE_BIT);
+        try {
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glEnable(GL11.GL_TEXTURE_2D);
+            Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+            var tess = Tessellator.instance;
+            tess.startDrawingQuads();
+            float heat = furnace.percent() / 100F;
+            tess.setBrightness(0xF000F0);
+            if (residual) {
+                tess.setColorOpaque_F(0.14F + 0.62F * heat, 0.24F, 0.24F);
+            } else {
+                tess.setColorOpaque_F(0.52F + 0.48F * heat, 0.14F + 0.86F * heat, 0.08F + 0.92F * heat);
+            }
+            for (int band = 0; band < 3; band++) {
+                int left = band == 1 ? 0 : 2;
+                int top = band == 0 ? 0 : band == 1 ? 2 : 14;
+                int bottom = band == 0 ? 2 : band == 1 ? 14 : 16;
+                double x = (8 + left) / 16D, z = (8 + top) / 16D, end = (8 + bottom) / 16D;
+                double u = icon.getInterpolatedU(left), u2 = icon.getInterpolatedU(16 - left);
+                double v = icon.getInterpolatedV(top), v2 = icon.getInterpolatedV(bottom);
+                double y = residual ? 28.01 / 16D : 29 / 16D;
+                tess.addVertexWithUV(x, y, z, u, v);
+                tess.addVertexWithUV(x, y, end, u, v2);
+                tess.addVertexWithUV(2 - x, y, end, u2, v2);
+                tess.addVertexWithUV(2 - x, y, z, u2, v);
+            }
+            tess.draw();
+        } finally {
+            GL11.glPopAttrib();
         }
     }
 

@@ -17,8 +17,8 @@ public final class MATEMaterials {
     private MATEMaterials() {
     }
 
-    private static final class MetalMaterial extends Material {
-        private MetalMaterial(String name, MapColor mapColor, float durability, int enchantability, EnumQuality maxQuality, int minHarvestLevel) {
+    static final class MetalMaterial extends Material {
+        MetalMaterial(String name, MapColor mapColor, float durability, int enchantability, EnumQuality maxQuality, int minHarvestLevel) {
             super(name, mapColor);
             setMetal(true);
             setRequiresTool();

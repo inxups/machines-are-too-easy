@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "formed=true": {
+      "model": "machines_are_too_easy:block/induction_furnace_formed"
+    },
+    "facing=north,formed=false": {
+      "model": "machines_are_too_easy:block/induction_furnace"
+    },
+    "facing=east,formed=false": {
+      "model": "machines_are_too_easy:block/induction_furnace",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "machines_are_too_easy:block/induction_furnace",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "machines_are_too_easy:block/induction_furnace",
+      "y": 270
+    }
+  }
+}

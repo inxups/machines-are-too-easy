@@ -128,12 +128,18 @@ final class MATERecipes {
         event.registerShapelessRecipe(new ItemStack(MATEBlocks.foundryController), true,
                 MATEBlocks.basicMachineStructure, MATEBlocks.refractoryBricks, MATEItems.electricMotor,
                 MATEBlocks.brassFluidPipe);
+        for (IndustrialAlloy alloy : IndustrialAlloy.values()) {
+            event.registerShapedRecipe(new ItemStack(alloy.ingot), true,
+                    "###", "###", "###", '#', alloy.nugget);
+            event.registerShapelessRecipe(new ItemStack(alloy.nugget, 9), true, alloy.ingot);
+        }
         registerAlloyRecipes();
         registerProcessingRecipes();
         registerAssemblerRecipes();
         registerRefineryRecipes();
         registerGraviticPlaceholderCrafting(event);
         registerGraviticRecipes();
+        IndustrialRecipes.register();
     }
 
     private static void registerPipeRecipes(CraftingRecipeRegisterEvent event) {
@@ -177,6 +183,9 @@ final class MATERecipes {
         registerMetalSet("steel", MATEItems.steelIngot, MATEItems.steelPlate, MATEItems.steelWire, MATEItems.steelRod);
         registerMetalSet("kinetic_mithril", MATEItems.kineticMithrilIngot, MATEItems.kineticMithrilPlate,
                 MATEItems.kineticMithrilWire, MATEItems.kineticMithrilRod);
+        for (IndustrialAlloy alloy : IndustrialAlloy.values()) {
+            registerMetalSet(alloy.key, alloy.ingot, alloy.plate, alloy.wire, alloy.rod);
+        }
     }
 
     private static void registerMetalSet(String metalKey, Item ingot, Item plate, Item wire, Item rod) {

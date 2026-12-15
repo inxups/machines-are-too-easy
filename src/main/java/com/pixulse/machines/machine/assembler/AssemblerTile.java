@@ -1,5 +1,9 @@
 package com.pixulse.machines.machine.assembler;
 
+import com.pixulse.machines.machine.OilIntake;
+import moddedmite.rustedironcore.api.multiblock.BlockView;
+import com.pixulse.machines.register.IndustrialMachine;
+import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.FluidTank;
 import com.pixulse.machines.fluid.MATEFluid;
@@ -73,15 +77,16 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
             SLOT_INPUT_6, SLOT_INPUT_7, SLOT_INPUT_8,
             SLOT_FLUID_IN
     };
+    private static final int[] INDUSTRIAL_BOTTOM = {SLOT_FLUID_OUT, SLOT_OUTPUT, SLOT_OUTPUT + 1, SLOT_OUTPUT + 2};
     private static final int[] SLOTS_BOTTOM = {SLOT_FLUID_OUT, SLOT_OUTPUT};
 
-    private final ItemStack[] items = new ItemStack[INVENTORY_SIZE];
+    private final ItemStack[] items = new ItemStack[INVENTORY_SIZE + 2];
     private final FluidTank fluidTank;
-    private final ResourceLocation structureId;
-    private final Supplier<MultiblockPattern> pattern;
-    private final Supplier<Block> controller;
-    private final String machineName;
-    private final List<AssemblerRecipe> recipes;
+    private ResourceLocation structureId;
+    private Supplier<MultiblockPattern> pattern;
+    private Supplier<Block> controller;
+    private String machineName;
+    private List<AssemblerRecipe> recipes;
     private final SimpleRustedEnergyStorage energyBuffer =
             new SimpleRustedEnergyStorage(ENERGY_CAPACITY, MAX_ENERGY_INPUT, 0, 0, this::markDirty);
     private final RustedEnergyStorage energyInput = new SimpleRustedEnergyStorage(ENERGY_CAPACITY, MAX_ENERGY_INPUT, 0) {
@@ -105,11 +110,61 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
     private boolean running;
     private boolean injectingFluid;
     private boolean insufficientEnergy;
+    private boolean blocked;
+
     private int progress;
     private int progressTotal = DEFAULT_PROGRESS_TOTAL;
     private int activeEnergyPerTick;
     private int retryTicks;
     private int clientShape;
+
+    private IndustrialMachine machine;
+    private InductionHeat furnace;
+    private int lastVisualHeat = -1;
+    private MATEFluid lastVisualMelt;
+    private static final int[] FURNACE_INPUT = {0, 1, 2};
+    private static final int[] SMELTER_INPUT = {0, 1, 2, 3, 4, 5};
+    private static final int[] SMELTER_SIDE = {0, 1, 2, 3, 4, 5, SLOT_FLUID_IN};
+    private static final int[] FURNACE_OUTPUT = {SLOT_OUTPUT};
+
+    public int inputCount() {
+        if (induction()) return FURNACE_INPUT.length;
+        return machine == IndustrialMachine.ALLOY_SMELTER ? SMELTER_INPUT.length : INPUT_SLOT_COUNT;
+    }
+
+    public boolean induction() { return furnace != null; }
+    public InductionHeat furnace() { return furnace; }
+
+    private String progressRecipe = "";
+
+    public AssemblerTile(IndustrialMachine machine) {
+        this();
+        configure(machine);
+    }
+
+    private void configure(IndustrialMachine type) {
+        machine = type;
+        furnace = type == IndustrialMachine.INDUCTION_FURNACE ? new InductionHeat() : null;
+        structureId = type.id;
+        pattern = () -> type.pattern;
+        controller = () -> type.controller;
+        machineName = "industrial";
+        recipes = type.recipes;
+        if (type.generator()) {
+            energyBuffer.setMaxReceive(0);
+            energyBuffer.setMaxExtract(128);
+        }
+    }
+
+    public boolean blocked() {
+        return blocked;
+    }
+
+    public IndustrialMachine industrialMachine() { return machine; }
+
+    public boolean industrial() {
+        return machine != null;
+    }
 
     public AssemblerTile() {
         this(AssemblerStructure.ID, AssemblerStructure::pattern, () -> MATEBlocks.assemblerController,
@@ -196,7 +251,8 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     @Override
     public RustedEnergyStorage getEnergyStorage(EnumFace face) {
-        return face == null || !hasFormedPorts() ? null : energyInput;
+        if (face == null || !hasFormedPorts()) return null;
+        return industrial() && machine.generator() ? energyBuffer : energyInput;
     }
 
     public static RustedEnergyStorage findFrameEnergyStorage(World world, int x, int y, int z, Block block,
@@ -236,10 +292,14 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         }
 
         if (!formed) {
+            if (induction()) {
+                furnace.select(null);
+                if (furnace.cool()) markDirty();
+            }
             running = false;
             insufficientEnergy = false;
             activeEnergyPerTick = 0;
-            if (progress != 0) {
+            if (!requestedFormation && progress != 0) {
                 progress = 0;
                 markDirty();
             }
@@ -247,16 +307,28 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
             return;
         }
 
-        boolean dirty = processFluidSlots();
+        processBatch();
+    }
 
-        ItemStack[] inputSlots = Arrays.copyOfRange(items, SLOT_INPUT_0, SLOT_INPUT_0 + INPUT_SLOT_COUNT);
+    private void processBatch() {
+        boolean dirty = !induction() && processFluidSlots();
+
+        FluidTank second = port('S');
+        ItemStack[] inputSlots = Arrays.copyOfRange(items, SLOT_INPUT_0, SLOT_INPUT_0 + inputCount());
         AssemblerRecipeRegistry.MatchResult match = AssemblerRecipeRegistry.findMatch(
-                recipes, inputSlots, fluidTank.getFluid(), fluidTank.getAmount());
+                recipes, inputSlots, fluidTank.getFluid(), fluidTank.getAmount(),
+                second == null ? null : second.getFluid(), second == null ? 0 : second.getAmount());
 
+        if (induction()) furnace.select(match == null ? null : match.recipe().induction());
         boolean usesFluid = false;
-        if (match != null && canInsertIntoSlot(SLOT_OUTPUT, match.recipe().outputCopy())) {
+        if (match != null && !match.recipe().id().equals(progressRecipe)) {
+            progressRecipe = match.recipe().id();
+            progress = 0;
+        }
+        blocked = match != null && !hasCapacity(match.recipe());
+        if (match != null && !blocked) {
             AssemblerRecipe recipe = match.recipe();
-            int nextTotal = Math.max(1, recipe.durationTicks());
+            int nextTotal = recipe.durationTicks() * (induction() ? 4 : 1);
             if (progressTotal != nextTotal) {
                 progressTotal = nextTotal;
                 if (progress > progressTotal) {
@@ -273,11 +345,13 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                 running = true;
                 usesFluid = recipe.fluidAmount() > 0;
                 insufficientEnergy = false;
-                progress++;
+                progress += induction() ? furnace.advance() : 1;
                 dirty = true;
                 if (progress >= progressTotal) {
                     progress = 0;
-                    assemble(match);
+                    if (recipe.sourceBelow() == null || pump(recipe.sourceBelow())) {
+                        assemble(match);
+                    }
                 }
             } else {
                 running = false;
@@ -287,12 +361,13 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
             running = false;
             insufficientEnergy = false;
             activeEnergyPerTick = 0;
-            if (progress != 0) {
+            if (match == null && progress != 0) {
                 progress = 0;
                 dirty = true;
             }
         }
 
+        if (induction() && !running && furnace.cool()) dirty = true;
         setVisualState(running, usesFluid);
         if (dirty) {
             onInventoryChanged();
@@ -345,7 +420,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     private void assemble(AssemblerRecipeRegistry.MatchResult match) {
         int[] consumeCounts = match.consumeCounts();
-        for (int slot = SLOT_INPUT_0; slot <= SLOT_INPUT_LAST; slot++) {
+        for (int slot = SLOT_INPUT_0; slot < consumeCounts.length; slot++) {
             int consume = consumeCounts[slot];
             if (consume <= 0 || items[slot] == null) {
                 continue;
@@ -359,7 +434,62 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (recipe.fluidInput() != null && recipe.fluidAmount() > 0) {
             fluidTank.drain(recipe.fluidInput(), recipe.fluidAmount(), false);
         }
-        insertIntoSlot(SLOT_OUTPUT, recipe.outputCopy());
+        if (recipe.secondary() != null) port('S').drain(recipe.secondary().amount(), false);
+        for (int i = 0; i < recipe.products().size(); i++) {
+            insertIntoSlot(SLOT_OUTPUT + i, recipe.products().get(i).copy());
+        }
+        for (int i = 0; i < recipe.fluids().size(); i++) {
+            var volume = recipe.fluids().get(i);
+            port((char) ('1' + i)).fill(volume.fluid(), volume.amount(), false);
+        }
+        if (recipe.generatedEnergy() > 0) energyBuffer.receiveEnergyInternal(recipe.generatedEnergy(), false);
+    }
+
+    private boolean pump(Block source) {
+        var pos = OilIntake.find(BlockView.of(worldObj), new BlockPos(xCoord, yCoord - 1, zCoord), source.blockID);
+        return pos != null && worldObj.setBlockToAir(pos.x(), pos.y(), pos.z());
+    }
+
+    // Check every coproduct again on the final tick, before consuming any inputs.
+    private boolean hasCapacity(AssemblerRecipe recipe) {
+        if (recipe.sourceBelow() != null && (yCoord < 1
+                || worldObj.getBlock(xCoord, yCoord - 1, zCoord) != recipe.sourceBelow()
+                || worldObj.getBlockMetadata(xCoord, yCoord - 1, zCoord) != 0)) return false;
+        if (recipe.generatedEnergy() > energyBuffer.getMaxEnergyStored() - energyBuffer.getEnergyStored()) return false;
+        for (int i = 0; i < recipe.products().size(); i++) {
+            if (!canInsertIntoSlot(SLOT_OUTPUT + i, recipe.products().get(i))) return false;
+        }
+        for (int i = 0; i < recipe.fluids().size(); i++) {
+            FluidTank tank = port((char) ('1' + i));
+            var volume = recipe.fluids().get(i);
+            if (tank == null || tank.fill(volume.fluid(), volume.amount(), true) != volume.amount()) return false;
+        }
+        return true;
+    }
+
+    private FluidTank port(char symbol) {
+        if (machine == null || machine.port(symbol) == null || !hasFormedPorts()) return null;
+        var rotation = AssemblerStructure.rotation(worldObj.getBlockMetadata(xCoord, yCoord, zCoord));
+        var delta = rotation.rotate(machine.port(symbol));
+        int x = xCoord + delta.x(), y = yCoord + delta.y(), z = zCoord + delta.z();
+        if (!worldObj.blockExists(x, y, z) || !(worldObj.getBlockTileEntity(x, y, z) instanceof FluidTankTile tank)
+                || tank.isInvalid()) return null;
+        return tank.tank();
+    }
+
+    public boolean productTank(FluidTank tank) {
+        if (machine == null) return false;
+        for (char c = '1'; c <= '5'; c++) if (port(c) == tank) return true;
+        return false;
+    }
+
+    public boolean acceptsFeed(FluidTank tank, MATEFluid fluid) {
+        return tank != port('S') || recipes.stream().anyMatch(r -> r.secondary() != null && r.secondary().fluid() == fluid);
+    }
+
+    @Override
+    public boolean acceptsPipeFluid(MATEFluid fluid) {
+        return recipes.stream().anyMatch(r -> r.fluidInput() == fluid);
     }
 
     private boolean canInsertIntoSlot(int slot, ItemStack stack) {
@@ -518,16 +648,24 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         int old = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
         int next = (old & 3) | (formed ? AssemblerStructure.FORMED : 0)
                 | (isRunning ? AssemblerStructure.RUNNING : 0);
+        boolean heatChanged = false;
+        if (induction()) {
+            int heat = furnace.percent();
+            heatChanged = lastVisualHeat != heat || lastVisualMelt != furnace.melt();
+            lastVisualHeat = heat;
+            lastVisualMelt = furnace.melt();
+        }
         if (old != next) {
             worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, next, 2);
-        } else if (injectionChanged) {
+        } else if (injectionChanged || heatChanged) {
             worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         }
     }
 
     private void refreshClientModel() {
+        int top = industrial() ? machine.height() : 2;
         worldObj.markBlockRangeForRenderUpdate(xCoord - 2, yCoord - 1, zCoord - 2,
-                xCoord + 2, yCoord + 2, zCoord + 2);
+                xCoord + 2, yCoord + top, zCoord + 2);
     }
 
     private void markDirty() {
@@ -559,12 +697,12 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     @Override
     public int getSizeInventory() {
-        return INVENTORY_SIZE;
+        return INVENTORY_SIZE + (industrial() ? 2 : 0);
     }
 
     @Override
     public ItemStack getStackInSlot(int slot) {
-        return slot >= 0 && slot < items.length ? items[slot] : null;
+        return slot >= 0 && slot < getSizeInventory() ? items[slot] : null;
     }
 
     @Override
@@ -595,7 +733,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     @Override
     public void setInventorySlotContents(int slot, ItemStack stack) {
-        if (slot < 0 || slot >= items.length) {
+        if (slot < 0 || slot >= getSizeInventory()) {
             return;
         }
         items[slot] = stack;
@@ -607,7 +745,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     @Override
     public String getUnlocalizedInvName() {
-        return "container." + machineName;
+        return "container." + (industrial() ? machine.key : machineName);
     }
 
     @Override
@@ -630,13 +768,15 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
+        if (induction()) return slot >= 0 && slot < 3 && isKnownIngredient(stack);
         if (slot == SLOT_OUTPUT || slot == SLOT_FLUID_OUT) {
             return false;
         }
         if (slot == SLOT_FLUID_IN) {
-            return FluidBuckets.isSupportedBucket(stack);
+            return FluidBuckets.isEmptyBucket(stack) || (FluidBuckets.getFluid(stack) != null
+                    && acceptsPipeFluid(FluidBuckets.getFluid(stack)));
         }
-        return slot >= SLOT_INPUT_0 && slot <= SLOT_INPUT_LAST;
+        return slot >= SLOT_INPUT_0 && slot < inputCount() && (!industrial() || isKnownIngredient(stack));
     }
 
     @Override
@@ -646,25 +786,34 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
-        if (side == 0) {
-            return SLOTS_BOTTOM;
-        }
+        if (induction()) return side == 0 ? FURNACE_OUTPUT : FURNACE_INPUT;
+        if (side == 0) return industrial() ? INDUSTRIAL_BOTTOM : SLOTS_BOTTOM;
+        if (machine == IndustrialMachine.ALLOY_SMELTER) return side == 1 ? SMELTER_INPUT : SMELTER_SIDE;
         return side == 1 ? SLOTS_TOP : SLOTS_SIDES;
     }
 
     @Override
     public boolean canInsertItem(int slot, ItemStack stack, int side) {
+        // Keep one slot per metal so a continuous feed cannot crowd out the other ingredients.
+        if (induction() && stack != null) {
+            for (int other : FURNACE_INPUT) {
+                if (other != slot && items[other] != null && items[other].getItem() == stack.getItem()) return false;
+            }
+        }
         return isItemValidForSlot(slot, stack);
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
-        return slot == SLOT_OUTPUT || slot == SLOT_FLUID_OUT;
+        return (slot >= SLOT_OUTPUT && slot < getSizeInventory()) || slot == SLOT_FLUID_OUT;
     }
 
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        if (industrial()) tag.setString("ProcessMachine", machine.name());
+        if (induction()) furnace.save(tag);
+        tag.setString("ProcessRecipe", progressRecipe);
         tag.setByte("SlotLayout", (byte) SLOT_LAYOUT_3X3);
         tag.setBoolean("FormationRequested", requestedFormation);
         NBTTagList list = new NBTTagList();
@@ -688,6 +837,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
     public Packet getDescriptionPacket() {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setBoolean(INJECTING_SYNC_KEY, injectingFluid);
+        if (induction()) furnace.writeVisual(tag);
         return new Packet132TileEntityData(xCoord, yCoord, zCoord, Handlers.TileEntityData.getType(this), tag);
     }
 
@@ -695,9 +845,15 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
     public void readFromNBT(NBTTagCompound tag) {
         if (tag.hasKey(INJECTING_SYNC_KEY)) {
             injectingFluid = tag.getBoolean(INJECTING_SYNC_KEY);
+            if (induction()) furnace.readVisual(tag);
             return;
         }
         super.readFromNBT(tag);
+        if (tag.hasKey("ProcessMachine")) {
+            configure(IndustrialMachine.valueOf(tag.getString("ProcessMachine")));
+        }
+        if (induction()) furnace.load(tag);
+        progressRecipe = tag.getString("ProcessRecipe");
         requestedFormation = tag.getBoolean("FormationRequested");
         Arrays.fill(items, null);
         boolean legacyLayout = tag.getByte("SlotLayout") < SLOT_LAYOUT_3X3;
@@ -717,7 +873,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                     default -> {
                     }
                 }
-            } else if (slot >= 0 && slot < items.length) {
+            } else if (slot >= 0 && slot < getSizeInventory()) {
                 items[slot] = loaded;
             }
         }

@@ -99,6 +99,7 @@ public abstract class MateContainerGui extends GuiContainer {
                 if (!(obj instanceof Slot slot)) {
                     continue;
                 }
+                if (!showSlotBackground(slot)) continue;
                 SlotStyle style = getSlotStyle(slot);
                 boolean emphasized = style == SlotStyle.OUTPUT;
                 int borderArgb = switch (style) {
@@ -207,6 +208,8 @@ public abstract class MateContainerGui extends GuiContainer {
     protected int getInventoryLabelY() {
         return ySize - 92;
     }
+
+    protected boolean showSlotBackground(Slot slot) { return true; }
 
     protected SlotStyle getSlotStyle(Slot slot) {
         return SlotStyle.NORMAL;

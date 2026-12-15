@@ -25,6 +25,13 @@ import com.pixulse.machines.machine.SingleInputMachineTile;
 public final class CrusherTile extends SingleInputMachineTile implements RustedEnergyProvider, MultiblockListener {
     public static final ProcessingRecipe STEEL_DUST = new ProcessingRecipe(
             "steel_dust", MATEItems.steelIngot, -1, 1, new ItemStack(MATEItems.steelDust), 100);
+    public static final java.util.List<ProcessingRecipe> RECIPES = new java.util.ArrayList<>();
+
+    private static ProcessingRecipe find(ItemStack stack) {
+        for (ProcessingRecipe recipe : RECIPES) if (recipe.matchesInputItem(stack)) return recipe;
+        return null;
+    }
+
     public static final int ENERGY_PER_TICK = 8;
     private static final int ENERGY_CAPACITY = 5_000;
     private static final int MAX_RECEIVE = 32;
@@ -38,6 +45,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
     private int retryTicks;
     private int clientShape = -1;
     private int progress;
+    private String progressRecipe = "";
 
     public void interact(EntityPlayer player) {
         if (!(player instanceof ServerPlayer serverPlayer) || !canAccessController(player)) {
@@ -90,7 +98,8 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
         if (!formed) {
             return;
         }
-        if (!STEEL_DUST.matchesInput(getStackInSlot(SLOT_INPUT))) {
+        ProcessingRecipe recipe = find(getStackInSlot(SLOT_INPUT));
+        if (recipe == null || !recipe.matchesInput(getStackInSlot(SLOT_INPUT))) {
             updateVisualState(false);
             if (progress != 0) {
                 progress = 0;
@@ -98,19 +107,23 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
             }
             return;
         }
+        if (!recipe.id().equals(progressRecipe)) {
+            progressRecipe = recipe.id();
+            progress = 0;
+        }
         ItemStack output = getStackInSlot(SLOT_OUTPUT);
-        ItemStack result = STEEL_DUST.output();
+        ItemStack result = recipe.output();
         if (!canFitOutput(output, result) || energy.getEnergyStored() < ENERGY_PER_TICK) {
             updateVisualState(false);
             return;
         }
         updateVisualState(true);
         energy.extractEnergyInternal(ENERGY_PER_TICK, false);
-        if (++progress >= STEEL_DUST.durationTicks()) {
+        if (++progress >= recipe.durationTicks()) {
             progress = 0;
-            decrStackSize(SLOT_INPUT, STEEL_DUST.inputCount());
+            decrStackSize(SLOT_INPUT, recipe.inputCount());
             if (output == null) {
-                setInventorySlotContents(SLOT_OUTPUT, STEEL_DUST.outputCopy());
+                setInventorySlotContents(SLOT_OUTPUT, recipe.outputCopy());
             } else {
                 output.stackSize += result.stackSize;
                 onInventoryChanged();
@@ -282,7 +295,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return slot == SLOT_INPUT && STEEL_DUST.matchesInputItem(stack);
+        return slot == SLOT_INPUT && find(stack) != null;
     }
 
     @Override
@@ -290,6 +303,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
         super.readFromNBT(tag);
         energy.readFromNBT(tag);
         formationRequested = tag.getBoolean("FormationRequested");
+        progressRecipe = tag.getString("ProcessRecipe");
         progress = Math.max(0, Math.min(STEEL_DUST.durationTicks() - 1, tag.getInteger("Progress")));
     }
 
@@ -298,6 +312,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
         super.writeToNBT(tag);
         energy.writeToNBT(tag);
         tag.setBoolean("FormationRequested", formationRequested);
+        tag.setString("ProcessRecipe", progressRecipe);
         tag.setInteger("Progress", progress);
     }
 }

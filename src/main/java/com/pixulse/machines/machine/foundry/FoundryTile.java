@@ -19,11 +19,12 @@ public final class FoundryTile extends AssemblerTile {
             MATEFluid.LAVA, FluidBuckets.BUCKET_VOLUME,
             new ItemStack(MATEItems.kineticMithrilIngot), 200, 16);
 
+    public static final List<AssemblerRecipe> RECIPES = new java.util.ArrayList<>();
     private static final int[] NO_SLOTS = {};
 
     public FoundryTile() {
         super(FoundryStructure.ID, FoundryStructure::pattern, () -> MATEBlocks.foundryController,
-                "foundry", List.of(KINETIC_MITHRIL), KINETIC_MITHRIL.fluidInput());
+                "foundry", RECIPES, null);
     }
 
     @Override

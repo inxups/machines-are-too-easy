@@ -3,6 +3,7 @@ package com.pixulse.machines.client.gui;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.assembler.AssemblerContainer;
 import com.pixulse.machines.machine.assembler.AssemblerTile;
+import com.pixulse.machines.machine.assembler.InductionHeat;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 import net.minecraft.Slot;
@@ -37,8 +38,15 @@ public final class AssemblerGui extends MateContainerGui {
     }
 
     @Override
+    protected boolean showSlotBackground(Slot slot) {
+        return !assembler.recoverySlot(slot.slotNumber) || slot.getHasStack();
+    }
+
+    @Override
     protected SlotStyle getSlotStyle(Slot slot) {
-        if (slot.slotNumber == AssemblerTile.SLOT_OUTPUT) {
+        if (assembler.recoverySlot(slot.slotNumber)) return SlotStyle.OUTPUT;
+        if (assembler.induction()) return slot.slotNumber == 3 ? SlotStyle.OUTPUT : SlotStyle.NORMAL;
+        if (slot.slotNumber >= AssemblerTile.SLOT_OUTPUT && slot.slotNumber < assembler.machineSlots()) {
             return SlotStyle.OUTPUT;
         }
         if (slot.slotNumber == AssemblerTile.SLOT_FLUID_IN) {
@@ -49,13 +57,14 @@ public final class AssemblerGui extends MateContainerGui {
 
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
-        MATEFluid fluid = assembler.fluid();
-        float fluidRatio = fluid == null ? 0.0F
-                : assembler.fluidAmount() / (float) Math.max(1, assembler.fluidCapacity());
-        int fillArgb = fluid == null ? 0 : fluid.colorArgb();
-        int highlightArgb = fluid == null ? 0 : fluid.highlightArgb();
-        MateGuiRenderer.drawFluidBar(mc, guiLeft + 28.0F, guiTop + 20.0F, 13.0F, 52.0F,
-                fluidRatio, fillArgb, highlightArgb);
+        if (assembler.induction()) {
+            MateGuiRenderer.drawProgressBar(mc, guiLeft + 8, guiTop + 68, 140, 5,
+                    assembler.heat() / 100F, MateGuiTheme.FLAME_FILL);
+        } else {
+            MATEFluid fluid = assembler.fluid();
+            float ratio = assembler.fluidAmount() / (float) assembler.fluidCapacity();
+            MateGuiRenderer.drawFluidBar(mc, guiLeft + 28, guiTop + 20, 13, 52, ratio, fluid);
+        }
 
         float progressRatio = assembler.progressTotal() > 0
                 ? assembler.progress() / (float) assembler.progressTotal()
@@ -67,8 +76,21 @@ public final class AssemblerGui extends MateContainerGui {
     }
 
     @Override
+    protected void drawMachineForeground(int mouseX, int mouseY) {
+        if (!assembler.induction()) return;
+        int heat = assembler.heat();
+        String status = heat < assembler.minimumHeat()
+                ? I18n.getStringParams("mate.gui.preheat", assembler.minimumHeat())
+                : I18n.getStringParams("mate.gui.speed", InductionHeat.speedPercent(heat));
+        guiFont.drawString(I18n.getStringParams("mate.gui.heat", heat) + "   " + status,
+                8, 57, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(I18n.getStringParams("mate.gui.energy_rate", assembler.isRunning()
+                ? assembler.activeEnergyPerTick() : 0), 8, 23, MateGuiTheme.TEXT_MUTED);
+    }
+
+    @Override
     protected void drawOverlayTooltips(int mouseX, int mouseY) {
-        if (isMouseInLocalRect(28, 20, 13, 52, mouseX, mouseY)) {
+        if (!assembler.induction() && isMouseInLocalRect(28, 20, 13, 52, mouseX, mouseY)) {
             MATEFluid fluid = assembler.fluid();
             if (fluid == null || assembler.fluidAmount() <= 0) {
                 drawHoverTooltip(List.of(I18n.getStringParams("mate.gui.fluid_empty", assembler.fluidCapacity())),
@@ -87,11 +109,15 @@ public final class AssemblerGui extends MateContainerGui {
             return;
         }
         if (isMouseInLocalRect(105, 40, 22, 12, mouseX, mouseY)) {
-            if (assembler.isInsufficientEnergy()) {
+            if (assembler.blocked()) {
+                drawHoverTooltip(List.of(I18n.getString("mate.gui.blocked_output")), mouseX, mouseY);
+            } else if (assembler.isInsufficientEnergy()) {
                 drawHoverTooltip(List.of(
                         I18n.getString("mate.gui.insufficient_energy"),
                         I18n.getStringParams("mate.gui.energy_rate", assembler.activeEnergyPerTick())
                 ), mouseX, mouseY);
+            } else if (assembler.induction() && assembler.heat() < assembler.minimumHeat()) {
+                drawHoverTooltip(List.of(I18n.getStringParams("mate.gui.preheat", assembler.minimumHeat())), mouseX, mouseY);
             } else if (assembler.progress() > 0 && assembler.progressTotal() > 0) {
                 int pct = Math.min(100, assembler.progress() * 100 / assembler.progressTotal());
                 drawHoverTooltip(List.of(
@@ -103,6 +129,7 @@ public final class AssemblerGui extends MateContainerGui {
             }
             return;
         }
+        if (assembler.induction()) return;
         if (isMouseInLocalRect(8, 20, 16, 16, mouseX, mouseY)) {
             drawHoverTooltip(List.of(I18n.getString("mate.gui.insert_fluid_bucket")), mouseX, mouseY);
             return;

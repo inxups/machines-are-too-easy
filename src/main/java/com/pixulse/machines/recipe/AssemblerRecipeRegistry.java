@@ -25,7 +25,11 @@ public final class AssemblerRecipeRegistry {
     }
 
     public static void register(AssemblerRecipe recipe) {
-        RECIPES.add(Objects.requireNonNull(recipe, "recipe"));
+        Objects.requireNonNull(recipe);
+        // Prefer a complete assembly to a subcomponent of that assembly.
+        int index = 0;
+        while (index < RECIPES.size() && RECIPES.get(index).itemInputs().size() >= recipe.itemInputs().size()) index++;
+        RECIPES.add(index, recipe);
     }
 
     public static List<AssemblerRecipe> recipes() {
@@ -56,14 +60,26 @@ public final class AssemblerRecipeRegistry {
 
     public static MatchResult findMatch(List<AssemblerRecipe> recipes, ItemStack[] inputSlots,
                                         MATEFluid fluid, int fluidAmount) {
+        return findMatch(recipes, inputSlots, fluid, fluidAmount, null, 0);
+    }
+
+    public static MatchResult findMatch(List<AssemblerRecipe> recipes, ItemStack[] inputSlots,
+                                        MATEFluid fluid, int fluidAmount, MATEFluid second, int secondAmount) {
         if (inputSlots == null || inputSlots.length == 0) {
             return null;
         }
+        int occupied = 0;
+        for (var stack : inputSlots) if (stack != null && stack.stackSize > 0) occupied++;
         for (AssemblerRecipe recipe : recipes) {
+            // Do not consume a two-metal subset of a three-metal induction charge.
+            if (recipe.induction() != null && occupied != recipe.itemInputs().size()) continue;
+            var feed = recipe.secondary();
+            if (feed != null && (feed.fluid() != second || feed.amount() > secondAmount)) continue;
             if (!matchesFluid(recipe, fluid, fluidAmount)) {
                 continue;
             }
-            if (recipe.itemInputs().size() > inputSlots.length) {
+            // Wait for the full casting volume when a mold is present.
+            if (recipe.itemInputs().size() > occupied || (recipe.itemInputs().isEmpty() && occupied > 0)) {
                 continue;
             }
             int[] consumeCounts = new int[inputSlots.length];

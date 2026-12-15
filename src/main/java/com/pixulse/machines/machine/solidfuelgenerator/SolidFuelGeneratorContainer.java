@@ -22,6 +22,8 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
 
     private final SolidFuelGeneratorTile tile;
     private final RustedEnergySyncTracker energySync;
+    private MATEFluid oilType;
+    public MATEFluid oilType() { return oilType == null ? MATEFluid.REFINED_OIL : oilType; }
     private int lastFuelState = -1;
     private int inputLimit = SolidFuelGeneratorTile.FUEL_CAPACITY;
     private boolean hasFuel;
@@ -74,7 +76,14 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
         if (tile instanceof RefinedOilGeneratorTile oil) {
             var tank = oil.fuelTank();
             int amount = tank == null ? 0 : tank.getAmount();
-            boolean wrong = amount > 0 && tank.getFluid() != MATEFluid.REFINED_OIL;
+            MATEFluid type = amount > 0 ? tank.getFluid() : null;
+            boolean wrong = type != null && !RefinedOilGeneratorTile.accepts(type);
+            if (oilType != type) {
+                oilType = type;
+                for (Object viewer : crafters) {
+                    ((ICrafting) viewer).sendProgressBarUpdate(this, 1, type == null ? -1 : type.ordinal());
+                }
+            }
             // Keep the 16,000 mB reading and run flag inside a signed short.
             fuelState = wrong ? -2 : (amount << 1) | (tile.isGenerating() ? GENERATING : 0);
         } else {
@@ -92,6 +101,7 @@ public final class SolidFuelGeneratorContainer extends Container implements Rust
 
     @Override
     public void updateProgressBar(int id, int value) {
+        if (id == 1) oilType = MATEFluid.byOrdinal(value);
         if (id == FUEL_STATE) {
             if (usesOil()) {
                 wrongFluid = (short) value == -2;

@@ -31,7 +31,7 @@ public final class GraviticFluidHatchRenderer extends TileEntitySpecialRenderer 
         }
         double height = SPAN * amount / Math.max(1, tank.getCapacity());
         Icon icon = FluidSprites.still(fluid);
-        int light = fluid == MATEFluid.LAVA ? 0xF000F0
+        int light = fluid.emissive() ? 0xF000F0
                 : tile.getWorldObj().getLightBrightnessForSkyBlocks(tile.xCoord, tile.yCoord, tile.zCoord, 0);
 
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_TEXTURE_BIT | GL11.GL_CURRENT_BIT | GL11.GL_COLOR_BUFFER_BIT);
@@ -63,11 +63,7 @@ public final class GraviticFluidHatchRenderer extends TileEntitySpecialRenderer 
         Tessellator tess = Tessellator.instance;
         tess.startDrawingQuads();
         tess.setBrightness(light);
-        tess.setColorOpaque_I(switch (fluid) {
-            case LAVA -> 0xE8B994;
-            case OIL -> 0xFFFFFF;
-            default -> fluid.colorArgb();
-        });
+        tess.setColorOpaque_I(icon == null ? fluid.colorArgb() : 0xE2E2E2);
         for (int i = 0; i < CORNER_X.length - 1; i++) {
             double x0 = x + CORNER_X[i], x1 = x + CORNER_X[i + 1];
             double z0 = z + CORNER_Z[i], z1 = z + CORNER_Z[i + 1];
@@ -76,10 +72,7 @@ public final class GraviticFluidHatchRenderer extends TileEntitySpecialRenderer 
             tess.addVertexWithUV(x1, top, z1, u1, v0);
             tess.addVertexWithUV(x1, bottom, z1, u1, sideV);
         }
-        tess.setColorOpaque_I(switch (fluid) {
-            case LAVA, OIL -> 0xFFFFFF;
-            default -> fluid.highlightArgb();
-        });
+        tess.setColorOpaque_I(icon == null ? fluid.highlightArgb() : 0xFFFFFF);
         tess.addVertexWithUV(x + MIN, top, z + MAX, u0, topV);
         tess.addVertexWithUV(x + MAX, top, z + MAX, u1, topV);
         tess.addVertexWithUV(x + MAX, top, z + MIN, u1, v0);

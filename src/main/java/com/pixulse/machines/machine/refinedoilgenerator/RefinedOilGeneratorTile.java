@@ -14,6 +14,11 @@ public final class RefinedOilGeneratorTile extends SolidFuelGeneratorTile {
         super(RATE);
     }
 
+    public static boolean accepts(MATEFluid fuel) {
+        return fuel == MATEFluid.REFINED_OIL || fuel == MATEFluid.DIESEL
+                || fuel == MATEFluid.KEROSENE || fuel == MATEFluid.ETHANOL;
+    }
+
     public FluidTank fuelTank() {
         if (worldObj == null) return null;
         var rotation = SolidFuelGeneratorStructure.rotation(worldObj.getBlockMetadata(xCoord, yCoord, zCoord));
@@ -29,11 +34,13 @@ public final class RefinedOilGeneratorTile extends SolidFuelGeneratorTile {
     protected boolean generate(int space) {
         if (space < RATE) return false;
         FluidTank tank = fuelTank();
-        if (tank == null || tank.getFluid() != MATEFluid.REFINED_OIL || tank.getAmount() < OIL_PER_TICK) {
+        if (tank == null || !accepts(tank.getFluid())) {
             return false;
         }
+        int cost = tank.getFluid() == MATEFluid.ETHANOL ? 2 : OIL_PER_TICK;
+        if (tank.getAmount() < cost) return false;
         if (buffer.receiveEnergyInternal(RATE, true) != RATE) return false;
-        tank.drain(OIL_PER_TICK, false);
+        tank.drain(cost, false);
         return buffer.receiveEnergyInternal(RATE, false) == RATE;
     }
 }

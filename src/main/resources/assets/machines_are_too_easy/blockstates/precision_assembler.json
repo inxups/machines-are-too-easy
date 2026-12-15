@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "formed=true": {
+      "model": "machines_are_too_easy:block/formed_machine_part"
+    },
+    "facing=north,formed=false": {
+      "model": "machines_are_too_easy:block/precision_assembler"
+    },
+    "facing=east,formed=false": {
+      "model": "machines_are_too_easy:block/precision_assembler",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "machines_are_too_easy:block/precision_assembler",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "machines_are_too_easy:block/precision_assembler",
+      "y": 270
+    }
+  }
+}

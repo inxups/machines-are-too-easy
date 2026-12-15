@@ -90,7 +90,7 @@ public final class GraviticCollapserGui extends MateContainerGui {
         float fluidRatio = fluid == null ? 0.0F
                 : collapser.fluidAmount() / (float) Math.max(1, collapser.fluidCapacity());
         MateGuiRenderer.drawFluidBar(mc, guiLeft + FLUID_X, guiTop + METER_Y, METER_W, METER_H,
-                fluidRatio, fluid == null ? 0 : fluid.colorArgb(), fluid == null ? 0 : fluid.highlightArgb());
+                fluidRatio, fluid);
 
         float energyRatio = collapser.energy() / (float) Math.max(1, collapser.energyCapacity());
         MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, energyRatio);

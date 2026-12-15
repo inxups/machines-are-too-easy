@@ -12,13 +12,72 @@ public enum MATEFluid {
     MILK("milk", Material.milk, "mate.fluid.milk", 0xFFE6E1D3, 0xFFF8F6EF),
     OIL("oil", MATEMaterials.OIL, "mate.fluid.oil", 0xFF252B32, 0xFF566271),
     LIQUID_RUBBER("liquid_rubber", MATEMaterials.LIQUID_RUBBER, "mate.fluid.liquid_rubber", 0xFFCAAC7C, 0xFFF0DDB6),
-    REFINED_OIL("refined_oil", MATEMaterials.REFINED_OIL, "mate.fluid.refined_oil", 0xFF957329, 0xFFE2C35E);
+    REFINED_OIL("refined_oil", MATEMaterials.REFINED_OIL, "mate.fluid.refined_oil", 0xFF957329, 0xFFE2C35E),
+
+    // Closed pipe fluids have no placeable world block or bucket.
+    COAL_TAR("coal_tar", 0xFF49332A),
+    COKE_GAS("coke_gas", 0xFFA27456),
+    AMMONIA_WATER("ammonia_water", 0xFF9FCABA),
+    SOLVENT("solvent", 0xFFC4C5BF),
+    WOOD_TAR("wood_tar", 0xFF803921),
+    WOOD_VINEGAR("wood_vinegar", 0xFFB75D2E),
+    BLAST_GAS("blast_gas", 0xFF655E5A),
+    MOLTEN_IRON("molten_iron", 0xFFD83A15),
+    MOLTEN_STEEL("molten_steel", 0xFFE48E43),
+    CLEAN_OIL("clean_oil", 0xFF403139),
+    LPG("lpg", 0xFFD59276),
+    NAPHTHA("naphtha", 0xFFD6AE77),
+    KEROSENE("kerosene", 0xFFAFA8C8),
+    DIESEL("diesel", 0xFFCC6B0E),
+    HEAVY_OIL("heavy_oil", 0xFF46263A),
+    BRINE("brine", 0xFF4A9EB2),
+    HYDROGEN("hydrogen", 0xFF86D3E2),
+    OXYGEN("oxygen", 0xFF4698E2),
+    CHLORINE("chlorine", 0xFFB1BC25),
+    ACID("acid", 0xFFABCE32),
+    PLANT_OIL("plant_oil", 0xFFA8A11E),
+    LUBRICANT("lubricant", 0xFF927039),
+    ETHANOL("ethanol", 0xFF93CED1),
+    BIOGAS("biogas", 0xFF659B56),
+    CARBON_DIOXIDE("carbon_dioxide", 0xFF84929F),
+    STEAM("steam", 0xFFBBCFE0),
+    EXHAUST_STEAM("exhaust_steam", 0xFF637791),
+    COMPRESSED_AIR("compressed_air", 0xFF47849A),
+    MOLTEN_BRONZE("molten_bronze", 0xFFBD621F),
+    MOLTEN_CAST_IRON("molten_cast_iron", 0xFF643938),
+    MOLTEN_CUPRONICKEL("molten_cupronickel", 0xFFAA9278),
+    MOLTEN_SILVER_COPPER("molten_silver_copper", 0xFFD67C70),
+    MOLTEN_MANGANESE_STEEL("molten_manganese_steel", 0xFF79465D),
+    MOLTEN_CHROMIUM_STEEL("molten_chromium_steel", 0xFF6389B9),
+    MOLTEN_STAINLESS_STEEL("molten_stainless_steel", 0xFF9EB1B9),
+    MOLTEN_HEAT_RESISTANT_STEEL("molten_heat_resistant_steel", 0xFFAB4930),
+    MOLTEN_SPRING_STEEL("molten_spring_steel", 0xFF50897D),
+    MOLTEN_CHROMOLY_STEEL("molten_chromoly_steel", 0xFF415984),
+    MOLTEN_HIGH_SPEED_STEEL("molten_high_speed_steel", 0xFF9A7A3A),
+    MOLTEN_NICHROME("molten_nichrome", 0xFFA65E86),
+    MOLTEN_CONSTANTAN("molten_constantan", 0xFFC2493A),
+    MOLTEN_ALUMINUM_BRONZE("molten_aluminum_bronze", 0xFFE99719),
+    MOLTEN_SILICON_STEEL("molten_silicon_steel", 0xFF406B71),
+    MOLTEN_FUSIBLE_ALLOY("molten_fusible_alloy", 0xFF9E8DC4),
+    MOLTEN_BEARING_ALLOY("molten_bearing_alloy", 0xFFA18A70),
+    MOLTEN_DURALUMIN("molten_duralumin", 0xFF89BAC3),
+    MOLTEN_ANCIENT_STEEL("molten_ancient_steel", 0xFF687239),
+    MOLTEN_ANCIENT_BRONZE("molten_ancient_bronze", 0xFF95812A),
+    MOLTEN_MITHRIL_COPPER("molten_mithril_copper", 0xFF1C9A8D),
+    MOLTEN_MITHRIL_STEEL("molten_mithril_steel", 0xFF257DDA),
+    MOLTEN_ADAMANTIUM_STEEL("molten_adamantium_steel", 0xFF6549B8),
+    MOLTEN_ADAMANTIUM_TUNGSTEN("molten_adamantium_tungsten", 0xFF433E89),
+    MOLTEN_BRASS("molten_brass", 0xFFEAB33C);
 
     private final String id;
     private final Material material;
     private final String translationKey;
     private final int colorArgb;
     private final int highlightArgb;
+
+    MATEFluid(String id, int color) {
+        this(id, null, "mate.fluid." + id, color, (color & 0x00FEFEFE) / 2 + 0xFF808080);
+    }
 
     MATEFluid(String id, Material material, String translationKey, int colorArgb, int highlightArgb) {
         this.id = id;
@@ -38,6 +97,10 @@ public enum MATEFluid {
 
     public String translationKey() {
         return translationKey;
+    }
+
+    public boolean emissive() {
+        return this == LAVA || id.startsWith("molten_");
     }
 
     public int colorArgb() {

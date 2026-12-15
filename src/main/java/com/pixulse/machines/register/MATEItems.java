@@ -80,6 +80,14 @@ public final class MATEItems {
     public static Item graviticAlloyIngot;
     public static Item singularityCore;
 
+    public static Item zincDust;
+    public static Item nickelDust;
+    public static Item manganeseDust;
+    public static Item chromiumDust;
+    public static Item molybdenumDust;
+    public static Item tungstenDust;
+    public static Item aluminumDust;
+
     static void register(MinecraftRegistry registry, CreativeTabs tab) {
         ironPlate = registerComponent(registry, tab, "iron_plate", Material.iron)
                 .setCraftingDifficultyAsComponent(Item.ingotIron.getCraftingDifficultyAsComponent(null));
@@ -195,6 +203,25 @@ public final class MATEItems {
                 .setMaxStackSize(16);
     }
 
+    static void registerAlloys(MinecraftRegistry registry, CreativeTabs tab) {
+        for (IndustrialAlloy alloy : IndustrialAlloy.values()) {
+            alloy.ingot = registerMetalItem(registry, tab, alloy.key + "_ingot",
+                    new IngotItem(IdUtil.getNextItemID(), alloy.material).setXPReward(20));
+            alloy.nugget = registerMetalItem(registry, tab, alloy.key + "_nugget",
+                    new NuggetItem(IdUtil.getNextItemID(), alloy.material));
+            alloy.plate = registerPlate(registry, tab, alloy.key + "_plate", alloy.material, alloy.ingot);
+            alloy.rod = registerRod(registry, tab, alloy.key + "_rod", alloy.material, alloy.ingot);
+            alloy.wire = registerWire(registry, tab, alloy.key + "_wire", alloy.material, alloy.ingot);
+        }
+        zincDust = registerComponent(registry, tab, "zinc_dust", Material.stone);
+        nickelDust = registerComponent(registry, tab, "nickel_dust", Material.stone);
+        manganeseDust = registerComponent(registry, tab, "manganese_dust", Material.stone);
+        chromiumDust = registerComponent(registry, tab, "chromium_dust", Material.stone);
+        molybdenumDust = registerComponent(registry, tab, "molybdenum_dust", Material.stone);
+        tungstenDust = registerComponent(registry, tab, "tungsten_dust", Material.stone);
+        aluminumDust = registerComponent(registry, tab, "aluminum_dust", Material.stone);
+    }
+
     private static ItemBucket registerBucket(RegisteredFluid fluid, CreativeTabs tab, ItemBucket empty, String name) {
         ResourceLocation id = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, name);
         return Fluids.registerBucket(fluid, empty, id, id, tab);
@@ -215,7 +242,7 @@ public final class MATEItems {
                 .setCraftingDifficultyAsComponent(ingot.getCraftingDifficultyAsComponent(null) / 2.0F);
     }
 
-    private static Item registerComponent(MinecraftRegistry registry, CreativeTabs tab, String name, Material material) {
+    static Item registerComponent(MinecraftRegistry registry, CreativeTabs tab, String name, Material material) {
         return new GlacierItem(registry, IdUtil.getNextItemID(), material, MachinesAreTooEasy.NAMESPACE + ":" + name)
                 .setUnlocalizedName(name).setMaxStackSize(64).setCreativeTab(tab);
     }

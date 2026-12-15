@@ -51,7 +51,7 @@ public final class ExtractorGui extends MateContainerGui {
         var fluid = extractor.fluid();
         MateGuiRenderer.drawFluidBar(mc, guiLeft + TANK_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
                 extractor.fluidAmount() / (float) Math.max(1, extractor.fluidCapacity()),
-                fluid == null ? 0 : fluid.colorArgb(), fluid == null ? 0 : fluid.highlightArgb());
+                fluid);
         MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
                 extractor.energy() / (float) Math.max(1, extractor.energyCapacity()));
         MateGuiRenderer.drawProgressBar(mc, guiLeft + PROGRESS_X, guiTop + PROGRESS_Y,

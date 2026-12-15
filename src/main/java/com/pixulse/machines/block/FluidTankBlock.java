@@ -1,17 +1,20 @@
 package com.pixulse.machines.block;
 
-import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructure;
 import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
 import com.pixulse.machines.fluid.FluidBuckets;
 import com.pixulse.machines.fluid.FluidStorage;
 import com.pixulse.machines.fluid.MATEFluid;
-import com.pixulse.machines.machine.extractor.ExtractorStructure;
 import com.pixulse.machines.machine.fluidtank.FluidTankTile;
-import com.pixulse.machines.machine.refinery.RefineryStructure;
 import com.pixulse.machines.machine.refinery.RefineryTile;
 import com.pixulse.machines.register.MATEMaterials;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
+import com.pixulse.machines.client.FluidSprites;
+import com.pixulse.machines.register.MATEBlocks;
+import net.minecraft.IconRegister;
 import net.minecraft.BlockConstants;
+import net.minecraft.ChatMessageComponent;
+import net.minecraft.ServerPlayer;
+import net.minecraft.Material;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumFace;
 import net.minecraft.ItemStack;
@@ -20,11 +23,21 @@ import net.minecraft.World;
 
 public final class FluidTankBlock extends MachineBlock {
     public FluidTankBlock(int id) {
-        super(id, MATEMaterials.KINETIC_MITHRIL, new BlockConstants().setNeverHidesAdjacentFaces());
+        this(id, MATEMaterials.KINETIC_MITHRIL);
+    }
+
+    public FluidTankBlock(int id, Material material) {
+        super(id, material, new BlockConstants().setNeverHidesAdjacentFaces());
         setHardness(3.5F);
         setResistance(10.0F);
         setLightOpacity(0);
         setStepSound(soundMetalFootstep);
+    }
+
+    @Override
+    public void registerIcons(IconRegister atlas) {
+        super.registerIcons(atlas);
+        if (this == MATEBlocks.industrialTank) FluidSprites.register(atlas);
     }
 
     @Override
@@ -46,9 +59,7 @@ public final class FluidTankBlock extends MachineBlock {
                 return false;
             }
             if (world.isRemote) {
-                return SolidFuelGeneratorStructure.isOilTank(world, x, y, z)
-                        || ExtractorStructure.isFormedPart(world, x, y, z, this)
-                        || RefineryStructure.isFormedPart(world, x, y, z, this);
+                return true;
             }
             if (world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
                 var extractor = tile.formedExtractor();
@@ -63,6 +74,14 @@ public final class FluidTankBlock extends MachineBlock {
                         return true;
                     }
                 }
+                if (player instanceof ServerPlayer server) {
+                    var tank = tile.tank();
+                    var message = ChatMessageComponent.createFromTranslationWithSubstitutions(
+                            "mate.industrial.tank", tank.getAmount());
+                    message.addKey(tank.isEmpty() ? "mate.industrial.empty" : tank.getFluid().translationKey());
+                    server.sendChatToPlayer(message);
+                    return true;
+                }
             }
             return false;
         }
@@ -72,7 +91,7 @@ public final class FluidTankBlock extends MachineBlock {
         if (!world.isRemote && player.canPlayerEdit(x, y, z, held)
                 && world.getBlockTileEntity(x, y, z) instanceof FluidTankTile tile) {
             MATEFluid incoming = FluidBuckets.getFluid(held);
-            if (incoming != null && incoming != MATEFluid.REFINED_OIL && tile.isGeneratorTank()) return false;
+            if (incoming != null && !tile.acceptsPipeFluid(incoming)) return false;
             exchangeBucket(player, held, tile.storage(), !tile.isRefineryOutputTank());
         }
         return true;

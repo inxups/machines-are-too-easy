@@ -38,9 +38,9 @@ public final class SolidFuelGeneratorGui extends MateContainerGui {
         float energyRatio = generator.energy() / (float) Math.max(1, generator.capacity());
         MateGuiRenderer.drawEnergyBar(mc, guiLeft + 151, guiTop + 22, 13, 35, energyRatio);
         if (generator.usesOil()) {
-            var oil = MATEFluid.REFINED_OIL;
+            var oil = generator.oilType();
             MateGuiRenderer.drawFluidBar(mc, guiLeft + 12, guiTop + 22, 13, 35,
-                    generator.oilAmount() / (float) FluidTankTile.CAPACITY, oil.colorArgb(), oil.highlightArgb());
+                    generator.oilAmount() / (float) FluidTankTile.CAPACITY, oil);
         } else {
             MateGuiRenderer.drawFlame(mc, guiLeft + 14, guiTop + 22, 12, generator.isGenerating() ? 1 : 0);
         }
@@ -54,7 +54,7 @@ public final class SolidFuelGeneratorGui extends MateContainerGui {
             guiFont.drawString(amount, 33, 25, MateGuiTheme.TEXT_PRIMARY);
             int rate = generator.isGenerating() ? RefinedOilGeneratorTile.RATE : 0;
             guiFont.drawString(rate + " RE/t", 33, 44, MateGuiTheme.TEXT_BRIGHT);
-            guiFont.drawString(I18n.getString("mate.generator.oil_rate"), 10, 64, MateGuiTheme.TEXT_MUTED);
+            guiFont.drawString(I18n.getString(generator.oilType() == MATEFluid.ETHANOL ? "mate.generator.ethanol_rate" : "mate.generator.oil_rate"), 10, 64, MateGuiTheme.TEXT_MUTED);
             return;
         }
         String status = generator.isGenerating() ? "generating" : (generator.hasFuel() ? "paused" : "idle");
@@ -68,7 +68,7 @@ public final class SolidFuelGeneratorGui extends MateContainerGui {
                     generator.capacity())), mouseX, mouseY);
         } else if (generator.usesOil()) {
             if (isMouseInLocalRect(12, 22, 13, 35, mouseX, mouseY)) {
-                drawHoverTooltip(List.of(I18n.getString("mate.fluid.refined_oil")), mouseX, mouseY);
+                drawHoverTooltip(List.of(I18n.getString(generator.oilType().translationKey())), mouseX, mouseY);
             }
         } else if (isMouseInLocalRect(12, 38, 16, 16, mouseX, mouseY)) {
             drawHoverTooltip(List.of(I18n.getString("mate.gui.insert_solid_fuel")), mouseX, mouseY);

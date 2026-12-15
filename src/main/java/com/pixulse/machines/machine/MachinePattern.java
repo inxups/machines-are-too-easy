@@ -87,7 +87,10 @@ public final class MachinePattern {
     }
 
     public MachinePattern tank(char symbol, String description) {
-        Block tank = MATEBlocks.kineticMithrilFluidTank;
+        return tank(symbol, MATEBlocks.kineticMithrilFluidTank, description);
+    }
+
+    public MachinePattern tank(char symbol, Block tank, String description) {
         return where(symbol, tank, BlockMatcher.blockId(tank.blockID)
                 .and(BlockMatcher.tileEntity(FluidTankTile.class)).described(description));
     }

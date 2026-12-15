@@ -50,6 +50,8 @@ import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelTile;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.network.S2COpenMachineGui;
 import com.pixulse.machines.register.MATEBlocks;
+import com.pixulse.machines.register.IndustrialMachine;
+import com.pixulse.machines.register.IndustrialPart;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.listener.IJsonModelListener;
 import moddedmite.rustedironcore.api.model.JsonModelRegistry;
@@ -129,6 +131,29 @@ public final class MATEModels implements IJsonModelListener {
             properties.put("facing", CrusherStructure.front(metadata).name().toLowerCase(Locale.ROOT));
             properties.put("formed", Boolean.toString((metadata & CrusherStructure.FORMED) != 0));
         });
+        registry.registerBlockState(MATEBlocks.industrialTank, id("industrial_tank"));
+        registry.registerBlockStateProperties(MATEBlocks.industrialTank, (owner, world, x, y, z, meta, props) ->
+                props.put("formed", Boolean.toString(AssemblerStructure.industrialPart(world, x, y, z, MATEBlocks.industrialTank))));
+        registry.registerItemModel(MATEBlocks.industrialTank, id("block/industrial_tank"));
+        for (var part : IndustrialPart.values()) {
+            if (part.block == null) continue;
+            if (IndustrialPart.isFrame(part.block)) {
+                registry.registerBlockState(part.block, id(part.key));
+                registry.registerBlockStateProperties(part.block, (owner, world, x, y, z, meta, props) ->
+                        props.put("formed", Boolean.toString(AssemblerStructure.industrialPart(world, x, y, z, part.block))));
+            } else {
+                registry.registerBlockModel(part.block, id("block/" + part.key));
+            }
+            registry.registerItemModel(part.block, id("block/" + part.key));
+        }
+        for (var machine : IndustrialMachine.values()) {
+            registry.registerBlockState(machine.controller, id(machine.key));
+            registry.registerItemModel(machine.controller, id("block/" + machine.key));
+            registry.registerBlockStateProperties(machine.controller, (owner, world, x, y, z, meta, props) -> {
+                props.put("facing", AssemblerStructure.front(meta).name().toLowerCase(Locale.ROOT));
+                props.put("formed", Boolean.toString((meta & AssemblerStructure.FORMED) != 0));
+            });
+        }
         registerGraviticModels(registry);
     }
 
@@ -185,7 +210,8 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBlockState(block, id(name));
         registry.registerItemModel(block, id("block/" + name));
         registry.registerBlockStateProperties(block, (owner, world, x, y, z, meta, props) ->
-                props.put("formed", Boolean.toString(KineticFlywheelStructure.controllerMetadata(world, x, y, z, block) >= 0)));
+                props.put("formed", Boolean.toString(KineticFlywheelStructure.controllerMetadata(world, x, y, z, block) >= 0
+                        || block == MATEBlocks.electromagneticCoil && AssemblerStructure.industrialPart(world, x, y, z, block))));
     }
 
     private void registerMachineStructure(JsonModelRegistry registry) {
@@ -213,6 +239,7 @@ public final class MATEModels implements IJsonModelListener {
         registry.registerBlockStateProperties(MATEBlocks.refractoryBricks, (owner, world, x, y, z, metadata, properties) ->
                 properties.put("formed", Boolean.toString(world != null
                         && (SolidFuelGeneratorStructure.isPartOfFormedGenerator(world, x, y, z, 'B')
+                        || AssemblerStructure.industrialPart(world, x, y, z, MATEBlocks.refractoryBricks)
                         || FoundryStructure.isFormedPart(world, x, y, z, MATEBlocks.refractoryBricks)))));
         for (Block controller : List.of(MATEBlocks.generatorController, MATEBlocks.oilGeneratorController)) {
             registry.registerBlockState(controller, id("generator_controller"));

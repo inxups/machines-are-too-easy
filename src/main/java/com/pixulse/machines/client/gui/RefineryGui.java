@@ -79,7 +79,7 @@ public final class RefineryGui extends MateContainerGui {
     private void drawFluidMeter(int x, MATEFluid fluid, int amount, int capacity) {
         float ratio = fluid == null || amount <= 0 ? 0.0F : amount / (float) Math.max(1, capacity);
         MateGuiRenderer.drawFluidBar(mc, guiLeft + x, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT, ratio,
-                fluid == null ? 0 : fluid.colorArgb(), fluid == null ? 0 : fluid.highlightArgb());
+                fluid);
     }
 
     @Override

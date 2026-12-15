@@ -2,9 +2,11 @@ package com.pixulse.machines.machine.assembler;
 
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.register.MATEBlocks;
+import com.pixulse.machines.register.IndustrialMachine;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import moddedmite.rustedironcore.api.multiblock.MultiblockPattern;
 import moddedmite.rustedironcore.api.multiblock.StructureRotation;
+import net.minecraft.Block;
 import net.minecraft.EnumFace;
 import net.minecraft.IBlockAccess;
 import net.minecraft.ResourceLocation;
@@ -73,6 +75,27 @@ public final class AssemblerStructure {
 
     public static boolean isPartOfFormedAssembler(IBlockAccess access, int x, int y, int z) {
         return findFormedController(access, x, y, z) != null;
+    }
+
+    /** Check the controller metadata without loading neighbouring chunks. */
+    public static boolean industrialPart(IBlockAccess world, int x, int y, int z, Block block) {
+        if (world == null) return false;
+        var candidates = IndustrialMachine.candidates(block);
+        for (StructureRotation rotation : ROTATIONS) {
+            for (var entry : candidates.entrySet()) {
+                var delta = rotation.rotate(entry.getKey());
+                int cx = x - delta.x(), cy = y - delta.y(), cz = z - delta.z();
+                if (cy < 0 || cy >= 256 || (world instanceof World level && !level.blockExists(cx, cy, cz))) continue;
+                int id = world.getBlockId(cx, cy, cz);
+                if (id == 0) continue;
+                for (var machine : entry.getValue()) {
+                    if (id != machine.controller.blockID) continue;
+                    int metadata = world.getBlockMetadata(cx, cy, cz);
+                    if ((metadata & FORMED) != 0 && rotation(metadata) == rotation) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static List<BlockPos> offsets(char part) {

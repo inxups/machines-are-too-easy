@@ -5,6 +5,8 @@ import moddedmite.rustedironcore.api.world.Dimension;
 import moddedmite.rustedironcore.api.world.MinableWorldGen;
 import net.minecraft.Block;
 
+import static com.pixulse.machines.register.IndustrialPart.*;
+
 public final class MATEOreGeneration {
     private static final int TIN_VEIN_SIZE = 6;
     private static final int TIN_OVERWORLD_FREQUENCY = 25;
@@ -17,6 +19,14 @@ public final class MATEOreGeneration {
     public static void register(Block tinOre) {
         int blockId = tinOre.blockID;
         Handlers.OreGeneration.register(event -> {
+            for (var rock : java.util.List.of(LIMESTONE, ROCK_SALT, KAOLIN, SULFUR_ORE, LATERITE, BAUXITE, CHROMITE)) {
+                boolean common = rock == LIMESTONE || rock == ROCK_SALT || rock == KAOLIN;
+                var vein = new MinableWorldGen(rock.block.blockID, common ? 9 : 5)
+                        .setMinVeinHeight(MinableWorldGen.BOTTOM_HEIGHT)
+                        .setMaxVeinHeight(common ? 96 : 48)
+                        .setRandomVeinHeight(MinableWorldGen.STANDARD_RANDOM_HEIGHT);
+                event.register(Dimension.OVERWORLD, vein, common ? 8 : 3, true);
+            }
             MinableWorldGen overworldTin = new MinableWorldGen(blockId, TIN_VEIN_SIZE)
                     .setMinVeinHeight(MinableWorldGen.BOTTOM_HEIGHT)
                     .setMaxVeinHeight(TIN_OVERWORLD_MAX_Y)

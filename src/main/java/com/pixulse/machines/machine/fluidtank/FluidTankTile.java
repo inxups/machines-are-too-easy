@@ -12,6 +12,7 @@ import net.minecraft.Packet;
 import net.minecraft.Packet132TileEntityData;
 import net.minecraft.TileEntity;
 import com.pixulse.machines.machine.extractor.ExtractorTile;
+import com.pixulse.machines.machine.assembler.AssemblerTile;
 import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
 import com.pixulse.machines.machine.refinery.RefineryTile;
 
@@ -43,12 +44,18 @@ public final class FluidTankTile extends TileEntity implements PipeFluidProvider
 
     @Override
     public boolean acceptsPipeFluid(MATEFluid fluid) {
-        return fluid == MATEFluid.REFINED_OIL || !isGeneratorTank();
+        if (worldObj != null && !worldObj.isRemote) {
+            for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {
+                if (structure.owner() instanceof AssemblerTile owner && !owner.acceptsFeed(tank, fluid)) return false;
+            }
+        }
+        return RefinedOilGeneratorTile.accepts(fluid) || !isGeneratorTank();
     }
 
     public boolean isRefineryOutputTank() {
         if (worldObj != null && !worldObj.isRemote) {
             for (var structure : MultiblockTracker.findAt(worldObj, xCoord, yCoord, zCoord)) {
+                if (structure.owner() instanceof AssemblerTile owner && owner.productTank(tank)) return true;
                 if (structure.owner() instanceof RefineryTile refinery && refinery.isOutputTank(tank)) {
                     return true;
                 }

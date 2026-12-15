@@ -132,8 +132,8 @@ public final class PipeBlock extends Block {
     }
 
     private static boolean hasEnergyEndpoint(IBlockAccess world, int x, int y, int z, Block block, EnumFace side) {
-        if (block == MATEBlocks.industrialLamp || block == MATEBlocks.industrialLampLit
-                || block == MATEBlocks.assemblerController) {
+        if (block instanceof AssemblerControllerBlock || com.pixulse.machines.register.IndustrialPart.isFrame(block)) return true;
+        if (block == MATEBlocks.industrialLamp || block == MATEBlocks.industrialLampLit) {
             return true;
         }
         if (MachineFrames.isFrame(block)) {

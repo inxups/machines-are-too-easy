@@ -18,10 +18,7 @@ import net.minecraft.ItemStack;
 import net.minecraft.Minecraft;
 import net.minecraft.NBTTagCompound;
 import net.minecraft.ResourceLocation;
-import net.minecraft.Tessellator;
-import net.minecraft.TextureMap;
 import net.xiaoyu233.fml.FishModLoader;
-import org.lwjgl.opengl.GL11;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
@@ -90,7 +87,7 @@ public final class FluidEmiStack extends EmiStack {
             case MILK -> new ItemStack(Item.bucketIronMilk);
             case OIL -> new ItemStack(MATEItems.ancientMetalOilBucket);
             case REFINED_OIL -> new ItemStack(MATEItems.ancientMetalRefinedOilBucket);
-            case LIQUID_RUBBER -> super.getItemStack();
+            default -> super.getItemStack();
         };
     }
 
@@ -150,31 +147,7 @@ public final class FluidEmiStack extends EmiStack {
             return;
         }
 
-        GL11.glEnable(GL11.GL_BLEND);
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
-
-        Tessellator tess = Tessellator.instance;
-        float minU = icon.getMinU();
-        float minV = icon.getMinV();
-        for (int dx = 0; dx < width; dx += 16) {
-            int tileW = Math.min(16, width - dx);
-            float maxU = icon.getInterpolatedU(tileW);
-            for (int dy = 0; dy < height; dy += 16) {
-                int tileH = Math.min(16, height - dy);
-                float maxV = icon.getInterpolatedV(tileH);
-                int px = x + dx;
-                int py = y + dy;
-                tess.startDrawingQuads();
-                tess.addVertexWithUV(px, py + tileH, 0.0D, minU, maxV);
-                tess.addVertexWithUV(px + tileW, py + tileH, 0.0D, maxU, maxV);
-                tess.addVertexWithUV(px + tileW, py, 0.0D, maxU, minV);
-                tess.addVertexWithUV(px, py, 0.0D, minU, minV);
-                tess.draw();
-            }
-        }
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+        FluidSprites.drawTiled(mc, fluid, x, y, width, height);
     }
 
     public static final class Serializer implements EmiStackSerializer<FluidEmiStack> {

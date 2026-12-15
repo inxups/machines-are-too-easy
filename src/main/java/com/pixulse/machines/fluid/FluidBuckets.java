@@ -43,7 +43,7 @@ public final class FluidBuckets {
     }
 
     public static ItemStack fillBucket(ItemStack emptyBucket, MATEFluid fluid) {
-        if (fluid == null || !isEmptyBucket(emptyBucket) || !(emptyBucket.getItem() instanceof ItemVessel vessel)) {
+        if (fluid == null || fluid.material() == null || !isEmptyBucket(emptyBucket) || !(emptyBucket.getItem() instanceof ItemVessel vessel)) {
             return null;
         }
         ItemVessel filled = vessel.getPeerForContents(fluid.material());

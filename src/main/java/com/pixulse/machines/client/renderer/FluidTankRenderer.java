@@ -3,7 +3,6 @@ package com.pixulse.machines.client.renderer;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.extractor.ExtractorStructure;
 import com.pixulse.machines.machine.fluidtank.FluidTankTile;
-import com.pixulse.machines.register.MATEBlocks;
 import net.minecraft.Icon;
 import net.minecraft.Tessellator;
 import net.minecraft.TextureMap;
@@ -29,7 +28,7 @@ public final class FluidTankRenderer extends TileEntitySpecialRenderer {
         }
         var tank = ((FluidTankTile) tile).tank();
         var controller = ExtractorStructure.findFormedController(world, tile.xCoord, tile.yCoord, tile.zCoord,
-                MATEBlocks.kineticMithrilFluidTank);
+                world.getBlock(tile.xCoord, tile.yCoord, tile.zCoord));
         MATEFluid fluid = tank.getFluid();
         int amount = tank.getAmount();
         int capacity = tank.getCapacity();
@@ -53,7 +52,7 @@ public final class FluidTankRenderer extends TileEntitySpecialRenderer {
 
         double height = insideHeight * amount / capacity;
         Icon icon = FluidSprites.still(fluid);
-        int light = fluid == MATEFluid.LAVA ? 0xF000F0
+        int light = fluid.emissive() ? 0xF000F0
                 : world.getLightBrightnessForSkyBlocks(tile.xCoord, tile.yCoord, tile.zCoord, 0);
 
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_TEXTURE_BIT | GL11.GL_CURRENT_BIT | GL11.GL_COLOR_BUFFER_BIT);
@@ -85,21 +84,14 @@ public final class FluidTankRenderer extends TileEntitySpecialRenderer {
         Tessellator tess = Tessellator.instance;
         tess.startDrawingQuads();
         tess.setBrightness(light);
-        tess.setColorOpaque_I(switch (fluid) {
-            case LAVA -> 0xE8B994;
-            case OIL -> 0xFFFFFF;
-            default -> fluid.colorArgb();
-        });
+        tess.setColorOpaque_I(icon == null ? fluid.colorArgb() : 0xE2E2E2);
         double lowerTop = Math.min(top, bottom + 1);
         drawSides(tess, icon, x, z, bottom, lowerTop, u0, u1, v0);
         if (top > lowerTop) {
             drawSides(tess, icon, x, z, lowerTop, top, u0, u1, v0);
         }
 
-        tess.setColorOpaque_I(switch (fluid) {
-            case LAVA, OIL -> 0xFFFFFF;
-            default -> fluid.highlightArgb();
-        });
+        tess.setColorOpaque_I(icon == null ? fluid.highlightArgb() : 0xFFFFFF);
         tess.addVertexWithUV(x + MIN, top, z + MAX, u0, topV);
         tess.addVertexWithUV(x + MAX, top, z + MAX, u1, topV);
         tess.addVertexWithUV(x + MAX, top, z + MIN, u1, v0);
