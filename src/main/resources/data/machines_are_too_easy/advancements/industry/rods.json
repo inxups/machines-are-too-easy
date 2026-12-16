@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/station",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steel_rod"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.rods.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.rods.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:steel_rod"
+          }
+        ]
+      }
+    }
+  }
+}

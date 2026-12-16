@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:steel/smelter",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steel_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.melt.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.melt.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "alloy_smelter": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "alloy_smelter"
+      }
+    }
+  }
+}

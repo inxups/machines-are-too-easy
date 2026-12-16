@@ -1,0 +1,21 @@
+{
+  "parent": "machines_are_too_easy:logistics/lock",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:bearing"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.stock.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.stock.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

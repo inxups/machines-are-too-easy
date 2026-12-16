@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/wrench",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:brass_item_pipe"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.items.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.items.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:brass_item_pipe"
+          }
+        ]
+      }
+    }
+  }
+}

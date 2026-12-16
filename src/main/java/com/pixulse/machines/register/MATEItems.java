@@ -243,8 +243,9 @@ public final class MATEItems {
     }
 
     static Item registerComponent(MinecraftRegistry registry, CreativeTabs tab, String name, Material material) {
-        return new GlacierItem(registry, IdUtil.getNextItemID(), material, MachinesAreTooEasy.NAMESPACE + ":" + name)
+        Item item = new GlacierItem(registry, IdUtil.getNextItemID(), material, MachinesAreTooEasy.NAMESPACE + ":" + name)
                 .setUnlocalizedName(name).setMaxStackSize(64).setCreativeTab(tab);
+        return MATEAdvancements.index(name, item);
     }
 
     private static <T extends Item> T registerMetalItem(MinecraftRegistry registry, CreativeTabs tab, String name, T item) {
@@ -252,6 +253,6 @@ public final class MATEItems {
         item.setCreativeTab(tab);
         ((IItem) item).setNamespace(registry.getNameSpace());
         ((IItem) item).setItemTextureName(MachinesAreTooEasy.NAMESPACE + ":" + name);
-        return item;
+        return MATEAdvancements.index(name, item);
     }
 }

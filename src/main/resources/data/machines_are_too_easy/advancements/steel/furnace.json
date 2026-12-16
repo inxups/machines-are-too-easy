@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:steel/root",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:induction_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.furnace.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.furnace.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:induction_furnace"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/foundry",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steel_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.plate.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.plate.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "foundry_cast_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "foundry",
+        "recipe": "cast_plate"
+      }
+    }
+  }
+}

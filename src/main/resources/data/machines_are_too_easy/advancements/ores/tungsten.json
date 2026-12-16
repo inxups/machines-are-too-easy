@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:ores/tin",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tungsten_dust"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.tungsten.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.tungsten.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_tin_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "tin_tailings"
+      }
+    }
+  }
+}

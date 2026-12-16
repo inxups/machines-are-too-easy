@@ -75,6 +75,11 @@ public final class StockGui extends MateContainerGui {
                                    242),
                 8, 21, MateGuiTheme.TEXT_MUTED);
     }
+    ItemStack guideStack(int x, int y) {
+        int index = hover(x, y);
+        return index < 0 ? null : menu.icons[index];
+    }
+
     private int hover(int mx, int my) {
         for (int i = 0; i < 12; i++)
             if (isMouseInLocalRect(6 + i % 4 * 62, 35 + i / 4 * 24, 60, 22, mx, my))

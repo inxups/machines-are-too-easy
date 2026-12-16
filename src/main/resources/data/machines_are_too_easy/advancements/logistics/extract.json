@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pipe_wrench"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.extract.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.extract.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

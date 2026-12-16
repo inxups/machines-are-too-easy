@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:industry/press_controller",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:oil_press"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.oil_press.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.oil_press.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

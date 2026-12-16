@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:ores/kiln",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_crushed"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.fire.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.fire.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kiln_iron_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "iron_crushed"
+      }
+    }
+  }
+}

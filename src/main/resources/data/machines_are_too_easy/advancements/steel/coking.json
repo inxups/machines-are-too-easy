@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:steel/oven",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:coke"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.coking.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.coking.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "coke_oven_coking": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "coke_oven",
+        "recipe": "coking"
+      }
+    }
+  }
+}

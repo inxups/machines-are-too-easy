@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:ores/centrifuge",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:manganese_dust"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.recover.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.recover.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_iron_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "iron_tailings"
+      }
+    }
+  }
+}

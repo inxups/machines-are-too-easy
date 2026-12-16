@@ -1,0 +1,21 @@
+{
+  "parent": "machines_are_too_easy:industry/controller",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:assembler_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.assembler.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.assembler.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

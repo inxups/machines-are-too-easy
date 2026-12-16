@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:ores/wash",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pickling_vat"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.pickling.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.pickling.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:pickling_vat"
+          }
+        ]
+      }
+    }
+  }
+}

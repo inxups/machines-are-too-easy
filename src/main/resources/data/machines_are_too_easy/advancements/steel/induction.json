@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/furnace",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.induction.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.induction.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "induction_furnace": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "induction_furnace"
+      }
+    }
+  }
+}

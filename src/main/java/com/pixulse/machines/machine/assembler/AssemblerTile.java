@@ -13,6 +13,7 @@ import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.pipe.PipeFluidProvider;
 import com.pixulse.machines.recipe.AssemblerRecipe;
 import com.pixulse.machines.recipe.AssemblerRecipeRegistry;
+import com.pixulse.machines.register.MATEAdvancements;
 import com.pixulse.machines.register.MATEBlocks;
 import com.pixulse.machines.register.MATEItems;
 import com.pixulse.machines.register.IndustrialPart;
@@ -170,6 +171,12 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                 || machine != null && machine.vessel() && !fluidTank.isEmpty();
     }
     private long completed;
+    private final ProductionLog production = new ProductionLog();
+
+    void inspectProduction(ServerPlayer viewer) {
+        if (canUseGui(viewer)) MATEAdvancements.inspectProduction(viewer, structureId, production::matches);
+    }
+
     private final int[] recent = new int[60];
     private int minuteCount, secondIndex;
 
@@ -345,8 +352,12 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (!(player instanceof ServerPlayer serverPlayer) || !canUseGui(player)) {
             return false;
         }
-        if (grid != null) MATENetwork.openPower(serverPlayer, this);
-        else MATENetwork.openAssembler(serverPlayer, this);
+        if (grid != null) {
+            MATENetwork.openPower(serverPlayer, this);
+        } else {
+            MATENetwork.openAssembler(serverPlayer, this);
+            MATEAdvancements.onMachineOpened(serverPlayer, structureId, running || energyBuffer.getEnergyStored() > 0);
+        }
         return true;
     }
 
@@ -610,6 +621,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                         if (order!=null) order.dispatched(recipe);
                         inventoryChanged = true;
                         completed++;
+                        production.record(recipe.id());
                         recent[secondIndex]++;
                         minuteCount++;
                     }
@@ -1130,6 +1142,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (order != null) order.save(tag);
         if (machine == IndustrialMachine.FLUID_STATION) tag.setInteger("DockMode",dockMode);
         tag.setLong("CompletedBatches", completed);
+        production.save(tag);
         if (cooling != null) cooling.save(tag);
         if (machine == IndustrialMachine.STEAM_TURBINE) tag.setInteger("TurbineMode", turbineMode);
         if (!locked.isEmpty()) tag.setString("FeedRecipe", locked.get(0).id());
@@ -1184,6 +1197,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         }
         if (machine == IndustrialMachine.FLUID_STATION) dockMode = Math.floorMod(tag.getInteger("DockMode"),3);
         completed = tag.getLong("CompletedBatches");
+        production.load(tag, recipes);
         if (cooling != null) cooling.load(tag);
         turbineMode = Math.max(0, Math.min(2, tag.getInteger("TurbineMode")));
         String id = tag.getString("FeedRecipe");

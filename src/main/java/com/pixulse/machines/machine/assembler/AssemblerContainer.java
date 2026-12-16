@@ -4,12 +4,14 @@ import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.recipe.AssemblerRecipe;
 import java.util.List;
 import com.pixulse.machines.register.IndustrialMachine;
+import com.pixulse.machines.register.MATEAdvancements;
 import moddedmite.rustedironcore.api.energy.RustedEnergyContainerSync;
 import moddedmite.rustedironcore.api.energy.RustedEnergySyncTracker;
 import net.minecraft.Container;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ICrafting;
 import net.minecraft.ItemStack;
+import net.minecraft.ServerPlayer;
 import net.minecraft.Slot;
 
 public final class AssemblerContainer extends Container implements RustedEnergyContainerSync {
@@ -33,6 +35,7 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
     public int turbineMode() { return readings[5] & 3; }
     public boolean hasBrake() { return readings[5] >= 4; }
     private int feed, lastFeed = -1;
+    private long lastCompleted = -1;
 
     public List<AssemblerRecipe> programs() { return tile.programs(); }
     public int program() { return feed & 255; }
@@ -41,7 +44,14 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
 
     @Override
     public boolean enchantItem(EntityPlayer player, int button) {
-        return !world.isRemote && player.openContainer == this && tile.canUseGui(player) && tile.configureFeed(button);
+        if (world.isRemote || player.openContainer != this || !tile.canUseGui(player)) return false;
+        int previous = feedState();
+        if (!tile.configureFeed(button)) return false;
+        if (player instanceof ServerPlayer server && previous != feedState() && tile.program() != 0) {
+            MATEAdvancements.logistics(server, "lock");
+            if (tile.batches() > 1) MATEAdvancements.logistics(server, "stock");
+        }
+        return true;
     }
     // Each progress update travels as a signed short, so negative readings encode sub-kPa pressures in Pa.
     private final int[] readings = new int[13];
@@ -256,6 +266,10 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
             if (!(obj instanceof ICrafting crafter)) {
                 continue;
             }
+            // A viewer can inspect unattended work on opening, or watch a fresh batch finish.
+            if (lastCompleted != tile.completed() && crafter instanceof ServerPlayer viewer) {
+                tile.inspectProduction(viewer);
+            }
             if (lastFeed != curFeed) crafter.sendProgressBarUpdate(this, FEED, curFeed);
             if (hasPanel()) sendReadings(crafter, false);
             if (induction() && lastHeat != curHeat) crafter.sendProgressBarUpdate(this, FURNACE_HEAT, curHeat);
@@ -280,6 +294,7 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
         }
 
         if (hasPanel()) System.arraycopy(readings, 0, previous, 0, readings.length);
+        lastCompleted = tile.completed();
         lastFeed = curFeed;
         lastHeat = curHeat;
         lastProgress = curProgress;

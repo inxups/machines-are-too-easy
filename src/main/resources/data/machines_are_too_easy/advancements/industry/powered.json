@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:industry/assembler",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:power_outlet"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.powered.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.powered.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

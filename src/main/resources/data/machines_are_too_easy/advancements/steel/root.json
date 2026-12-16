@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:thermal_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.root.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.root.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:thermal_frame"
+          }
+        ]
+      }
+    }
+  }
+}

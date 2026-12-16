@@ -1,0 +1,39 @@
+{
+  "parent": "machines_are_too_easy:ores/acid",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_tailings"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.double.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.double.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ore_washer_iron_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "iron_crushed"
+      }
+    },
+    "pickling_vat_iron_concentrate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "iron_concentrate"
+      }
+    },
+    "centrifuge_iron_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "iron_tailings"
+      }
+    }
+  }
+}

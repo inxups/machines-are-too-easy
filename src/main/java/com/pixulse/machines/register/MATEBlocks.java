@@ -60,6 +60,7 @@ import moddedmite.rustedironcore.api.fluid.RegisteredFluid;
 import net.minecraft.Block;
 import net.minecraft.BlockOre;
 import net.minecraft.CreativeTabs;
+import net.minecraft.Item;
 import net.minecraft.Material;
 import net.minecraft.ResourceLocation;
 import net.minecraft.StepSound;
@@ -137,6 +138,7 @@ public final class MATEBlocks {
         // Keep the existing registration name for saved items and blocks.
         registry.registerBlock(basicMachineStructure, MachinesAreTooEasy.NAMESPACE + ":basic_machine_structure",
                 "iron_frame");
+        MATEAdvancements.index("iron_frame", Item.getItem(basicMachineStructure));
         refractoryBricks = registerBlock(registry, tab, "refractory_bricks", new StructuralBlock(IdUtil.getNextBlockID(),
                 Material.hardened_clay, Block.soundStoneFootstep, true));
         generatorController = registerBlock(registry, tab, "generator_controller",
@@ -357,6 +359,7 @@ public final class MATEBlocks {
             default -> name;
         };
         registry.registerBlock(block, MachinesAreTooEasy.NAMESPACE + ":" + texture, name);
+        MATEAdvancements.index(name, Item.getItem(block));
         return block;
     }
 

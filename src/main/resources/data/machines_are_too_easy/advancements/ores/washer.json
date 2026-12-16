@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:ores/crushed",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:ore_washer"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.washer.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.washer.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:ore_washer"
+          }
+        ]
+      }
+    }
+  }
+}

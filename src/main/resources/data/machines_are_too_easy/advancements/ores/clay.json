@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:ores/centrifuge",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:kaolin"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.clay.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.clay.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_clay": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "clay"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:logistics/extract",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:brass_item_pipe"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.insert.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.insert.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

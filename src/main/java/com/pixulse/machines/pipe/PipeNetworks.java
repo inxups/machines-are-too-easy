@@ -4,6 +4,7 @@ import com.pixulse.machines.machine.energy.StoragePort;
 import com.pixulse.machines.machine.energy.VoltageInput;
 
 import com.pixulse.machines.block.PipeBlock;
+import com.pixulse.machines.register.MATEAdvancements;
 import com.pixulse.machines.machine.assembler.AssemblerTile;
 import com.pixulse.machines.register.IndustrialPart;
 import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
@@ -116,6 +117,10 @@ public final class PipeNetworks {
             player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationKey("mate.frame." + role));
         }
         networks.settings.setMode(pos, face, mode);
+        if (!samePipe && pipe.medium() != PipeBlock.Medium.ENERGY) {
+            if (mode == PipeSettings.Mode.EXTRACT) MATEAdvancements.logistics(player, "extract");
+            if (mode == PipeSettings.Mode.INSERT) MATEAdvancements.logistics(player, "insert");
+        }
         if (oppositeDisconnected) {
             networks.settings.setMode(next, opposite, PipeSettings.Mode.UNSET);
             PipePortSync.sendUpdate(world, next, networks.settings.mask(next));
@@ -350,6 +355,9 @@ public final class PipeNetworks {
         long energy = 0, capacity = 0;
         int inputs = 0, outputs = 0, busy = 0, supply = 0, required = 0;
         if (n.pipe.medium() != PipeBlock.Medium.ENERGY) {
+            if (n.lastDelivery >= world.getTotalWorldTime() - 100) {
+                MATEAdvancements.logistics(player, n.pipe.medium() == PipeBlock.Medium.ITEM ? "delivery" : "flow");
+            }
             player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationWithSubstitutions(
                     "mate.grid.logistics", n.sources.size(), n.targets.size(), n.input,
                     n.pipe.medium() == PipeBlock.Medium.ITEM ? "items" : "mB"));
@@ -419,6 +427,7 @@ public final class PipeNetworks {
         private int sourceIndex;
         private long nextTransferTick;
         private long sampleStart = -1;
+        private long lastDelivery = Long.MIN_VALUE;
         private long supply, load, input, output;
         private int voltage, liveVoltage;
 
@@ -487,7 +496,10 @@ public final class PipeNetworks {
                         voltage = Math.max(voltage, source.voltage);
                         if (!source.bank) supply += moved;
                         if (!target.bank) load += moved;
-                    } else supply += moved;
+                    } else {
+                        supply += moved;
+                        lastDelivery = tick;
+                    }
                     source.moved += moved;
                     target.moved += moved;
                     progressed = true;

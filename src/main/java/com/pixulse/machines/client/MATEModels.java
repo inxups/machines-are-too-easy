@@ -79,6 +79,7 @@ import com.pixulse.machines.client.renderer.WindmillRotorRenderer;
 
 public final class MATEModels implements IJsonModelListener {
     public static void register() {
+        com.pixulse.machines.client.gui.ItemGuide.register();
         var models = new MATEModels();
         Handlers.JsonModel.register(models);
         MITEEvents.MITE_EVENT_BUS.register(models);

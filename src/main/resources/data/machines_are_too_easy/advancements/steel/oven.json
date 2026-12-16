@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:steel/root",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:coke_oven"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.oven.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.oven.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:coke_oven"
+          }
+        ]
+      }
+    }
+  }
+}

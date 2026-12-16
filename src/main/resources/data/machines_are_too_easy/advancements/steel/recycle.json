@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/plate",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:sintering_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.recycle.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.recycle.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sintering_furnace_recycle": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "recycle_*"
+      }
+    }
+  }
+}

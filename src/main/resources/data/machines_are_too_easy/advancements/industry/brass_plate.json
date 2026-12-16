@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/brass",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:brass_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.brass_plate.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.brass_plate.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:brass_plate"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:crusher"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.root.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.root.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:crusher"
+          }
+        ]
+      }
+    }
+  }
+}

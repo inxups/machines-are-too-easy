@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/structure",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rotor"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.rotor.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.rotor.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:rotor"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:steel/melt",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:foundry_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.foundry.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.foundry.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:foundry_controller"
+          }
+        ]
+      }
+    }
+  }
+}

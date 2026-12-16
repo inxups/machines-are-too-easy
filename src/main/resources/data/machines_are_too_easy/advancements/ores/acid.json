@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:ores/pickling",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_concentrate"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.acid.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.acid.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "pickling_vat_iron_concentrate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "iron_concentrate"
+      }
+    }
+  }
+}

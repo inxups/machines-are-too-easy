@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:logistics/insert",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:assembler_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.lock.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.lock.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

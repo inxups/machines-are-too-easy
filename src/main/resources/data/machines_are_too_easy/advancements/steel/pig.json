@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/blast",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pig_iron"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.pig.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.pig.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "blast_furnace_pig_iron": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "blast_furnace",
+        "recipe": "pig_iron"
+      }
+    }
+  }
+}

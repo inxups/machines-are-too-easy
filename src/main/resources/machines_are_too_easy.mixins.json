@@ -10,6 +10,8 @@
 		"WarehouseBreakMixin"
 	],
 	"client": [
+        "client.GuideRenderMixin",
+        "client.GuideInputMixin",
 		"client.DisplayMixin",
 		"client.ViewportMixin",
 		"client.EmiFluidSearchMixin",

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.root.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.root.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "machines_are_too_easy:iron_plate",
+              "machines_are_too_easy:ancient_metal_plate"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

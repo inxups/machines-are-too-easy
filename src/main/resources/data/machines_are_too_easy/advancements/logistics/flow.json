@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:logistics/probe",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:brass_fluid_pipe"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.flow.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.flow.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

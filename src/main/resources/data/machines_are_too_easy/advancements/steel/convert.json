@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:steel/oxygen",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:converter"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.convert.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.convert.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "converter_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "converter",
+        "recipe": "steel"
+      }
+    }
+  }
+}

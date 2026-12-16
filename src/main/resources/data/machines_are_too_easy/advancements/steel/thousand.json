@@ -1,0 +1,26 @@
+{
+  "parent": "machines_are_too_easy:steel/refined",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:refined_steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.thousand.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.thousand.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "foundry_molten_refined_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "foundry",
+        "recipe": "molten_refined_steel",
+        "batches": 1000
+      }
+    }
+  }
+}

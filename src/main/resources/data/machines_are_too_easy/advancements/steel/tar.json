@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/coking",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pitch"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.tar.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.tar.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "distillation_column_tar": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "distillation_column",
+        "recipe": "tar"
+      }
+    }
+  }
+}

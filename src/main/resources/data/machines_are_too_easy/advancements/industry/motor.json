@@ -1,0 +1,28 @@
+{
+  "parent": "machines_are_too_easy:industry/powered",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:electric_motor"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.motor.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.motor.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:electric_motor"
+          }
+        ]
+      }
+    }
+  }
+}

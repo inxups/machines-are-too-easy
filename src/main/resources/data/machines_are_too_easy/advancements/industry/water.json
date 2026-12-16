@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/rotor",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:water_wheel"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.water.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.water.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:water_wheel"
+          }
+        ]
+      }
+    }
+  }
+}

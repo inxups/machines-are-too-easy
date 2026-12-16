@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:ores/centrifuge",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:lead_concentrate"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.silver.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.silver.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_silver_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "silver_tailings"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:ores/washer",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_concentrate"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.wash.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.wash.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ore_washer_iron_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "iron_crushed"
+      }
+    }
+  }
+}

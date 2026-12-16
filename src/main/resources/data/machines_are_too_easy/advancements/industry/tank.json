@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/powered",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_tank"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.tank.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.tank.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:industrial_tank"
+          }
+        ]
+      }
+    }
+  }
+}

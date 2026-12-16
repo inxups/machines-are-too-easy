@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:steel/coking",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:blast_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.blast.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.blast.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:blast_furnace"
+          }
+        ]
+      }
+    }
+  }
+}

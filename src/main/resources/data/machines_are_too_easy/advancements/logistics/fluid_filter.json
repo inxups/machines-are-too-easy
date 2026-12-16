@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:logistics/washer",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_tank"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.fluid_filter.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.fluid_filter.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:steel/heat",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:alloy_smelter"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.smelter.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.smelter.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:alloy_smelter"
+          }
+        ]
+      }
+    }
+  }
+}

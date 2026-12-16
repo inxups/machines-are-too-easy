@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/coking",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:sulfur"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.scrub.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.scrub.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_scrub": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "scrub"
+      }
+    }
+  }
+}

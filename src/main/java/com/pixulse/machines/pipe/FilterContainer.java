@@ -2,12 +2,14 @@ package com.pixulse.machines.pipe;
 
 import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.fluid.MATEFluid;
+import com.pixulse.machines.register.MATEAdvancements;
 import moddedmite.rustedironcore.api.multiblock.BlockPos;
 import net.minecraft.Container;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumFace;
 import net.minecraft.ICrafting;
 import net.minecraft.ItemStack;
+import net.minecraft.ServerPlayer;
 import net.minecraft.Slot;
 
 /** Inventory slots are samples only. No items are moved to or stored in a pipe. */
@@ -80,7 +82,19 @@ public final class FilterContainer extends Container {
             next = new PortFilter(stack.itemID, stack.getItemSubtype(), null, old.stock());
         } else return false;
         if (action != PRIORITY && action != CLEAR) next = next.ranked(old.priority());
-        if (!next.equals(old)) PipeNetworks.filter(world, pos, face, next);
+        if (!next.equals(old)) {
+            PipeNetworks.filter(world, pos, face, next);
+            if (player instanceof ServerPlayer server && action != CLEAR) {
+                boolean source = settings.mode(pos, face) == PipeSettings.Mode.EXTRACT;
+                if (action == PRIORITY) {
+                    if (!source) MATEAdvancements.logistics(server, "priority");
+                } else if (action == LESS || action == MORE) {
+                    if (next.stock() > 0) MATEAdvancements.logistics(server, source ? "reserve" : "limit");
+                } else {
+                    MATEAdvancements.logistics(server, liquid() ? "fluid_filter" : "item_filter");
+                }
+            }
+        }
         return true;
     }
 

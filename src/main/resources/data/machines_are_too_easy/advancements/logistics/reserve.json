@@ -1,0 +1,20 @@
+{
+  "parent": "machines_are_too_easy:logistics/item_filter",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.logistics.reserve.title"
+    },
+    "description": {
+      "translate": "mate.advancement.logistics.reserve.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "action": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

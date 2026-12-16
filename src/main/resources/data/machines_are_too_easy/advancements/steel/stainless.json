@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:steel/chromium",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:stainless_steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.stainless.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.stainless.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:stainless_steel_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

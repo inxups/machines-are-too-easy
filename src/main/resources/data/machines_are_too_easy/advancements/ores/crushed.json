@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:ores/root",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:iron_crushed"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.crushed.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.crushed.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:iron_crushed"
+          }
+        ]
+      }
+    }
+  }
+}

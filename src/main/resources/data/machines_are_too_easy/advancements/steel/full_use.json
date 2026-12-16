@@ -1,0 +1,46 @@
+{
+  "parent": "machines_are_too_easy:steel/coking",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:resin"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.full_use.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.full_use.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "blast_furnace_pig_iron": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "blast_furnace",
+        "recipe": "pig_iron"
+      }
+    },
+    "distillation_column_tar": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "distillation_column",
+        "recipe": "tar"
+      }
+    },
+    "reactor_scrub": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "scrub"
+      }
+    },
+    "reactor_fertilizer": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "fertilizer"
+      }
+    }
+  }
+}

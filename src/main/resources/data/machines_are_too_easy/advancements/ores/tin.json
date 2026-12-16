@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:ores/washer",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tin_concentrate"
+    },
+    "title": {
+      "translate": "mate.advancement.ores.tin.title"
+    },
+    "description": {
+      "translate": "mate.advancement.ores.tin.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ore_washer_tin_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "tin_crushed"
+      }
+    }
+  }
+}

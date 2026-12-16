@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:industry/refinery",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:oil_residue"
+    },
+    "title": {
+      "translate": "mate.advancement.industry.residue.title"
+    },
+    "description": {
+      "translate": "mate.advancement.industry.residue.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:oil_residue"
+          }
+        ]
+      }
+    }
+  }
+}

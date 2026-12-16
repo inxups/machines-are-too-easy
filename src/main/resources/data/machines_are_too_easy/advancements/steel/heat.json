@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:steel/chromium",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:heat_resistant_steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.steel.heat.title"
+    },
+    "description": {
+      "translate": "mate.advancement.steel.heat.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "induction_furnace_heat_resistant_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "induction_furnace",
+        "recipe": "heat_resistant_steel"
+      }
+    }
+  }
+}
