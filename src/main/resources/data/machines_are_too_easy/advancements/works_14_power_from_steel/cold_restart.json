@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/two_gas_feeds",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_turbine"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.cold_restart.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.cold_restart.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "restart": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "restart"
+      }
+    }
+  }
+}

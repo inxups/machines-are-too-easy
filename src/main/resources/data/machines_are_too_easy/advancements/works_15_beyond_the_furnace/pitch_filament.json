@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/titanium_in_tailings",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precursor_fiber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.pitch_filament.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.pitch_filament.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_precursor": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "precursor"
+      }
+    },
+    "tube_furnace_carbon": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "carbon"
+      }
+    }
+  }
+}

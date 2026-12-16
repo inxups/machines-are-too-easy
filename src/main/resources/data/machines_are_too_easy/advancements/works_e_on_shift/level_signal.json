@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/first_survey",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:dispatch_panel"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.level_signal.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.level_signal.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "level": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "level"
+      }
+    }
+  }
+}

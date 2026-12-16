@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/high_voltage_bus",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pressure_boiler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.coal_returns.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.coal_returns.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "pressure_boiler_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pressure_boiler",
+        "recipe": "*"
+      }
+    },
+    "hp_turbine_expand": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "hp_turbine",
+        "recipe": "expand"
+      }
+    }
+  }
+}

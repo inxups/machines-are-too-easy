@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_10_the_first_bus/old_line_new_cell",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:adsorber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_10_the_first_bus.separate_air.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_10_the_first_bus.separate_air.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "adsorber_air": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "adsorber",
+        "recipe": "air"
+      }
+    }
+  }
+}

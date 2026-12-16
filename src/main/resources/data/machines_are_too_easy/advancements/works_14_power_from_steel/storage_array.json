@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/substation",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:storage_array"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.storage_array.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.storage_array.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_storage_array": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "storage_array"
+      }
+    }
+  }
+}

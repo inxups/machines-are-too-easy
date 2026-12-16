@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/a_little_charge",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:lead_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.lead_from_silver.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.lead_from_silver.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kiln_lead": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "lead"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/four_wires",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.precision_frame.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.precision_frame.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_precision_frameany": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "precision_frame*"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rubber_sheet"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.rubber_trees.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.rubber_trees.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "oil_press_latex": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "oil_press",
+        "recipe": "latex"
+      }
+    },
+    "latex": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "latex"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oil_press_latex",
+      "latex"
+    ]
+  ]
+}

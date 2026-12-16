@@ -1,0 +1,100 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/second_lap",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:boiler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.full_steam_cycle.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.full_steam_cycle.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "boiler_coal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "coal"
+      }
+    },
+    "boiler_coke": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "coke"
+      }
+    },
+    "boiler_heavy_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "heavy_oil"
+      }
+    },
+    "boiler_biogas": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "biogas"
+      }
+    },
+    "boiler_blast_gas": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "blast_gas"
+      }
+    },
+    "boiler_coke_gas": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "coke_gas"
+      }
+    },
+    "steam_turbine_turbine": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "steam_turbine",
+        "recipe": "turbine"
+      }
+    },
+    "condenser_condense": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "condenser",
+        "recipe": "condense"
+      }
+    },
+    "boiler_return_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "return_*"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "boiler_coal",
+      "boiler_coke",
+      "boiler_heavy_oil",
+      "boiler_biogas",
+      "boiler_blast_gas",
+      "boiler_coke_gas"
+    ],
+    [
+      "steam_turbine_turbine"
+    ],
+    [
+      "condenser_condense"
+    ],
+    [
+      "boiler_return_any"
+    ]
+  ]
+}

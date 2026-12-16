@@ -1,0 +1,53 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/five_tailings",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pickling_vat"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.beyond_iron.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.beyond_iron.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "pickling_vat_copper_concentrate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "copper_concentrate"
+      }
+    },
+    "pickling_vat_tin_concentrate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "tin_concentrate"
+      }
+    },
+    "pickling_vat_silver_concentrate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "silver_concentrate"
+      }
+    },
+    "pickling_vat_gold_concentrate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "gold_concentrate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pickling_vat_copper_concentrate",
+      "pickling_vat_tin_concentrate",
+      "pickling_vat_silver_concentrate",
+      "pickling_vat_gold_concentrate"
+    ]
+  ]
+}

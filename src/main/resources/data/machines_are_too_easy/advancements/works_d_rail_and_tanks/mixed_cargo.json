@@ -1,0 +1,30 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/bulk_load",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:cargo_pod"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.mixed_cargo.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.mixed_cargo.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_cargo_pod": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "cargo_pod"
+      }
+    },
+    "depot": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "depot"
+      }
+    }
+  }
+}

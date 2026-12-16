@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/cleaner_steel",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.two_coolants.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.two_coolants.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_coolant": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "coolant"
+      }
+    }
+  }
+}

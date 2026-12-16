@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/beyond_bread",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.plant_lubricant.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.plant_lubricant.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_vegetable_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "vegetable_oil"
+      }
+    },
+    "assembler_motor_lubricant": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "motor_lubricant"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/powered_shelves",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:auto_warehouse"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.automated_storage.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.automated_storage.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "auto_warehouse": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "auto_warehouse"
+      }
+    }
+  }
+}

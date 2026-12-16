@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.assembler;
 
+import com.pixulse.machines.register.MATEAdvancements;
+
 import com.pixulse.machines.recipe.AssemblerRecipe;
 import net.minecraft.*;
 import java.util.ArrayList;
@@ -154,6 +156,7 @@ final class StockLink {
                 tile.order = new StockLink(tile);
                 tile.order.parent = a;
                 tile.order.recipe = r.id();
+                MATEAdvancements.activity(player, "bind");
                 message(player, "on");
             }
             tile.markDirty();
@@ -175,6 +178,7 @@ final class StockLink {
         var e = wh.stock.find(sample);
         if (e == null)
             return 0;
+        if (e.min > 0 && e.count < e.min) tile.recordActivity("alarm");
         return e.min > 0 ? e.count < e.min ? 15 : 0 : e.count > 0 ? 15 : 0;
     }
 
@@ -210,8 +214,11 @@ final class StockLink {
 
     void dispatched(AssemblerRecipe r) {
         var wh = parent();
-        if (wh != null && !r.products().isEmpty())
-            wh.stock.dispatched(r.products().get(0), tile.getWorldObj().getTotalWorldTime());
+        if (wh != null && !r.products().isEmpty()) {
+            var product = r.products().get(0);
+            wh.stock.dispatched(product, tile.getWorldObj().getTotalWorldTime());
+            tile.recordActivity("dispatch");
+        }
         permitted = false;
         refresh = 0;
     }

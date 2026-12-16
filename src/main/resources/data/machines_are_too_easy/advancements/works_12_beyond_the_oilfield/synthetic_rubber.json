@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/four_streams",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:raw_rubber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.synthetic_rubber.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.synthetic_rubber.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_rubber": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "rubber"
+      }
+    }
+  }
+}

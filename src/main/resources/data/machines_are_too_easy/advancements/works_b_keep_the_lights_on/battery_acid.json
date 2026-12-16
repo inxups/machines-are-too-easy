@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/sulfur_oxides",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.battery_acid.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.battery_acid.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_sulfuric_acid": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "sulfuric_acid"
+      }
+    },
+    "reactor_battery_acid": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "battery_acid"
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/heavy_casing",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_energy_hatch"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.three_hatches.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.three_hatches.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gravitic_energy_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:gravitic_energy_hatch"
+          }
+        ]
+      }
+    },
+    "gravitic_item_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:gravitic_item_hatch"
+          }
+        ]
+      }
+    },
+    "gravitic_fluid_hatch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:gravitic_fluid_hatch"
+          }
+        ]
+      }
+    }
+  }
+}

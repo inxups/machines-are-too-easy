@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/by_the_rod",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:bearing"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.a_pair_of_bearings.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.a_pair_of_bearings.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lathe_bearing": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "lathe",
+        "recipe": "bearing"
+      }
+    }
+  }
+}

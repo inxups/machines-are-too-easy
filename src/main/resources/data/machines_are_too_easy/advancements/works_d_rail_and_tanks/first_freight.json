@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:freight_station"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.first_freight.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.first_freight.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "load_cart": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "load_cart"
+      }
+    }
+  }
+}

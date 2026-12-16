@@ -1,0 +1,43 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/mine_or_clay",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:carbon_dust"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.carbon_sources.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.carbon_sources.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milling_machine_charcoal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "charcoal"
+      }
+    },
+    "crush_item_coke": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_item_coke"
+      }
+    },
+    "crush_item_oil_residue": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_item_oil_residue"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "milling_machine_charcoal",
+      "crush_item_coke",
+      "crush_item_oil_residue"
+    ]
+  ]
+}

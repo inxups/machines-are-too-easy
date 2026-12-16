@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_10_the_first_bus/long_chains",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_bus"
+    },
+    "title": {
+      "translate": "mate.advancement.works_10_the_first_bus.eight_sections.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_10_the_first_bus.eight_sections.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_industrial_bus": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "industrial_bus"
+      }
+    }
+  }
+}

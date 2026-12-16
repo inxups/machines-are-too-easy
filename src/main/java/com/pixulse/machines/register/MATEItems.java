@@ -198,6 +198,7 @@ public final class MATEItems {
                 MachinesAreTooEasy.NAMESPACE + ":gravitic_link_card")
                 .setUnlocalizedName("gravitic_link_card")
                 .setCreativeTab(tab);
+        MATEAdvancements.index("gravitic_link_card", graviticLinkCard);
         graviticAlloyIngot = registerComponent(registry, tab, "gravitic_alloy_ingot", Material.adamantium);
         singularityCore = registerComponent(registry, tab, "singularity_core", Material.adamantium)
                 .setMaxStackSize(16);

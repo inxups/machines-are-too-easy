@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/eight_thousand",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:condenser"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.water_again.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.water_again.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "condenser_condense": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "condenser",
+        "recipe": "condense"
+      }
+    }
+  }
+}

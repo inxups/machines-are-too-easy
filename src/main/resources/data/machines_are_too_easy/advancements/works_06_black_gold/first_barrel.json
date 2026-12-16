@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/prospector",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pumpjack"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.first_barrel.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.first_barrel.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "pumpjack_pump": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pumpjack",
+        "recipe": "pump"
+      }
+    }
+  }
+}

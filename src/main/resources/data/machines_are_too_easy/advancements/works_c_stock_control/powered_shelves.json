@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/first_cabinet",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rack_warehouse"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.powered_shelves.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.powered_shelves.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rack_pipe": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "rack_pipe"
+      }
+    }
+  }
+}

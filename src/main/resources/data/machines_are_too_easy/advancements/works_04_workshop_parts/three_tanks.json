@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/open_and_shut",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_tank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.three_tanks.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.three_tanks.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_pressure_tanks": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "pressure_tanks"
+      }
+    }
+  }
+}

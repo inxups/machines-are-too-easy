@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/back_to_the_farm",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:resin"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.forest_orders.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.forest_orders.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_urea_resin": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "urea_resin"
+      }
+    }
+  }
+}

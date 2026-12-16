@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/vacuum_distillation",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tube_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.hydrogen_from_oil.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.hydrogen_from_oil.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tube_furnace_reform": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "reform"
+      }
+    },
+    "distillation_column_aromatics": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "distillation_column",
+        "recipe": "aromatics"
+      }
+    }
+  }
+}

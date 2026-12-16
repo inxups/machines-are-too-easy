@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/colder_than_air",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:cold_box"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.head_start.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.head_start.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precool": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "precool"
+      }
+    }
+  }
+}

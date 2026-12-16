@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/cut_your_teeth",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gearbox"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.low_gear.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.low_gear.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_gearbox": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "gearbox"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/gas_buffer",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_sphere"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.gas_sphere.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.gas_sphere.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sphere": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "sphere"
+      }
+    }
+  }
+}

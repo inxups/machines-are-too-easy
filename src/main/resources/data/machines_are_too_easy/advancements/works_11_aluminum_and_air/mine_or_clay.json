@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:salt_cell"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.mine_or_clay.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.mine_or_clay.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "reactor_leach": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "leach"
+      }
+    },
+    "reactor_kaolin": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "kaolin"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reactor_leach",
+      "reactor_kaolin"
+    ]
+  ]
+}

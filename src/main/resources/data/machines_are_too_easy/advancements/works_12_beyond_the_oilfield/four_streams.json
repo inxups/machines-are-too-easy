@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/cracked_gas",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:olefin_column"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.four_streams.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.four_streams.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "olefin_column_olefins": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "olefin_column",
+        "recipe": "olefins"
+      }
+    }
+  }
+}

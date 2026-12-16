@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/demand_start",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steel_cabinet"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.delivery_receipt.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.delivery_receipt.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "receipt": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "receipt"
+      }
+    }
+  }
+}

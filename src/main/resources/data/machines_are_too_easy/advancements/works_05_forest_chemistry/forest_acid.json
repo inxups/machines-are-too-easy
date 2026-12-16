@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/three_gifts_of_wood",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.forest_acid.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.forest_acid.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_wood_acid": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "wood_acid"
+      }
+    }
+  }
+}

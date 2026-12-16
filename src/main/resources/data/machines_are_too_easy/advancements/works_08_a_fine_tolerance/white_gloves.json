@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/remove_the_scale",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:clean_steel"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.white_gloves.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.white_gloves.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_washer_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_washer",
+        "recipe": "steel"
+      }
+    }
+  }
+}

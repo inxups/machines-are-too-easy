@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/single_product",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tower_silo"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.million_capacity.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.million_capacity.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "silo": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "silo"
+      }
+    }
+  }
+}

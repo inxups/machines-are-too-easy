@@ -1,0 +1,29 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/stone_to_metal",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:chromium_dust"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.new_veins.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.new_veins.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "crush_tile_chromite": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_chromite"
+      }
+    },
+    "crush_tile_laterite": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_laterite"
+      }
+    }
+  }
+}

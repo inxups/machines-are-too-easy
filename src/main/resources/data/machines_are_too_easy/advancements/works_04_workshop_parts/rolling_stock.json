@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rolling_mill"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.rolling_stock.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.rolling_stock.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "rolling_mill_any_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "rolling_mill",
+        "recipe": "*_plate"
+      }
+    },
+    "rolling_mill_aluminum": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "rolling_mill",
+        "recipe": "aluminum"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rolling_mill_any_plate",
+      "rolling_mill_aluminum"
+    ]
+  ]
+}

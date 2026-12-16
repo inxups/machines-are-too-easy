@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:transformer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.circuit_breaker.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.circuit_breaker.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "assembler_fuse": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "fuse"
+      }
+    },
+    "assembler_relay": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "relay"
+      }
+    },
+    "assembler_copper_busbar": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "copper_busbar"
+      }
+    },
+    "assembler_breaker": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "breaker"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/first_freight",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:bulk_tank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.buffer_tank.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.buffer_tank.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "liquid_in": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "liquid_in"
+      }
+    },
+    "liquid_out": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "liquid_out"
+      }
+    }
+  }
+}

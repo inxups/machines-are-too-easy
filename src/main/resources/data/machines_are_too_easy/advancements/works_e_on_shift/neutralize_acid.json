@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/recover_ammonia",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:slag"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.neutralize_acid.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.neutralize_acid.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "treatment_plant_neutralise": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "treatment_plant",
+        "recipe": "neutralise"
+      }
+    }
+  }
+}

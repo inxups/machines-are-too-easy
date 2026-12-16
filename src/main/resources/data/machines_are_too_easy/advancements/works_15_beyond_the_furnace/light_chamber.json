@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/chlorination",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:vacuum_chamber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.light_chamber.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.light_chamber.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "vacuum_furnace_light": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "light"
+      }
+    }
+  }
+}

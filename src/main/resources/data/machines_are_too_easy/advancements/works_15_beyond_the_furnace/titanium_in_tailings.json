@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/first_arc",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:titanium_concentrate"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.titanium_in_tailings.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.titanium_in_tailings.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_titanium": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "titanium"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/thin_film",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:oil_residue"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.other_oils.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.other_oils.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_mineral_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "mineral_oil"
+      }
+    },
+    "reactor_solvent": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "solvent"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reactor_mineral_oil",
+      "reactor_solvent"
+    ]
+  ]
+}

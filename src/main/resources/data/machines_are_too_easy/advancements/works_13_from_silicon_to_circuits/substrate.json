@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/nitrogen_winding",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:insulating_board"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.substrate.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.substrate.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_board": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "board"
+      }
+    }
+  }
+}

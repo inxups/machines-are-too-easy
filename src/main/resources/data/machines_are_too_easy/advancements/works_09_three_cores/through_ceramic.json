@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_09_three_cores/circuit_breaker",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:heater_wire"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.through_ceramic.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.through_ceramic.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_heater_wire": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "heater_wire"
+      }
+    },
+    "assembler_heater": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "heater"
+      }
+    }
+  }
+}

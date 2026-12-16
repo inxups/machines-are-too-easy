@@ -1,0 +1,52 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/five_ores",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:centrifuge"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.five_tailings.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.five_tailings.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_iron_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "iron_tailings"
+      }
+    },
+    "centrifuge_copper_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "copper_tailings"
+      }
+    },
+    "centrifuge_tin_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "tin_tailings"
+      }
+    },
+    "centrifuge_silver_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "silver_tailings"
+      }
+    },
+    "centrifuge_gold_tailings": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "gold_tailings"
+      }
+    }
+  }
+}

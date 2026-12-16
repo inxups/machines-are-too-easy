@@ -1,0 +1,30 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/another_use_for_quartz",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:quartz_sand"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.sand_to_glass.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.sand_to_glass.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "crush_tile_sand": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_sand"
+      }
+    },
+    "kiln_glass": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "glass"
+      }
+    }
+  }
+}

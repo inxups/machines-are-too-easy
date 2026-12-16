@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.refinery;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.fluid.FluidTank;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.recipe.RefineryRecipe;
@@ -26,6 +28,7 @@ import com.pixulse.machines.machine.SingleInputMachineTile;
 import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 
 public final class RefineryTile extends SingleInputMachineTile implements RustedEnergyProvider, MultiblockListener {
+    private final ActivityLog activities = new ActivityLog(this);
     public static final int OUTPUT_SLOT = 0;
     private static final int DEFAULT_PROGRESS_TOTAL = 200;
     private static final int ENERGY_CAPACITY = 10_000;
@@ -71,6 +74,7 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
             return false;
         }
         MATENetwork.openRefinery(serverPlayer, this);
+        activities.inspect(serverPlayer);
         return true;
     }
 
@@ -160,6 +164,7 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
             }
             if (recipe.hasFluidOutput()) {
                 outputTank.fill(recipe.outputFluid(), recipe.outputFluidAmount(), false);
+                activities.record("refine");
             }
             markDirty();
         } else if (recipe.energyPerTick() == 0) {
@@ -395,6 +400,7 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        activities.load(tag);
         energy.readFromNBT(tag);
         formationRequested = tag.getBoolean("FormationRequested");
         String loadedRecipe = tag.getString("ActiveRecipe");
@@ -409,6 +415,7 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        activities.save(tag);
         energy.writeToNBT(tag);
         tag.setBoolean("FormationRequested", formationRequested);
         tag.setInteger("Progress", progress);

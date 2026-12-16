@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/tool_steel",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:hardened_tool_steel"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.harden_and_mill.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.harden_and_mill.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "heat_treatment_furnace_temper": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "heat_treatment_furnace",
+        "recipe": "temper"
+      }
+    },
+    "milling_machine_tool": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "tool"
+      }
+    }
+  }
+}

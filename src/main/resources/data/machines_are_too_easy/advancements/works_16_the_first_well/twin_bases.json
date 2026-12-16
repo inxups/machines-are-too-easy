@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/focal_point",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_pylon_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.twin_bases.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.twin_bases.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_pylon": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "pylon"
+      }
+    }
+  }
+}

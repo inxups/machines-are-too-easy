@@ -1,0 +1,39 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/final_seal",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:synthesis_tower"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.three_deliveries.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.three_deliveries.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "synthesis_tower_methanol": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "synthesis_tower",
+        "recipe": "methanol"
+      }
+    },
+    "reactor_gasket": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "gasket"
+      }
+    },
+    "vacuum_column_vacuum": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_column",
+        "recipe": "vacuum"
+      }
+    }
+  }
+}

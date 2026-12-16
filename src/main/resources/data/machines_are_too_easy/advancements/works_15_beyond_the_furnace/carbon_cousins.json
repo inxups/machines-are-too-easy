@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/pressure_die",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pressure_die"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.carbon_cousins.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.carbon_cousins.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "arc_furnace_diamond": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "arc_furnace",
+        "recipe": "diamond"
+      }
+    }
+  }
+}

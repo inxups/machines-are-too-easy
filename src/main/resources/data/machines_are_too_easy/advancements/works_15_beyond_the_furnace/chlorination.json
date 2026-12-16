@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/titanium_in_tailings",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.chlorination.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.chlorination.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_titanium": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "titanium"
+      }
+    },
+    "vacuum_furnace_titanium": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "titanium"
+      }
+    }
+  }
+}

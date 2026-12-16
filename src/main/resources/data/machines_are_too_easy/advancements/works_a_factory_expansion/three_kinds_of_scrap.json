@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/ancient_frames",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:sintering_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.three_kinds_of_scrap.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.three_kinds_of_scrap.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sintering_furnace_recycle_any_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "recycle_*_plate"
+      }
+    },
+    "sintering_furnace_recycle_any_wire": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "recycle_*_wire"
+      }
+    },
+    "sintering_furnace_recycle_any_rod": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "recycle_*_rod"
+      }
+    }
+  }
+}

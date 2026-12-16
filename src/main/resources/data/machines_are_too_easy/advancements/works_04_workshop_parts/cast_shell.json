@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/rolling_stock",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:housing"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.cast_shell.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.cast_shell.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_housing": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "housing"
+      }
+    }
+  }
+}

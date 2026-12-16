@@ -1,0 +1,58 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/circuit_boards",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:control_board"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.electronics_order.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.electronics_order.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "circuit_fab_controller": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "circuit_fab",
+        "recipe": "controller"
+      }
+    },
+    "coil_winder_precision": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "coil_winder",
+        "recipe": "precision"
+      }
+    },
+    "vacuum_furnace_chamber": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "chamber"
+      }
+    },
+    "vacuum_furnace_light": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "light"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "circuit_fab_controller"
+    ],
+    [
+      "coil_winder_precision"
+    ],
+    [
+      "vacuum_furnace_chamber",
+      "vacuum_furnace_light"
+    ]
+  ]
+}

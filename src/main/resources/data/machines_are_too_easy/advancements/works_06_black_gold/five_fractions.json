@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/leave_the_salt_behind",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:distillation_column"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.five_fractions.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.five_fractions.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "distillation_column_crude": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "distillation_column",
+        "recipe": "crude"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/eight_beams",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_link_card"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.first_frequency.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.first_frequency.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "frequency": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "frequency"
+      }
+    }
+  }
+}

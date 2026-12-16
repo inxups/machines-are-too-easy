@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/finding_sulfur",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rubber_sheet"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.bounce_back.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.bounce_back.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_cure": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "cure"
+      }
+    }
+  }
+}

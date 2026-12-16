@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/both_sides",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:dispatch_panel"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.one_second.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.one_second.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "delay": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "delay"
+      }
+    }
+  }
+}

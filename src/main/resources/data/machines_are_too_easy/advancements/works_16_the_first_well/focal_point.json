@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/confinement",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_focal_pole"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.focal_point.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.focal_point.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_pole": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "pole"
+      }
+    },
+    "precision_assembler_sapphire_pole": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "sapphire_pole"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "precision_assembler_pole",
+      "precision_assembler_sapphire_pole"
+    ]
+  ]
+}

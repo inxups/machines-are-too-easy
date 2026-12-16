@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:arc_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.first_arc.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.first_arc.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "arc_furnace_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "arc_furnace",
+        "recipe": "*"
+      }
+    }
+  }
+}

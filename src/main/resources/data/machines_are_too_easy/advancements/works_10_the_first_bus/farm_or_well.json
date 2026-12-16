@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_10_the_first_bus/old_line_new_cell",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tube_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.works_10_the_first_bus.farm_or_well.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_10_the_first_bus.farm_or_well.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tube_furnace_ethanol": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "ethanol"
+      }
+    },
+    "tube_furnace_crack": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "crack"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tube_furnace_ethanol",
+      "tube_furnace_crack"
+    ]
+  ]
+}

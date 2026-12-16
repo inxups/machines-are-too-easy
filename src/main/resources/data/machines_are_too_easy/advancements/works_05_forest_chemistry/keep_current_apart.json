@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/under_pressure",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:phenolic_insulator"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.keep_current_apart.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.keep_current_apart.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "stamping_press_insulators": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "insulators"
+      }
+    }
+  }
+}

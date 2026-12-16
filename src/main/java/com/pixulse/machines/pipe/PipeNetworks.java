@@ -357,6 +357,10 @@ public final class PipeNetworks {
         if (n.pipe.medium() != PipeBlock.Medium.ENERGY) {
             if (n.lastDelivery >= world.getTotalWorldTime() - 100) {
                 MATEAdvancements.logistics(player, n.pipe.medium() == PipeBlock.Medium.ITEM ? "delivery" : "flow");
+                if (n.pipe == com.pixulse.machines.register.MATEBlocks.conveyor)
+                    MATEAdvancements.activity(player, "conveyor");
+                if (n.pipe.medium() == PipeBlock.Medium.FLUID && n.targets.stream().anyMatch(port -> port.refilled))
+                    MATEAdvancements.activity(player, "refill");
             }
             player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationWithSubstitutions(
                     "mate.grid.logistics", n.sources.size(), n.targets.size(), n.input,
@@ -541,6 +545,7 @@ public final class PipeNetworks {
         private long period = Long.MIN_VALUE;
         private int moved;
         boolean bank;
+        boolean filled, refilled;
         int voltage;
 
         final PortFilter filter;

@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/substation",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:substation"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.two_kilovolts.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.two_kilovolts.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "substation": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "substation"
+      }
+    }
+  }
+}

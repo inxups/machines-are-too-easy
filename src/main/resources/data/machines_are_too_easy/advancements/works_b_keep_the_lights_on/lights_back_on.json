@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/critical_loads",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:switchboard"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.lights_back_on.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.lights_back_on.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "restore": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "restore"
+      }
+    }
+  }
+}

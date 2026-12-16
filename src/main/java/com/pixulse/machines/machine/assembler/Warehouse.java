@@ -109,6 +109,28 @@ public final class Warehouse {
             return 0;
         return throughput - spent;
     }
+    /** Only actual pipe arrivals can close an automatic order. Manual deposits do not qualify. */
+    public void deliver(ItemStack stack, int count, IInventory source) {
+        long now = stock.clock.getAsLong();
+        Stock.Entry before = stock.find(stack);
+        int previous = before == null ? 0 : before.automaticTarget;
+        int due = stock.pending(new Stock.Key(stack), now);
+        int accepted = stock.insert(stack, count);
+        if (accepted <= 0 || due <= 0) return;
+        tile.recordActivity("receipt");
+        if (accepted > due || !(source instanceof AssemblerTile machine)
+                || machine.order == null || machine.order.parent() != this) return;
+        var recipe = machine.selectedRecipe();
+        if (recipe == null || recipe.products().isEmpty()
+                || !new Stock.Key(recipe.products().get(0)).equals(new Stock.Key(stack))) return;
+        Stock.Entry entry = stock.find(stack);
+        int low = entry.min > 0 ? entry.min : 64;
+        int high = entry.max > 0 ? entry.max : Math.max(256, low * 4);
+        if (previous != high && entry.count - accepted > low) return;
+        if (accepted == due && entry.count == high) tile.recordActivity("restocked");
+        else entry.automaticTarget = high;
+    }
+
     public void charge(int n) {
         if (spent == 0)
             tile.pay(power * 10);

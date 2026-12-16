@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_10_the_first_bus/eight_sections",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:insulation"
+    },
+    "title": {
+      "translate": "mate.advancement.works_10_the_first_bus.alternative_coils.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_10_the_first_bus.alternative_coils.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_pe_insulation": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "pe_insulation"
+      }
+    },
+    "coil_winder_pure_coil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "coil_winder",
+        "recipe": "pure_coil"
+      }
+    }
+  }
+}

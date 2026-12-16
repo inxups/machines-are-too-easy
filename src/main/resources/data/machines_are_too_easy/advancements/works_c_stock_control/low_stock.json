@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/information_card",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:stock_sensor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.low_stock.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.low_stock.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "alarm": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "alarm"
+      }
+    }
+  }
+}

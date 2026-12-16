@@ -89,15 +89,18 @@ public final class ProcessControl {
         return machine == IndustrialMachine.COLD_BOX || machine == IndustrialMachine.AIR_COLUMN;
     }
 
-    void advance(FluidTank secondary) {
+    boolean advance(FluidTank secondary) {
+        boolean precooled = false;
         // A charge is spent only after the output and startup power checks.
         if (acceptsCoolant() && quarters > 200 * 4 && secondary != null
                 && secondary.drain(MATEFluid.LIQUID_NITROGEN, 250, true) == 250) {
             secondary.drain(MATEFluid.LIQUID_NITROGEN, 250, false);
             quarters = 120 * 4;
+            precooled = true;
         }
         if (thermal()) quarters = move(quarters, target.kelvin() * 4, target.temperatureStep());
         else pressure = move(pressure, target.pascal(), target.pressureStep());
+        return precooled;
     }
 
     boolean idle() {

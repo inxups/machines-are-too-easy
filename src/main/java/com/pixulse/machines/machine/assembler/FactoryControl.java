@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.assembler;
 
+import com.pixulse.machines.register.MATEAdvancements;
+
 import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 import com.pixulse.machines.pipe.PipeTransfer;
 import net.minecraft.AxisAlignedBB;
@@ -82,6 +84,8 @@ final class FactoryControl {
                 }
             }
         }
+        if (player != null && count > 0) MATEAdvancements.activity(player, "scan");
+        if (mode == 1 && waiting > 0) tile.recordActivity("waiting");
         if (player != null) message(player, "summary", count, working, faults, waiting, signal());
         return mode == 1 ? waiting : faults;
     }
@@ -136,7 +140,10 @@ final class FactoryControl {
         } else if (mode <= 1) {
             if (Math.floorMod(tick + x + z, 20) == 0) set(survey(null) > 0 ? 15 : 0);
         } else if (mode == 2) {
-            if (tick % 5 == 0) set(sensor(x, y - 1, z));
+            if (tick % 5 == 0) {
+                set(sensor(x, y - 1, z));
+                if (signal() > 0) tile.recordActivity("level");
+            }
         } else {
             var rotation = AssemblerStructure.rotation(world.getBlockMetadata(x, y, z));
             boolean a = powered(rotation.rotate(EnumFace.WEST));
@@ -148,6 +155,10 @@ final class FactoryControl {
                 case 5 -> delay == 20;
                 default -> !b && (a || signal() > 0);
             };
+            if (high && mode == 3) tile.recordActivity("and");
+            if (high && mode == 4 && a != b) tile.recordActivity("or");
+            if (high && mode == 5) tile.recordActivity("delay");
+            if (mode == 6 && b && signal() > 0) tile.recordActivity("reset");
             set(high ? 15 : 0);
         }
     }

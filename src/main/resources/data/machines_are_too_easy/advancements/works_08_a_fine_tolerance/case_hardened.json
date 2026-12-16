@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/oil_quench",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steel_gear_blank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.case_hardened.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.case_hardened.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_steel_blank": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "steel_blank"
+      }
+    },
+    "heat_treatment_furnace_carburize": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "heat_treatment_furnace",
+        "recipe": "carburize"
+      }
+    },
+    "milling_machine_hardened": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "hardened"
+      }
+    }
+  }
+}

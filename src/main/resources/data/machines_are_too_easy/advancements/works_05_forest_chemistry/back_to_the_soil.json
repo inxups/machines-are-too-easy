@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/waste_to_gas",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.back_to_the_soil.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.back_to_the_soil.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_organic": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "organic"
+      }
+    },
+    "reactor_manure": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "manure"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reactor_organic",
+      "reactor_manure"
+    ]
+  ]
+}

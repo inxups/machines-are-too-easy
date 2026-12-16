@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/gas_fired",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_generator"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.six_gases.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.six_gases.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gas_generator_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "gas_generator",
+        "recipe": "*"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/oil_quench",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_shaft"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.precision_drive.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.precision_drive.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_lathe_shaft": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_lathe",
+        "recipe": "shaft"
+      }
+    }
+  }
+}

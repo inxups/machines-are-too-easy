@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/bounce_back",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:belt"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.on_a_roll.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.on_a_roll.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rolling_mill_belt": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "rolling_mill",
+        "recipe": "belt"
+      }
+    }
+  }
+}

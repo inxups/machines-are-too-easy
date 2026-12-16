@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/harden_and_mill",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:cutting_tool"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.six_tools.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.six_tools.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milling_machine_hard_tool": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "hard_tool"
+      }
+    }
+  }
+}

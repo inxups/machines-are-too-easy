@@ -1,0 +1,39 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/low_gear",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:electric_pump"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.oilfield_contract.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.oilfield_contract.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "assembler_pump": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "pump"
+      }
+    },
+    "assembler_gearbox": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "gearbox"
+      }
+    },
+    "assembler_pumpjack": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "pumpjack"
+      }
+    }
+  }
+}

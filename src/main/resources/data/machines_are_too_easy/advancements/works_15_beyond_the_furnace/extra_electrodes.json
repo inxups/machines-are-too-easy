@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/purer_carbon",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:electrode"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.extra_electrodes.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.extra_electrodes.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sintering_furnace_graphite": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "graphite"
+      }
+    }
+  }
+}

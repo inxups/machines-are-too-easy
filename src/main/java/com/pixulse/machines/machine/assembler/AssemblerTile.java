@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.assembler;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.machine.OilIntake;
 import com.pixulse.machines.machine.energy.PowerUnit;
 import com.pixulse.machines.machine.energy.VoltageInput;
@@ -170,8 +172,17 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         return warehouse != null && warehouse.stock.total > 0
                 || machine != null && machine.vessel() && !fluidTank.isEmpty();
     }
+    private boolean overflowFeed;
+
+    public void receivedOverflow() {
+        if (machine == IndustrialMachine.FLARE_STACK) overflowFeed = true;
+    }
+
     private long completed;
     private final ProductionLog production = new ProductionLog();
+    private final ActivityLog activities = new ActivityLog(this);
+
+    public void recordActivity(String event) { activities.record(event); }
 
     void inspectProduction(ServerPlayer viewer) {
         if (canUseGui(viewer)) MATEAdvancements.inspectProduction(viewer, structureId, production::matches);
@@ -302,12 +313,19 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
             checkStructure(player);
         }
         if (formed && player instanceof ServerPlayer server && canUseGui(server)) {
+            activities.inspect(server);
+            if (cooling != null && cooling.connected()) MATEAdvancements.activity(server, "cooling");
+            if (machine == IndustrialMachine.BULK_BIN && warehouse.stock.total > 0)
+                MATEAdvancements.activity(server, "bulk_bin");
             var held = player.getHeldItemStack();
             if (held != null && held.getItem() == IndustrialPart.LINK_CARD.item) {
                 StockLink.click(this,server,held);
                 return;
             }
-            if (warehouse != null && warehouse.install(server,held)) return;
+            if (warehouse != null && warehouse.install(server,held)) {
+                MATEAdvancements.activity(server, "rack");
+                return;
+            }
             if (machine == IndustrialMachine.STOCK_SENSOR) {
                 warehouse.link.monitor(held);
                 StockLink.message(server,held == null ? "fill" : "monitor");
@@ -327,6 +345,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         }
         if (formed && player instanceof ServerPlayer server && player.getHeldItemStack() != null
                 && player.getHeldItemStack().getItem() == IndustrialPart.GRID_PROBE.item && grid == null) {
+            if (completed > 0 && canUseGui(server)) MATEAdvancements.activity(server, "batch_probe");
             String state = fault();
             server.sendChatToPlayer(ChatMessageComponent.createFromTranslationWithSubstitutions(
                     "mate.factory." + (state == null ? running ? "running" : "idle" : state),
@@ -611,7 +630,9 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                 running = true;
                 usesFluid = recipe.fluidAmount() > 0;
                 insufficientEnergy = false;
-                if (starting) control.advance(second);
+                if (starting) {
+                    if (control.advance(second)) activities.record("precool");
+                }
                 else progress += induction() ? furnace.advance() : 1;
                 dirty = true;
                 if (!starting && progress >= progressTotal) {
@@ -622,6 +643,11 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                         inventoryChanged = true;
                         completed++;
                         production.record(recipe.id());
+                        if (cooling != null) cooling.completed();
+                        if (machine == IndustrialMachine.FLARE_STACK && overflowFeed) {
+                            activities.record("overflow");
+                            overflowFeed = false;
+                        }
                         recent[secondIndex]++;
                         minuteCount++;
                     }
@@ -730,7 +756,10 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
             int excess = recipe.generatedEnergy() - energyBuffer.receiveEnergyInternal(recipe.generatedEnergy(), false);
             if (excess > 0 && machine == IndustrialMachine.STEAM_TURBINE) {
                 var brake = resistor();
-                if (brake != null) brake.dissipate(excess);
+                if (brake != null) {
+                    brake.dissipate(excess);
+                    activities.record("brake");
+                }
             }
         }
     }
@@ -1143,6 +1172,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (machine == IndustrialMachine.FLUID_STATION) tag.setInteger("DockMode",dockMode);
         tag.setLong("CompletedBatches", completed);
         production.save(tag);
+        activities.save(tag);
         if (cooling != null) cooling.save(tag);
         if (machine == IndustrialMachine.STEAM_TURBINE) tag.setInteger("TurbineMode", turbineMode);
         if (!locked.isEmpty()) tag.setString("FeedRecipe", locked.get(0).id());
@@ -1198,6 +1228,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (machine == IndustrialMachine.FLUID_STATION) dockMode = Math.floorMod(tag.getInteger("DockMode"),3);
         completed = tag.getLong("CompletedBatches");
         production.load(tag, recipes);
+        activities.load(tag);
         if (cooling != null) cooling.load(tag);
         turbineMode = Math.max(0, Math.min(2, tag.getInteger("TurbineMode")));
         String id = tag.getString("FeedRecipe");

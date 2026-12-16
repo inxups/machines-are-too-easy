@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/foundations",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:quicklime"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.recovered_lime.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.recovered_lime.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_wash": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "wash"
+      }
+    }
+  }
+}

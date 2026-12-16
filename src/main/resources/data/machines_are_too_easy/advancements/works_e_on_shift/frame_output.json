@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/clear_the_front",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.frame_output.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.frame_output.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "frame_out": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "frame_out"
+      }
+    }
+  }
+}

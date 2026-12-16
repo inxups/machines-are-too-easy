@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/rubber_trees",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:raw_rubber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.let_it_set.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.let_it_set.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_coagulate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "coagulate"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/rare_air",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:aluminum_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.light_industry.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.light_industry.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "salt_cell_aluminum": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "salt_cell",
+        "recipe": "aluminum"
+      }
+    },
+    "air_column_air": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "air_column",
+        "recipe": "air"
+      }
+    }
+  }
+}

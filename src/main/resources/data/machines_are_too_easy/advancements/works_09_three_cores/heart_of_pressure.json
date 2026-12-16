@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_09_three_cores/circuit_breaker",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pressure_unit"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.heart_of_pressure.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.heart_of_pressure.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_pressure_unit": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "pressure_unit"
+      }
+    }
+  }
+}

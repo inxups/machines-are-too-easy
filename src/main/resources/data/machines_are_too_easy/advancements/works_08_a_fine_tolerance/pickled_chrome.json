@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/clean_bearings",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pickled_chrome"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.pickled_chrome.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.pickled_chrome.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "pickling_vat_chrome": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "chrome"
+      }
+    }
+  }
+}

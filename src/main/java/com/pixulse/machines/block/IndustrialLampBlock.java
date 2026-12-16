@@ -1,5 +1,7 @@
 package com.pixulse.machines.block;
 
+import com.pixulse.machines.register.MATEAdvancements;
+
 import com.pixulse.machines.machine.industriallamp.IndustrialLampTile;
 import com.pixulse.machines.register.MATEBlocks;
 import moddedmite.rustedironcore.api.block.PickBlock;
@@ -20,6 +22,15 @@ public final class IndustrialLampBlock extends BlockContainer implements PickBlo
             setLightValue(1.0F);
         }
         setStepSound(soundMetalFootstep);
+    }
+
+    @Override
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player,
+                                    net.minecraft.EnumFace face, float hitX, float hitY, float hitZ) {
+        if (this != MATEBlocks.industrialLampLit || player.getHeldItemStack() != null) return false;
+        if (player instanceof net.minecraft.ServerPlayer server && player.canPlayerEdit(x, y, z, null))
+            MATEAdvancements.activity(server, "lamp");
+        return true;
     }
 
     @Override

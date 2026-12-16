@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/thin_film",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.before_the_quench.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.before_the_quench.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_quench_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "quench_oil"
+      }
+    }
+  }
+}

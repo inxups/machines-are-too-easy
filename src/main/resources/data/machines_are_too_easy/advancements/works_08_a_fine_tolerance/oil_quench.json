@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/tool_steel",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:quenched_rod"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.oil_quench.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.oil_quench.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "heat_treatment_furnace_quench": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "heat_treatment_furnace",
+        "recipe": "quench"
+      }
+    }
+  }
+}

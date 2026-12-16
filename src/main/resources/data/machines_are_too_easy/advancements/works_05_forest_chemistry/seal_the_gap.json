@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/bounce_back",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:seal"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.seal_the_gap.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.seal_the_gap.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_seal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "seal"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/carbon_sources",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:carbon_rod"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.carbon_rods.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.carbon_rods.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_carbon": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "carbon"
+      }
+    },
+    "sintering_furnace_electrode": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "electrode"
+      }
+    }
+  }
+}

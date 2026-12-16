@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/two_outputs",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:power_meter"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.meter_running.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.meter_running.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "meter": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "meter"
+      }
+    }
+  }
+}

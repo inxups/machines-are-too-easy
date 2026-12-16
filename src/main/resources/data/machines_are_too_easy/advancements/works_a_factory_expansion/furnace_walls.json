@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/sand_to_glass",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:refractory_bricks"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.furnace_walls.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.furnace_walls.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kiln_firebrick": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "firebrick"
+      }
+    }
+  }
+}

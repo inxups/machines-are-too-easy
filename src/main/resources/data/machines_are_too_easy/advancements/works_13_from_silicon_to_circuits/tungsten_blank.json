@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/cool_the_furnace",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tungsten_blank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.tungsten_blank.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.tungsten_blank.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sintering_furnace_tungsten": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "tungsten"
+      }
+    }
+  }
+}

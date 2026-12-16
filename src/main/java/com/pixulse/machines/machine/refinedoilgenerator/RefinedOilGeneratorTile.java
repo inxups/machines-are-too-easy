@@ -40,7 +40,11 @@ public final class RefinedOilGeneratorTile extends SolidFuelGeneratorTile {
         int cost = tank.getFluid() == MATEFluid.ETHANOL ? 2 : OIL_PER_TICK;
         if (tank.getAmount() < cost) return false;
         if (buffer.receiveEnergyInternal(RATE, true) != RATE) return false;
+        MATEFluid fuel = tank.getFluid();
         tank.drain(cost, false);
-        return buffer.receiveEnergyInternal(RATE, false) == RATE;
+        if (buffer.receiveEnergyInternal(RATE, false) != RATE) return false;
+        if (fuel == MATEFluid.DIESEL) activities.record("diesel");
+        if (fuel == MATEFluid.REFINED_OIL) activities.record("oil_power");
+        return true;
     }
 }

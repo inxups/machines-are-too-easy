@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/drawn_out",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:mechanical_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.wired_frame.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.wired_frame.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_conductive_frameany": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "conductive_frame*"
+      }
+    }
+  }
+}

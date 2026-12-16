@@ -1,0 +1,46 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/before_the_quench",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.precision_supplies.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.precision_supplies.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "reactor_cleaner": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "cleaner"
+      }
+    },
+    "reactor_quench_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "quench_oil"
+      }
+    },
+    "reactor_insulating_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "insulating_oil"
+      }
+    },
+    "stamping_press_industrial_seal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "industrial_seal"
+      }
+    }
+  }
+}

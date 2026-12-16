@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.gravitic.collapser;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.network.MATENetwork;
@@ -41,6 +43,7 @@ import com.pixulse.machines.machine.gravitic.hatch.GraviticItemHatchTile;
 import com.pixulse.machines.machine.gravitic.pylon.GraviticPylonTile;
 
 public final class GraviticCollapserTile extends TileEntity implements MultiblockListener {
+    private final ActivityLog activities = new ActivityLog(this);
     public static final int ENERGY_CAPACITY = 500_000;
     public static final int MAX_PYLONS = 8;
     public static final int MIN_CYCLE_TICKS = 120;
@@ -135,6 +138,14 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
             return false;
         }
         MATENetwork.openGraviticCollapser(serverPlayer, this);
+        if (formed && worldObj.getDimensionId() == 0) {
+            activities.record("well");
+            if (activeTier >= GraviticTier.TIER_1) {
+                activities.record("eight");
+                if (symmetric) activities.record("symmetric");
+            }
+            activities.inspect(serverPlayer);
+        }
         return true;
     }
 
@@ -342,6 +353,10 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
             drainFluid(fluidHatches, recipe.fluidInput(), fluidCost);
         }
         insertOutputs(itemHatches, recipe.outputCopies());
+        if (worldObj.getDimensionId() == 0) {
+            if (recipe.id().equals("gravitic_link_card")) activities.record("frequency");
+            if (recipe.id().equals("gravitic_transmitter")) activities.record("transmitter");
+        }
 
         int completedTarget = targetEnergy;
         progressEnergy = 0;
@@ -1215,6 +1230,7 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        activities.load(tag);
         energy.readFromNBT(tag);
         formationRequested = tag.getBoolean("FormationRequested");
         String loadedRecipe = tag.getString("ActiveRecipe");
@@ -1248,6 +1264,7 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        activities.save(tag);
         energy.writeToNBT(tag);
         tag.setBoolean("FormationRequested", formationRequested);
         if (activeRecipeId != null && !activeRecipeId.isEmpty()) {

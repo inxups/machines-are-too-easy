@@ -52,6 +52,16 @@ final class Freight {
                     }
                 }
                 if (moved) {
+                    if (s.getItem() == FLUID_POD.item) tile.recordActivity(load ? "fill_pod" : "drain_pod");
+                    else if (s.getItem() == BULK_POD.item) {
+                        if (!load) tile.recordActivity("unload_bulk");
+                        else if (dock.type == com.pixulse.machines.register.IndustrialMachine.FREIGHT_STATION)
+                            tile.recordActivity("load_bulk");
+                    } else if (!load) {
+                        tile.recordActivity("unload_cargo");
+                        if (dock.type == com.pixulse.machines.register.IndustrialMachine.CONTAINER_DEPOT)
+                            tile.recordActivity("depot");
+                    }
                     s.setTagCompound(tag);
                     cart.onInventoryChanged();
                     return;

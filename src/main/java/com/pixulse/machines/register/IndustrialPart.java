@@ -220,7 +220,7 @@ public enum IndustrialPart {
                 part.item = MATEItems.registerComponent(registry, tab, part.key, MATEMaterials.STEEL)
                         .setMaxStackSize(1).setCraftingDifficultyAsComponent(100);
             } else if (part == OIL_PROBE) {
-                part.item = new OilProbe(registry, tab);
+                part.item = MATEAdvancements.index(part.key, new OilProbe(registry, tab));
             } else if (part.kind == Kind.COMPONENT) {
                 part.item = MATEItems.registerComponent(registry, tab, part.key, MATEMaterials.STEEL)
                         .setCraftingDifficultyAsComponent(100.0F);

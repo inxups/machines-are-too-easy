@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/pickled_chrome",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_bearing"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.perfect_fit.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.perfect_fit.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_lathe_bearing": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_lathe",
+        "recipe": "bearing"
+      }
+    }
+  }
+}

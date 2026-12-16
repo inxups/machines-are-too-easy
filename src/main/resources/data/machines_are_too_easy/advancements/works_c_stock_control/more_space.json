@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/automated_storage",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rack_module"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.more_space.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.more_space.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rack": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "rack"
+      }
+    }
+  }
+}

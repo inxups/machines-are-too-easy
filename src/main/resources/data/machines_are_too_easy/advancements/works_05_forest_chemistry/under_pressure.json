@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/resin_and_solvent",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:engineering_plastic"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.under_pressure.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.under_pressure.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_engineering_plastic": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "engineering_plastic"
+      }
+    }
+  }
+}

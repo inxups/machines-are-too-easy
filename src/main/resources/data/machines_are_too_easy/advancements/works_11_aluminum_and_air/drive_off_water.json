@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/mine_or_clay",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:alumina"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.drive_off_water.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.drive_off_water.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kiln_calcine": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "calcine"
+      }
+    }
+  }
+}

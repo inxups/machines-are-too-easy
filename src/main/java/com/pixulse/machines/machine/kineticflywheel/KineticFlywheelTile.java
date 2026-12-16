@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.kineticflywheel;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.machine.energy.StoragePort;
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.pipe.PipeNetworks;
@@ -28,6 +30,7 @@ import java.util.Set;
 import static com.pixulse.machines.machine.kineticflywheel.KineticFlywheelStructure.*;
 
 public final class KineticFlywheelTile extends TileEntity implements MultiblockListener {
+    private final ActivityLog activities = new ActivityLog(this);
     public static final int CAPACITY = 256_000;
     public static final int RATE = 1_024;
     public static final int MAX_RPM = 120;
@@ -79,6 +82,7 @@ public final class KineticFlywheelTile extends TileEntity implements MultiblockL
 
     public boolean openGui(EntityPlayer player) {
         if (!formed || !(player instanceof ServerPlayer server) || !canAccess(player)) return false;
+        activities.inspect(server);
         MATENetwork.openKineticFlywheel(server, this);
         return true;
     }
@@ -243,6 +247,7 @@ public final class KineticFlywheelTile extends TileEntity implements MultiblockL
             }
             moved += amount;
             energy += receiving ? amount : -amount;
+            if (!receiving) activities.record("flywheel");
             if (receiving || energy == 0) idleTicks = 0;
             worldObj.markTileEntityChunkModified(xCoord, yCoord, zCoord, KineticFlywheelTile.this);
             return amount;
@@ -285,6 +290,7 @@ public final class KineticFlywheelTile extends TileEntity implements MultiblockL
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        activities.load(tag);
         requested = tag.getBoolean("FormationRequested");
         energy = Math.max(0, Math.min(capacity(), tag.getInteger("FlywheelEnergy")));
         lastSynced = energy;
@@ -294,6 +300,7 @@ public final class KineticFlywheelTile extends TileEntity implements MultiblockL
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        activities.save(tag);
         tag.setBoolean("FormationRequested", requested);
         tag.setInteger("FlywheelEnergy", energy);
         tag.setInteger("IdleTicks", idleTicks);

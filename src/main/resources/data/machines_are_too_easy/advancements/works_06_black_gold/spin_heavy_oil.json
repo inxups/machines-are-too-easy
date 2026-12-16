@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/add_a_little_lime",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:carbon_black"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.spin_heavy_oil.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.spin_heavy_oil.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "centrifuge_carbon_black": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "centrifuge",
+        "recipe": "carbon_black"
+      }
+    }
+  }
+}

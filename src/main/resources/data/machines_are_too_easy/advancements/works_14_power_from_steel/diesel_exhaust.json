@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/fired_insulators",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:diesel_engine"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.diesel_exhaust.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.diesel_exhaust.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "diesel_engine_diesel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "diesel_engine",
+        "recipe": "diesel"
+      }
+    }
+  }
+}

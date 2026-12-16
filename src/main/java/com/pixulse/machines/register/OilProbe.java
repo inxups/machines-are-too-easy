@@ -60,6 +60,7 @@ final class OilProbe extends GlacierItem {
                 }
             }
         }
+        if (best != Integer.MAX_VALUE) MATEAdvancements.activity(server, "survey_oil");
         server.sendChatToPlayer(best == Integer.MAX_VALUE
                 ? ChatMessageComponent.createFromTranslationKey("mate.probe.empty")
                 : ChatMessageComponent.createFromTranslationWithSubstitutions("mate.probe.found", bx, by, bz));

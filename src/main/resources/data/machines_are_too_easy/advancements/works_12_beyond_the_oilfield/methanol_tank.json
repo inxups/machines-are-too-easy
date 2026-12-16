@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/gasification",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:synthesis_tower"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.methanol_tank.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.methanol_tank.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "synthesis_tower_methanol": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "synthesis_tower",
+        "recipe": "methanol"
+      }
+    }
+  }
+}

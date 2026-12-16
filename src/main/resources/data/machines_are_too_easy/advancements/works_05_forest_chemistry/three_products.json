@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/two_ways_to_brine",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:caustic_soda"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.three_products.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.three_products.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "electrolyzer_salt": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "electrolyzer",
+        "recipe": "salt"
+      }
+    }
+  }
+}

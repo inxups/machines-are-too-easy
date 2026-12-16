@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/white_gloves",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:clean_bearing"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.clean_bearings.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.clean_bearings.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_washer_bearing": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_washer",
+        "recipe": "bearing"
+      }
+    }
+  }
+}

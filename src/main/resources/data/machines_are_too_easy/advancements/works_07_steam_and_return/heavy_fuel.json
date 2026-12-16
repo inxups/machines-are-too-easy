@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/gas_fired",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:boiler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.heavy_fuel.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.heavy_fuel.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "boiler_heavy_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "heavy_oil"
+      }
+    },
+    "boiler_return_heavy_oil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "return_heavy_oil"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "boiler_heavy_oil",
+      "boiler_return_heavy_oil"
+    ]
+  ]
+}

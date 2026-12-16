@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/a_little_charge",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.sulfur_oxides.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.sulfur_oxides.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_sulfur_dioxide": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "sulfur_dioxide"
+      }
+    },
+    "reactor_sulfur_trioxide": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "sulfur_trioxide"
+      }
+    }
+  }
+}

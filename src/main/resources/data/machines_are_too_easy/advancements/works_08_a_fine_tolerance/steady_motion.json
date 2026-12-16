@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/precision_drive",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_motor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.steady_motion.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.steady_motion.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_precision_motor": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "precision_motor"
+      }
+    }
+  }
+}

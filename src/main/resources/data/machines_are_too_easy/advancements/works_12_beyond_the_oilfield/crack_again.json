@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/wax_and_oil",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:synthesis_tower"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.crack_again.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.crack_again.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "synthesis_tower_hydrocrack": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "synthesis_tower",
+        "recipe": "hydrocrack"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/pressure_test",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_assembler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.nine_slots.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.nine_slots.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "assembler_precision_assembler": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "precision_assembler"
+      }
+    }
+  }
+}

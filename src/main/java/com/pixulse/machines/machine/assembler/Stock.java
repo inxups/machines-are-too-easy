@@ -21,6 +21,7 @@ public final class Stock {
         final ItemStack sample;
         final Key key;
         int count, min, max;
+        int automaticTarget;
         Entry(ItemStack s) {
             sample = s.copy();
             sample.stackSize = 1;
@@ -175,6 +176,7 @@ public final class Stock {
             entries.put(e.key, e);
             invalidateIndex();
         }
+        e.automaticTarget = 0;
         change(e, n);
         return n;
     }

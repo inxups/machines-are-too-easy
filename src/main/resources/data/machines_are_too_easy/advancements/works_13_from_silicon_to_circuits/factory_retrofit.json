@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/circuit_boards",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:sensor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.factory_retrofit.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.factory_retrofit.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_sensors": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "sensors"
+      }
+    },
+    "assembler_motors": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "motors"
+      }
+    }
+  }
+}

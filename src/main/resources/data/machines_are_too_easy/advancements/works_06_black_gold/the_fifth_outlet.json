@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/diesel_power",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_generator"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.the_fifth_outlet.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.the_fifth_outlet.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gas_generator_lpg": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "gas_generator",
+        "recipe": "lpg"
+      }
+    }
+  }
+}

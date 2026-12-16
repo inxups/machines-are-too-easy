@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/stone_to_metal",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:aluminum_dust"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.early_aluminum.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.early_aluminum.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_alumina": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "alumina"
+      }
+    }
+  }
+}

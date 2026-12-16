@@ -155,6 +155,10 @@ public final class PowerUnit {
         int charge = trackedPercent();
         while (level > 0 && charge < thresholds[level - 1]) level--;
         while (level < 4 && charge >= thresholds[level] + margin) level++;
+        if (distribution && automatic) {
+            for (int i = 0; i < 6; i++)
+                if (mode[i] == OUT && priority[i] > level) shedFaces |= usedFaces & (1 << i);
+        } else shedFaces = 0;
     }
 
     // Only the coaxial wheel behind the stator can drive it. The wheel debits its shared tick budget.
@@ -172,6 +176,7 @@ public final class PowerUnit {
         sumIn += n;
         energy += n;
         changed();
+        tile.recordActivity("hydro");
     }
 
     public boolean tick() {
@@ -219,6 +224,30 @@ public final class PowerUnit {
         return available;
     }
 
+    // A real delivery qualifies a branch. Simulated capacity checks never count.
+    private int usedFaces, shedFaces, priorities;
+
+    private void recordOutput(int face) {
+        if (type == POWER_METER && total >= 1000) tile.recordActivity("meter");
+        if (storage && powered && reserve > floor && energy < capacity * reserve / 100)
+            tile.recordActivity("reserve");
+        if (!distribution) return;
+        int bit = 1 << face;
+        usedFaces |= bit;
+        if (type == JUNCTION_BOX && Integer.bitCount(usedFaces) >= 2) tile.recordActivity("split");
+        if (type == SWITCHBOARD) {
+            tile.recordActivity("board");
+            priorities |= 1 << priority[face];
+            if (automatic && (priorities & 1) != 0 && priorities > 1) tile.recordActivity("priority");
+        }
+        if (automatic && (shedFaces & bit) != 0) tile.recordActivity("restore");
+    }
+
+    public void delivered(int voltage) {
+        if (type == STEP_UP && voltage == 512) tile.recordActivity("step_up");
+        if (type == SUBSTATION && voltage == 2048) tile.recordActivity("substation");
+    }
+
     public final class Port implements StoragePort {
         @Override public Object bank() { return storage ? PowerUnit.this : null; }
         private final int i;
@@ -245,6 +274,8 @@ public final class PowerUnit {
                 if (type != BRAKE_BOX) energy += n;
                 else total += n;
                 received += n;
+                if (type == STORAGE_ARRAY) tile.recordActivity("storage");
+                if (type == BATTERY_STATION) tile.recordActivity("battery");
                 moved[i] += n;
                 sumIn += n;
                 changed();
@@ -265,6 +296,7 @@ public final class PowerUnit {
                 sumOut += n;
                 total += n;
                 peak = Math.max(peak, sent);
+                recordOutput(i);
                 changed();
             }
             return n;
@@ -359,6 +391,9 @@ public final class PowerUnit {
         n.setInteger("Restart", restartTicks);
         n.setInteger("Blackout", blackoutTicks);
         n.setLong("Total", total);
+        n.setInteger("UsedFaces", usedFaces);
+        n.setInteger("ShedFaces", shedFaces);
+        n.setInteger("Priorities", priorities);
         int[] values = new int[28];
         snapshot(values);
         values[14] = level;
@@ -376,6 +411,9 @@ public final class PowerUnit {
             blackoutTicks = Math.max(0, Math.min(40, n.getInteger("Blackout")));
         }
         total = n.getLong("Total");
+        usedFaces = n.getInteger("UsedFaces");
+        shedFaces = n.getInteger("ShedFaces");
+        priorities = n.getInteger("Priorities");
         int[] v = n.getIntArray("Options");
         if (v.length != 16) return;
         if (v[0] >= 5 && v[0] <= 100 && v[1] >= 0 && v[1] < v[0] && v[2] >= 0 && v[2] < v[0]) {

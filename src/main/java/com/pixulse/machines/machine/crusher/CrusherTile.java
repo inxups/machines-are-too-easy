@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.crusher;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.network.MATENetwork;
 import com.pixulse.machines.recipe.ProcessingRecipe;
 import com.pixulse.machines.register.MATEBlocks;
@@ -23,6 +25,7 @@ import java.util.Set;
 import com.pixulse.machines.machine.SingleInputMachineTile;
 
 public final class CrusherTile extends SingleInputMachineTile implements RustedEnergyProvider, MultiblockListener {
+    private final ActivityLog activities = new ActivityLog(this);
     public static final ProcessingRecipe STEEL_DUST = new ProcessingRecipe(
             "steel_dust", MATEItems.steelIngot, -1, 1, new ItemStack(MATEItems.steelDust), 100);
     public static final java.util.List<ProcessingRecipe> RECIPES = new java.util.ArrayList<>();
@@ -66,6 +69,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
             return false;
         }
         MATENetwork.openCrusher(serverPlayer, this);
+        activities.inspect(serverPlayer);
         return true;
     }
 
@@ -122,6 +126,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
         if (++progress >= recipe.durationTicks()) {
             progress = 0;
             decrStackSize(SLOT_INPUT, recipe.inputCount());
+            activities.record(recipe.id());
             if (output == null) {
                 setInventorySlotContents(SLOT_OUTPUT, recipe.outputCopy());
             } else {
@@ -301,6 +306,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        activities.load(tag);
         energy.readFromNBT(tag);
         formationRequested = tag.getBoolean("FormationRequested");
         progressRecipe = tag.getString("ProcessRecipe");
@@ -310,6 +316,7 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        activities.save(tag);
         energy.writeToNBT(tag);
         tag.setBoolean("FormationRequested", formationRequested);
         tag.setString("ProcessRecipe", progressRecipe);

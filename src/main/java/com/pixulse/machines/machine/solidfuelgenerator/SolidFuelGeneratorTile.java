@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.solidfuelgenerator;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.pipe.PipeNetworks;
 import com.pixulse.machines.network.MATENetwork;
 import moddedmite.rustedironcore.api.energy.RustedEnergy;
@@ -32,6 +34,7 @@ import java.util.Set;
 import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
 
 public class SolidFuelGeneratorTile extends TileEntity implements MultiblockListener {
+    protected final ActivityLog activities = new ActivityLog(this);
     private static final int OUTPUT_PER_TICK = 16;
     private static final int ENERGY_BUFFER_CAPACITY = 10_000;
     private static final int ENERGY_PER_HEAT_LEVEL = 4;
@@ -131,6 +134,7 @@ public class SolidFuelGeneratorTile extends TileEntity implements MultiblockList
             return false;
         }
         MATENetwork.openSolidFuelGenerator(serverPlayer, this);
+        activities.inspect(serverPlayer);
         return true;
     }
 
@@ -433,6 +437,7 @@ public class SolidFuelGeneratorTile extends TileEntity implements MultiblockList
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        activities.save(tag);
         tag.setBoolean("FormationRequested", requestedFormation);
         NBTTagList list = new NBTTagList();
         for (ItemStack stack : fuels) {
@@ -453,6 +458,7 @@ public class SolidFuelGeneratorTile extends TileEntity implements MultiblockList
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        activities.load(tag);
         requestedFormation = tag.getBoolean("FormationRequested");
         fuels.clear();
         fuelCount = 0;

@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/lead_from_silver",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:lead_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.positive_and_negative.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.positive_and_negative.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rolling_mill_lead_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "rolling_mill",
+        "recipe": "lead_plate"
+      }
+    },
+    "kiln_lead_oxide": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "lead_oxide"
+      }
+    },
+    "stamping_press_lead_grid": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "lead_grid"
+      }
+    }
+  }
+}

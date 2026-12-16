@@ -1,0 +1,27 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/kinetic_mithril",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:advanced_machine_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.advanced_frame.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.advanced_frame.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "advanced_machine_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:advanced_machine_frame"
+          }
+        ]
+      }
+    }
+  }
+}

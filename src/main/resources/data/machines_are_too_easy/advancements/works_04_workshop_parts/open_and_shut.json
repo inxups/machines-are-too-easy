@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/spring_steel",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:valve"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.open_and_shut.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.open_and_shut.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_valve": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "valve"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/three_gifts_of_wood",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:resin"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.wood_resin.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.wood_resin.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_wood_resin": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "wood_resin"
+      }
+    }
+  }
+}

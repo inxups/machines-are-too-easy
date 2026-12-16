@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/a_little_charge",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:junction_box"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.two_outputs.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.two_outputs.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "split": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "split"
+      }
+    }
+  }
+}

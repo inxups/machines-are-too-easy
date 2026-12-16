@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:boiler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.first_steam.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.first_steam.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "boiler_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "*"
+      }
+    }
+  }
+}

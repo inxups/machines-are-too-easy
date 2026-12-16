@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/pitch_filament",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:sapphire"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.blue_alternative.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.blue_alternative.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "zone_refiner_sapphire": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "zone_refiner",
+        "recipe": "sapphire"
+      }
+    }
+  }
+}

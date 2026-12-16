@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/two_coolants",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pure_steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.final_heat.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.final_heat.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "vacuum_furnace_degassing": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "degassing"
+      }
+    }
+  }
+}

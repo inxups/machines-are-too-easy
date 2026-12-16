@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/spin_heavy_oil",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_rubber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.better_seals.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.better_seals.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_industrial_rubber": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "industrial_rubber"
+      }
+    },
+    "stamping_press_industrial_seal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "industrial_seal"
+      }
+    }
+  }
+}

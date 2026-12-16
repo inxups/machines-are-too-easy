@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/excess_power",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:brake_box"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.water_first.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.water_first.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "brake": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "brake"
+      }
+    }
+  }
+}

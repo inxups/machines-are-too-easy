@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_turbine"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.starting_charge.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.starting_charge.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "precision_assembler_gas_turbine": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "gas_turbine"
+      }
+    }
+  }
+}

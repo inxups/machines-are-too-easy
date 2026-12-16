@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:battery_cabinet"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.a_little_charge.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.a_little_charge.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "assembler_capacitor": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "capacitor"
+      }
+    },
+    "assembler_capacitor_box": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "capacitor_box"
+      }
+    }
+  }
+}

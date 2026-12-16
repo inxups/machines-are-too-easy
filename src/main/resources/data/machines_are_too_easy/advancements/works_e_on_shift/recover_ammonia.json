@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/overflow_only",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:fertilizer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.recover_ammonia.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.recover_ammonia.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "treatment_plant_strip": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "treatment_plant",
+        "recipe": "strip"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/first_barrel",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:desalter"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.leave_the_salt_behind.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.leave_the_salt_behind.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "desalter_desalt": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "desalter",
+        "recipe": "desalt"
+      }
+    }
+  }
+}

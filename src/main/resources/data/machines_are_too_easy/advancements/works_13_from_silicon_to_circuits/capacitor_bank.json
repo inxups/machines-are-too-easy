@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/two_tungsten_rods",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:capacitor_bank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.capacitor_bank.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.capacitor_bank.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_capacitor_bank": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "capacitor_bank"
+      }
+    }
+  }
+}

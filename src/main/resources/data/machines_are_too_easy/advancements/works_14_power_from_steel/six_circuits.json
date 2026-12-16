@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/high_voltage_bus",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:switchboard"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.six_circuits.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.six_circuits.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_switchboard": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "switchboard"
+      }
+    },
+    "assembler_grid_in": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "grid_in"
+      }
+    },
+    "assembler_grid_out": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "grid_out"
+      }
+    }
+  }
+}

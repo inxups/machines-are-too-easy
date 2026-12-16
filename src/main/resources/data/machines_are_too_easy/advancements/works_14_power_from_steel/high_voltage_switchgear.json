@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/fired_insulators",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:breaker_stack"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.high_voltage_switchgear.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.high_voltage_switchgear.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_switchgear": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "switchgear"
+      }
+    }
+  }
+}

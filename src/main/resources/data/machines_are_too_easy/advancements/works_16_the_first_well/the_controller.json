@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/heavy_casing",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_collapser_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.the_controller.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.the_controller.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_collapser": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "collapser"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/more_space",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:rack_module"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.three_shelves.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.three_shelves.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_rack_module": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "rack_module"
+      }
+    },
+    "precision_assembler_dense_module": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "dense_module"
+      }
+    },
+    "precision_assembler_robot_module": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "robot_module"
+      }
+    }
+  }
+}

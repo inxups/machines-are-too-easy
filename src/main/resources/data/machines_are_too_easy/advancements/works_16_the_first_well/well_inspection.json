@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/the_controller",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_collapser_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.well_inspection.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.well_inspection.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "well": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "well"
+      }
+    }
+  }
+}

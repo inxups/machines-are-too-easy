@@ -1,0 +1,30 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/return_trip",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:bulk_pod"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.bulk_load.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.bulk_load.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_bulk_pod": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "bulk_pod"
+      }
+    },
+    "load_bulk": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "load_bulk"
+      }
+    }
+  }
+}

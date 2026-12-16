@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/eight_thousand",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:resistor_bank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.excess_power.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.excess_power.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_resistor_bank": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "resistor_bank"
+      }
+    },
+    "assembler_brake_box": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "brake_box"
+      }
+    }
+  }
+}

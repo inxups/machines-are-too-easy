@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/backup_cabinet",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:battery_cabinet"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.emergency_reserve.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.emergency_reserve.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reserve": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "reserve"
+      }
+    }
+  }
+}

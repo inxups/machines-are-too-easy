@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/hydrogen_from_oil",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.cracking_solvent.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.cracking_solvent.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_pygas": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "pygas"
+      }
+    }
+  }
+}

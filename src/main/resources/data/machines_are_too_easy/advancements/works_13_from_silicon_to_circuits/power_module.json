@@ -1,0 +1,25 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/capacitor_bank",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:power_module"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.power_module.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.power_module.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "precision_assembler_power_module": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "power_module"
+      }
+    }
+  }
+}

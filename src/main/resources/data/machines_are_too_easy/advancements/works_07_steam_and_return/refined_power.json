@@ -1,0 +1,29 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/first_steam",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:refinery_controller"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.refined_power.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.refined_power.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "refine": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "refine"
+      }
+    },
+    "oil_power": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "oil_power"
+      }
+    }
+  }
+}

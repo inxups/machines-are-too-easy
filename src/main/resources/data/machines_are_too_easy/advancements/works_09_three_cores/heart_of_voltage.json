@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_09_three_cores/circuit_breaker",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:transformer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.heart_of_voltage.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.heart_of_voltage.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_transformer": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "transformer"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/shift_reaction",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:adsorber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.hydrogen_from_coke.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.hydrogen_from_coke.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "adsorber_hydrogen": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "adsorber",
+        "recipe": "hydrogen"
+      }
+    }
+  }
+}

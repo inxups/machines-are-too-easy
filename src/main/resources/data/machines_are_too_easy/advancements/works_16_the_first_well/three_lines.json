@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/three_shapes",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:kinetic_mithril_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.three_lines.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.three_lines.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rolling_mill_kinetic_mithril_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "rolling_mill",
+        "recipe": "kinetic_mithril_plate"
+      }
+    },
+    "wire_mill_kinetic_mithril_wire": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "kinetic_mithril_wire"
+      }
+    },
+    "lathe_kinetic_mithril_rod": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "lathe",
+        "recipe": "kinetic_mithril_rod"
+      }
+    }
+  }
+}

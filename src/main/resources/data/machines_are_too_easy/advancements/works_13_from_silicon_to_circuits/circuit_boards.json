@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/final_wash",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:control_board"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.circuit_boards.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.circuit_boards.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "circuit_fab_controller": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "circuit_fab",
+        "recipe": "controller"
+      }
+    }
+  }
+}

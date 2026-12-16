@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/first_steam",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:boiler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.gas_fired.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.gas_fired.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "boiler_anygas": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "boiler",
+        "recipe": "*gas"
+      }
+    }
+  }
+}

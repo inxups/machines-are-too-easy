@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.assembler;
 
+import com.pixulse.machines.register.MATEAdvancements;
+
 import com.pixulse.machines.register.IndustrialMachine;
 import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.Packet;
@@ -183,6 +185,7 @@ public final class StockContainer extends Container {
                 && (w == null || revision == w.stock.revision))
             return;
         viewed = w;
+        if (w != null && type == STOCK_TERMINAL && nonce == 0) MATEAdvancements.activity(server, "directory");
         Arrays.fill(entries, null);
         pages = 1;
         if (w != null) {
@@ -253,6 +256,8 @@ public final class StockContainer extends Container {
                     }
                     if (first >= 0)
                         node = first;
+                    if (first >= 0 && type == STOCK_TERMINAL)
+                        MATEAdvancements.activity((ServerPlayer) player, "lookup");
                     StockLink.message((ServerPlayer) player, "result", found, missing);
                 }
             }
@@ -304,6 +309,7 @@ public final class StockContainer extends Container {
                                 if (take <= 0)
                                     continue;
                                 stock.take(e, take);
+                                if (type == STOCK_TERMINAL) MATEAdvancements.activity((ServerPlayer) player, "remote");
                                 player.inventory.setInventorySlotContents(slot, e.copy(old + take));
                                 if (remote)
                                     viewed.charge(take);
@@ -331,6 +337,8 @@ public final class StockContainer extends Container {
                             stock.entries.remove(e.key);
                             stock.invalidateIndex();
                         }
+                        e.automaticTarget = 0;
+                        if (e.min > 0 && e.max > e.min) MATEAdvancements.activity((ServerPlayer) player, "limits");
                         stock.changed();
                     }
                 }

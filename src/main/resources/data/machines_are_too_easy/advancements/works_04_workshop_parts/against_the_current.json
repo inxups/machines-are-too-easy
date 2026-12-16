@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/cast_shell",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:impeller"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.against_the_current.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.against_the_current.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milling_machine_impeller": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "impeller"
+      }
+    },
+    "milling_machine_light_impeller": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "light_impeller"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "milling_machine_impeller",
+      "milling_machine_light_impeller"
+    ]
+  ]
+}

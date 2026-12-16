@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/nitrogen_winding",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pure_silicon"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.argon_shield.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.argon_shield.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "zone_refiner_silicon": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "zone_refiner",
+        "recipe": "silicon"
+      }
+    }
+  }
+}

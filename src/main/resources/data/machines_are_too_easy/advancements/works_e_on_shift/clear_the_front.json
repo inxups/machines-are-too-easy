@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:dispatch_panel"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.clear_the_front.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.clear_the_front.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "frame_in": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "frame_in"
+      }
+    }
+  }
+}

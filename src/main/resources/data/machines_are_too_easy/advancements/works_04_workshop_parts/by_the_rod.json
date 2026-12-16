@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/rolling_stock",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:lathe"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.by_the_rod.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.by_the_rod.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lathe_any_rod": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "lathe",
+        "recipe": "*_rod"
+      }
+    }
+  }
+}

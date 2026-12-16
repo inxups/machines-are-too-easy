@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_07_steam_and_return/first_steam",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:steam_turbine"
+    },
+    "title": {
+      "translate": "mate.advancement.works_07_steam_and_return.eight_thousand.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_07_steam_and_return.eight_thousand.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "steam_turbine_turbine": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "steam_turbine",
+        "recipe": "turbine"
+      }
+    }
+  }
+}

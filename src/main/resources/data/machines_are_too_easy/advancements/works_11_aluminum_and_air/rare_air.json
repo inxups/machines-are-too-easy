@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/ninety_kelvin",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:air_column"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.rare_air.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.rare_air.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "air_column_air": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "air_column",
+        "recipe": "air"
+      }
+    }
+  }
+}

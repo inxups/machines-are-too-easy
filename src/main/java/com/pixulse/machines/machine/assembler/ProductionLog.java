@@ -18,10 +18,14 @@ final class ProductionLog {
 
     boolean matches(String recipe, int minimum) {
         if (minimum < 1) return false;
-        if (!recipe.endsWith("*")) return counts.getOrDefault(recipe, 0) >= minimum;
-        String prefix = recipe.substring(0, recipe.length() - 1);
+        int wildcard = recipe.indexOf('*');
+        if (wildcard < 0) return counts.getOrDefault(recipe, 0) >= minimum;
+        String prefix = recipe.substring(0, wildcard);
+        String suffix = recipe.substring(wildcard + 1);
         for (var entry : counts.entrySet()) {
-            if (entry.getKey().startsWith(prefix) && entry.getValue() >= minimum) return true;
+            String id = entry.getKey();
+            if (entry.getValue() >= minimum && id.length() >= prefix.length() + suffix.length()
+                    && id.startsWith(prefix) && id.endsWith(suffix)) return true;
         }
         return false;
     }

@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/cold_above_hot_below",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:vacuum_chamber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.one_hundred_pascals.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.one_hundred_pascals.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "vacuum_furnace_chamber": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "chamber"
+      }
+    },
+    "vacuum_furnace_light": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "light"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vacuum_furnace_chamber",
+      "vacuum_furnace_light"
+    ]
+  ]
+}

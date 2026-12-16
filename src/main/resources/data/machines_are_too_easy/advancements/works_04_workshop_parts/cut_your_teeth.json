@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/cast_shell",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gear_blank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.cut_your_teeth.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.cut_your_teeth.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_gear_blank": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "gear_blank"
+      }
+    },
+    "milling_machine_gear": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "gear"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/rolling_stock",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:wire_mill"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.drawn_out.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.drawn_out.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_any_wire": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "*_wire"
+      }
+    }
+  }
+}

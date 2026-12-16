@@ -1,0 +1,258 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/chromoly",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:adamantium_tungsten_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.alloy_collection.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.alloy_collection.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "bronze_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:bronze_ingot"
+          }
+        ]
+      }
+    },
+    "cast_iron_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:cast_iron_ingot"
+          }
+        ]
+      }
+    },
+    "cupronickel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:cupronickel_ingot"
+          }
+        ]
+      }
+    },
+    "silver_copper_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:silver_copper_ingot"
+          }
+        ]
+      }
+    },
+    "manganese_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:manganese_steel_ingot"
+          }
+        ]
+      }
+    },
+    "chromium_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:chromium_steel_ingot"
+          }
+        ]
+      }
+    },
+    "stainless_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:stainless_steel_ingot"
+          }
+        ]
+      }
+    },
+    "heat_resistant_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:heat_resistant_steel_ingot"
+          }
+        ]
+      }
+    },
+    "spring_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:spring_steel_ingot"
+          }
+        ]
+      }
+    },
+    "chromoly_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:chromoly_steel_ingot"
+          }
+        ]
+      }
+    },
+    "high_speed_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:high_speed_steel_ingot"
+          }
+        ]
+      }
+    },
+    "nichrome_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:nichrome_ingot"
+          }
+        ]
+      }
+    },
+    "constantan_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:constantan_ingot"
+          }
+        ]
+      }
+    },
+    "aluminum_bronze_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:aluminum_bronze_ingot"
+          }
+        ]
+      }
+    },
+    "silicon_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:silicon_steel_ingot"
+          }
+        ]
+      }
+    },
+    "fusible_alloy_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:fusible_alloy_ingot"
+          }
+        ]
+      }
+    },
+    "bearing_alloy_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:bearing_alloy_ingot"
+          }
+        ]
+      }
+    },
+    "duralumin_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:duralumin_ingot"
+          }
+        ]
+      }
+    },
+    "ancient_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:ancient_steel_ingot"
+          }
+        ]
+      }
+    },
+    "ancient_bronze_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:ancient_bronze_ingot"
+          }
+        ]
+      }
+    },
+    "mithril_copper_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:mithril_copper_ingot"
+          }
+        ]
+      }
+    },
+    "mithril_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:mithril_steel_ingot"
+          }
+        ]
+      }
+    },
+    "adamantium_steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:adamantium_steel_ingot"
+          }
+        ]
+      }
+    },
+    "adamantium_tungsten_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "machines_are_too_easy:adamantium_tungsten_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

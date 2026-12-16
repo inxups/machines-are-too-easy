@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/six_branches",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:switchboard"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.critical_loads.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.critical_loads.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "priority": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "priority"
+      }
+    }
+  }
+}

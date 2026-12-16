@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/let_it_set",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:sulfur"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.finding_sulfur.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.finding_sulfur.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "crush_tile_sulfur_ore": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_sulfur_ore"
+      }
+    },
+    "reactor_scrub": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "scrub"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crush_tile_sulfur_ore",
+      "reactor_scrub"
+    ]
+  ]
+}

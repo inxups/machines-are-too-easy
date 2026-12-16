@@ -1,0 +1,35 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/five_ores",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:chromium_dust"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.stone_to_metal.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.stone_to_metal.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "crush_tile_hellrock": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_hellrock"
+      }
+    },
+    "crush_tile_gravel": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_gravel"
+      }
+    },
+    "crush_tile_obsidian": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_obsidian"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/five_fractions",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:distillation_column"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.two_feedstocks.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.two_feedstocks.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "distillation_column_crude": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "distillation_column",
+        "recipe": "crude"
+      }
+    },
+    "distillation_column_tar": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "distillation_column",
+        "recipe": "tar"
+      }
+    }
+  }
+}

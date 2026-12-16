@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/rubber_trees",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.two_ways_to_brine.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.two_ways_to_brine.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_brine": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "brine"
+      }
+    },
+    "condenser_evaporation": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "condenser",
+        "recipe": "evaporation"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reactor_brine",
+      "condenser_evaporation"
+    ]
+  ]
+}

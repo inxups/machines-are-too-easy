@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:circuit_fab"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.nitrogen_winding.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.nitrogen_winding.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "coil_winder_precision": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "coil_winder",
+        "recipe": "precision"
+      }
+    }
+  }
+}

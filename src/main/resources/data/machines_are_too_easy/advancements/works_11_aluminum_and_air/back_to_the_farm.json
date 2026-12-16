@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/fifteen_megapascals",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:urea"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.back_to_the_farm.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.back_to_the_farm.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_urea": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "urea"
+      }
+    },
+    "reactor_urea_fertilizer": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "urea_fertilizer"
+      }
+    }
+  }
+}

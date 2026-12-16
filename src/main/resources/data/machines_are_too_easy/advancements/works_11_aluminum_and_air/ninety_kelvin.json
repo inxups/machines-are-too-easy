@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/sealed_cold",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:cold_box"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.ninety_kelvin.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.ninety_kelvin.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "cold_box_air": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "cold_box",
+        "recipe": "air"
+      }
+    }
+  }
+}

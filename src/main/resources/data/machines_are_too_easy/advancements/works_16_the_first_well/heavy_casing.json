@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/advanced_frame",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_casing"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.heavy_casing.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.heavy_casing.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_casing": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "casing"
+      }
+    }
+  }
+}

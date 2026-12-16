@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/liquid_cargo_by_rail",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:container_depot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.three_manifests.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.three_manifests.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "unload_bulk": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "unload_bulk"
+      }
+    },
+    "unload_cargo": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "unload_cargo"
+      }
+    },
+    "drain_pod": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "drain_pod"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_09_three_cores/through_ceramic",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:adamantium_tungsten_rod"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.clay_mold.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.clay_mold.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "foundry_cast_adamantium_tungsten_rod": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "foundry",
+        "recipe": "cast_adamantium_tungsten_rod"
+      }
+    }
+  }
+}

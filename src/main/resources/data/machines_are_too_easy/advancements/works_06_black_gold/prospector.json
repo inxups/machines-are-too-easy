@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:oil_probe"
+    },
+    "title": {
+      "translate": "mate.advancement.works_06_black_gold.prospector.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_06_black_gold.prospector.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "assembler_oil_probe": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "oil_probe"
+      }
+    }
+  }
+}

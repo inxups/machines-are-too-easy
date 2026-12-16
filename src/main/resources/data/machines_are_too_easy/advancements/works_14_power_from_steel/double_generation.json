@@ -1,0 +1,38 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/hot_exhaust",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_turbine"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.double_generation.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.double_generation.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gas_turbine_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "gas_turbine",
+        "recipe": "*"
+      }
+    },
+    "heat_recovery_any": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "heat_recovery",
+        "recipe": "*"
+      }
+    },
+    "steam_turbine_turbine": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "steam_turbine",
+        "recipe": "turbine"
+      }
+    }
+  }
+}

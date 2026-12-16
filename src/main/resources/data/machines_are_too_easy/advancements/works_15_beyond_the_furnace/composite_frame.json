@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/pitch_filament",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:composite_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.composite_frame.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.composite_frame.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stamping_press_composite": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "composite"
+      }
+    },
+    "assembler_composite_frame": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "composite_frame"
+      }
+    }
+  }
+}

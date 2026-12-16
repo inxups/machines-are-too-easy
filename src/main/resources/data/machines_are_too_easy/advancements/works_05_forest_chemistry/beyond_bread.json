@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/rubber_trees",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:fermenter"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.beyond_bread.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.beyond_bread.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "fermenter_ethanol": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "fermenter",
+        "recipe": "ethanol"
+      }
+    }
+  }
+}

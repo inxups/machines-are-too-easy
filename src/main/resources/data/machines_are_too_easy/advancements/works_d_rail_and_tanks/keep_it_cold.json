@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/gas_sphere",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:cryo_tank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.keep_it_cold.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.keep_it_cold.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "cryo": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "cryo"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/send_an_order",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:stock_center"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.demand_start.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.demand_start.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "dispatch": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "dispatch"
+      }
+    }
+  }
+}

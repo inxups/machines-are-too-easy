@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/spring_alloy",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:mechanical_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.ancient_frames.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.ancient_frames.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_mechanical_frame_item_ancientany": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "mechanical_frame_item_ancient*"
+      }
+    },
+    "assembler_pressure_frame_item_ancientany": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "pressure_frame_item_ancient*"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "assembler_mechanical_frame_item_ancientany",
+      "assembler_pressure_frame_item_ancientany"
+    ]
+  ]
+}

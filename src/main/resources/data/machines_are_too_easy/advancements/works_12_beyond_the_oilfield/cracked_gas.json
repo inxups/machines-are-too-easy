@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/methanol_tank",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tube_furnace"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.cracked_gas.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.cracked_gas.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tube_furnace_deep": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "deep"
+      }
+    },
+    "tube_furnace_olefins": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "olefins"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tube_furnace_deep",
+      "tube_furnace_olefins"
+    ]
+  ]
+}

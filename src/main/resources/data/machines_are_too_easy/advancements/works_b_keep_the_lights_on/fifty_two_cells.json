@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/four_cells",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:battery_station"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.fifty_two_cells.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.fifty_two_cells.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "battery": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "battery"
+      }
+    }
+  }
+}

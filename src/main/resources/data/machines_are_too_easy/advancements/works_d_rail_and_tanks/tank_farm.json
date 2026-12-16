@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/buffer_tank",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tank_farm"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.tank_farm.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.tank_farm.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "farm": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "farm"
+      }
+    }
+  }
+}

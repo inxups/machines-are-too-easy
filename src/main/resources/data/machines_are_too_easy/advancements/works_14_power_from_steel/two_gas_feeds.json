@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/turbine_ignition",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gas_turbine"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.two_gas_feeds.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.two_gas_feeds.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gas_turbine_steelworks": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "gas_turbine",
+        "recipe": "steelworks"
+      }
+    }
+  }
+}

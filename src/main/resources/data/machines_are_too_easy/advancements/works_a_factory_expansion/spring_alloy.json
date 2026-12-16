@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/new_veins",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:spring_steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.spring_alloy.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.spring_alloy.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "induction_furnace_spring_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "induction_furnace",
+        "recipe": "spring_steel"
+      }
+    },
+    "alloy_smelter_spring_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "alloy_smelter",
+        "recipe": "spring_steel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "induction_furnace_spring_steel",
+      "alloy_smelter_spring_steel"
+    ]
+  ]
+}

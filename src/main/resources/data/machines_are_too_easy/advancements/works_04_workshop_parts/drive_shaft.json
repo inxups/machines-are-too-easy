@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/by_the_rod",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:shaft"
+    },
+    "title": {
+      "translate": "mate.advancement.works_04_workshop_parts.drive_shaft.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_04_workshop_parts.drive_shaft.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lathe_shaft": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "lathe",
+        "recipe": "shaft"
+      }
+    }
+  }
+}

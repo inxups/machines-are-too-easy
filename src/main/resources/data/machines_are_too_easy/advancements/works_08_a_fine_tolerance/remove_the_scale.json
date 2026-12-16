@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_washer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.remove_the_scale.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.remove_the_scale.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "pickling_vat_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "pickling_vat",
+        "recipe": "steel"
+      }
+    }
+  }
+}

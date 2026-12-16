@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/from_tar_to_phenol",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:raw_plastic"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.resin_and_solvent.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.resin_and_solvent.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_plastic": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "plastic"
+      }
+    }
+  }
+}

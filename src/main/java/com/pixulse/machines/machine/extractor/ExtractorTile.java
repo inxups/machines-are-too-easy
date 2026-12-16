@@ -1,5 +1,7 @@
 package com.pixulse.machines.machine.extractor;
 
+import com.pixulse.machines.machine.ActivityLog;
+
 import com.pixulse.machines.fluid.FluidTank;
 import com.pixulse.machines.fluid.JoinedFluidTanks;
 import com.pixulse.machines.network.MATENetwork;
@@ -24,6 +26,7 @@ import java.util.Set;
 import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 
 public final class ExtractorTile extends TileEntity implements MultiblockListener, RustedEnergyProvider {
+    private final ActivityLog activities = new ActivityLog(this);
     static final int ENERGY_CAPACITY = 10_000;
     private final SimpleRustedEnergyStorage energy = new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 32, 0, 0,
             this::markDirty);
@@ -53,6 +56,7 @@ public final class ExtractorTile extends TileEntity implements MultiblockListene
             return false;
         }
         MATENetwork.openExtractor(serverPlayer, this);
+        activities.inspect(serverPlayer);
         return true;
     }
 
@@ -142,6 +146,7 @@ public final class ExtractorTile extends TileEntity implements MultiblockListene
                 return false;
             }
             joinedTank.fill(recipe.output(), recipe.amount(), false);
+            activities.record("latex");
             progress = 0;
             logMetadata = -1;
         } else {
@@ -248,6 +253,7 @@ public final class ExtractorTile extends TileEntity implements MultiblockListene
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        activities.load(tag);
         requestedFormation = tag.getBoolean("RequestedFormation");
         energy.readFromNBT(tag);
     }
@@ -255,6 +261,7 @@ public final class ExtractorTile extends TileEntity implements MultiblockListene
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        activities.save(tag);
         tag.setBoolean("RequestedFormation", requestedFormation);
         energy.writeToNBT(tag);
     }

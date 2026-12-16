@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_16_the_first_well/three_shapes",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_coil"
+    },
+    "title": {
+      "translate": "mate.advancement.works_16_the_first_well.confinement.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_16_the_first_well.confinement.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_coil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "coil"
+      }
+    }
+  }
+}

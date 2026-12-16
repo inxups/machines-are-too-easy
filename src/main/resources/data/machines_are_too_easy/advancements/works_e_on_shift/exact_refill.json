@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/frame_inlet",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_tank"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.exact_refill.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.exact_refill.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "refill": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "refill"
+      }
+    }
+  }
+}

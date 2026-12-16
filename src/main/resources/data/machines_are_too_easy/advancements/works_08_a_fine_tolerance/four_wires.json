@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/bright_copper",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_wire"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.four_wires.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.four_wires.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_precision": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "precision"
+      }
+    }
+  }
+}

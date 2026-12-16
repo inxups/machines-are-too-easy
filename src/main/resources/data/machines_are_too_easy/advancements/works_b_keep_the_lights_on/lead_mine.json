@@ -1,0 +1,30 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/lead_from_silver",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:lead_crushed"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.lead_mine.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.lead_mine.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "crush_tile_lead_ore": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_tile_lead_ore"
+      }
+    },
+    "ore_washer_lead": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "lead"
+      }
+    }
+  }
+}

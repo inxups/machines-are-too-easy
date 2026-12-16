@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/case_hardened",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tempered_wire"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.strong_and_flexible.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.strong_and_flexible.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "heat_treatment_furnace_anneal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "heat_treatment_furnace",
+        "recipe": "anneal"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/spring_alloy",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:chromoly_steel_ingot"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.chromoly.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.chromoly.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "induction_furnace_chromoly_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "induction_furnace",
+        "recipe": "chromoly_steel"
+      }
+    },
+    "alloy_smelter_chromoly_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "alloy_smelter",
+        "recipe": "chromoly_steel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "induction_furnace_chromoly_steel",
+      "alloy_smelter_chromoly_steel"
+    ]
+  ]
+}

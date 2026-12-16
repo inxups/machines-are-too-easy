@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_bus"
+    },
+    "title": {
+      "translate": "mate.advancement.works_10_the_first_bus.old_line_new_cell.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_10_the_first_bus.old_line_new_cell.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "hv_electrolyzer_copper": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "hv_electrolyzer",
+        "recipe": "copper"
+      }
+    }
+  }
+}

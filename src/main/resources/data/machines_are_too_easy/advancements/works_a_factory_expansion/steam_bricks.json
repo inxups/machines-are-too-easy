@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/furnace_walls",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:kiln"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.steam_bricks.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.steam_bricks.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kiln_steam_heat": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "kiln",
+        "recipe": "steam_heat"
+      }
+    }
+  }
+}

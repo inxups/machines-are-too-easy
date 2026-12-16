@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/light_plate",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.aluminum_frame.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.aluminum_frame.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_aluminum_frame": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "aluminum_frame"
+      }
+    }
+  }
+}

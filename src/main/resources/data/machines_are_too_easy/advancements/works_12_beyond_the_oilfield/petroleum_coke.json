@@ -1,0 +1,30 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/vacuum_distillation",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:petroleum_coke"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.petroleum_coke.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.petroleum_coke.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "coke_oven_residue": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "coke_oven",
+        "recipe": "residue"
+      }
+    },
+    "crush_item_petroleum_coke": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "crush_item_petroleum_coke"
+      }
+    }
+  }
+}

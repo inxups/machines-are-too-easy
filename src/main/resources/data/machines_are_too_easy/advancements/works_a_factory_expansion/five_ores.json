@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:ore_washer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.five_ores.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.five_ores.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "ore_washer_iron_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "iron_crushed"
+      }
+    },
+    "ore_washer_copper_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "copper_crushed"
+      }
+    },
+    "ore_washer_tin_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "tin_crushed"
+      }
+    },
+    "ore_washer_silver_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "silver_crushed"
+      }
+    },
+    "ore_washer_gold_crushed": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "gold_crushed"
+      }
+    }
+  }
+}

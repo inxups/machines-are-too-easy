@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/bounce_back",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:insulation"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.wrapped_copper.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.wrapped_copper.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_insulation": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "insulation"
+      }
+    },
+    "coil_winder_coil": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "coil_winder",
+        "recipe": "coil"
+      }
+    }
+  }
+}

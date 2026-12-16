@@ -54,6 +54,17 @@ final class CoolingLoop {
         return true;
     }
 
+    private boolean restarted;
+
+    boolean connected() { return exchange(rate, true); }
+
+    void completed() {
+        if (restarted) {
+            tile.recordActivity("restart");
+            restarted = false;
+        }
+    }
+
     boolean ready(boolean requested) {
         alarm = 0;
         if (heat >= 20) {
@@ -74,6 +85,7 @@ final class CoolingLoop {
             if (!exchange(rate, true)) { alarm = 1; return false; }
             if (starter.extractEnergyInternal(1600, true) != 1600) { alarm = 4; return false; }
             starter.extractEnergyInternal(1600, false);
+            restarted = idle >= 200;
             spinning = true;
         }
         return true;
@@ -90,6 +102,7 @@ final class CoolingLoop {
         n.setInteger("Debt", debt);
         n.setInteger("Idle", idle);
         n.setBoolean("Spinning", spinning);
+        n.setBoolean("Restarted", restarted);
         starter.writeToNBT(n);
         tag.setTag("CoolingLoop", n);
     }
@@ -101,6 +114,7 @@ final class CoolingLoop {
         debt = n.hasKey("Debt") ? Math.max(50 * heat, Math.min(400 * heat + 19, n.getInteger("Debt"))) : heat * 50;
         idle = Math.max(0, Math.min(200, n.getInteger("Idle")));
         spinning = n.getBoolean("Spinning") && idle < 200;
+        restarted = spinning && n.getBoolean("Restarted");
         starter.readFromNBT(n);
     }
 }

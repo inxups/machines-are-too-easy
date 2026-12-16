@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/first_arc",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reduced_iron"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.hydrogen_reduction.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.hydrogen_reduction.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tube_furnace_reduce": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "tube_furnace",
+        "recipe": "reduce"
+      }
+    },
+    "arc_furnace_steel": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "arc_furnace",
+        "recipe": "steel"
+      }
+    }
+  }
+}

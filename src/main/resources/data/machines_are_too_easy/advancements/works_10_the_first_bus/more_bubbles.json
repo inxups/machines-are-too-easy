@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_10_the_first_bus/step_up",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:hv_electrolyzer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_10_the_first_bus.more_bubbles.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_10_the_first_bus.more_bubbles.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "hv_electrolyzer_water": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "hv_electrolyzer",
+        "recipe": "water"
+      }
+    }
+  }
+}

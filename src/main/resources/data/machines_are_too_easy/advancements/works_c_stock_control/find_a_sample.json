@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/stock_directory",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:stock_terminal"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.find_a_sample.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.find_a_sample.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lookup": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "lookup"
+      }
+    }
+  }
+}

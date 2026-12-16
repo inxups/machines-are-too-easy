@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_d_rail_and_tanks/first_freight",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:enclosed_conveyor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.enclosed_conveyor.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_d_rail_and_tanks.enclosed_conveyor.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "conveyor": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "conveyor"
+      }
+    }
+  }
+}

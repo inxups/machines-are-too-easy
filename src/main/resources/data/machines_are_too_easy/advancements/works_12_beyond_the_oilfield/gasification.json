@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gasifier"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.gasification.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.gasification.description"
+    },
+    "announce_to_chat": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "gasifier_coal": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "gasifier",
+        "recipe": "coal"
+      }
+    },
+    "gasifier_wood": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "gasifier",
+        "recipe": "wood"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gasifier_coal",
+      "gasifier_wood"
+    ]
+  ]
+}

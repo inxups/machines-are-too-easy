@@ -1,5 +1,7 @@
 package com.pixulse.machines.pipe;
 
+import com.pixulse.machines.register.IndustrialMachine;
+
 import com.pixulse.machines.machine.energy.StoragePort;
 import com.pixulse.machines.machine.assembler.Warehouse;
 import com.pixulse.machines.machine.energy.VoltageInput;
@@ -17,8 +19,7 @@ import net.minecraft.World;
 
 public final class PipeTransfer {
     public static void freight(AssemblerTile silo, IInventory cart, boolean load) {
-        if (load) moveItems(silo, 0, cart, 1, 16, PortFilter.OPEN, PortFilter.OPEN);
-        else moveItems(cart, 0, silo, 1, 16, PortFilter.OPEN, PortFilter.OPEN);
+        if (freightItems(silo, cart, load, 16) > 0) silo.recordActivity(load ? "load_cart" : "unload_cart");
     }
 
     public static int freightItems(AssemblerTile dock, IInventory cart, boolean load, int limit) {
@@ -46,14 +47,17 @@ public final class PipeTransfer {
             source.voltage = VoltageInput.delivered(output, pipe.insulation());
             source.bank = StoragePort.bankOf(output) != null;
             target.bank = StoragePort.bankOf(input) != null;
-            return RustedEnergy.move(output, input, limit);
+            int delivered = RustedEnergy.move(output, input, limit);
+            if (delivered > 0 && output instanceof com.pixulse.machines.machine.energy.PowerUnit.Port port)
+                port.unit().delivered(source.voltage);
+            return delivered;
         }
         TileEntity output = tile(world, source);
         TileEntity input = tile(world, target);
         if (output == null || input == null || output == input || output.isInvalid() || input.isInvalid()) {
             return 0;
         }
-        return switch (medium) {
+        int delivered = switch (medium) {
             case ITEM -> output instanceof IInventory from && input instanceof IInventory to
                     ? moveItems(from, source.controller == null ? source.side.ordinal() : 0,
                             to, target.controller == null ? target.side.ordinal() : 1,
@@ -62,6 +66,39 @@ public final class PipeTransfer {
                     ? moveFluid(from.getPipeTank(source.side, true), to.getPipeTank(target.side, false), to, limit, source.filter, target.filter) : 0;
             case ENERGY -> throw new AssertionError(medium);
         };
+        if (delivered > 0) {
+            if (output instanceof AssemblerTile a) {
+                if (source.controller != null && medium == PipeBlock.Medium.ITEM) a.recordActivity("frame_out");
+                if (a.industrialMachine() == IndustrialMachine.GAS_HOLDER) a.recordActivity("gas_out");
+                if (a.industrialMachine() == IndustrialMachine.BULK_TANK) a.recordActivity("liquid_out");
+                if (a.industrialMachine() == IndustrialMachine.RACK_WAREHOUSE) a.recordActivity("rack_pipe");
+            }
+            if (input instanceof AssemblerTile a) {
+                if (target.controller != null)
+                    a.recordActivity(medium == PipeBlock.Medium.ITEM ? "frame_in" : "frame_fluid");
+                if (medium == PipeBlock.Medium.FLUID && source.filter.stock() > 0) a.receivedOverflow();
+                if (a.industrialMachine() != null) switch (a.industrialMachine()) {
+                    case GAS_HOLDER -> a.recordActivity("gas_in");
+                    case BULK_TANK -> a.recordActivity("liquid_in");
+                    case TANK_FARM -> a.recordActivity("farm");
+                    case GAS_SPHERE -> a.recordActivity("sphere");
+                    case CRYO_TANK -> a.recordActivity("cryo");
+                    case RACK_WAREHOUSE -> a.recordActivity("rack_pipe");
+                    case TOWER_SILO -> a.recordActivity("silo");
+                    case AUTO_WAREHOUSE -> a.recordActivity("auto_warehouse");
+                    default -> {}
+                }
+            }
+            if (medium == PipeBlock.Medium.FLUID && target.filter.stock() > 0
+                    && input instanceof PipeFluidProvider provider) {
+                var tank = provider.getPipeTank(target.side, false);
+                if (tank != null && tank.getAmount() == target.filter.stock()) {
+                    target.refilled = target.filled;
+                    target.filled = true;
+                }
+            }
+        }
+        return delivered;
     }
 
     private static TileEntity tile(World world, Port port) {
@@ -205,7 +242,7 @@ public final class PipeTransfer {
                 if (src != null) { src.stock.take(e,count); src.charge(count); }
                 else output.onInventoryChanged();
                 if (dst != null) {
-                    dst.stock.insert(moved,count);
+                    dst.deliver(moved, count, output);
                     dst.charge(count);
                 } else {
                     if (existing != null) moved.stackSize += existing.stackSize;

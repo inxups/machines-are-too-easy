@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_14_power_from_steel/high_voltage_switchgear",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:substation"
+    },
+    "title": {
+      "translate": "mate.advancement.works_14_power_from_steel.substation.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_14_power_from_steel.substation.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_assembler_substation": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "substation"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/five_ores",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:silicon"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.another_use_for_quartz.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.another_use_for_quartz.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ore_washer_quartz": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "ore_washer",
+        "recipe": "quartz"
+      }
+    }
+  }
+}

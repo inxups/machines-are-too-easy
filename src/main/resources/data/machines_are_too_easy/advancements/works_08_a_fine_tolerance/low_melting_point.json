@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/constantan_turns",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:solder"
+    },
+    "title": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.low_melting_point.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_08_a_fine_tolerance.low_melting_point.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wire_mill_solder": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "wire_mill",
+        "recipe": "solder"
+      }
+    }
+  }
+}

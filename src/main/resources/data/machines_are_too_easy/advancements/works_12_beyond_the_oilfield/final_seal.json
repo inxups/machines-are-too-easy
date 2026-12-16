@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/polypropylene",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:vacuum_gasket"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.final_seal.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.final_seal.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_gasket": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "gasket"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/first_cell",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:battery_cabinet"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.backup_cabinet.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.backup_cabinet.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_battery_cabinet": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "battery_cabinet"
+      }
+    }
+  }
+}

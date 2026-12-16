@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/paper_thin",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:clean_wafer"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.final_wash.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.final_wash.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_washer_clean_wafer": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_washer",
+        "recipe": "clean_wafer"
+      }
+    }
+  }
+}

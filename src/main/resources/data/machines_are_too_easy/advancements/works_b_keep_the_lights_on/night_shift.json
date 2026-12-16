@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/meter_running",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_lamp"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.night_shift.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.night_shift.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lamp": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "lamp"
+      }
+    }
+  }
+}

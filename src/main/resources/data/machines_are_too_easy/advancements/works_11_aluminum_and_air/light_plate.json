@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/first_aluminum",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:aluminum_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.light_plate.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.light_plate.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rolling_mill_aluminum": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "rolling_mill",
+        "recipe": "aluminum"
+      }
+    }
+  }
+}

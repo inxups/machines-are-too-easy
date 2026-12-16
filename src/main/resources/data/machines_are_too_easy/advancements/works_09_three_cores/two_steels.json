@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_09_three_cores/circuit_breaker",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:mithril_steel_plate"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.two_steels.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.two_steels.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "foundry_cast_mithril_steel_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "foundry",
+        "recipe": "cast_mithril_steel_plate"
+      }
+    },
+    "foundry_cast_adamantium_steel_plate": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "foundry",
+        "recipe": "cast_adamantium_steel_plate"
+      }
+    }
+  }
+}

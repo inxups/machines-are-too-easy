@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/tungsten_blank",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:tungsten_rod"
+    },
+    "title": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.two_tungsten_rods.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_13_from_silicon_to_circuits.two_tungsten_rods.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "vacuum_furnace_tungsten": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "vacuum_furnace",
+        "recipe": "tungsten"
+      }
+    }
+  }
+}

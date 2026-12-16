@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/positive_and_negative",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:lead_cell"
+    },
+    "title": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.first_cell.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_b_keep_the_lights_on.first_cell.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_lead_cell": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "lead_cell"
+      }
+    }
+  }
+}

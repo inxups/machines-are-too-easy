@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/on_a_roll",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:raw_rubber"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.belt_recycling.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.belt_recycling.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milling_machine_recycle": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "recycle"
+      }
+    }
+  }
+}

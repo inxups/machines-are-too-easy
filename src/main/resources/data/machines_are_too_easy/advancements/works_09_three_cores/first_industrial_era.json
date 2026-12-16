@@ -1,0 +1,39 @@
+{
+  "parent": "machines_are_too_easy:works_09_three_cores/heart_of_voltage",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:precision_assembler"
+    },
+    "title": {
+      "translate": "mate.advancement.works_09_three_cores.first_industrial_era.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_09_three_cores.first_industrial_era.description"
+    },
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "precision_assembler_transformer": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "transformer"
+      }
+    },
+    "precision_assembler_heating_core": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "heating_core"
+      }
+    },
+    "precision_assembler_pressure_unit": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "precision_assembler",
+        "recipe": "pressure_unit"
+      }
+    }
+  }
+}

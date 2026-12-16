@@ -1,0 +1,37 @@
+{
+  "parent": "machines_are_too_easy:works_11_aluminum_and_air/carbon_rods",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pitch_electrode"
+    },
+    "title": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.pitch_binder.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_11_aluminum_and_air.pitch_binder.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sintering_furnace_pitch_electrode": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "pitch_electrode"
+      }
+    },
+    "sintering_furnace_coke_electrode": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "sintering_furnace",
+        "recipe": "coke_electrode"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sintering_furnace_pitch_electrode",
+      "sintering_furnace_coke_electrode"
+    ]
+  ]
+}

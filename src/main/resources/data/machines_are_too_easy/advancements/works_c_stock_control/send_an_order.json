@@ -1,0 +1,23 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/two_limits",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:link_card"
+    },
+    "title": {
+      "translate": "mate.advancement.works_c_stock_control.send_an_order.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_c_stock_control.send_an_order.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bind": {
+      "trigger": "machines_are_too_easy:activity",
+      "conditions": {
+        "event": "bind"
+      }
+    }
+  }
+}

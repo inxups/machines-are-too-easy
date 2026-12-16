@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_05_forest_chemistry/three_products",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:reactor"
+    },
+    "title": {
+      "translate": "mate.advancement.works_05_forest_chemistry.half_a_bucket.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_05_forest_chemistry.half_a_bucket.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_acid": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "acid"
+      }
+    }
+  }
+}

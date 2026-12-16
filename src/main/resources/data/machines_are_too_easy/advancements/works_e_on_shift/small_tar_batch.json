@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/neutralize_acid",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pitch"
+    },
+    "title": {
+      "translate": "mate.advancement.works_e_on_shift.small_tar_batch.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_e_on_shift.small_tar_batch.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "treatment_plant_tar": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "treatment_plant",
+        "recipe": "tar"
+      }
+    }
+  }
+}

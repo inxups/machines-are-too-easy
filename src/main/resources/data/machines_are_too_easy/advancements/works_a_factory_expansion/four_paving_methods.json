@@ -1,0 +1,45 @@
+{
+  "parent": "machines_are_too_easy:works_a_factory_expansion/foundations",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_concrete"
+    },
+    "title": {
+      "translate": "mate.advancement.works_a_factory_expansion.four_paving_methods.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_a_factory_expansion.four_paving_methods.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "reactor_bitumen": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "bitumen"
+      }
+    },
+    "reactor_concrete": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "concrete"
+      }
+    },
+    "reactor_asphalt": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "reactor",
+        "recipe": "asphalt"
+      }
+    },
+    "stamping_press_wax": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "stamping_press",
+        "recipe": "wax"
+      }
+    }
+  }
+}

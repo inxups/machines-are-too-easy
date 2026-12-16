@@ -1,0 +1,24 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/polypropylene",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:pressure_frame"
+    },
+    "title": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.plastic_frame.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_12_beyond_the_oilfield.plastic_frame.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assembler_pp_frame": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "assembler",
+        "recipe": "pp_frame"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/hydrogen_reduction",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:scrap_steel"
+    },
+    "title": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.scrap_steel.title"
+    },
+    "description": {
+      "translate": "mate.advancement.works_15_beyond_the_furnace.scrap_steel.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "milling_machine_scrap": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "milling_machine",
+        "recipe": "scrap"
+      }
+    },
+    "arc_furnace_scrap": {
+      "trigger": "machines_are_too_easy:production",
+      "conditions": {
+        "machine": "arc_furnace",
+        "recipe": "scrap"
+      }
+    }
+  }
+}
