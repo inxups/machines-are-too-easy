@@ -20,6 +20,7 @@ public class MachinesAreTooEasy implements ModInitializer {
         ModResourceManager.addResourcePackDomain(NAMESPACE);
         MATEEvents.register();
         PipeNetworks.register();
+        com.pixulse.machines.machine.assembler.StockContainer.registerServer();
         if (!FishModLoader.isServer()) {
             MATEModels.register();
         }

@@ -25,6 +25,18 @@ public record AlloyRecipe(List<AlloyIngredient> inputs, ItemStack output, int ti
         output = output.copy();
     }
 
+    /** Stable across registry reordering and changes to numeric item IDs. */
+    public String progressKey() {
+        StringBuilder key = new StringBuilder(output.getItem().getUnlocalizedName())
+                .append('/').append(output.getItemSubtype()).append('/').append(output.stackSize)
+                .append('/').append(durationTicks).append('/').append(minHeatLevel);
+        for (var input : inputs) {
+            key.append('|').append(input.item().getUnlocalizedName())
+                    .append('/').append(input.subtype()).append('/').append(input.count());
+        }
+        return key.toString();
+    }
+
     public ItemStack outputCopy() {
         return output.copy();
     }

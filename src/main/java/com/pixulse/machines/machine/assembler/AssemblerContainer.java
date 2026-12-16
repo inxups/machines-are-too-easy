@@ -27,7 +27,7 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
     private static final int FURNACE_HEAT = 6;
     private static final int TELEMETRY = 7;
     private static final int FEED = 20;
-    public static final int STOCK = 110;
+    public static final int STOCK = 120;
     public static final int TURBINE = 115;
     public boolean turbine() { return tile.industrialMachine() == IndustrialMachine.STEAM_TURBINE; }
     public int turbineMode() { return readings[5] & 3; }

@@ -170,7 +170,14 @@ public enum IndustrialPart {
     CERAMIC_BUSHING,
     CAPACITOR_BANK,
     VACUUM_GASKET,
-    CLEAN_WAFER;
+    CLEAN_WAFER,
+    RACK_MODULE,
+    DENSE_MODULE,
+    ROBOT_MODULE,
+    BULK_POD,
+    CARGO_POD,
+    FLUID_POD,
+    LINK_CARD;
 
     enum Kind { FRAME, ROCK, COMPONENT }
     private final Kind kind;
@@ -209,7 +216,7 @@ public enum IndustrialPart {
     static void register(MinecraftRegistry registry, CreativeTabs tab, boolean grid) {
         for (var part : values()) {
             if ((part.ordinal() >= LEAD_ORE.ordinal()) != grid) continue;
-            if (part == GRID_PROBE) {
+            if (part == GRID_PROBE || part.ordinal() >= BULK_POD.ordinal()) {
                 part.item = MATEItems.registerComponent(registry, tab, part.key, MATEMaterials.STEEL)
                         .setMaxStackSize(1).setCraftingDifficultyAsComponent(100);
             } else if (part == OIL_PROBE) {

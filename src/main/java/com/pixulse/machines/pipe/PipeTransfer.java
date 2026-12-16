@@ -1,6 +1,7 @@
 package com.pixulse.machines.pipe;
 
 import com.pixulse.machines.machine.energy.StoragePort;
+import com.pixulse.machines.machine.assembler.Warehouse;
 import com.pixulse.machines.machine.energy.VoltageInput;
 
 import com.pixulse.machines.block.PipeBlock;
@@ -18,6 +19,11 @@ public final class PipeTransfer {
     public static void freight(AssemblerTile silo, IInventory cart, boolean load) {
         if (load) moveItems(silo, 0, cart, 1, 16, PortFilter.OPEN, PortFilter.OPEN);
         else moveItems(cart, 0, silo, 1, 16, PortFilter.OPEN, PortFilter.OPEN);
+    }
+
+    public static int freightItems(AssemblerTile dock, IInventory cart, boolean load, int limit) {
+        return load ? moveItems(dock, 0, cart, 1, limit, PortFilter.OPEN, PortFilter.OPEN)
+                    : moveItems(cart, 0, dock, 1, limit, PortFilter.OPEN, PortFilter.OPEN);
     }
 
     private PipeTransfer() {
@@ -49,7 +55,9 @@ public final class PipeTransfer {
         }
         return switch (medium) {
             case ITEM -> output instanceof IInventory from && input instanceof IInventory to
-                    ? moveItems(from, source.side.ordinal(), to, target.side.ordinal(), limit, source.filter, target.filter) : 0;
+                    ? moveItems(from, source.controller == null ? source.side.ordinal() : 0,
+                            to, target.controller == null ? target.side.ordinal() : 1,
+                            limit, source.filter, target.filter) : 0;
             case FLUID -> output instanceof PipeFluidProvider from && input instanceof PipeFluidProvider to
                     ? moveFluid(from.getPipeTank(source.side, true), to.getPipeTank(target.side, false), to, limit, source.filter, target.filter) : 0;
             case ENERGY -> throw new AssertionError(medium);
@@ -57,7 +65,11 @@ public final class PipeTransfer {
     }
 
     private static TileEntity tile(World world, Port port) {
-        return world.getBlockTileEntity(port.pos.x(), port.pos.y(), port.pos.z());
+        var pos = port.controller;
+        if (pos == null) return world.getBlockTileEntity(port.pos.x(), port.pos.y(), port.pos.z());
+        if (!PipeNetworks.loaded(world, pos)) return null;
+        var owner = world.getBlockTileEntity(pos.x(), pos.y(), pos.z());
+        return owner instanceof AssemblerTile machine && machine.ownsProcessFrame(port.pos) ? machine : null;
     }
 
     private static int moveFluid(FluidStorage output, FluidStorage input, PipeFluidProvider target, int limit,
@@ -80,6 +92,10 @@ public final class PipeTransfer {
 
     private static int moveItems(IInventory output, int outSide, IInventory input, int inSide, int limit,
                                  PortFilter from, PortFilter to) {
+        Warehouse src = output instanceof AssemblerTile a ? a.warehouse() : null;
+        Warehouse dst = input instanceof AssemblerTile a ? a.warehouse() : null;
+        if (src != null || dst != null)
+            return warehouse(output, outSide, input, inSide, limit, from, to, src, dst);
         int[] outputSlots = sidedSlots(output, outSide);
         int[] inputSlots = sidedSlots(input, inSide);
         limit = Math.min(limit, to.room(input, inputSlots));
@@ -132,6 +148,71 @@ public final class PipeTransfer {
                 output.onInventoryChanged();
                 input.onInventoryChanged();
                 return moved;
+            }
+        }
+        return 0;
+    }
+
+    // A warehouse has no virtual vanilla slots. Only inspect a bounded number of distinct goods.
+    private static int warehouse(IInventory output, int outSide, IInventory input, int inSide,
+                                 int limit, PortFilter from, PortFilter to, Warehouse src, Warehouse dst) {
+        if (src != null) limit = Math.min(limit, src.allowance());
+        if (dst != null) limit = Math.min(limit, dst.allowance());
+        if (limit <= 0) return 0;
+        int[] outs = sidedSlots(output, outSide), ins = sidedSlots(input, inSide);
+        int sources = src != null ? Math.min(src.stock.size(), 12) : outs == null ? output.getSizeInventory() : outs.length;
+        int targets = dst != null ? 1 : ins == null ? input.getSizeInventory() : ins.length;
+        if (from.stock() > 0) {
+            int sum = 0;
+            if (src != null) sum = src.stock.count(from.item(), from.subtype());
+            else for (int i=0; i<sources; i++) {
+                ItemStack s = output.getStackInSlot(outs == null ? i : outs[i]);
+                if (s != null && from.accepts(s)) sum += s.stackSize;
+            }
+            limit = Math.min(limit, sum - from.stock());
+        }
+        if (dst == null) limit = Math.min(limit, to.room(input,ins));
+        else if (to.stock() > 0) limit = Math.min(limit, to.stock() - dst.stock.count(to.item(),to.subtype()));
+        if (limit <= 0) return 0;
+        var filter = to.item() != 0 ? to : from;
+        for (int i=0; i<sources; i++) {
+            int pos = src != null || outs == null ? i : outs[i];
+            var e = src == null ? null : src.stock.next(filter.item(),filter.subtype());
+            if (src != null && e == null) return 0;
+            if (e != null && e.available() <= 0) continue;
+            var s = e == null ? output.getStackInSlot(pos) : e.preview();
+            if (s == null || !from.accepts(s) || !to.accepts(s)
+                    || src == null && output instanceof ISidedInventory a && !a.canExtractItem(pos,s,outSide)) continue;
+            int n = Math.min(limit, e == null ? s.stackSize : Math.min(e.available(),s.getMaxStackSize()));
+            if (n <= 0) continue;
+            for (int j=0; j<targets; j++) {
+                int slot = dst != null || ins == null ? j : ins[j];
+                ItemStack existing = null;
+                int space;
+                if (dst != null) space = dst.stock.room(s);
+                else {
+                    if (!input.isItemValidForSlot(slot,s) || input instanceof ISidedInventory a && !a.canInsertItem(slot,s,inSide)) continue;
+                    existing = input.getStackInSlot(slot);
+                    if (existing != null && !matches(existing,s)) continue;
+                    space = Math.min(input.getInventoryStackLimit(),s.getMaxStackSize()) - (existing == null ? 0 : existing.stackSize);
+                    if (input instanceof AssemblerTile a) space = Math.min(space,a.pipeItemRoom(slot,s));
+                }
+                int count = Math.min(n,space);
+                if (count < 1) continue;
+                ItemStack moved = e == null ? output.decrStackSize(pos,count) : e.copy(count);
+                if (moved == null || moved.stackSize < 1) return 0;
+                count = moved.stackSize;
+                if (src != null) { src.stock.take(e,count); src.charge(count); }
+                else output.onInventoryChanged();
+                if (dst != null) {
+                    dst.stock.insert(moved,count);
+                    dst.charge(count);
+                } else {
+                    if (existing != null) moved.stackSize += existing.stackSize;
+                    input.setInventorySlotContents(slot,moved);
+                    input.onInventoryChanged();
+                }
+                return count;
             }
         }
         return 0;

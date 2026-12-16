@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "formed=true": {
+      "model": "machines_are_too_easy:block/formed_machine_part"
+    },
+    "facing=north,formed=false": {
+      "model": "machines_are_too_easy:block/tower_silo"
+    },
+    "facing=east,formed=false": {
+      "model": "machines_are_too_easy:block/tower_silo",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "machines_are_too_easy:block/tower_silo",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "machines_are_too_easy:block/tower_silo",
+      "y": 270
+    }
+  }
+}

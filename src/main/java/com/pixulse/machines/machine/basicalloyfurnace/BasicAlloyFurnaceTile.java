@@ -1,6 +1,7 @@
 package com.pixulse.machines.machine.basicalloyfurnace;
 
 import com.pixulse.machines.block.BasicAlloyFurnaceBlock;
+import com.pixulse.machines.recipe.AlloyRecipe;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
 import net.minecraft.Block;
 import net.minecraft.BlockMantleOrCore;
@@ -35,6 +36,14 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
 
     private final ItemStack[] items = new ItemStack[INVENTORY_SIZE];
     private ItemStack legacyFuel;
+    private AlloyRecipe activeRecipe;
+
+    private void selectRecipe(AlloyRecipe recipe) {
+        if (recipe != activeRecipe) {
+            cookTime = 0;
+            activeRecipe = recipe;
+        }
+    }
     public int heatLevel;
     public int cookTime;
     public int cookTimeTotal = DEFAULT_COOK_TIME;
@@ -82,6 +91,7 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
     }
 
     public AlloyRecipeRegistry.MatchResult currentMatch() {
+        if (items[SLOT_INPUT_A] == null && items[SLOT_INPUT_B] == null) return null;
         return AlloyRecipeRegistry.findMatch(new ItemStack[]{items[SLOT_INPUT_A], items[SLOT_INPUT_B]}, TIER);
     }
 
@@ -121,15 +131,17 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
         boolean smelting = canSmelt(match, heatLevel);
 
         if (smelting) {
+            selectRecipe(match.recipe());
             cookTimeTotal = Math.max(1, match.recipe().durationTicks());
             cookTime++;
+            worldObj.markTileEntityChunkModified(xCoord, yCoord, zCoord, this);
             if (cookTime >= cookTimeTotal) {
                 cookTime = 0;
                 smelt(match);
                 dirty = true;
             }
         } else if (cookTime != 0) {
-            cookTime = 0;
+            selectRecipe(null);
             dirty = true;
         }
 
@@ -147,7 +159,7 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
         if (match == null || availableHeatLevel < match.recipe().minHeatLevel()) {
             return false;
         }
-        ItemStack result = match.recipe().outputCopy();
+        ItemStack result = match.recipe().output();
         ItemStack output = items[SLOT_OUTPUT];
         if (output == null) {
             return true;
@@ -326,6 +338,14 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
         cookTime = Math.max(0, tag.getInteger("CookTime"));
         int loadedTotal = tag.getInteger("CookTimeTotal");
         cookTimeTotal = loadedTotal > 0 ? loadedTotal : DEFAULT_COOK_TIME;
+        activeRecipe = null;
+        if (cookTime > 0) {
+            var match = currentMatch();
+            if (match != null && match.recipe().durationTicks() == loadedTotal && cookTime < loadedTotal
+                    && (!tag.hasKey("AlloyRecipe") || match.recipe().progressKey().equals(tag.getString("AlloyRecipe")))) {
+                activeRecipe = match.recipe();
+            } else cookTime = 0;
+        }
     }
 
     @Override
@@ -344,6 +364,8 @@ public final class BasicAlloyFurnaceTile extends TileEntity implements ISidedInv
         }
         tag.setTag("Items", list);
         tag.setInteger("HeatLevel", heatLevel);
+        if (cookTime > 0 && activeRecipe != null) tag.setString("AlloyRecipe", activeRecipe.progressKey());
+        else tag.removeTag("AlloyRecipe");
         tag.setInteger("CookTime", cookTime);
         tag.setInteger("CookTimeTotal", cookTimeTotal);
     }

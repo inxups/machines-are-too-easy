@@ -124,7 +124,7 @@ public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
         boolean running = (metadata & runningMask) != 0;
         double elapsedSeconds = (world.getTotalWorldTime() + (double) partialTick) / 20.0;
         BlockbenchPose pose = model.bindPose();
-        if (running && model.animations().containsKey("run")) {
+        if (running && x*x + y*y + z*z <= 48*48 && model.animations().containsKey("run")) {
             if (tile instanceof AssemblerTile assembler && assembler.isInjectingFluid()
                     && model.animations().containsKey("inject")) {
                 pose = BlockbenchPose.evaluate(model, List.of(

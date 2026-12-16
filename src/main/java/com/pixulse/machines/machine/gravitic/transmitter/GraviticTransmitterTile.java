@@ -53,6 +53,12 @@ public final class GraviticTransmitterTile extends TileEntity implements IInvent
         }
     };
 
+    // Ignition spends the stored charge in one operation. MAX_RECEIVE limits the cable only.
+    private boolean payIgnition(int cost) {
+        return cost > 0 && energy.extractEnergyInternal(cost, true) == cost
+                && energy.extractEnergyInternal(cost, false) == cost;
+    }
+
     private ItemStack cardSlot;
     private MultiblockHandle<GraviticTransmitterTile> handle;
     private boolean formed;
@@ -171,8 +177,7 @@ public final class GraviticTransmitterTile extends TileEntity implements IInvent
             anchoredTier = 0;
             boundPylons = 0;
             int cost = GraviticTier.ignitionCost(geoTier);
-            if (cost > 0 && energy.getEnergyStored() >= cost) {
-                energy.extractEnergy(cost, false);
+            if (payIgnition(cost)) {
                 record = registry.anchorTransmitter(worldObj, xCoord, yCoord, zCoord, geoTier);
                 if (record != null) {
                     currentLinkId = record.linkId();

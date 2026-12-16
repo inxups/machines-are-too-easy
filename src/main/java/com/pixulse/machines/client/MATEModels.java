@@ -393,7 +393,9 @@ public final class MATEModels implements IJsonModelListener {
             }
             case S2COpenMachineGui.GUI_POWER -> {
                 if (player.worldObj.getBlockTileEntity(x, y, z) instanceof AssemblerTile tile && tile.powerUnit() != null) {
-                    Minecraft.getMinecraft().displayGuiScreen(new com.pixulse.machines.client.gui.PowerGui(player, tile));
+                    Minecraft.getMinecraft().displayGuiScreen(tile.warehouse()!=null ?
+                            new com.pixulse.machines.client.gui.StockGui(player,tile) :
+                            new com.pixulse.machines.client.gui.PowerGui(player, tile));
                     player.openContainer.windowId = windowId;
                 }
             }

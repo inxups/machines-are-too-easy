@@ -4,6 +4,9 @@ import com.pixulse.machines.machine.energy.StoragePort;
 import com.pixulse.machines.machine.energy.VoltageInput;
 
 import com.pixulse.machines.block.PipeBlock;
+import com.pixulse.machines.machine.assembler.AssemblerTile;
+import com.pixulse.machines.register.IndustrialPart;
+import moddedmite.rustedironcore.api.multiblock.MultiblockTracker;
 import moddedmite.rustedironcore.api.event.Handlers;
 import moddedmite.rustedironcore.api.event.listener.IChunkLoadListener;
 import moddedmite.rustedironcore.api.event.listener.ITickListener;
@@ -79,7 +82,7 @@ public final class PipeNetworks {
         return WORLDS.computeIfAbsent(world, PipeNetworks::new);
     }
 
-    public static void useWrench(World world, BlockPos pos, PipeBlock pipe, EnumFace face) {
+    public static void useWrench(World world, BlockPos pos, PipeBlock pipe, EnumFace face, ServerPlayer player) {
         BlockPos next = neighbor(pos, face);
         if (!loaded(world, next)) {
             return;
@@ -101,6 +104,17 @@ public final class PipeNetworks {
             case INSERT -> PipeSettings.Mode.DISCONNECTED;
             case DISCONNECTED -> PipeSettings.Mode.UNSET;
         };
+        if (IndustrialPart.isFrame(neighbor) && pipe.medium() != PipeBlock.Medium.ENERGY) {
+            boolean fluid = pipe.medium() == PipeBlock.Medium.FLUID;
+            if (fluid && mode == PipeSettings.Mode.EXTRACT) mode = PipeSettings.Mode.INSERT;
+            String role = switch (mode) {
+                case EXTRACT -> "output";
+                case INSERT -> fluid ? "fluid" : "input";
+                default -> "off";
+            };
+            if (processOwner(world, next) == null) role = "inactive";
+            player.sendChatToPlayer(net.minecraft.ChatMessageComponent.createFromTranslationKey("mate.frame." + role));
+        }
         networks.settings.setMode(pos, face, mode);
         if (oppositeDisconnected) {
             networks.settings.setMode(next, opposite, PipeSettings.Mode.UNSET);
@@ -270,6 +284,13 @@ public final class PipeNetworks {
         }
     }
 
+    private static AssemblerTile processOwner(World world, BlockPos frame) {
+        for (var handle : MultiblockTracker.findAt(world, frame)) {
+            if (handle.owner() instanceof AssemblerTile tile && tile.ownsProcessFrame(frame)) return tile;
+        }
+        return null;
+    }
+
     private void expand(World world, Network network) {
         BlockPos pos = network.frontier.removeFirst();
         watch(network, pos);
@@ -292,12 +313,23 @@ public final class PipeNetworks {
                 }
             } else if (network.pipe.hasEndpoint(world, next.x(), next.y(), next.z(), neighbor, face)) {
                 List<Port> ports = mode == PipeSettings.Mode.EXTRACT ? network.sources : network.targets;
-                ports.add(new Port(next, endpointSide, settings.filter(pos, face)));
+                Port port = new Port(next, endpointSide, settings.filter(pos, face));
+                if (network.pipe.medium() != PipeBlock.Medium.ENERGY && IndustrialPart.isFrame(neighbor)) {
+                    // Opt in with the wrench. No per-frame TileEntity or world references in the graph.
+                    if (mode == PipeSettings.Mode.UNSET || mode == PipeSettings.Mode.EXTRACT
+                            && network.pipe.medium() == PipeBlock.Medium.FLUID) continue;
+                    var tile = processOwner(world, next);
+                    if (tile == null) continue;
+                    port.controller = new BlockPos(tile.xCoord, tile.yCoord, tile.zCoord);
+                    watch(network, port.controller);
+                }
+                ports.add(port);
             }
         }
         if (network.frontier.isEmpty()) {
             building = null;
             if (!network.sources.isEmpty() && !network.targets.isEmpty()) {
+                network.rankTargets();
                 switch (network.pipe.medium()) {
                     case ENERGY -> power.addLast(network);
                     case ITEM -> items.addLast(network);
@@ -385,8 +417,6 @@ public final class PipeNetworks {
         private Iterator<Long> remainingChunks;
         private boolean valid = true;
         private int sourceIndex;
-        private int targetIndex;
-        private int targetsTried;
         private long nextTransferTick;
         private long sampleStart = -1;
         private long supply, load, input, output;
@@ -394,6 +424,28 @@ public final class PipeNetworks {
 
         private Network(PipeBlock pipe) {
             this.pipe = pipe;
+        }
+
+        // The default equal-priority path allocates no scheduling tables.
+        private int[] boundaries;
+        private void rankTargets() {
+            if (targets.size()<2) return;
+            int first = targets.get(0).filter.priority();
+            for (var port : targets) if (port.filter.priority()!=first) {
+                boundaries = new int[6];
+                for (var target:targets) boundaries[target.filter.priority()+1]++;
+                for (int i=1;i<6;i++) boundaries[i]+=boundaries[i-1];
+                targets.sort(java.util.Comparator.comparingInt(t -> t.filter.priority()));
+                return;
+            }
+        }
+
+        private Port ranked(Port source) {
+            if (source.turns == null) source.turns = new int[5];
+            int i=source.nextTarget, rank=0;
+            while (i>=boundaries[rank+1]) rank++;
+            int start=boundaries[rank], width=boundaries[rank+1]-start;
+            return targets.get(start+(i-start+source.turns[rank])%width);
         }
 
         private void transfer(World world, long tick) {
@@ -409,36 +461,71 @@ public final class PipeNetworks {
             boolean progressed = false;
             long period = pipe.medium() == PipeBlock.Medium.ITEM ? Math.floorDiv(tick, 10) : tick;
             int limit = pipe.transferLimit();
-            int attempts = (int) Math.min(PAIRS_PER_NETWORK, (long) sources.size() * targets.size());
-            for (int i = 0; i < attempts && valid; i++) {
+            int budget = PAIRS_PER_NETWORK;
+            int visited = 0, fullSources = 0, fullTargets = 0;
+            int count = sources.size(), destinations = targets.size();
+            while (visited < count && destinations > 0 && budget > 0 && valid) {
                 Port source = sources.get(sourceIndex);
-                Port target = targets.get(targetIndex);
-                int allowed = Math.min(source.remaining(period, limit), target.remaining(period, limit));
-                if (allowed > 0 && !source.pos.equals(target.pos)) {
+                // Stagger the initial destinations even when each source gets a single probe.
+                if (source.nextTarget < 0) source.nextTarget = boundaries==null ? sourceIndex % destinations : 0;
+                sourceIndex = (sourceIndex + 1) % count;
+                visited++;
+                // Give each source a turn, even when the first one has no compatible sink.
+                int share = Math.min(destinations, Math.max(1, budget / (count - visited + 1)));
+                int resume = -1;
+                for (int tried = 0; tried < share && valid; tried++) {
+                    budget--;
+                    int available = source.remaining(period, limit);
+                    if (available == 0) break;
+                    Port target = boundaries==null ? targets.get(source.nextTarget) : ranked(source);
+                    source.nextTarget = (source.nextTarget + 1) % destinations;
+                    int allowed = Math.min(available, target.remaining(period, limit));
+                    if (allowed == 0 || source.pos.equals(target.pos)) continue;
                     int moved = PipeTransfer.move(world, pipe, source, target, allowed);
+                    if (moved <= 0) continue;
                     if (pipe.medium() == PipeBlock.Medium.ENERGY) {
-                        if (moved > 0) voltage = Math.max(voltage, source.voltage);
+                        voltage = Math.max(voltage, source.voltage);
                         if (!source.bank) supply += moved;
                         if (!target.bank) load += moved;
                     } else supply += moved;
                     source.moved += moved;
                     target.moved += moved;
-                    progressed |= moved > 0;
+                    progressed = true;
+                    resume = source.nextTarget;
+                    if (boundaries!=null) {
+                        int rank=target.filter.priority();
+                        source.lastRank=rank;
+                        source.lastTurn=source.nextTarget==0 ? destinations : source.nextTarget;
+                        resume=0;
+                    }
+                    if (target.moved == limit) fullTargets++;
+                    if (source.moved == limit || fullTargets == destinations) break;
                 }
-                targetIndex = (targetIndex + 1) % targets.size();
-                targetsTried++;
-                if (source.remaining(period, limit) == 0 || targetsTried >= targets.size()) {
-                    sourceIndex = (sourceIndex + 1) % sources.size();
-                    targetsTried = 0;
+                if (source.moved == limit) fullSources++;
+                // Empty or rejected probes after a partial transfer must not undo the rotation.
+                if (resume >= 0) {
+                    if (boundaries!=null) {
+                        int rank=source.lastRank, start=boundaries[rank];
+                        source.turns[rank]=(source.turns[rank]+source.lastTurn-start)%(boundaries[rank+1]-start);
+                    }
+                    source.nextTarget = resume;
                 }
+                if (fullTargets == destinations) break;
             }
-            nextTransferTick = tick + (progressed || pipe.medium() == PipeBlock.Medium.ENERGY ? 1 : 4);
+            if (visited == count && count > 1 && fullTargets < destinations)
+                sourceIndex = (sourceIndex + 1) % count;
+            if (pipe.medium() == PipeBlock.Medium.ITEM && (fullSources == count || fullTargets == destinations))
+                nextTransferTick = (period + 1) * 10;
+            else nextTransferTick = tick + (progressed || pipe.medium() == PipeBlock.Medium.ENERGY ? 1 : 4);
         }
     }
 
     static final class Port {
         final BlockPos pos;
         final EnumFace side;
+        BlockPos controller;
+        private int nextTarget = -1, lastRank, lastTurn;
+        private int[] turns;
         private long period = Long.MIN_VALUE;
         private int moved;
         boolean bank;

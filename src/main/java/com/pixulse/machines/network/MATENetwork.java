@@ -47,6 +47,7 @@ public final class MATENetwork {
         clientGuiOpener = opener;
         PacketReader.registerClientPacketReader(S2COpenMachineGui.CHANNEL, S2COpenMachineGui::new);
         PipePortSync.registerClient();
+        com.pixulse.machines.machine.assembler.StockContainer.registerClient();
     }
 
     public static void openBasicAlloyFurnace(ServerPlayer player, BasicAlloyFurnaceTile tile) {
@@ -72,7 +73,8 @@ public final class MATENetwork {
 
     public static void openPower(ServerPlayer player, AssemblerTile tile) {
         openMachineContainer(player, S2COpenMachineGui.GUI_POWER, tile.xCoord, tile.yCoord, tile.zCoord,
-                new com.pixulse.machines.machine.energy.PowerContainer(player, tile));
+                tile.warehouse() != null ? new com.pixulse.machines.machine.assembler.StockContainer(player,tile) :
+                        new com.pixulse.machines.machine.energy.PowerContainer(player, tile));
     }
 
     public static void openAssembler(ServerPlayer player, AssemblerTile tile) {

@@ -35,6 +35,7 @@ public final class FilterGui extends MateContainerGui {
 
     @Override
     protected void drawMachineBackground(float partial, int mx, int my) {
+        if (!menu.extracting()) menuButton(94,4,27,14,"P"+menu.priority(),menu.priority()<2,mx,my);
         menuButton(124, 4, 44, 14, I18n.getString("mate.filter.clear"), false, mx, my);
         menuButton(8, 35, 22, 14, "-", false, mx, my);
         menuButton(146, 35, 22, 14, "+", false, mx, my);
@@ -80,6 +81,7 @@ public final class FilterGui extends MateContainerGui {
     @Override
     protected void mouseClicked(int mx, int my, int button) {
         if (button != 0) return;
+        if (!menu.extracting() && isMouseInLocalRect(94,4,27,14,mx,my)) sendButton(FilterContainer.PRIORITY);
         if (isMouseInLocalRect(124, 4, 44, 14, mx, my)) sendButton(FilterContainer.CLEAR);
         if (isMouseInLocalRect(8, 35, 22, 14, mx, my)) sendButton(FilterContainer.LESS);
         if (isMouseInLocalRect(146, 35, 22, 14, mx, my)) sendButton(FilterContainer.MORE);

@@ -59,19 +59,28 @@ final class FactoryControl {
 
     private int survey(ServerPlayer player) {
         int count = 0, faults = 0, working = 0, waiting = 0;
-        for (Object value : tile.getWorldObj().loadedTileEntityList) {
-            if (!(value instanceof AssemblerTile other) || other.isInvalid() || other.powerUnit() != null
-                    || Math.abs(other.xCoord - tile.xCoord) > 16 || Math.abs(other.zCoord - tile.zCoord) > 16
-                    || Math.abs(other.yCoord - tile.yCoord) > 16) continue;
-            count++;
-            String fault = other.fault();
-            if (other.isRunning()) working++;
-            if (fault == null) continue;
-            if (fault.equals("feed")) waiting++;
-            else faults++;
-            if (player != null && faults + waiting <= 6)
-                message(player, fault, other.xCoord, other.yCoord, other.zCoord, other.completed(),
-                        other.control == null ? 0 : other.control.blockedPort);
+        // A 16-block radius intersects exactly three chunk columns per axis.
+        var world = tile.getWorldObj();
+        int cx = tile.xCoord >> 4, cz = tile.zCoord >> 4;
+        for (int x = cx - 1; x <= cx + 1; x++) {
+            for (int z = cz - 1; z <= cz + 1; z++) {
+                var chunk = world.getChunkIfItExists(x, z);
+                if (chunk == null) continue;
+                for (Object value : chunk.chunkTileEntityMap.values()) {
+                    if (!(value instanceof AssemblerTile other) || other.isInvalid() || other.powerUnit() != null
+                            || Math.abs(other.xCoord - tile.xCoord) > 16 || Math.abs(other.zCoord - tile.zCoord) > 16
+                            || Math.abs(other.yCoord - tile.yCoord) > 16) continue;
+                    count++;
+                    String fault = other.fault();
+                    if (other.isRunning()) working++;
+                    if (fault == null) continue;
+                    if (fault.equals("feed")) waiting++;
+                    else faults++;
+                    if (player != null && faults + waiting <= 6)
+                        message(player, fault, other.xCoord, other.yCoord, other.zCoord, other.completed(),
+                                other.control == null ? 0 : other.control.blockedPort);
+                }
+            }
         }
         if (player != null) message(player, "summary", count, working, faults, waiting, signal());
         return mode == 1 ? waiting : faults;
@@ -99,7 +108,7 @@ final class FactoryControl {
         TileEntity te = world.getBlockTileEntity(x, y, z);
         if (te instanceof FluidTankTile tank)
             return tank.tank().getAmount() == 0 ? 0 : 1 + 14 * tank.tank().getAmount() / tank.tank().getCapacity();
-        if (te instanceof AssemblerTile machine && machine.industrial() && machine.industrialMachine().vessel())
+        if (te instanceof AssemblerTile machine && machine.industrial() && (machine.industrialMachine().vessel() || machine.warehouse() != null))
             return machine.comparator();
         return te instanceof IInventory inventory ? fullness(inventory) : 0;
     }

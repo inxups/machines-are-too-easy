@@ -12,16 +12,16 @@ import net.minecraft.Slot;
 
 /** Inventory slots are samples only. No items are moved to or stored in a pipe. */
 public final class FilterContainer extends Container {
-    public static final int LESS = 120, MORE = 121, CLEAR = 122;
-    private static final int[] ITEMS = {0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512};
+    public static final int LESS = 120, MORE = 121, CLEAR = 122, PRIORITY = 123;
+    private static final int[] ITEMS = {0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 4096, 16384, 65536, 262144, 1048576};
     private static final int[] FLUIDS = {0, 25, 50, 100, 125, 144, 200, 250, 288, 500, 576, 750,
-            1000, 1008, 2000, 4000, 8000, 12000, 14000, 15000, 16000, 32000, 64000, 128000, 192000, 240000};
+            1000, 1008, 2000, 4000, 8000, 12000, 14000, 15000, 16000, 32000, 64000, 128000, 192000, 240000, 256000, 512000, 1024000, 2048000, 4096000};
 
     private final BlockPos pos;
     private final EnumFace face;
     private final PipeBlock pipe;
     private final PipeSettings settings;
-    private final int[] values = new int[6];
+    private final int[] values = new int[7];
     private PortFilter previous;
     private boolean wasExtract;
 
@@ -43,6 +43,7 @@ public final class FilterContainer extends Container {
     public EnumFace face() { return face; }
     public boolean liquid() { return pipe.medium() == PipeBlock.Medium.FLUID; }
     public int stock() { return values[2] | values[5] << 16; }
+    public int priority() { return values[6]; }
     public boolean extracting() { return values[3] != 0; }
     public MATEFluid fluid() { return MATEFluid.byOrdinal(values[4] - 1); }
     public ItemStack sample() { return values[0] == 0 ? null : new ItemStack(values[0], 1, values[1]); }
@@ -63,9 +64,10 @@ public final class FilterContainer extends Container {
         if (world.isRemote || player.openContainer != this || !canInteractWith(player)) return false;
         PortFilter old = settings.filter(pos, face);
         PortFilter next;
-        if (action == CLEAR) next = PortFilter.OPEN;
+        if (action == PRIORITY) next = old.ranked((old.priority()+1)%5);
+        else if (action == CLEAR) next = PortFilter.OPEN;
         else if (action == LESS || action == MORE) {
-            if (old.equals(PortFilter.OPEN)) return false;
+            if (old.item()==0 && old.fluid()==null) return false;
             int[] options = liquid() ? FLUIDS : ITEMS;
             int i = java.util.Arrays.binarySearch(options, old.stock());
             int stock = options[Math.floorMod(i + (action == MORE ? 1 : -1), options.length)];
@@ -77,6 +79,7 @@ public final class FilterContainer extends Container {
             if (stack == null) return false;
             next = new PortFilter(stack.itemID, stack.getItemSubtype(), null, old.stock());
         } else return false;
+        if (action != PRIORITY && action != CLEAR) next = next.ranked(old.priority());
         if (!next.equals(old)) PipeNetworks.filter(world, pos, face, next);
         return true;
     }
@@ -91,6 +94,7 @@ public final class FilterContainer extends Container {
         previous = f;
         wasExtract = extract;
         for (Object viewer : crafters) if (viewer instanceof ICrafting c) {
+            c.sendProgressBarUpdate(this, 6, f.priority());
             c.sendProgressBarUpdate(this, 0, f.item());
             c.sendProgressBarUpdate(this, 1, f.subtype());
             c.sendProgressBarUpdate(this, 2, f.stock() & 65535);

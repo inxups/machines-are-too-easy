@@ -100,3 +100,4 @@ tile.rock_salt
 tile.sand
 tile.sulfur_ore
 tile.tin_ore
+tile.chest

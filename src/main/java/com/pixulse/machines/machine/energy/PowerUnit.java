@@ -51,7 +51,9 @@ public final class PowerUnit {
             case STORAGE_ARRAY -> 8192000;
             case SUBSTATION, HYDRO_STATION -> 65536;
             case STEP_UP -> 2048;
-            case GAS_HOLDER, BULK_TANK -> 256000;
+            case GAS_HOLDER, BULK_TANK, FLUID_STATION -> 256000;
+            case TANK_FARM, GAS_SPHERE -> 4096000;
+            case CRYO_TANK -> 1024000;
             case JUNCTION_BOX -> 1600;
             case SWITCHBOARD -> 6400;
             default -> 256;

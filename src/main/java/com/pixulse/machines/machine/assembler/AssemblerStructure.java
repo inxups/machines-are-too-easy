@@ -77,22 +77,35 @@ public final class AssemblerStructure {
         return findFormedController(access, x, y, z) != null;
     }
 
+    // Build the rotated lookup once per material, outside the per-frame meshing loop.
+    private record Probe(int x,int y,int z,int facing,int[] controllers) {}
+    private static final java.util.concurrent.ConcurrentMap<Block,Probe[]> PROBES =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static Probe[] probes(Block part) {
+        var probes = new ArrayList<Probe>();
+        for (var entry : IndustrialMachine.candidates(part).entrySet()) {
+            int[] ids = entry.getValue().stream().mapToInt(m -> m.controller.blockID).toArray();
+            for (var rotation : ROTATIONS) {
+                var off = rotation.rotate(entry.getKey());
+                probes.add(new Probe(off.x(),off.y(),off.z(),rotation.ordinal(),ids));
+            }
+        }
+        probes.sort(java.util.Comparator.comparingInt(p -> Math.abs(p.x)+p.y+Math.abs(p.z)));
+        return probes.toArray(Probe[]::new);
+    }
+
     /** Check the controller metadata without loading neighbouring chunks. */
     public static boolean industrialPart(IBlockAccess world, int x, int y, int z, Block block) {
-        if (world == null) return false;
-        var candidates = IndustrialMachine.candidates(block);
-        for (StructureRotation rotation : ROTATIONS) {
-            for (var entry : candidates.entrySet()) {
-                var delta = rotation.rotate(entry.getKey());
-                int cx = x - delta.x(), cy = y - delta.y(), cz = z - delta.z();
-                if (cy < 0 || cy >= 256 || (world instanceof World level && !level.blockExists(cx, cy, cz))) continue;
-                int id = world.getBlockId(cx, cy, cz);
-                if (id == 0) continue;
-                for (var machine : entry.getValue()) {
-                    if (id != machine.controller.blockID) continue;
-                    int metadata = world.getBlockMetadata(cx, cy, cz);
-                    if ((metadata & FORMED) != 0 && rotation(metadata) == rotation) return true;
-                }
+        if (world == null || block == null) return false;
+        for (Probe probe : PROBES.computeIfAbsent(block,AssemblerStructure::probes)) {
+            int cx=x-probe.x, cy=y-probe.y, cz=z-probe.z;
+            if (cy < 0 || cy >= 256 || (world instanceof World level && !level.blockExists(cx, cy, cz))) continue;
+            int id = world.getBlockId(cx, cy, cz);
+            if (id == 0) continue;
+            for (int controller : probe.controllers) {
+                if (id == controller && (world.getBlockMetadata(cx,cy,cz) & (FORMED|3)) == (FORMED|probe.facing))
+                    return true;
             }
         }
         return false;

@@ -39,6 +39,11 @@ public final class AssemblerControllerBlock extends BlockContainer {
         setStepSound(soundMetalFootstep);
     }
 
+    public AssemblerControllerBlock protectStorage() {
+        setResistance(6000.0F);
+        return this;
+    }
+
     @Override
     public TileEntity createNewTileEntity(World world) {
         return createTile.get();

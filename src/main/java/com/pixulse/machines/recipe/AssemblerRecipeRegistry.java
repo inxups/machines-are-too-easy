@@ -70,6 +70,7 @@ public final class AssemblerRecipeRegistry {
         }
         int occupied = 0;
         for (var stack : inputSlots) if (stack != null && stack.stackSize > 0) occupied++;
+        int[] consumeCounts = null;
         for (AssemblerRecipe recipe : recipes) {
             // Do not consume a two-metal subset of a three-metal induction charge.
             if (recipe.induction() != null && occupied != recipe.itemInputs().size()) continue;
@@ -82,9 +83,8 @@ public final class AssemblerRecipeRegistry {
             if (recipe.itemInputs().size() > occupied || (recipe.itemInputs().isEmpty() && occupied > 0)) {
                 continue;
             }
-            int[] consumeCounts = new int[inputSlots.length];
-            boolean[] used = new boolean[inputSlots.length];
-            if (matchIngredients(recipe.itemInputs(), 0, inputSlots, used, consumeCounts)) {
+            if (consumeCounts == null) consumeCounts = new int[inputSlots.length];
+            if (matchIngredients(recipe.itemInputs(), 0, inputSlots, consumeCounts)) {
                 return new MatchResult(recipe, consumeCounts);
             }
         }
@@ -99,21 +99,19 @@ public final class AssemblerRecipeRegistry {
     }
 
     private static boolean matchIngredients(List<AlloyIngredient> ingredients, int index, ItemStack[] slots,
-                                            boolean[] used, int[] consumeCounts) {
+                                            int[] consumeCounts) {
         if (index == ingredients.size()) {
             return true;
         }
         AlloyIngredient ingredient = ingredients.get(index);
         for (int slot = 0; slot < slots.length; slot++) {
-            if (used[slot] || !ingredient.matches(slots[slot])) {
+            if (consumeCounts[slot] != 0 || !ingredient.matches(slots[slot])) {
                 continue;
             }
-            used[slot] = true;
             consumeCounts[slot] = ingredient.count();
-            if (matchIngredients(ingredients, index + 1, slots, used, consumeCounts)) {
+            if (matchIngredients(ingredients, index + 1, slots, consumeCounts)) {
                 return true;
             }
-            used[slot] = false;
             consumeCounts[slot] = 0;
         }
         return false;

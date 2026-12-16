@@ -6,7 +6,9 @@ import net.minecraft.ItemStack;
 import net.minecraft.NBTTagCompound;
 
 /** One endpoint on a pipe. Stock sets the maximum at a destination and the reserve at a source. */
-record PortFilter(int item, int subtype, MATEFluid fluid, int stock) {
+record PortFilter(int item, int subtype, MATEFluid fluid, int stock, int priority) {
+    PortFilter(int item, int subtype, MATEFluid fluid, int stock) { this(item,subtype,fluid,stock,2); }
+    PortFilter ranked(int rank) { return new PortFilter(item,subtype,fluid,stock,rank); }
     static final PortFilter OPEN = new PortFilter(0, 0, null, 0);
 
     boolean accepts(ItemStack stack) {
@@ -33,10 +35,12 @@ record PortFilter(int item, int subtype, MATEFluid fluid, int stock) {
         tag.setInteger("Subtype", subtype);
         if (fluid != null) tag.setString("Fluid", fluid.id());
         tag.setInteger("Stock", stock);
+        tag.setInteger("Priority",priority);
     }
 
     static PortFilter load(NBTTagCompound tag) {
         return new PortFilter(tag.getInteger("Item"), tag.getInteger("Subtype"),
-                MATEFluid.byId(tag.getString("Fluid")), Math.max(0, tag.getInteger("Stock")));
+                MATEFluid.byId(tag.getString("Fluid")), Math.max(0, tag.getInteger("Stock")),
+                tag.hasKey("Priority") ? Math.floorMod(tag.getInteger("Priority"),5) : 2);
     }
 }

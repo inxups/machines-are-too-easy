@@ -50,6 +50,13 @@ final class IndustrialRecipes {
             }
             if (!machine.electrical() && machine.recipes.isEmpty()) throw new IllegalStateException(machine.key);
         }
+        // Append after the normal programs so existing machines keep their default selection order.
+        for (var shape : ProcessingRecipeRegistry.recipes()) {
+            var charge = shape.outputCopy();
+            charge.stackSize *= 3;
+            process(SINTERING_FURNACE, "recycle_" + shape.id(), charge)
+                    .power(200, 16).out(s(shape.inputItem(), 2 * shape.inputCount()));
+        }
         validate("assembler", AssemblerRecipeRegistry.recipes());
         validate("foundry", FoundryTile.RECIPES);
         for (var machine : IndustrialMachine.values()) validate(machine.key, machine.recipes);
@@ -57,6 +64,8 @@ final class IndustrialRecipes {
 
     /** Test against actual MITE stack limits and the same match order as the server. */
     private static void validate(String machine, List<AssemblerRecipe> recipes) {
+        if (recipes.size() >= com.pixulse.machines.machine.assembler.AssemblerContainer.STOCK)
+            throw new IllegalStateException("Recipe selector overflow: " + machine);
         var ids = new java.util.HashSet<String>();
         for (var r : recipes) {
             String key = machine + "/" + r.id();

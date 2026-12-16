@@ -33,6 +33,27 @@ final class UtilityRecipes {
     }
 
     static void register() {
+        assemble("steel_cabinet", s(STEEL_CABINET.controller, 1), s(steelPlate, 6), s(net.minecraft.Block.chest, 2), s(BOLT, 4), s(GEAR, 1));
+        assemble("bulk_bin", s(BULK_BIN.controller, 1), s(steelPlate, 8), s(GEARBOX, 1), s(INDUSTRIAL_CONCRETE, 4));
+        assemble("rack_warehouse", s(RACK_WAREHOUSE.controller, 1), s(STEEL_CABINET.controller, 2), s(electricMotor, 2), s(BEARING, 4), s(BELT, 4));
+        assemble("stock_sensor", s(STOCK_SENSOR.controller, 1), s(SENSOR, 1), s(RELAY, 1), s(steelPlate, 2));
+        build(TOWER_SILO, s(BULK_BIN.controller, 2), s(ALUMINUM_PLATE, 8), s(PRECISION_SHAFT, 2), s(SENSOR, 2));
+        build(AUTO_WAREHOUSE, s(RACK_WAREHOUSE.controller, 2), s(ROBOT_MODULE, 1), s(PRECISION_SHAFT, 4), s(SENSOR, 4));
+        build(FREIGHT_STATION, s(FREIGHT_SILO.controller, 2), s(electricMotor, 4), s(GEARBOX, 2), s(RELAY, 2));
+        build(CONTAINER_DEPOT, s(FREIGHT_STATION.controller, 2), s(ALUMINUM_PLATE, 8), s(PRECISION_SHAFT, 4), s(CONTROL_BOARD, 1));
+        build(STOCK_CENTER, s(DISPATCH_PANEL.controller, 1), s(CONTROL_BOARD, 4), s(PRECISION_COIL, 2), s(VACUUM_GASKET, 4));
+        build(STOCK_TERMINAL, s(CONTROL_BOARD, 1), s(RELAY, 4), s(SENSOR, 2), s(ALUMINUM_PLATE, 2));
+        build(TANK_FARM, s(BULK_TANK.controller, 4), s(ALUMINUM_PLATE, 8), s(VALVE, 4), s(ELECTRIC_PUMP, 2));
+        build(GAS_SPHERE, s(GAS_HOLDER.controller, 4), s(PRESSURE_UNIT, 4), s(VALVE, 4), s(ALUMINUM_PLATE, 8));
+        build(CRYO_TANK, s(BULK_TANK.controller, 2), s(INSULATION, 8), s(ALUMINUM_PLATE, 4), s(SENSOR, 4));
+        build(FLUID_STATION, s(BULK_TANK.controller, 1), s(FREIGHT_SILO.controller, 1), s(ELECTRIC_PUMP, 4), s(VALVE, 4));
+        process(PRECISION_ASSEMBLER, "rack_module", s(ALUMINUM_PLATE, 4), s(steelPlate, 4), s(BEARING, 4)).out(s(RACK_MODULE, 1));
+        process(PRECISION_ASSEMBLER, "dense_module", s(RACK_MODULE, 2), s(PRECISION_SHAFT, 2), s(SENSOR, 1)).out(s(DENSE_MODULE, 1));
+        process(PRECISION_ASSEMBLER, "robot_module", s(DENSE_MODULE, 2), s(electricMotor, 2), s(RELAY, 2), s(PRECISION_FRAME, 1)).out(s(ROBOT_MODULE, 1));
+        assemble("bulk_pod", s(BULK_POD, 1), s(steelPlate, 6), s(BOLT, 4), s(HOUSING, 1));
+        assemble("cargo_pod", s(CARGO_POD, 1), s(STEEL_CABINET.controller, 1), s(ALUMINUM_PLATE, 4), s(BOLT, 4));
+        assemble("fluid_pod", s(FLUID_POD, 1), s(industrialTank, 2), s(VALVE, 2), s(INDUSTRIAL_SEAL, 2));
+        assemble("link_card", s(LINK_CARD, 1), s(RELAY, 1), s(COPPER_BUSBAR, 1), s(INSULATION, 1));
         for (var gas : List.of(COKE_GAS, BLAST_GAS, LPG, BIOGAS, HYDROGEN, TAIL_GAS)) {
             int dose = fuelDose(gas);
             process(GAS_GENERATOR, gas == TAIL_GAS ? "tail" : gas.id()).feed(gas, dose).generate(50, 4000).out();

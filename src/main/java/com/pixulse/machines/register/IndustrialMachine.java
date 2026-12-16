@@ -96,7 +96,21 @@ public enum IndustrialMachine {
     BULK_TANK("PCP,PPP,PPP", "PPP,P.P,PPP", "PPP,P.P,PPP", "PPP,P.P,PPP", "PPP,PMP,PPP"),
     FREIGHT_SILO("MCM,MMM,MMM", "MMM,M.M,MMM", "MMM,M.M,MMM", "MMM,MPM,MMM"),
     DISPATCH_PANEL("C"),
-    HYDRO_STATION("MCM,MMM,MMM", "MWM,WWW,MWM", "OMO,MFM,MMM");
+    HYDRO_STATION("MCM,MMM,MMM", "MWM,WWW,MWM", "OMO,MFM,MMM"),
+    STEEL_CABINET("C"),
+    BULK_BIN("MCM,MMM,MMM", "M.M,..M,MMM", "M.M,..M,MMM", "MMM,MMM,MMM"),
+    RACK_WAREHOUSE("MMCMM,MMMMM,MMMMM,MMMMM,MMMMM", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "MMMMM,MMMMM,MMMMM,MMMMM,MMMMM"),
+    TOWER_SILO("MMCMM,MMMMM,MMMMM,MMMMM,MMMMM", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "M..MM,.....,....M,M....,M.M.M", "MMMMM,MMMMM,MMMMM,MMMMM,MMMMM"),
+    AUTO_WAREHOUSE("FFFCFFF,FFFFFFF,FFFFFFF,FFFFFFF,FFFFFFF", "F..F..F,.......,.......,F.....F,F.F..FF", "F..F..F,.......,.......,F.....F,F.F..FF", "F..F..F,.......,.......,F.....F,F.F..FF", "F..F..F,.......,.......,F.....F,F.F..FF", "FFFFFFF,FFFFFFF,FFFFFFF,FFFFFFF,FFFFFFF"),
+    FREIGHT_STATION("MMCMM,MMMMM,MMMMM", "M..MM,.....,MM..M", "MMMMM,MMMMM,MMMMM"),
+    CONTAINER_DEPOT("MMMCMMM,MMMMMMM,MMMMMMM", "M..M..M,.......,MM..M.M", "M..M..M,.......,MM..M.M", "MMMMMMM,MMMMMMM,MMMMMMM"),
+    STOCK_CENTER("FFCFF,FFFFF,FFFFF,FFFFF,FFFFF", "F..FF,.....,....F,F....,F.F.F", "F..FF,.....,....F,F....,F.F.F", "FFFFF,FFFFF,FFFFF,FFFFF,FFFFF"),
+    STOCK_TERMINAL("C"),
+    STOCK_SENSOR("C"),
+    TANK_FARM("PPPCPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP"),
+    GAS_SPHERE("PPPCPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "P..P..P,.......,.......,P.....P,.......,.......,P..P..P", "PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP,PPPPPPP"),
+    CRYO_TANK("PPCPP,PPPPP,PPPPP,PPPPP,PPPPP", "P..PP,.....,....P,P....,P.P.P", "P..PP,.....,....P,P....,P.P.P", "P..PP,.....,....P,P....,P.P.P", "P..PP,.....,....P,P....,P.P.P", "P..PP,.....,....P,P....,P.P.P", "PPPPP,PPPPP,PPPPP,PPPPP,PPPPP"),
+    FLUID_STATION("PPCPP,PPPPP,PPPPP", "P..PP,.....,PP..P", "P..PP,.....,PP..P", "PPPPP,PPPPP,PPPPP");
 
     public final String key = name().toLowerCase(Locale.ROOT);
     public final ResourceLocation id = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, key);
@@ -111,6 +125,7 @@ public enum IndustrialMachine {
         return PARTS.getOrDefault(block, Map.of());
     }
 
+    public int reach() { return Math.max(2,Math.max(layers.get(0).size()-1,layers.get(0).get(0).length()/2)); }
     public int height() { return layers.size(); }
 
     public Block controller;
@@ -126,6 +141,7 @@ public enum IndustrialMachine {
 
     public int inputLimit() {
         return switch (this) {
+            case STOCK_CENTER, AUTO_WAREHOUSE, CONTAINER_DEPOT -> 64;
             case ARC_FURNACE -> 256;
             case HV_ELECTROLYZER, SALT_CELL, VACUUM_FURNACE, ZONE_REFINER -> 128;
             case SYNTHESIS_TOWER, COLD_BOX -> 96;
@@ -134,16 +150,20 @@ public enum IndustrialMachine {
         };
     }
 
-    public boolean vessel() { return this == GAS_HOLDER || this == BULK_TANK; }
+    public boolean vessel() { return this == GAS_HOLDER || this == BULK_TANK || ordinal() >= TANK_FARM.ordinal(); }
+
+    public boolean warehouse() { return ordinal() >= STEEL_CABINET.ordinal() && ordinal() < TANK_FARM.ordinal(); }
 
     public boolean electrical() {
         return ordinal() >= CAPACITOR_BOX.ordinal() && ordinal() <= GAS_HOLDER.ordinal()
-                || this == HYDRO_STATION || this == BULK_TANK || this == FREIGHT_SILO || this == DISPATCH_PANEL;
+                || ordinal() >= STEEL_CABINET.ordinal() || this == HYDRO_STATION || this == BULK_TANK || this == FREIGHT_SILO || this == DISPATCH_PANEL;
     }
     public int supplyVoltage() {
         return switch (this) {
             case ARC_FURNACE -> 2048;
             case ZONE_REFINER, CIRCUIT_FAB, VACUUM_FURNACE, SALT_CELL -> 512;
+            case STOCK_CENTER, STOCK_TERMINAL, AUTO_WAREHOUSE, CONTAINER_DEPOT -> 512;
+            case TOWER_SILO, FREIGHT_STATION, CRYO_TANK -> 128;
             case STEP_UP -> 128;
             default -> 32;
         };
@@ -178,6 +198,7 @@ public enum IndustrialMachine {
         for (var machine : values()) {
             // The bus predates these two controllers. Preserve its numeric block ID.
             // Preserve the high voltage bus ID from worlds predating factory extensions.
+            if (machine == STEEL_CABINET) MATEBlocks.registerConveyor(registry, tab);
             if (machine == PRESSURE_BOILER) MATEBlocks.registerHighVoltage(registry, tab);
             if (machine == PRECISION_WASHER) MATEBlocks.registerBus(registry, tab);
             if (machine == CAPACITOR_BOX) {
@@ -194,6 +215,7 @@ public enum IndustrialMachine {
             }
             machine.controller = MATEBlocks.registerBlock(registry, tab, machine.key,
                     new AssemblerControllerBlock(IdUtil.getNextBlockID(), () -> new AssemblerTile(machine), machine.electrical()));
+            if (machine.warehouse() || machine.vessel()) ((AssemblerControllerBlock)machine.controller).protectStorage();
             machine.registerPattern(parts);
         }
         // Formed legacy structures hide their old frame models at the same offsets.

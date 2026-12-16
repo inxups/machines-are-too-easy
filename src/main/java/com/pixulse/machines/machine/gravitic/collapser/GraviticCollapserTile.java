@@ -314,20 +314,22 @@ public final class GraviticCollapserTile extends TileEntity implements Multibloc
         int remaining = Math.max(0, targetEnergy - progressEnergy);
         if (remaining > 0) {
             int maxPerTick = Math.max(1, (int) Math.ceil((targetEnergy / (double) MIN_CYCLE_TICKS) * speedMultiplier));
-            int available = energy.getEnergyStored();
-            int invest = Math.min(remaining, Math.min(maxPerTick, available));
-            if (invest <= 0) {
+            if (!investEnergy(Math.min(remaining, maxPerTick))) {
                 decayResonance();
                 return false;
             }
-            energy.extractEnergy(invest, false);
-            progressEnergy += invest;
         }
 
         if (progressEnergy >= targetEnergy) {
             completeImplosion(recipe, match.consumeCounts(), itemHatches, fluidHatches, fluidMultiplier);
         }
         return true;
+    }
+
+    private boolean investEnergy(int requested) {
+        int paid = energy.extractEnergyInternal(requested, false);
+        progressEnergy += paid;
+        return paid > 0;
     }
 
     private void completeImplosion(GraviticRecipe recipe, int[] consumeCounts,

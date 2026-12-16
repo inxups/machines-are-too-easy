@@ -6,7 +6,8 @@
 	"mixins": [
 		"FallingAnvilMixin",
 		"MinecraftServerMixin",
-		"PipeChunkTrackingMixin"
+		"PipeChunkTrackingMixin",
+		"WarehouseBreakMixin"
 	],
 	"client": [
 		"client.DisplayMixin",

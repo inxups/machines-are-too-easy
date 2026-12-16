@@ -145,6 +145,8 @@ public final class PipeBlock extends Block {
         if (neighbor == null || neighbor instanceof PipeBlock) {
             return false;
         }
+        // Unconfigured pipes against frames stay passive, including in existing worlds.
+        if (IndustrialPart.isFrame(neighbor)) return true;
         return switch (medium) {
             case ITEM -> neighbor.hasTileEntity() && world.getBlockTileEntity(x, y, z) instanceof IInventory;
             case FLUID -> neighbor.hasTileEntity() && world.getBlockTileEntity(x, y, z) instanceof PipeFluidProvider;
@@ -154,7 +156,7 @@ public final class PipeBlock extends Block {
 
     private static boolean hasEnergyEndpoint(IBlockAccess world, int x, int y, int z, Block block, EnumFace side) {
         if (block == IndustrialPart.GRID_IN.block || block == IndustrialPart.GRID_OUT.block
-                || block instanceof AssemblerControllerBlock || IndustrialPart.isFrame(block)) return true;
+                || block instanceof AssemblerControllerBlock) return true;
         if (block == MATEBlocks.industrialLamp || block == MATEBlocks.industrialLampLit) {
             return true;
         }
@@ -249,9 +251,9 @@ public final class PipeBlock extends Block {
         if (held == null || held.getItem() != MATEItems.pipeWrench || !player.canPlayerEdit(x, y, z, held)) {
             return false;
         }
-        if (!world.isRemote && player instanceof ServerPlayer) {
+        if (!world.isRemote && player instanceof ServerPlayer server) {
             EnumFace port = clickedPort(face, hitX, hitY, hitZ);
-            PipeNetworks.useWrench(world, new BlockPos(x, y, z), this, port);
+            PipeNetworks.useWrench(world, new BlockPos(x, y, z), this, port, server);
         }
         return true;
     }

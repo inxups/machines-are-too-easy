@@ -80,7 +80,8 @@ public final class PowerGui extends MateContainerGui {
             line(8, 22, menu.energy() + " / " + unit.capacity + " mB");
             var gas = com.pixulse.machines.fluid.MATEFluid.byOrdinal(in - 1);
             line(8, 65, gas == null ? tr("empty") : I18n.getString(gas.translationKey()));
-            line(8, 90, tr(unit.type == BULK_TANK ? "liquidPort" : "gasPort"));
+            line(8, 90, tr(unit.type == FLUID_STATION ? "dockPort" : unit.type == CRYO_TANK ? "coldPort"
+                    : unit.type == GAS_HOLDER || unit.type == GAS_SPHERE ? "gasPort" : "liquidPort"));
             return;
         }
         line(8, 22, unit.type == BRAKE_BOX ? tr("dump") + " " + menu.total() + " RE" :

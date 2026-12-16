@@ -72,6 +72,9 @@ final class MATERecipes {
                 "SBS", 'S', MATEItems.steelRod, 'B', MATEItems.brassPlate);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.wheelPaddle, 4), true,
                 "PPP", " R ", 'P', Block.planks, 'R', MATEItems.brassRod);
+        event.registerShapedRecipe(new ItemStack(MATEBlocks.windmillRotor), true,
+                " B ", "RFR", " S ", 'B', MATEItems.brassPlate, 'R', MATEItems.rotor,
+                'F', MATEBlocks.basicMachineStructure, 'S', MATEBlocks.flywheelShaft);
         event.registerShapedRecipe(new ItemStack(MATEItems.woolSail), true,
                 "SW", " W", 'S', MATEItems.brassRod, 'W', Block.cloth);
         event.registerShapedRecipe(new ItemStack(MATEBlocks.oilGeneratorController), true,
