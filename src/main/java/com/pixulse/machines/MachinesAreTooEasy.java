@@ -1,6 +1,7 @@
 package com.pixulse.machines;
 
 import com.pixulse.machines.client.MATEModels;
+import com.pixulse.machines.client.WelcomeNotice;
 import com.pixulse.machines.event.MATEEvents;
 import com.pixulse.machines.pipe.PipeNetworks;
 import net.fabricmc.api.ModInitializer;
@@ -23,6 +24,7 @@ public class MachinesAreTooEasy implements ModInitializer {
         com.pixulse.machines.machine.assembler.StockContainer.registerServer();
         if (!FishModLoader.isServer()) {
             MATEModels.register();
+            WelcomeNotice.register();
         }
     }
 }

@@ -2265,3 +2265,16 @@ mate.advancement.routes.stockroom_duty.title=The Warehouse Speaks
 mate.advancement.routes.stockroom_duty.description=Check the warehouse catalog, set both stock limits and trigger a low stock alarm. Take the information card to a machine with a locked recipe.
 mate.advancement.routes.duty.title=No Guesswork
 mate.advancement.routes.duty.description=Read a batch report, detect missing ingredients and restore power after automatic load shedding. Test with lights and keep the condenser on P0.
+
+mate.welcome.join_qq=Welcome! Join our QQ group for discussion and feedback: %s %s
+mate.welcome.join_qq_number_only=Welcome! Join our QQ group for discussion and feedback: %s
+mate.welcome.join_qq_url_only=Welcome! Join our QQ group for discussion and feedback: %s
+mate.welcome.copy_qq.hover=Click to copy QQ group number %s
+mate.welcome.open_url=[Join Group]
+mate.welcome.open_url.hover=Click to open the QQ group invite link
+mate.welcome.dismiss_line=If this disturbs your gameplay, %s
+mate.welcome.dismiss_button=[click here to disable permanently]
+mate.welcome.dismiss_button.hover=Permanently hide this login notice on this client
+mate.welcome.dismissed=Login notice permanently disabled. Run %s or edit %s to re-enable it.
+mate.welcome.already_dismissed=The login notice is already permanently disabled.
+mate.welcome.restored=Login notice re-enabled; it will show next time you enter a world.

@@ -2265,3 +2265,16 @@ mate.advancement.routes.stockroom_duty.title=仓库会说话
 mate.advancement.routes.stockroom_duty.description=查到仓库目录，设置补货上下限，让监测器报一次缺货。下一步，把信息卡带到锁好配方的机器旁。
 mate.advancement.routes.duty.title=值班不靠猜
 mate.advancement.routes.duty.description=读出加工批次，找出一次缺料，再让配电柜自动复电。用照明支路试停电，把冷凝器留在P0。
+
+mate.welcome.join_qq=欢迎游玩！交流与反馈欢迎加入 QQ 群：%s %s
+mate.welcome.join_qq_number_only=欢迎游玩！交流与反馈欢迎加入 QQ 群：%s
+mate.welcome.join_qq_url_only=欢迎游玩！交流与反馈欢迎加入 QQ 群：%s
+mate.welcome.copy_qq.hover=点击复制群号 %s
+mate.welcome.open_url=[点击加群]
+mate.welcome.open_url.hover=点击打开 QQ 群加群链接
+mate.welcome.dismiss_line=如果影响到你游玩，%s
+mate.welcome.dismiss_button=[点此可永久关闭]
+mate.welcome.dismiss_button.hover=点击永久关闭进服提示（仅影响本地客户端）
+mate.welcome.dismissed=已永久关闭进服提示。如需重新开启，可输入 %s 或修改 %s。
+mate.welcome.already_dismissed=进服提示已处于永久关闭状态。
+mate.welcome.restored=已重新开启进服提示，下次进入世界时生效。

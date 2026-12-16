@@ -18,7 +18,8 @@
 		"client.EmiFluidSearchMixin",
 		"client.EmiItemTooltipMixin",
 		"client.BlueprintWorldRenderMixin",
-		"client.BlueprintHudMixin"
+		"client.BlueprintHudMixin",
+		"client.WelcomeNoticeChatMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
