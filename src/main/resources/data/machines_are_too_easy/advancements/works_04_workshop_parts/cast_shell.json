@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_04_workshop_parts/rolling_stock",
+  "parent": "machines_are_too_easy:routes/stockroom",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:housing"

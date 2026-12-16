@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_16_the_first_well/heavy_casing",
+  "parent": "machines_are_too_easy:routes/well_supply",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:gravitic_collapser_controller"

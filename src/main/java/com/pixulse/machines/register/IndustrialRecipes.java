@@ -55,7 +55,7 @@ final class IndustrialRecipes {
             var charge = shape.outputCopy();
             charge.stackSize *= 3;
             process(SINTERING_FURNACE, "recycle_" + shape.id(), charge)
-                    .power(200, 16).out(s(shape.inputItem(), 2 * shape.inputCount()));
+                    .power(200, 64).out(s(shape.inputItem(), 2 * shape.inputCount()));
         }
         validate("assembler", AssemblerRecipeRegistry.recipes());
         validate("foundry", FoundryTile.RECIPES);
@@ -207,9 +207,9 @@ final class IndustrialRecipes {
         AlloyRecipeRegistry.register(new AlloyRecipe(List.of(new AlloyIngredient(Item.ingotIron, 6),
                 new AlloyIngredient(COKE.item, 1)), s(steelIngot, 6), 1, 2, 1200));
         process(ALLOY_SMELTER, "steel", s(IRON_CONCENTRATE, 6), s(COKE, 1))
-                .power(200, 16).liquid(MOLTEN_STEEL, 864).out();
+                .power(200, 64).liquid(MOLTEN_STEEL, 864).out();
         process(BLAST_FURNACE, "pig_iron", s(IRON_CONCENTRATE, 6), s(COKE, 2), s(QUICKLIME, 1))
-                .power(200, 12).liquid(MOLTEN_IRON, 1008).liquid(BLAST_GAS, 1000).out(s(SLAG, 2));
+                .power(200, 48).liquid(MOLTEN_IRON, 1008).liquid(BLAST_GAS, 1000).out(s(SLAG, 2));
         process(CONVERTER, "steel").feed(MOLTEN_IRON, 1008).second(OXYGEN, 250)
                 .liquid(MOLTEN_REFINED_STEEL, 1008).out(s(SLAG, 1));
         cast(MOLTEN_REFINED_STEEL, REFINED_STEEL_INGOT.item);
@@ -231,27 +231,27 @@ final class IndustrialRecipes {
             cast(MATEFluid.byId("molten_" + alloy.key), alloy.ingot);
         }
         process(ALLOY_SMELTER, "stainless_liquid", s(chromiumDust, 1), s(nickelDust, 1))
-                .feed(MOLTEN_STEEL, 576).power(160, 24).liquid(MOLTEN_STAINLESS_STEEL, 576).out();
+                .feed(MOLTEN_STEEL, 576).power(160, 96).liquid(MOLTEN_STAINLESS_STEEL, 576).out();
         process(ALLOY_SMELTER, "stainless_direct", s(steelIngot, 4), s(chromiumDust, 1), s(nickelDust, 1))
-                .power(320, 28).liquid(MOLTEN_STAINLESS_STEEL, 576).out();
+                .power(320, 112).liquid(MOLTEN_STAINLESS_STEEL, 576).out();
         for (var r : ProcessingRecipeRegistry.recipes()) {
             var machine = r.id().endsWith("_plate") ? ROLLING_MILL : r.id().endsWith("_wire") ? WIRE_MILL : LATHE;
-            process(machine, r.id(), s(r.inputItem(), r.inputCount())).power(60, 8).out(r.outputCopy());
+            process(machine, r.id(), s(r.inputItem(), r.inputCount())).power(60, 32).out(r.outputCopy());
         }
     }
 
     private static void cast(MATEFluid metal, Item ingot) {
-        FoundryTile.RECIPES.add(new AssemblerRecipe(metal.id(), List.of(), metal, 144, s(ingot, 1), 40, 8));
+        FoundryTile.RECIPES.add(new AssemblerRecipe(metal.id(), List.of(), metal, 144, s(ingot, 1), 40, 32));
     }
 
     private static void castPlate(String id, MATEFluid metal, Item plate) {
         FoundryTile.RECIPES.add(new AssemblerRecipe(id, ingredients(s(QUARTZ_SAND, 1)),
-                metal, 576, s(plate, 4), 80, 8));
+                metal, 576, s(plate, 4), 80, 32));
     }
 
     private static void castRod(String id, MATEFluid metal, Item rod) {
         FoundryTile.RECIPES.add(new AssemblerRecipe(id, ingredients(s(Item.clay, 1)),
-                metal, 288, s(rod, 4), 60, 8));
+                metal, 288, s(rod, 4), 60, 32));
     }
 
     private static void parts() {
@@ -284,16 +284,16 @@ final class IndustrialRecipes {
         for (var oil : List.of(PLANT_OIL, LUBRICANT)) {
             AssemblerRecipeRegistry.register(new AssemblerRecipe("motor_" + oil.id(),
                     ingredients(s(copperCoil, 2), s(steelRod, 1), s(brassPlate, 2), s(brassEnergyPipe, 2)),
-                    oil, oil == PLANT_OIL ? 200 : 50, s(electricMotor, 1), 1200, 12));
+                    oil, oil == PLANT_OIL ? 200 : 50, s(electricMotor, 1), 1200, 48));
         }
         process(PRECISION_ASSEMBLER, "advanced_frame", s(kineticMithrilPlate, 2), s(PRECISION_FRAME, 1),
                 s(electricMotor, 1), s(PRECISION_SHAFT, 1)).out(s(advancedMachineFrame, 1));
     }
 
     private static void chemistry() {
-        process(COKE_OVEN, "coking", s(COAL_DUST, 4)).power(400, 8)
+        process(COKE_OVEN, "coking", s(COAL_DUST, 4)).power(400, 32)
                 .liquid(COAL_TAR, 500).liquid(COKE_GAS, 1000).liquid(AMMONIA_WATER, 250).out(s(COKE, 2));
-        process(RETORT, "wood", s(Block.wood, 4)).power(300, 6)
+        process(RETORT, "wood", s(Block.wood, 4)).power(300, 24)
                 .liquid(WOOD_TAR, 250).liquid(WOOD_VINEGAR, 250).out(new ItemStack(Item.coal, 4, 1));
         process(DISTILLATION_COLUMN, "tar").feed(COAL_TAR, 1000)
                 .liquid(HEAVY_OIL, 300).liquid(SOLVENT, 200).liquid(PHENOL_FRACTION, 250).out(s(PITCH, 2), s(RESIN, 1));
@@ -305,19 +305,19 @@ final class IndustrialRecipes {
         process(REACTOR, "manure", s(FERTILIZER, 1)).feed(WATER, 250).out(s(Item.manure, 3));
         process(REACTOR, "plastic", s(RESIN, 1)).feed(SOLVENT, 100).out(s(rawPlastic, 1));
         process(REACTOR, "bitumen", s(PITCH, 1), s(Block.gravel, 4)).out(s(INDUSTRIAL_CONCRETE, 4));
-        process(PUMPJACK, "pump").source(oil.still()).power(160, 12).liquid(SALINE_CRUDE, 1000).out();
+        process(PUMPJACK, "pump").source(oil.still()).power(160, 48).liquid(SALINE_CRUDE, 1000).out();
         process(DESALTER, "desalt").feed(SALINE_CRUDE, 1000).liquid(CLEAN_OIL, 1000).out();
-        process(DISTILLATION_COLUMN, "crude").feed(CLEAN_OIL, 1000).power(300, 24)
+        process(DISTILLATION_COLUMN, "crude").feed(CLEAN_OIL, 1000).power(300, 96)
                 .liquid(HEAVY_OIL, 250).liquid(DIESEL, 300).liquid(KEROSENE, 150)
                 .liquid(NAPHTHA, 200).liquid(LPG, 100).out();
         process(REACTOR, "solvent").feed(NAPHTHA, 250).liquid(SOLVENT, 200).out();
         process(REACTOR, "mineral_oil").feed(HEAVY_OIL, 250).liquid(LUBRICANT, 125).out(s(oilResidue, 1));
         process(REACTOR, "vegetable_oil").feed(PLANT_OIL, 250).liquid(LUBRICANT, 125).out();
         process(REACTOR, "brine", s(ROCK_SALT, 1)).feed(WATER, 1000).liquid(BRINE, 1000).out();
-        process(CONDENSER, "evaporation").feed(WATER, 4000).power(400, 16).liquid(BRINE, 250).out();
-        process(ELECTROLYZER, "salt").feed(BRINE, 1000).power(400, 24)
+        process(CONDENSER, "evaporation").feed(WATER, 4000).power(400, 64).liquid(BRINE, 250).out();
+        process(ELECTROLYZER, "salt").feed(BRINE, 1000).power(400, 96)
                 .liquid(HYDROGEN, 500).liquid(CHLORINE, 500).out(s(CAUSTIC_SODA, 2));
-        process(ELECTROLYZER, "water").feed(WATER, 750).power(400, 24)
+        process(ELECTROLYZER, "water").feed(WATER, 750).power(400, 96)
                 .liquid(HYDROGEN, 500).liquid(OXYGEN, 250).out();
         process(REACTOR, "acid").feed(HYDROGEN, 250).second(CHLORINE, 250).liquid(ACID, 500).out();
         process(REACTOR, "alumina", s(BAUXITE, 2), s(CAUSTIC_SODA, 1)).feed(WATER, 250).out(s(aluminumDust, 3));
@@ -344,7 +344,7 @@ final class IndustrialRecipes {
         process(MILLING_MACHINE, "charcoal", new ItemStack(Item.coal, 1, 1)).out(s(CARBON_DUST, 2));
         process(STAMPING_PRESS, "carbon", s(CARBON_DUST, 2)).out(s(CARBON_ROD, 1));
         process(SINTERING_FURNACE, "electrode", s(CARBON_ROD, 2)).out(s(ELECTRODE, 1));
-        process(COMPRESSOR, "air").power(100, 16).liquid(COMPRESSED_AIR, 500).out();
+        process(COMPRESSOR, "air").power(100, 64).liquid(COMPRESSED_AIR, 500).out();
         process(REACTOR, "bottle", s(steelPlate, 1), s(VALVE, 1)).feed(COMPRESSED_AIR, 1000).out(s(COMPRESSED_CELL, 1));
         for (var water : List.of(WATER, DISTILLED_WATER)) {
             String prefix = water == WATER ? "" : "return_";
@@ -355,8 +355,8 @@ final class IndustrialRecipes {
                         .power(200, 0).liquid(STEAM, 1000).out();
             }
         }
-        process(STEAM_TURBINE, "turbine").feed(STEAM, 250).generate(80, 8000).liquid(EXHAUST_STEAM, 250).out();
-        process(CONDENSER, "condense").feed(EXHAUST_STEAM, 250).power(40, 4).liquid(DISTILLED_WATER, 250).out();
+        process(STEAM_TURBINE, "turbine").feed(STEAM, 250).generate(80, 32000).liquid(EXHAUST_STEAM, 250).out();
+        process(CONDENSER, "condense").feed(EXHAUST_STEAM, 250).power(40, 16).liquid(DISTILLED_WATER, 250).out();
         process(KILN, "steam_heat", s(Item.clay, 2)).feed(STEAM, 250).power(60, 0).out(s(Item.brick, 2));
     }
 
@@ -374,7 +374,7 @@ final class IndustrialRecipes {
     }
 
     static void assemble(String id, ItemStack result, ItemStack... items) {
-        AssemblerRecipeRegistry.register(new AssemblerRecipe(id, ingredients(items), null, 0, result, 240, 12));
+        AssemblerRecipeRegistry.register(new AssemblerRecipe(id, ingredients(items), null, 0, result, 240, 48));
     }
 
     static Batch process(IndustrialMachine machine, String id, ItemStack... inputs) {
@@ -387,7 +387,7 @@ final class IndustrialRecipes {
         private final List<AlloyIngredient> inputs;
         private final List<Volume> outputs = new ArrayList<>();
         private Volume feed, second;
-        private int ticks = 120, rate = 8, generated;
+        private int ticks = 120, rate = 32, generated;
         private Block source;
         private AssemblerRecipe.Conditions conditions = AssemblerRecipe.Conditions.NONE;
 

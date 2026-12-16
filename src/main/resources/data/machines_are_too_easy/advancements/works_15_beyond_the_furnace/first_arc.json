@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:works_14_power_from_steel/two_kilovolts",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:arc_furnace"

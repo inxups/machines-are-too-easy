@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:routes/precision_ready",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:precision_washer"

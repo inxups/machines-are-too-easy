@@ -55,7 +55,7 @@ final class HeavyIndustryRecipes {
         process(REACTOR, "electrolyte", s(ROCK_SALT, 1)).feed(DISTILLED_WATER, 500)
                 .liquid(ELECTROLYTE, 500).out();
         process(HV_ELECTROLYZER, "electrolyte").feed(ELECTROLYTE, 500).at(0, 0, 512)
-                .power(160, 64).liquid(HYDROGEN, 750).liquid(CHLORINE, 750).out(s(CAUSTIC_SODA, 3));
+                .power(160, 256).liquid(HYDROGEN, 750).liquid(CHLORINE, 750).out(s(CAUSTIC_SODA, 3));
         process(REACTOR, "industrial_rubber", s(RUBBER_SHEET, 2), s(CARBON_BLACK, 1))
                 .feed(OIL_ADDITIVE, 50).out(s(INDUSTRIAL_RUBBER, 2));
         process(STAMPING_PRESS, "industrial_seal", s(INDUSTRIAL_RUBBER, 1)).out(s(INDUSTRIAL_SEAL, 4));
@@ -76,23 +76,23 @@ final class HeavyIndustryRecipes {
         process(WIRE_MILL, "precision", s(CLEAN_COPPER, 1)).out(s(PRECISION_WIRE, 4));
 
         process(HEAT_TREATMENT_FURNACE, "quench", s(REFINED_STEEL_ROD, 4)).feed(QUENCH_OIL, 100)
-                .at(1100, 0, 0).power(240, 24).out(s(QUENCHED_ROD, 4));
+                .at(1100, 0, 0).power(240, 96).out(s(QUENCHED_ROD, 4));
         process(HEAT_TREATMENT_FURNACE, "temper", s(HIGH_SPEED_STEEL.ingot, 2)).feed(QUENCH_OIL, 100)
-                .at(1450, 0, 0).power(320, 32).out(s(HARDENED_TOOL_STEEL, 2));
+                .at(1450, 0, 0).power(320, 128).out(s(HARDENED_TOOL_STEEL, 2));
         process(HEAT_TREATMENT_FURNACE, "anneal", s(SPRING_STEEL.wire, 4))
-                .at(800, 0, 0).power(160, 16).out(s(TEMPERED_WIRE, 4));
+                .at(800, 0, 0).power(160, 64).out(s(TEMPERED_WIRE, 4));
         process(STAMPING_PRESS, "steel_blank", s(REFINED_STEEL_PLATE, 1)).out(s(STEEL_GEAR_BLANK, 2));
         process(HEAT_TREATMENT_FURNACE, "carburize", s(STEEL_GEAR_BLANK, 4), s(CARBON_BLACK, 1))
-                .at(1200, 0, 0).power(280, 24).out(s(HARDENED_BLANK, 4));
+                .at(1200, 0, 0).power(280, 96).out(s(HARDENED_BLANK, 4));
         process(MILLING_MACHINE, "hardened", s(HARDENED_BLANK, 1)).out(s(HARDENED_GEAR, 1));
         process(PRECISION_LATHE, "bearing", s(CLEAN_BEARING, 2), s(PICKLED_CHROME, 1))
-                .feed(CUTTING_FLUID, 100).power(200, 16).out(s(PRECISION_BEARING, 2));
+                .feed(CUTTING_FLUID, 100).power(200, 64).out(s(PRECISION_BEARING, 2));
 
         // Phase II purification still requires converter steel.
         process(ARC_FURNACE, "purify", s(REFINED_STEEL_INGOT, 4), s(PITCH_ELECTRODE, 1))
-                .at(1950, 0, 512).power(240, 96).out(s(STEEL_BILLET, 4));
+                .at(1950, 0, 512).power(240, 384).out(s(STEEL_BILLET, 4));
         process(VACUUM_FURNACE, "degassing", s(STEEL_BILLET, 4)).feed(COOLANT, 250)
-                .at(1500, 100, 0).power(320, 96).out(s(PURE_STEEL_INGOT, 4));
+                .at(1500, 100, 0).power(320, 384).out(s(PURE_STEEL_INGOT, 4));
     }
 
     private static void precision() {
@@ -102,24 +102,24 @@ final class HeavyIndustryRecipes {
         AssemblerRecipeRegistry.register(new AssemblerRecipe("precision_housing",
                 ingredients(s(CLEAN_STEEL, 4), s(PHENOLIC_INSULATOR, 2), s(INDUSTRIAL_SEAL, 2),
                         s(HARDENED_GEAR, 2), s(PRECISION_BEARING, 2), s(TEMPERED_WIRE, 2), s(SENSOR, 1)),
-                COMPRESSED_AIR, 500, s(PRECISION_HOUSING, 2), 240, 12));
+                COMPRESSED_AIR, 500, s(PRECISION_HOUSING, 2), 240, 48));
 
         AssemblerRecipeRegistry.register(new AssemblerRecipe(PRECISION_ASSEMBLER.key,
                 ingredients(s(PRECISION_FRAME, 2), s(PRECISION_HOUSING, 2), s(PRECISION_SHAFT, 4),
                         s(PRECISION_BEARING, 4), s(SENSOR, 2), s(PRECISION_MOTOR, 2),
                         s(INDUSTRIAL_SEAL, 4), s(PHENOLIC_INSULATOR, 4), s(HARDENED_GEAR, 4)),
-                null, 0, s(PRECISION_ASSEMBLER.controller, 1), 2400, 32));
+                null, 0, s(PRECISION_ASSEMBLER.controller, 1), 2400, 128));
 
         process(PRECISION_ASSEMBLER, "transformer", s(IRON_CORE, 4), s(MITHRIL_COPPER.wire, 8),
                 s(MITHRIL_STEEL.plate, 2), s(CERAMIC, 4), s(INSULATION, 4), s(SOLDER, 2),
                 s(PRECISION_HOUSING, 1), s(CLEAN_COPPER, 2), s(BREAKER, 2))
-                .feed(INSULATING_OIL, 125).power(800, 32).out(s(TRANSFORMER, 1));
+                .feed(INSULATING_OIL, 125).power(800, 128).out(s(TRANSFORMER, 1));
         process(PRECISION_ASSEMBLER, "heating_core", s(HEATING_ELEMENT, 4), s(HEAT_RESISTANT_STEEL.plate, 2),
                 s(ADAMANTIUM_TUNGSTEN.rod, 2), s(SENSOR, 2), s(CERAMIC, 2), s(PRECISION_HOUSING, 1),
-                s(HARDENED_TOOL_STEEL, 1), s(PHENOLIC_INSULATOR, 2)).power(800, 32).out(s(HEATING_CORE, 1));
+                s(HARDENED_TOOL_STEEL, 1), s(PHENOLIC_INSULATOR, 2)).power(800, 128).out(s(HEATING_CORE, 1));
         process(PRECISION_ASSEMBLER, "pressure_unit", s(CHROMOLY_STEEL.plate, 2), s(ADAMANTIUM_STEEL.plate, 2),
                 s(PRECISION_SHAFT, 2), s(PRECISION_BEARING, 2), s(INDUSTRIAL_SEAL, 4), s(VALVE, 1),
                 s(COMPRESSED_CELL, 1), s(PRECISION_HOUSING, 1), s(QUENCHED_ROD, 2))
-                .power(800, 32).out(s(PRESSURE_UNIT, 1));
+                .power(800, 128).out(s(PRESSURE_UNIT, 1));
     }
 }

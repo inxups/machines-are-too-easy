@@ -246,7 +246,7 @@ final class MATERecipes {
                 0,
                 new ItemStack(MATEBlocks.refineryController),
                 1000,
-                16));
+                64));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "crusher",
                 List.of(
@@ -258,7 +258,7 @@ final class MATERecipes {
                 0,
                 new ItemStack(MATEBlocks.crusher),
                 1000,
-                10));
+                40));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "extractor_controller",
                 List.of(
@@ -269,7 +269,7 @@ final class MATERecipes {
                 0,
                 new ItemStack(MATEBlocks.extractorController),
                 1000,
-                8));
+                32));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "electric_motor",
                 List.of(
@@ -281,7 +281,7 @@ final class MATERecipes {
                 100,
                 new ItemStack(MATEItems.electricMotor, 1),
                 1200,
-                12));
+                48));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "ceramic_insulator",
                 List.of(new AlloyIngredient(Item.brick, 1), new AlloyIngredient(MATEItems.steelNugget, 1)),
@@ -289,7 +289,7 @@ final class MATERecipes {
                 150,
                 new ItemStack(MATEItems.ceramicInsulator, 2),
                 1000,
-                4));
+                16));
         AssemblerRecipeRegistry.register(new AssemblerRecipe(
                 "work_block",
                 List.of(
@@ -301,7 +301,7 @@ final class MATERecipes {
                 0,
                 new ItemStack(MATEBlocks.workBlock),
                 1000,
-                12));
+                48));
     }
 
     private static void registerRefineryRecipes() {
@@ -314,7 +314,7 @@ final class MATERecipes {
                 MATEFluid.REFINED_OIL,
                 500,
                 200,
-                16));
+                64));
     }
 
     private static void registerGraviticHatches(CraftingRecipeRegisterEvent event) {
@@ -347,7 +347,7 @@ final class MATERecipes {
                 250,
                 List.of(new ItemStack(MATEItems.steelPlate, 8)),
                 GraviticTier.TIER_1,
-                8_000));
+                32_000));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "press_mithril_plates",
                 List.of(new AlloyIngredient(Item.ingotMithril, 8)),
@@ -355,7 +355,7 @@ final class MATERecipes {
                 250,
                 List.of(new ItemStack(MATEItems.mithrilPlate, 8)),
                 GraviticTier.TIER_1,
-                8_000));
+                32_000));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "press_adamantium_plates",
                 List.of(new AlloyIngredient(Item.ingotAdamantium, 8)),
@@ -363,7 +363,7 @@ final class MATERecipes {
                 250,
                 List.of(new ItemStack(MATEItems.adamantiumPlate, 8)),
                 GraviticTier.TIER_1,
-                8_000));
+                32_000));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "residue_diamond",
                 List.of(
@@ -373,7 +373,7 @@ final class MATERecipes {
                 500,
                 List.of(new ItemStack(Item.diamond, 1)),
                 GraviticTier.TIER_1,
-                20_000));
+                80_000));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "gravitic_link_card",
                 List.of(
@@ -384,7 +384,7 @@ final class MATERecipes {
                 250,
                 List.of(new ItemStack(MATEItems.graviticLinkCard, 1)),
                 GraviticTier.TIER_1,
-                12_000));
+                48_000));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "gravitic_transmitter",
                 List.of(
@@ -396,7 +396,7 @@ final class MATERecipes {
                 500,
                 List.of(new ItemStack(MATEBlocks.graviticTransmitter, 1)),
                 GraviticTier.TIER_1,
-                35_000));
+                140_000));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "gravitic_alloy_ingot",
                 List.of(
@@ -407,7 +407,7 @@ final class MATERecipes {
                 1_000,
                 List.of(new ItemStack(MATEItems.graviticAlloyIngot, 2)),
                 GraviticTier.TIER_2,
-                245_760));
+                983_040));
         GraviticRecipeRegistry.register(new GraviticRecipe(
                 "singularity_core",
                 List.of(
@@ -418,7 +418,7 @@ final class MATERecipes {
                 2_000,
                 List.of(new ItemStack(MATEItems.singularityCore, 1)),
                 GraviticTier.TIER_3,
-                983_040));
+                3_932_160));
     }
 
     private static void registerSmelting(SmeltingRecipeRegisterEvent event) {

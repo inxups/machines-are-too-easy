@@ -104,7 +104,7 @@ public final class AssemblerContainer extends Container implements RustedEnergyC
             if (readings[1] < 0) text.append(-readings[1]).append(" Pa  ");
             else text.append(readings[1]).append(" kPa  ");
         }
-        if (type() == IndustrialMachine.GAS_TURBINE) return "RE " + starter() + "/1600";
+        if (type() == IndustrialMachine.GAS_TURBINE) return "RE " + starter() + "/" + CoolingLoop.STARTER_CAPACITY;
         int volts = type().supplyVoltage() > 32 ? type().supplyVoltage() : readings[4];
         if (volts > 0) text.append(volts).append(" V");
         return text.toString().trim();

@@ -20,7 +20,7 @@ public final class WaterWheelStructure {
     private WaterWheelStructure() {}
 
     public static int capacity(int radius) {
-        return radius == 0 ? 0 : 64 << (radius - 1);
+        return radius == 0 ? 0 : 256 << (radius - 1);
     }
 
     // Assembly consumes the spokes and paddles. Only the eight rays are checked.

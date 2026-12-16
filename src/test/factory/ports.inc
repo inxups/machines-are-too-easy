@@ -75,7 +75,7 @@
                         }
                         if (r.secondary() != null) t.port('S').fill(r.secondary().fluid(), r.secondary().amount(), false);
                         for (int tick = 0; tick < 20000 && t.completed() < batch; tick++) {
-                            t.energyBuffer.receiveEnergyInternal(256, false);
+                            t.energyBuffer.receiveEnergyInternal(machine.inputLimit(), false);
                             if (t.cooling != null && t.cooling.hot.getAmount() >= 1000) {
                                 t.cooling.hot.drain(1000, false);
                                 t.cooling.cold.fill(MATEFluid.LOOP_WATER, 1000, false);

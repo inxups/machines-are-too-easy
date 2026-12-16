@@ -25,7 +25,7 @@ import java.util.List;
 
 public final class WaterWheelTile extends TileEntity implements RustedEnergyProvider {
     private static final int MAX_WHEELS = 4;
-    private static final int MAX_OUTPUT = 256 * MAX_WHEELS;
+    private static final int MAX_OUTPUT = WaterWheelStructure.capacity(WaterWheelStructure.MAX_RADIUS) * MAX_WHEELS;
     private int radius;
     private int power;
     private boolean blocked;

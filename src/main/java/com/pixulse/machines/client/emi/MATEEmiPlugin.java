@@ -447,7 +447,7 @@ public final class MATEEmiPlugin implements EmiPlugin {
                         + (c.volts() == 0 ? "" : c.volts() + " V");
                 widgets.addText(Text.translatable("mate.phase.target", conditions), 2, 82, -1, true);
                 if (c.startupTicks() > 0) widgets.addText(Text.translatable("mate.phase.start",
-                        c.startupTicks(), c.startupTicks() * 16), 2, 94, -1, true);
+                        c.startupTicks(), c.startupTicks() * AssemblerRecipe.Conditions.STARTUP_RE_PER_TICK), 2, 94, -1, true);
                 if (c.kelvin() == 77 || c.kelvin() == 90) {
                     widgets.addSlot(FluidEmiStack.of(MATEFluid.LIQUID_NITROGEN, 250), 82, 2);
                     widgets.addText(Text.translatable("mate.phase.coolant"), 2, 70, -1, true);

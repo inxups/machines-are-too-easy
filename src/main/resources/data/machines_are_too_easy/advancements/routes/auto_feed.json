@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:logistics/stock",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:enclosed_conveyor"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.auto_feed.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.auto_feed.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stock": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "logistics/stock"
+      }
+    },
+    "clear_the_front": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_e_on_shift/clear_the_front"
+      }
+    },
+    "frame_output": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_e_on_shift/frame_output"
+      }
+    }
+  }
+}

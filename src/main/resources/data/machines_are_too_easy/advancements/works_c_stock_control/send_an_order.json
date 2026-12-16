@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_c_stock_control/two_limits",
+  "parent": "machines_are_too_easy:routes/stockroom_duty",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:link_card"

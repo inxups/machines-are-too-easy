@@ -35,9 +35,9 @@ import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
 
 public class SolidFuelGeneratorTile extends TileEntity implements MultiblockListener {
     protected final ActivityLog activities = new ActivityLog(this);
-    private static final int OUTPUT_PER_TICK = 16;
-    private static final int ENERGY_BUFFER_CAPACITY = 10_000;
-    private static final int ENERGY_PER_HEAT_LEVEL = 4;
+    private static final int OUTPUT_PER_TICK = 64;
+    private static final int ENERGY_BUFFER_CAPACITY = 40_000;
+    private static final int ENERGY_PER_HEAT_LEVEL = 16;
     private static final int LEGACY_HEAT_LEVEL = 2;
     private static final int FURNACE_TICKS_PER_GENERATING_TICK = 4;
     static final int FUEL_CAPACITY = 64;

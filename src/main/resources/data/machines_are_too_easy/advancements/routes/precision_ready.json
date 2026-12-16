@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/precision_supplies",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:clean_steel"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.precision_ready.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.precision_ready.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "precision_supplies": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_06_black_gold/precision_supplies"
+      }
+    },
+    "water_again": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_07_steam_and_return/water_again"
+      }
+    },
+    "refined": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "steel/refined"
+      }
+    }
+  }
+}

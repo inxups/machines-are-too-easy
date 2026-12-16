@@ -19,7 +19,7 @@ import net.minecraft.TileEntity;
 
 public final class WindmillRotorTile extends TileEntity implements RustedEnergyProvider {
     public static final int MAX_SAILS = 4;
-    public static final int ENERGY_PER_SAIL = 8;
+    public static final int ENERGY_PER_SAIL = 32;
     private static final int BONUS_START_Y = 128;
     private static final int MAX_OUTPUT = MAX_SAILS * energyPerSail(255);
 
@@ -56,7 +56,7 @@ public final class WindmillRotorTile extends TileEntity implements RustedEnergyP
     }
 
     private static int energyPerSail(int y) {
-        return ENERGY_PER_SAIL + Math.max(0, y - BONUS_START_Y);
+        return ENERGY_PER_SAIL + 4 * Math.max(0, y - BONUS_START_Y);
     }
 
     public int generationRate() {

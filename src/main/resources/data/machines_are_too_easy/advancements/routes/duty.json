@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_e_on_shift/missing_inputs",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:dispatch_panel"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.duty.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.duty.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "batch_report": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_e_on_shift/batch_report"
+      }
+    },
+    "missing_inputs": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_e_on_shift/missing_inputs"
+      }
+    },
+    "lights_back_on": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_b_keep_the_lights_on/lights_back_on"
+      }
+    }
+  }
+}

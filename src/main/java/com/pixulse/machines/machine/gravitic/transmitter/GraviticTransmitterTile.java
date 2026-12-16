@@ -33,8 +33,8 @@ import com.pixulse.machines.machine.gravitic.GraviticLinkRegistry;
 import com.pixulse.machines.machine.gravitic.GraviticTier;
 
 public final class GraviticTransmitterTile extends TileEntity implements IInventory, RustedEnergyProvider, MultiblockListener {
-    public static final int ENERGY_CAPACITY = 60_000;
-    public static final int MAX_RECEIVE = 512;
+    public static final int ENERGY_CAPACITY = 240_000;
+    public static final int MAX_RECEIVE = 2048;
 
     private final SimpleRustedEnergyStorage energy =
             new SimpleRustedEnergyStorage(ENERGY_CAPACITY, MAX_RECEIVE, MAX_RECEIVE, 0, this::markChanged);

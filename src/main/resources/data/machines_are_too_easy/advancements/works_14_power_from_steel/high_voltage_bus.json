@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_14_power_from_steel/starting_charge",
+  "parent": "machines_are_too_easy:routes/wafer_supply",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:high_voltage_bus"

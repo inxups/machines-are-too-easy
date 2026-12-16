@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:routes/stockroom",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:rubber_sheet"

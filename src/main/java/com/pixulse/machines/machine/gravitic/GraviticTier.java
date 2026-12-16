@@ -10,12 +10,12 @@ public final class GraviticTier {
     public static final int TIER_2 = 2;
     public static final int TIER_3 = 3;
 
-    public static final int IGNITION_TIER_2 = 20_000;
-    public static final int IGNITION_TIER_3 = 50_000;
+    public static final int IGNITION_TIER_2 = 80_000;
+    public static final int IGNITION_TIER_3 = 200_000;
 
     public static final int UPKEEP_TIER_1 = 0;
-    public static final int UPKEEP_TIER_2 = 32;
-    public static final int UPKEEP_TIER_3 = 64;
+    public static final int UPKEEP_TIER_2 = 128;
+    public static final int UPKEEP_TIER_3 = 256;
 
     private GraviticTier() {
     }

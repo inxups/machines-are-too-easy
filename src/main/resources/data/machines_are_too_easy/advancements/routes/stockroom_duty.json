@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_c_stock_control/information_card",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:stock_sensor"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.stockroom_duty.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.stockroom_duty.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "stock_directory": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_c_stock_control/stock_directory"
+      }
+    },
+    "low_stock": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_c_stock_control/low_stock"
+      }
+    },
+    "two_limits": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_c_stock_control/two_limits"
+      }
+    }
+  }
+}

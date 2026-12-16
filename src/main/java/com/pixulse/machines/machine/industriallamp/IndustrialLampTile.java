@@ -8,7 +8,7 @@ import net.minecraft.EnumFace;
 import net.minecraft.TileEntity;
 
 public final class IndustrialLampTile extends TileEntity implements RustedEnergyProvider {
-    private static final int DEMAND = 4;
+    private static final int DEMAND = 16;
     private final RustedEnergyStorage input = new SimpleRustedEnergyStorage(DEMAND, DEMAND, 0) {
         @Override
         public int receiveEnergy(int amount, boolean simulate) {

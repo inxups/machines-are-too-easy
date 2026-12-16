@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:industry/motor",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:crusher"

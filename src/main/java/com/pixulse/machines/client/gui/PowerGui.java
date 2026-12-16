@@ -61,7 +61,7 @@ public final class PowerGui extends MateContainerGui {
             for (int i = 0; i < 3; i++) adjust(65 + i * 22, 70 + i * 2);
         } else if (unit.type == POWER_METER || unit.type == BRAKE_BOX) key(8, 160, 95, tr("reset"), 76, false);
         for (var k : keys) menuButton(k.x, k.y, k.width, 14, k.text, k.active, mx, my);
-        float fill = unit.type == BRAKE_BOX ? menu.get(2) / 128F : menu.energy() / (float)unit.capacity;
+        float fill = unit.type == BRAKE_BOX ? menu.get(2) / (float) unit.rating : menu.energy() / (float)unit.capacity;
         MateGuiRenderer.drawProgressBar(mc, guiLeft + 8, guiTop + 35, 218, 4, Math.min(1, fill), MateGuiTheme.ENERGY_FILL);
     }
 
@@ -105,7 +105,7 @@ public final class PowerGui extends MateContainerGui {
                 line(171, 68 + 22 * i, menu.get(10 + i) + "%");
             }
             int percent = Math.max(menu.get(11), menu.get(27) == 1 ? 0 : menu.get(12));
-            long usable = Math.max(0, menu.energy() - unit.capacity * percent / 100);
+            long usable = Math.max(0, menu.energy() - unit.atPercent(percent));
             line(8, 134, tr("eta") + "  " + (out > in ? usable / (20 * (out - in)) + " s" : "--"));
             line(8, 150, tr("reserve." + menu.get(27)));
             line(8, 167, tr(unit.type == STORAGE_ARRAY ? "array" : unit.type == BATTERY_STATION ? "station" : "direction"));

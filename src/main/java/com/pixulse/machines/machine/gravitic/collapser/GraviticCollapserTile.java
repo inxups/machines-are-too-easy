@@ -44,17 +44,17 @@ import com.pixulse.machines.machine.gravitic.pylon.GraviticPylonTile;
 
 public final class GraviticCollapserTile extends TileEntity implements MultiblockListener {
     private final ActivityLog activities = new ActivityLog(this);
-    public static final int ENERGY_CAPACITY = 500_000;
+    public static final int ENERGY_CAPACITY = 2_000_000;
     public static final int MAX_PYLONS = 8;
     public static final int MIN_CYCLE_TICKS = 120;
-    private static final int RESONANCE_DECAY_PER_TICK = 250;
+    private static final int RESONANCE_DECAY_PER_TICK = 1000;
     private static final double MIN_RADIUS = 4.0D;
     private static final double MAX_RADIUS = 7.5D;
     private static final int MIN_DY = -1;
     private static final int MAX_DY = 2;
 
     private final SimpleRustedEnergyStorage energy =
-            new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 8_192, 8_192, 0, this::markChanged);
+            new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 32_768, 32_768, 0, this::markChanged);
 
     private MultiblockHandle<GraviticCollapserTile> handle;
     private boolean formed;

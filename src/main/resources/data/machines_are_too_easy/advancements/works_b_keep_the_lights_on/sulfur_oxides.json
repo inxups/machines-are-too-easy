@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_b_keep_the_lights_on/a_little_charge",
+  "parent": "machines_are_too_easy:routes/wafer_supply",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:reactor"

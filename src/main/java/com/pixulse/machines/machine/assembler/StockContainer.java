@@ -150,7 +150,7 @@ public final class StockContainer extends Container {
         nodes = 0;
         if (!local.hub())
             return local;
-        if (type == STOCK_TERMINAL && local.tile.energyBuffer().getEnergyStored() < 8)
+        if (type == STOCK_TERMINAL && local.tile.energyBuffer().getEnergyStored() < Warehouse.TERMINAL_COST)
             return null;
         var center = type == STOCK_CENTER ? local : local.link.parent();
         if (center == null || center.type != STOCK_CENTER || !center.powered())
@@ -277,14 +277,14 @@ public final class StockContainer extends Container {
                     if (s == null || id == 8 && stock.find(s) == null)
                         continue;
                     int room = remote ? viewed.allowance() : Integer.MAX_VALUE;
-                    if (room <= 0 || remote && local.tile.energyBuffer().getEnergyStored() < 8)
+                    if (room <= 0 || remote && local.tile.energyBuffer().getEnergyStored() < Warehouse.TERMINAL_COST)
                         break;
                     int n = stock.insert(s, room);
                     if (n > 0) {
                         player.inventory.decrStackSize(i, n);
                         if (remote) {
                             viewed.charge(n);
-                            local.tile.pay(8);
+                            local.tile.pay(Warehouse.TERMINAL_COST);
                         }
                     }
                 }
@@ -296,7 +296,7 @@ public final class StockContainer extends Container {
                         int n = Math.min(e.count, op == 1 ? 1 : e.sample.getMaxStackSize());
                         if (remote)
                             n = Math.min(n, Math.min(e.available(), viewed.allowance()));
-                        if (n > 0 && (!remote || local.tile.energyBuffer().getEnergyStored() >= 8)) {
+                        if (n > 0 && (!remote || local.tile.energyBuffer().getEnergyStored() >= Warehouse.TERMINAL_COST)) {
                             for (int slot = 0; slot < player.inventory.mainInventory.length && n > 0; slot++) {
                                 var s = player.inventory.mainInventory[slot];
                                 if (s != null && (!s.isStackable() || !e.key.equals(new Stock.Key(s))))
@@ -315,7 +315,7 @@ public final class StockContainer extends Container {
                                     viewed.charge(take);
                                 n -= take;
                                 if (remote) {
-                                    local.tile.pay(8);
+                                    local.tile.pay(Warehouse.TERMINAL_COST);
                                     break;
                                 }
                             }

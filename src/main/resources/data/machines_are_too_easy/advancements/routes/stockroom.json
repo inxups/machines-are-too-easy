@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_04_workshop_parts/rolling_stock",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:bearing"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.stockroom.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.stockroom.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "rolling_stock": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_04_workshop_parts/rolling_stock"
+      }
+    },
+    "drawn_out": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_04_workshop_parts/drawn_out"
+      }
+    },
+    "by_the_rod": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_04_workshop_parts/by_the_rod"
+      }
+    }
+  }
+}

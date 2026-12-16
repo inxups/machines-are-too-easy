@@ -27,8 +27,8 @@ import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 
 public final class ExtractorTile extends TileEntity implements MultiblockListener, RustedEnergyProvider {
     private final ActivityLog activities = new ActivityLog(this);
-    static final int ENERGY_CAPACITY = 10_000;
-    private final SimpleRustedEnergyStorage energy = new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 32, 0, 0,
+    static final int ENERGY_CAPACITY = 40_000;
+    private final SimpleRustedEnergyStorage energy = new SimpleRustedEnergyStorage(ENERGY_CAPACITY, 128, 0, 0,
             this::markDirty);
     private MultiblockHandle<ExtractorTile> handle;
     private boolean requestedFormation;

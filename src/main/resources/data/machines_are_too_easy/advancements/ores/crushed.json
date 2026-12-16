@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:ores/root",
+  "parent": "machines_are_too_easy:routes/first_drive",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:iron_crushed"

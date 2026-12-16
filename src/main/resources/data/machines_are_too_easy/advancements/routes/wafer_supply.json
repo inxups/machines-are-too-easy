@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_12_beyond_the_oilfield/methanol_tank",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:wafer"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.wafer_supply.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.wafer_supply.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "light_plate": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_11_aluminum_and_air/light_plate"
+      }
+    },
+    "rare_air": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_11_aluminum_and_air/rare_air"
+      }
+    },
+    "methanol_tank": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_12_beyond_the_oilfield/methanol_tank"
+      }
+    }
+  }
+}

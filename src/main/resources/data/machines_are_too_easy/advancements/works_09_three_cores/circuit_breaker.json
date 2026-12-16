@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:works_08_a_fine_tolerance/nine_slots",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:transformer"

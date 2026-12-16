@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:ores/root",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:electric_motor"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.first_drive.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.first_drive.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "powered": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "industry/powered"
+      }
+    },
+    "motor": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "industry/motor"
+      }
+    },
+    "root": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "ores/root"
+      }
+    }
+  }
+}

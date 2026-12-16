@@ -16,7 +16,7 @@ import static com.pixulse.machines.register.IndustrialMachine.*;
 /** A single energy ledger for every face, including all physical ports of a formed station. */
 public final class PowerUnit {
     public static final int OFF = 0, IN = 1, OUT = 2;
-    public static final int[] LIMITS = {4, 8, 16, 32, 64, 128, 256, 512};
+    public static final int[] LIMITS = {16, 32, 64, 128, 256, 512, 1024, 2048};
     public static final int[] DEFAULT_THRESHOLDS = {10, 25, 50, 80};
     public final IndustrialMachine type;
     public final int capacity, rating;
@@ -45,32 +45,32 @@ public final class PowerUnit {
         distribution = type == JUNCTION_BOX || type == SWITCHBOARD || type == SUBSTATION;
         storage = type == CAPACITOR_BOX || type == BATTERY_CABINET || type == BATTERY_STATION || type == STORAGE_ARRAY;
         capacity = switch (type) {
-            case CAPACITOR_BOX -> 16000;
-            case BATTERY_CABINET -> 64000;
-            case BATTERY_STATION -> 2048000;
-            case STORAGE_ARRAY -> 8192000;
-            case SUBSTATION, HYDRO_STATION -> 65536;
-            case STEP_UP -> 2048;
+            case CAPACITOR_BOX -> 64000;
+            case BATTERY_CABINET -> 256000;
+            case BATTERY_STATION -> 8192000;
+            case STORAGE_ARRAY -> 32768000;
+            case SUBSTATION, HYDRO_STATION -> 262144;
+            case STEP_UP -> 8192;
             case GAS_HOLDER, BULK_TANK, FLUID_STATION -> 256000;
             case TANK_FARM, GAS_SPHERE -> 4096000;
             case CRYO_TANK -> 1024000;
-            case JUNCTION_BOX -> 1600;
-            case SWITCHBOARD -> 6400;
-            default -> 256;
+            case JUNCTION_BOX -> 6400;
+            case SWITCHBOARD -> 25600;
+            default -> 1024;
         };
         rating = switch (type) {
-            case CAPACITOR_BOX -> 16;
-            case BATTERY_CABINET, JUNCTION_BOX -> 32;
-            case STORAGE_ARRAY -> 512;
-            case SUBSTATION, HYDRO_STATION -> 1024;
-            default -> 128;
+            case CAPACITOR_BOX -> 64;
+            case BATTERY_CABINET, JUNCTION_BOX -> 128;
+            case STORAGE_ARRAY -> 2048;
+            case SUBSTATION, HYDRO_STATION -> 4096;
+            default -> 512;
         };
         for (int i = 0; i < ports.length; i++) {
             ports[i] = new Port(i);
             mode[i] = type.compact() ? (i == EnumFace.SOUTH.ordinal() ? IN : OUT) : (i >= 6 ? IN : OUT);
             if (type == BRAKE_BOX) mode[i] = IN;
             if ((type == POWER_METER || type == STEP_UP) && i != EnumFace.SOUTH.ordinal() && i != EnumFace.NORTH.ordinal()) mode[i] = OFF;
-            limit[i] = type == CAPACITOR_BOX ? 2 : rating == 32 ? 3 : rating >= 512 ? 7 : 5;
+            limit[i] = type == CAPACITOR_BOX ? 2 : rating == LIMITS[3] ? 3 : rating >= LIMITS[7] ? 7 : 5;
             priority[i] = 2;
         }
     }
@@ -112,7 +112,8 @@ public final class PowerUnit {
         return null;
     }
 
-    public int percent() { return energy * 100 / capacity; }
+    public int percent() { return (int) (energy * 100L / capacity); }
+    public int atPercent(int percent) { return (int) ((long) capacity * percent / 100); }
     public int comparator() {
         return type == POWER_METER || type == BRAKE_BOX ? Math.min(15, (inRate * 15 + rating - 1) / rating)
                 : energy == 0 ? 0 : 1 + energy * 14 / capacity;
@@ -212,7 +213,7 @@ public final class PowerUnit {
     // Keep room for higher priority branches that recently requested power. Equal ranks rotate.
     private int outputRoom(int i) {
         int cutoff = storage ? Math.max(floor, powered ? 0 : reserve) : 0;
-        int available = Math.min(rating - sent, energy - capacity * cutoff / 100);
+        int available = Math.min(rating - sent, energy - atPercent(cutoff));
         if (!distribution) return available;
         int first = Math.floorMod(epoch, 6);
         for (int j = 0; j < 6; j++) {
@@ -228,8 +229,8 @@ public final class PowerUnit {
     private int usedFaces, shedFaces, priorities;
 
     private void recordOutput(int face) {
-        if (type == POWER_METER && total >= 1000) tile.recordActivity("meter");
-        if (storage && powered && reserve > floor && energy < capacity * reserve / 100)
+        if (type == POWER_METER && total >= 4000) tile.recordActivity("meter");
+        if (storage && powered && reserve > floor && energy < atPercent(reserve))
             tile.recordActivity("reserve");
         if (!distribution) return;
         int bit = 1 << face;
@@ -268,7 +269,7 @@ public final class PowerUnit {
             begin(tile.getWorldObj().getTotalWorldTime());
             if (!allowed(i)) return 0;
             int n = Math.min(Math.min(amount, LIMITS[limit[i]] - moved[i]), rating - received);
-            n = Math.min(n, capacity * ceiling / 100 - energy);
+            n = Math.min(n, atPercent(ceiling) - energy);
             if (n <= 0) return 0;
             if (!simulate) {
                 if (type != BRAKE_BOX) energy += n;
@@ -343,7 +344,7 @@ public final class PowerUnit {
             switch (key) {
                 case 0 -> { if (!type.compact()) mode[i] = mode[i] == OUT ? OFF : OUT;
                             else mode[i] = (mode[i] + 1) % 3; }
-                case 1 -> limit[i] = LIMITS[limit[i]] >= Math.min(512, rating) ? 0 : limit[i] + 1;
+                case 1 -> limit[i] = LIMITS[limit[i]] >= Math.min(LIMITS[LIMITS.length - 1], rating) ? 0 : limit[i] + 1;
                 case 2 -> { if (!distribution) return false; priority[i] = (priority[i] + 1) % 5; }
                 case 3 -> signal[i] = (signal[i] + 1) % 3;
                 case 4 -> label[i] = (label[i] + 1) % 10;

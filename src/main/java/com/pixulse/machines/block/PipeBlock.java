@@ -46,7 +46,7 @@ public final class PipeBlock extends Block {
     }
 
     public enum Medium {
-        ITEM(4, 16), FLUID(50, 200), ENERGY(16, 64);
+        ITEM(4, 16), FLUID(50, 200), ENERGY(64, 256);
 
         private final int brassRate;
         private final int mithrilRate;
@@ -98,8 +98,8 @@ public final class PipeBlock extends Block {
 
     public int transferLimit() {
         if (core == Core.CONVEYOR) return 64;
-        if (core == Core.HIGH) return 512;
-        if (core == Core.BUS) return 128;
+        if (core == Core.HIGH) return 2048;
+        if (core == Core.BUS) return 512;
         return mithril() ? medium.mithrilRate : medium.brassRate;
     }
 

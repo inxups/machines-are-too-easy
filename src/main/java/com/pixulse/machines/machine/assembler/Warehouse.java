@@ -9,6 +9,7 @@ public final class Warehouse {
     final AssemblerTile tile;
     final IndustrialMachine type;
     public final Stock stock;
+    static final int TERMINAL_COST = 32;
     final int power, throughput;
     int mode, signal, racks;
     private final int[] modules = new int[3];
@@ -46,9 +47,9 @@ public final class Warehouse {
         stock = new Stock(capacity, type == TOWER_SILO || type == BULK_BIN);
         stock.notify = this::changed;
         power = switch (type) {
-            case RACK_WAREHOUSE, STOCK_TERMINAL -> 8;
-            case TOWER_SILO, FREIGHT_STATION -> 16;
-            case AUTO_WAREHOUSE, CONTAINER_DEPOT -> 64;
+            case RACK_WAREHOUSE, STOCK_TERMINAL -> 32;
+            case TOWER_SILO, FREIGHT_STATION -> 64;
+            case AUTO_WAREHOUSE, CONTAINER_DEPOT -> 256;
             default -> 0;
         };
         throughput = switch (type) {
@@ -87,7 +88,7 @@ public final class Warehouse {
     boolean tick() {
         long now = tile.getWorldObj().getTotalWorldTime();
         if (type == STOCK_CENTER) {
-            link.ready = tile.pay(8);
+            link.ready = tile.pay(32);
             return link.ready;
         }
         if (type == STOCK_SENSOR && now % 5 == 0)

@@ -11,6 +11,7 @@ import static com.pixulse.machines.register.IndustrialMachine.GAS_TURBINE;
 
 /** The two service tanks are below the controller, independent of process inputs and product tanks. */
 final class CoolingLoop {
+    static final int STARTER_CAPACITY = 6400;
     private final AssemblerTile tile;
     final SimpleRustedEnergyStorage starter;
     int heat, idle, alarm;
@@ -30,7 +31,7 @@ final class CoolingLoop {
     CoolingLoop(AssemblerTile tile, Runnable changed) {
         this.tile = tile;
         select("");
-        starter = new SimpleRustedEnergyStorage(1600, 32, 0, 0, changed);
+        starter = new SimpleRustedEnergyStorage(STARTER_CAPACITY, 128, 0, 0, changed);
     }
 
     private FluidTank tank(int depth) {
@@ -83,8 +84,8 @@ final class CoolingLoop {
         }
         if (tile.industrialMachine() == GAS_TURBINE && !spinning) {
             if (!exchange(rate, true)) { alarm = 1; return false; }
-            if (starter.extractEnergyInternal(1600, true) != 1600) { alarm = 4; return false; }
-            starter.extractEnergyInternal(1600, false);
+            if (starter.extractEnergyInternal(STARTER_CAPACITY, true) != STARTER_CAPACITY) { alarm = 4; return false; }
+            starter.extractEnergyInternal(STARTER_CAPACITY, false);
             restarted = idle >= 200;
             spinning = true;
         }

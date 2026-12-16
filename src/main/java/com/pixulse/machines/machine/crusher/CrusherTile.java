@@ -35,9 +35,9 @@ public final class CrusherTile extends SingleInputMachineTile implements RustedE
         return null;
     }
 
-    public static final int ENERGY_PER_TICK = 8;
-    private static final int ENERGY_CAPACITY = 5_000;
-    private static final int MAX_RECEIVE = 32;
+    public static final int ENERGY_PER_TICK = 32;
+    private static final int ENERGY_CAPACITY = 20_000;
+    private static final int MAX_RECEIVE = 128;
     private static final int[] NO_SLOTS = {};
 
     private final SimpleRustedEnergyStorage energy =

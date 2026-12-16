@@ -6,6 +6,9 @@ import com.pixulse.machines.machine.assembler.AssemblerStructure;
 import moddedmite.rustedironcore.api.advancement.Advancements;
 import moddedmite.rustedironcore.api.advancement.CriterionCodec;
 import moddedmite.rustedironcore.api.advancement.SimpleCriterionTrigger;
+import moddedmite.rustedironcore.api.event.Handlers;
+import moddedmite.rustedironcore.api.event.events.PlayerLoggedInEvent;
+import moddedmite.rustedironcore.api.event.listener.IPlayerEventListener;
 import net.minecraft.Item;
 import net.minecraft.ItemStack;
 import net.minecraft.ResourceLocation;
@@ -28,6 +31,9 @@ public final class MATEAdvancements {
     private static final SimpleCriterionTrigger<JsonObject> ACTIVITY =
             new SimpleCriterionTrigger<>(CriterionCodec.JSON);
 
+    private static final SimpleCriterionTrigger<JsonObject> COMPLETED =
+            new SimpleCriterionTrigger<>(CriterionCodec.JSON);
+
     private MATEAdvancements() {}
 
     private static ResourceLocation industry(String path) {
@@ -43,6 +49,26 @@ public final class MATEAdvancements {
     static void register() {
         Advancements.registerTrigger(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "production"), PRODUCTION);
         Advancements.registerTrigger(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "activity"), ACTIVITY);
+        Advancements.registerTrigger(new ResourceLocation(MachinesAreTooEasy.NAMESPACE, "completed"), COMPLETED);
+        Advancements.onCompleted((player, advancement) -> {
+            if (MachinesAreTooEasy.NAMESPACE.equals(advancement.id().getResourceDomain())) {
+                String path = advancement.id().getResourcePath();
+                COMPLETED.trigger(player, condition -> path.equals(condition.get("source").getAsString()));
+            }
+        });
+        Handlers.PlayerEvent.register(new IPlayerEventListener() {
+            @Override
+            public void onPlayerLoggedIn(PlayerLoggedInEvent event) {
+                // Existing saves have source criteria but never received the new milestone events.
+                var progress = Advancements.getProgress(event.player()).progress();
+                COMPLETED.trigger(event.player(), condition -> {
+                    var id = new ResourceLocation(MachinesAreTooEasy.NAMESPACE, condition.get("source").getAsString());
+                    var saved = progress.get(id.toString());
+                    var source = Advancements.get(id);
+                    return saved != null && source != null && saved.isDone(source);
+                });
+            }
+        });
         Advancements.registerItemResolver(MachinesAreTooEasy.NAMESPACE, id -> {
             Item item = ITEMS.get(id);
             return item == null ? null : new ItemStack(item);

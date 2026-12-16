@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:works_10_the_first_bus/step_up",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:gasifier"

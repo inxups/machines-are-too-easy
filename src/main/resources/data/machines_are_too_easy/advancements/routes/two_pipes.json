@@ -1,0 +1,30 @@
+{
+  "parent": "machines_are_too_easy:logistics/probe",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:grid_probe"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.two_pipes.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.two_pipes.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "delivery": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "logistics/delivery"
+      }
+    },
+    "flow": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "logistics/flow"
+      }
+    }
+  }
+}

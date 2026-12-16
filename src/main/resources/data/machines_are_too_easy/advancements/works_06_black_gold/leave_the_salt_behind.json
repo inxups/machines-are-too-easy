@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_06_black_gold/first_barrel",
+  "parent": "machines_are_too_easy:routes/first_oil",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:desalter"

@@ -62,7 +62,7 @@ def exercise(temp):
     }''')
     patch(gravity / 'collapser/GraviticCollapserTile.java', '    private int progressEnergy;', '''    private int progressEnergy;
     public static void verifyInvestment() {
-        for (int[] batch : new int[][]{{983040, 120}, {983040, 100}, {1179648, 120}}) {
+        for (int[] batch : new int[][]{{3932160, 120}, {3932160, 100}, {4718592, 120}}) {
             var well = new GraviticCollapserTile();
             well.energy.receiveEnergyInternal(17, false);
             if (!well.investEnergy(10000) || well.progressEnergy != 17 || well.investEnergy(10000))

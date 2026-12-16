@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:routes/auto_feed",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:stock_center"

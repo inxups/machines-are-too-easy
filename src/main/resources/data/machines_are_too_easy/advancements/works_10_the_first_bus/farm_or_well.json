@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_10_the_first_bus/old_line_new_cell",
+  "parent": "machines_are_too_easy:works_10_the_first_bus/separate_air",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:tube_furnace"

@@ -36,6 +36,8 @@ public record AssemblerRecipe(
             return pascal <= 800_000 ? 5000 : 25000;
         }
 
+        public static final int STARTUP_RE_PER_TICK = 64;
+
         public int startupTicks() { return ticksFrom(300 * 4, 100_000); }
 
         public int ticksFrom(int quarterKelvin, int pressure) {
@@ -79,8 +81,8 @@ public record AssemblerRecipe(
                 || fluidAmount < 0 || fluidAmount > 4000 || (fluidInput == null) != (fluidAmount == 0)
                 || products.size() > 3 || fluids.size() > 5
                 || products.isEmpty() && fluids.isEmpty() && generatedEnergy == 0 && !(fluidInput != null && id.equals("flare_" + fluidInput.id()))
-                || durationTicks < 1 || energyPerTick < 0 || energyPerTick > (conditions.volts() == 2048 ? 256 : conditions.active() ? 128 : 32)
-                || generatedEnergy < 0 || generatedEnergy > 32000
+                || durationTicks < 1 || energyPerTick < 0 || energyPerTick > (conditions.volts() == 2048 ? 1024 : conditions.active() ? 512 : 128)
+                || generatedEnergy < 0 || generatedEnergy > 128000
                 || generatedEnergy > 0 && energyPerTick != 0
                 || itemInputs.isEmpty() && fluidInput == null && secondary == null && sourceBelow == null
                    && (energyPerTick == 0 || generatedEnergy > 0)) {

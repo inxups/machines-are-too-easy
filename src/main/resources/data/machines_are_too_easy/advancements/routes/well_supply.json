@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_15_beyond_the_furnace/final_heat",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:gravitic_casing"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.well_supply.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.well_supply.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "final_heat": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_15_beyond_the_furnace/final_heat"
+      }
+    },
+    "electronics_order": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_13_from_silicon_to_circuits/electronics_order"
+      }
+    },
+    "three_shapes": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_16_the_first_well/three_shapes"
+      }
+    }
+  }
+}

@@ -8,8 +8,8 @@ import net.minecraft.NBTTagCompound;
 import net.minecraft.TileEntity;
 
 public final class GraviticEnergyHatchTile extends TileEntity implements RustedEnergyProvider {
-    public static final int BUFFER_CAPACITY = 4_096;
-    public static final int MAX_RECEIVE = 2048;
+    public static final int BUFFER_CAPACITY = 16_384;
+    public static final int MAX_RECEIVE = 8192;
 
     private final SimpleRustedEnergyStorage energy =
             new SimpleRustedEnergyStorage(BUFFER_CAPACITY, MAX_RECEIVE, MAX_RECEIVE, 0, this::markChanged);

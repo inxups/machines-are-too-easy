@@ -1,0 +1,42 @@
+{
+  "parent": "machines_are_too_easy:works_10_the_first_bus/long_chains",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:industrial_bus"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.bus_supply.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.bus_supply.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "old_line_new_cell": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_10_the_first_bus/old_line_new_cell"
+      }
+    },
+    "separate_air": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_10_the_first_bus/separate_air"
+      }
+    },
+    "long_chains": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_10_the_first_bus/long_chains"
+      }
+    },
+    "ceramic_sleeve": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_10_the_first_bus/ceramic_sleeve"
+      }
+    }
+  }
+}

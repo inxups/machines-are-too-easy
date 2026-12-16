@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:logistics/insert",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:battery_cabinet"

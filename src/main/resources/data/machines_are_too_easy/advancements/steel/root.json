@@ -1,4 +1,5 @@
 {
+  "parent": "machines_are_too_easy:ores/wash",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:thermal_frame"

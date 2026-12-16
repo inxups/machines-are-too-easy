@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_13_from_silicon_to_circuits/power_module",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:substation"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.power_ready.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.power_ready.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "backup_cabinet": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_b_keep_the_lights_on/backup_cabinet"
+      }
+    },
+    "power_module": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_13_from_silicon_to_circuits/power_module"
+      }
+    },
+    "high_voltage_bus": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_14_power_from_steel/high_voltage_bus"
+      }
+    }
+  }
+}

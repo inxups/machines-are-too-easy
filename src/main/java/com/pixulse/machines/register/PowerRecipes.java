@@ -30,7 +30,7 @@ final class PowerRecipes {
                 .liquid(BATTERY_ACID, 1000).out();
         AssemblerRecipeRegistry.register(new AssemblerRecipe("lead_cell",
                 ingredients(s(LEAD_GRID, 2), s(RUBBER_SHEET, 1), s(rawPlastic, 1)), BATTERY_ACID, 250,
-                s(LEAD_CELL, 1), 200, 16));
+                s(LEAD_CELL, 1), 200, 64));
         assemble("capacitor", s(CAPACITOR, 2), s(copperPlate, 2), s(tinPlate, 1), s(ceramicInsulator, 1));
         assemble("copper_busbar", s(COPPER_BUSBAR, 4), s(copperPlate, 2), s(copperRod, 2));
         assemble("relay", s(RELAY, 2), s(copperCoil, 1), s(steelPlate, 1), s(Item.redstone, 1));

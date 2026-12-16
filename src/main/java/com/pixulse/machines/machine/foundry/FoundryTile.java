@@ -17,7 +17,7 @@ public final class FoundryTile extends AssemblerTile {
             "kinetic_mithril",
             List.of(new AlloyIngredient(Item.ingotMithril, 1), new AlloyIngredient(Item.redstone, 4)),
             MATEFluid.LAVA, FluidBuckets.BUCKET_VOLUME,
-            new ItemStack(MATEItems.kineticMithrilIngot), 200, 16);
+            new ItemStack(MATEItems.kineticMithrilIngot), 200, 64);
 
     public static final List<AssemblerRecipe> RECIPES = new java.util.ArrayList<>();
     private static final int[] NO_SLOTS = {};

@@ -31,8 +31,8 @@ public final class RefineryTile extends SingleInputMachineTile implements Rusted
     private final ActivityLog activities = new ActivityLog(this);
     public static final int OUTPUT_SLOT = 0;
     private static final int DEFAULT_PROGRESS_TOTAL = 200;
-    private static final int ENERGY_CAPACITY = 10_000;
-    private static final int MAX_RECEIVE = 32;
+    private static final int ENERGY_CAPACITY = 40_000;
+    private static final int MAX_RECEIVE = 128;
     private static final int OUTPUT_SIDE = EnumFace.BOTTOM.ordinal();
     private static final int[] OUTPUT_SLOTS = {OUTPUT_SLOT};
     private static final int[] NO_SLOTS = {};

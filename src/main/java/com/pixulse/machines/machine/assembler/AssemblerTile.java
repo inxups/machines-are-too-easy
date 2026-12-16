@@ -67,8 +67,8 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
     public static final int INVENTORY_SIZE = 12;
 
     public static final int FLUID_CAPACITY = 4000;
-    public static final int ENERGY_CAPACITY = 10_000;
-    public static final int MAX_ENERGY_INPUT = 32;
+    public static final int ENERGY_CAPACITY = 40_000;
+    public static final int MAX_ENERGY_INPUT = 128;
     private static final int DEFAULT_PROGRESS_TOTAL = 200;
     private static final int SLOT_LAYOUT_3X3 = 2;
     private static final String INJECTING_SYNC_KEY = "InjectingFluidVisual";
@@ -251,9 +251,9 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                 ? new FactoryControl(this, type == IndustrialMachine.FREIGHT_SILO) : null;
         cooling = type.waterCooled() ? new CoolingLoop(this, this::markDirty) : null;
         if (type == IndustrialMachine.GAS_TURBINE)
-            energyBuffer = new SimpleRustedEnergyStorage(32000, 0, 320, 0, this::markDirty);
+            energyBuffer = new SimpleRustedEnergyStorage(128000, 0, 1280, 0, this::markDirty);
         if (type == IndustrialMachine.HP_TURBINE || type == IndustrialMachine.DIESEL_ENGINE)
-            energyBuffer = new SimpleRustedEnergyStorage(64000, 0, 400, 0, this::markDirty);
+            energyBuffer = new SimpleRustedEnergyStorage(256000, 0, 1600, 0, this::markDirty);
         if (type.vessel()) fluidTank = new FluidTank(grid.capacity, this::markDirty);
         supply = type.supplyVoltage() > 32 ? new VoltageInput(energyInput, type.supplyVoltage()) : energyInput;
         energyBuffer.setMaxReceive(type.inputLimit());
@@ -267,9 +267,9 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
         if (type.generator()) {
             energyBuffer.setMaxReceive(0);
             energyBuffer.setMaxExtract(switch (type) {
-                case GAS_TURBINE -> 320;
-                case HP_TURBINE, DIESEL_ENGINE -> 400;
-                default -> 128;
+                case GAS_TURBINE -> 1280;
+                case HP_TURBINE, DIESEL_ENGINE -> 1600;
+                default -> 512;
             });
         }
     }
@@ -500,7 +500,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
             if (factory != null) factory.tick();
             if (machine == IndustrialMachine.FLUID_STATION && dockMode != 0 && worldObj.getTotalWorldTime()%10 == 0)
                 Freight.transfer(this,dockMode);
-            if (machine == IndustrialMachine.CRYO_TANK) coldOnline = fluidTank.isEmpty() ? energyBuffer.getEnergyStored() >= 4 : pay(4);
+            if (machine == IndustrialMachine.CRYO_TANK) coldOnline = fluidTank.isEmpty() ? energyBuffer.getEnergyStored() >= 16 : pay(16);
             boolean active = warehouse != null ? warehouse.tick() : factory == null ? grid.tick() : factory.signal() > 0;
             if (running != active || (worldObj.getBlockMetadata(xCoord, yCoord, zCoord) & AssemblerStructure.FORMED) == 0) {
                 running = active;
@@ -621,7 +621,7 @@ public class AssemblerTile extends TileEntity implements MultiblockListener, ISi
                 dirty = true;
             }
             boolean starting = control != null && control.starting();
-            int cost = starting ? 16 : recipe.energyPerTick();
+            int cost = starting ? AssemblerRecipe.Conditions.STARTUP_RE_PER_TICK : recipe.energyPerTick();
             activeEnergyPerTick = cost;
             if (cost == 0 || energyBuffer.extractEnergyInternal(cost, true) >= cost) {
                 if (cost > 0) {

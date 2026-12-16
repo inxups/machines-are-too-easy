@@ -7,7 +7,7 @@ import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorStructu
 import com.pixulse.machines.machine.solidfuelgenerator.SolidFuelGeneratorTile;
 
 public final class RefinedOilGeneratorTile extends SolidFuelGeneratorTile {
-    public static final int RATE = 128;
+    public static final int RATE = 512;
     public static final int OIL_PER_TICK = 1;
 
     public RefinedOilGeneratorTile() {

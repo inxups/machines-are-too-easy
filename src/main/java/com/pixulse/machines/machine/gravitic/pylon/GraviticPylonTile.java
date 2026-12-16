@@ -33,8 +33,8 @@ import com.pixulse.machines.machine.gravitic.GraviticTier;
 import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserTile;
 
 public final class GraviticPylonTile extends TileEntity implements IInventory, RustedEnergyProvider, MultiblockListener {
-    public static final int ENERGY_CAPACITY = 2_048;
-    public static final int MAX_RECEIVE = 128;
+    public static final int ENERGY_CAPACITY = 8_192;
+    public static final int MAX_RECEIVE = 512;
 
     public static final int STATUS_NATIVE = 0;
     public static final int STATUS_LINKED_T2 = 1;

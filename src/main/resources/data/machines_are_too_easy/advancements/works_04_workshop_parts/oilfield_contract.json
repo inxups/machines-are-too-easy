@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_04_workshop_parts/low_gear",
+  "parent": "machines_are_too_easy:works_04_workshop_parts/pump_it_up",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:electric_pump"

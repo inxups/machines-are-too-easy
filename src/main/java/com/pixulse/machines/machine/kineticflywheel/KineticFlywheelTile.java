@@ -31,8 +31,8 @@ import static com.pixulse.machines.machine.kineticflywheel.KineticFlywheelStruct
 
 public final class KineticFlywheelTile extends TileEntity implements MultiblockListener {
     private final ActivityLog activities = new ActivityLog(this);
-    public static final int CAPACITY = 256_000;
-    public static final int RATE = 1_024;
+    public static final int CAPACITY = 1_024_000;
+    public static final int RATE = 4_096;
     public static final int MAX_RPM = 120;
     private MultiblockHandle<KineticFlywheelTile> handle;
     private boolean formed;
@@ -65,7 +65,7 @@ public final class KineticFlywheelTile extends TileEntity implements MultiblockL
 
     static int lossRate(int energy, int capacity, int inputRate) {
         if (energy <= 0 || inputRate > 0) return 0;
-        return 8 * Math.min(4, 1 + energy * 4 / capacity);
+        return 32 * Math.min(4, 1 + energy * 4 / capacity);
     }
 
     public void interact(EntityPlayer player) {

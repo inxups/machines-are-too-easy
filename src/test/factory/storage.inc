@@ -1,4 +1,21 @@
     public static void verifyStorage() {
+        var array = new AssemblerTile(IndustrialMachine.STORAGE_ARRAY).grid;
+        var arrayTag = new NBTTagCompound();
+        var gridData = new NBTTagCompound();
+        gridData.setInteger("Energy", 32_768_000);
+        arrayTag.setTag("Grid", gridData);
+        array.load(arrayTag);
+        if (array.percent() != 100 || array.atPercent(100) != 32_768_000
+                || array.atPercent(75) != 24_576_000 || array.rating != 2048)
+            throw new AssertionError("storage array overflow");
+        for (var machine : IndustrialMachine.values()) {
+            var machineTile = new AssemblerTile(machine);
+            for (var recipe : machine.recipes) {
+                if (recipe.energyPerTick() > machine.inputLimit()
+                        || recipe.generatedEnergy() > machineTile.energyBuffer.getMaxEnergyStored())
+                    throw new AssertionError("power limits " + machine + "/" + recipe.id());
+            }
+        }
         var tile = new AssemblerTile(IndustrialMachine.TOWER_SILO);
         var stock = tile.warehouse.stock;
         var coal = new ItemStack(net.minecraft.Item.coal,64,0);
@@ -50,7 +67,7 @@
         var cart=new net.minecraft.InventoryBasic("cargo",false,27);
         cart.setInventorySlotContents(0,coal.copy());
         if(com.pixulse.machines.pipe.PipeTransfer.freightItems(dock,cart,false,64)!=0) throw new AssertionError("no power");
-        dock.energyBuffer.receiveEnergyInternal(640,false);
+        dock.energyBuffer.receiveEnergyInternal(2560,false);
         int n=com.pixulse.machines.pipe.PipeTransfer.freightItems(dock,cart,false,64);
         if(n!=64 || dock.warehouse.stock.total!=64 || dock.energyBuffer.getEnergyStored()!=0) throw new AssertionError("power cost");
         var entry=dock.warehouse.stock.find(coal);

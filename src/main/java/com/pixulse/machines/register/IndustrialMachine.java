@@ -141,11 +141,11 @@ public enum IndustrialMachine {
 
     public int inputLimit() {
         return switch (this) {
-            case STOCK_CENTER, AUTO_WAREHOUSE, CONTAINER_DEPOT -> 64;
-            case ARC_FURNACE -> 256;
-            case HV_ELECTROLYZER, SALT_CELL, VACUUM_FURNACE, ZONE_REFINER -> 128;
-            case SYNTHESIS_TOWER, COLD_BOX -> 96;
-            case AIR_COLUMN, VACUUM_COLUMN, OLEFIN_COLUMN, GASIFIER, CIRCUIT_FAB, TUBE_FURNACE -> 64;
+            case STOCK_CENTER, AUTO_WAREHOUSE, CONTAINER_DEPOT -> 256;
+            case ARC_FURNACE -> 1024;
+            case HV_ELECTROLYZER, SALT_CELL, VACUUM_FURNACE, ZONE_REFINER -> 512;
+            case SYNTHESIS_TOWER, COLD_BOX -> 384;
+            case AIR_COLUMN, VACUUM_COLUMN, OLEFIN_COLUMN, GASIFIER, CIRCUIT_FAB, TUBE_FURNACE -> 256;
             default -> AssemblerTile.MAX_ENERGY_INPUT;
         };
     }

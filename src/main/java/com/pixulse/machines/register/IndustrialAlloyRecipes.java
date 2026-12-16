@@ -88,13 +88,13 @@ final class IndustrialAlloyRecipes {
                                  MATEFluid melt, Integer inductionHeat) {
         if (inductionHeat != null) induction(id, inputs, output, count, melt, inductionHeat);
         IndustrialMachine.ALLOY_SMELTER.recipes.add(new AssemblerRecipe(id, inputs, null, 0, null,
-                List.of(), List.of(new AssemblerRecipe.Volume(melt, count * 144)), 240, 24, 0, null));
+                List.of(), List.of(new AssemblerRecipe.Volume(melt, count * 144)), 240, 96, 0, null));
     }
 
     private static void induction(String id, List<AlloyIngredient> inputs, Item output, int count,
                                   MATEFluid melt, int heat) {
         IndustrialMachine.INDUCTION_FURNACE.recipes.add(new AssemblerRecipe(id, inputs, null, 0, null,
-                List.of(new ItemStack(output, count)), List.of(), 480 + 4 * heat, heat == 0 ? 16 : 24, 0, null,
+                List.of(new ItemStack(output, count)), List.of(), 480 + 4 * heat, heat == 0 ? 64 : 96, 0, null,
                 new AssemblerRecipe.Induction(melt, heat), AssemblerRecipe.Conditions.NONE));
     }
 }

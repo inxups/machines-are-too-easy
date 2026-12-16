@@ -1,5 +1,5 @@
 {
-  "parent": "machines_are_too_easy:works_e_on_shift/clear_the_front",
+  "parent": "machines_are_too_easy:works_c_stock_control/self_replenishing",
   "display": {
     "icon": {
       "item": "machines_are_too_easy:grid_probe"

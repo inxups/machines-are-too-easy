@@ -16,5 +16,5 @@
                 writer.append("|"+r.durationTicks()+"|"+r.energyPerTick()+"|"+r.generatedEnergy()+"\n");
             }
         });
-        for(var r:CrusherTile.RECIPES)writer.append("crusher|"+r.id()+"|"+r.inputItem().getUnlocalizedName()+"*"+r.inputCount()+"|"+r.output().getItem().getUnlocalizedName()+"*"+r.output().stackSize+"|100|8|0\n");
+        for(var r:CrusherTile.RECIPES)writer.append("crusher|"+r.id()+"|"+r.inputItem().getUnlocalizedName()+"*"+r.inputCount()+"|"+r.output().getItem().getUnlocalizedName()+"*"+r.output().stackSize+"|100|"+CrusherTile.ENERGY_PER_TICK+"|0\n");
         try {java.nio.file.Files.writeString(java.nio.file.Path.of("recipes.tsv"),writer);}catch(Exception e){throw new Error(e);}

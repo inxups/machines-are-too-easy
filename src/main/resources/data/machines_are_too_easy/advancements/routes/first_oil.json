@@ -1,0 +1,36 @@
+{
+  "parent": "machines_are_too_easy:works_06_black_gold/first_barrel",
+  "display": {
+    "icon": {
+      "item": "machines_are_too_easy:electric_pump"
+    },
+    "title": {
+      "translate": "mate.advancement.routes.first_oil.title"
+    },
+    "description": {
+      "translate": "mate.advancement.routes.first_oil.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "seal_the_gap": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_05_forest_chemistry/seal_the_gap"
+      }
+    },
+    "oilfield_contract": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_04_workshop_parts/oilfield_contract"
+      }
+    },
+    "first_barrel": {
+      "trigger": "machines_are_too_easy:completed",
+      "conditions": {
+        "source": "works_06_black_gold/first_barrel"
+      }
+    }
+  }
+}
