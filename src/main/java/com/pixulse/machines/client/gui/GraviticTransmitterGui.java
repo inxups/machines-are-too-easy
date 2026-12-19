@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.machine.gravitic.GraviticTier;
 import com.pixulse.machines.machine.gravitic.transmitter.GraviticTransmitterContainer;
 import com.pixulse.machines.machine.gravitic.transmitter.GraviticTransmitterTile;
@@ -9,7 +12,7 @@ import net.minecraft.Slot;
 
 import java.util.List;
 
-public final class GraviticTransmitterGui extends MateContainerGui {
+public final class GraviticTransmitterGui extends CoreContainerGui {
     private static final int ENERGY_X = 152;
     private static final int METER_Y = 20;
     private static final int METER_W = 12;
@@ -44,10 +47,10 @@ public final class GraviticTransmitterGui extends MateContainerGui {
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
         float ratio = transmitter.energy() / (float) Math.max(1, transmitter.energyCapacity());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, ratio);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, ratio);
 
         boolean hovered = isMouseInLocalRect(BTN_X, BTN_Y, BTN_W, BTN_H, mouseX, mouseY);
-        MateGuiRenderer.drawButton(mc, guiLeft + BTN_X, guiTop + BTN_Y, BTN_W, BTN_H, hovered, false);
+        GuiRenderer.drawButton(mc, guiLeft + BTN_X, guiTop + BTN_Y, BTN_W, BTN_H, hovered, false);
     }
 
     @Override
@@ -62,22 +65,22 @@ public final class GraviticTransmitterGui extends MateContainerGui {
         int anchored = transmitter.anchoredTier();
         if (anchored >= GraviticTier.TIER_2) {
             guiFont.drawString(I18n.getStringParams("mate.transmitter.anchored",
-                    transmitter.boundPylons()), 8, 34, MateGuiTheme.TEXT_PRIMARY);
+                    transmitter.boundPylons()), 8, 34, GuiTheme.TEXT_PRIMARY);
         } else {
             int cost = GraviticTier.ignitionCost(geo);
             guiFont.drawString(I18n.getStringParams("mate.transmitter.ignition",
-                    transmitter.energy(), cost), 8, 34, MateGuiTheme.TEXT_MUTED);
+                    transmitter.energy(), cost), 8, 34, GuiTheme.TEXT_MUTED);
         }
 
         if (!transmitter.isHeadroomOk()) {
             guiFont.drawString(I18n.getString("mate.transmitter.blocked_rift"), 8, 46, 0xFFF87171);
         } else {
-            guiFont.drawString(I18n.getString("mate.transmitter.card_hint"), 8, 46, MateGuiTheme.TEXT_MUTED);
+            guiFont.drawString(I18n.getString("mate.transmitter.card_hint"), 8, 46, GuiTheme.TEXT_MUTED);
         }
 
         String btnLabel = I18n.getString("mate.transmitter.reset");
         int lw = guiFont.getStringWidth(btnLabel);
-        guiFont.drawString(btnLabel, BTN_X + (BTN_W - lw) / 2, BTN_Y + 3, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(btnLabel, BTN_X + (BTN_W - lw) / 2, BTN_Y + 3, GuiTheme.TEXT_PRIMARY);
     }
 
     @Override

@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceContainer;
 import com.pixulse.machines.machine.basicalloyfurnace.BasicAlloyFurnaceTile;
 import com.pixulse.machines.recipe.AlloyRecipeRegistry;
@@ -10,7 +13,7 @@ import net.minecraft.Slot;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class BasicAlloyFurnaceGui extends MateContainerGui {
+public final class BasicAlloyFurnaceGui extends CoreContainerGui {
     private static final int ARROW_X = 86;
     private static final int ARROW_Y = 26;
     private static final int ARROW_W = 22;
@@ -51,21 +54,21 @@ public final class BasicAlloyFurnaceGui extends MateContainerGui {
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
         float cookRatio = tile.cookTimeTotal > 0 ? tile.cookTime / (float) tile.cookTimeTotal : 0.0F;
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_W, ARROW_H, cookRatio);
+        GuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_W, ARROW_H, cookRatio);
 
         float panelX = guiLeft + HEAT_PANEL_X;
         float panelY = guiTop + HEAT_PANEL_Y;
-        MateGuiRenderer.drawRoundedRect(panelX, panelY, HEAT_PANEL_W, HEAT_PANEL_H, 3.0F, MateGuiTheme.SLOT_BG);
-        MateGuiRenderer.drawRoundedRectOutline(panelX, panelY, HEAT_PANEL_W, HEAT_PANEL_H, 3.0F,
-                MateGuiRenderer.getHairline(mc), MateGuiTheme.SLOT_BORDER);
+        GuiRenderer.drawRoundedRect(panelX, panelY, HEAT_PANEL_W, HEAT_PANEL_H, 3.0F, GuiTheme.SLOT_BG);
+        GuiRenderer.drawRoundedRectOutline(panelX, panelY, HEAT_PANEL_W, HEAT_PANEL_H, 3.0F,
+                GuiRenderer.getHairline(mc), GuiTheme.SLOT_BORDER);
 
-        MateGuiRenderer.drawFlame(mc, guiLeft + 20.0F, guiTop + 55.0F, 12.0F,
+        GuiRenderer.drawFlame(mc, guiLeft + 20.0F, guiTop + 55.0F, 12.0F,
                 tile.heatLevel > 0 ? 1.0F : 0.0F, heatColor(tile.heatLevel));
 
         for (int i = 0; i < BasicAlloyFurnaceTile.MAX_HEAT_LEVEL; i++) {
             int segLevel = i + 1;
-            int segColor = tile.heatLevel >= segLevel ? heatColor(segLevel) : MateGuiTheme.TRACK_BG;
-            MateGuiRenderer.drawRoundedRect(guiLeft + 122.0F + i * 12.0F, guiTop + 58.0F, 10.0F, 7.0F, 1.5F, segColor);
+            int segColor = tile.heatLevel >= segLevel ? heatColor(segLevel) : GuiTheme.TRACK_BG;
+            GuiRenderer.drawRoundedRect(guiLeft + 122.0F + i * 12.0F, guiTop + 58.0F, 10.0F, 7.0F, 1.5F, segColor);
         }
     }
 
@@ -78,9 +81,9 @@ public final class BasicAlloyFurnaceGui extends MateContainerGui {
         if (match != null && tile.heatLevel < match.recipe().minHeatLevel()) {
             color = COLOR_HEAT_WARNING;
         } else if (tile.heatLevel == 0) {
-            color = MateGuiTheme.TEXT_MUTED;
+            color = GuiTheme.TEXT_MUTED;
         } else {
-            color = MateGuiTheme.TEXT_PRIMARY;
+            color = GuiTheme.TEXT_PRIMARY;
         }
         guiFont.drawString(status, 36, 58, color);
     }
@@ -121,7 +124,7 @@ public final class BasicAlloyFurnaceGui extends MateContainerGui {
             case BasicAlloyFurnaceTile.HEAT_LEVEL_LAVA -> COLOR_HEAT_LAVA;
             case BasicAlloyFurnaceTile.HEAT_LEVEL_MANTLE -> COLOR_HEAT_MANTLE;
             case BasicAlloyFurnaceTile.HEAT_LEVEL_CORE -> COLOR_HEAT_CORE;
-            default -> MateGuiTheme.TRACK_BG;
+            default -> GuiTheme.TRACK_BG;
         };
     }
 }

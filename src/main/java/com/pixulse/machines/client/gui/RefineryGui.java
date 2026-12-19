@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.refinery.RefineryContainer;
 import com.pixulse.machines.machine.refinery.RefineryTile;
@@ -9,7 +12,7 @@ import net.minecraft.Slot;
 
 import java.util.List;
 
-public final class RefineryGui extends MateContainerGui {
+public final class RefineryGui extends CoreContainerGui {
     private static final int INPUT_TANK_X = 20;
     private static final int ARROW_X = 49;
     private static final int ARROW_Y = 40;
@@ -71,15 +74,15 @@ public final class RefineryGui extends MateContainerGui {
         float progressRatio = refinery.progressTotal() > 0
                 ? refinery.progress() / (float) refinery.progressTotal()
                 : 0.0F;
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, 22, 12, progressRatio);
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
+        GuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, 22, 12, progressRatio);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
                 refinery.energy() / (float) Math.max(1, refinery.capacity()));
     }
 
     private void drawFluidMeter(int x, MATEFluid fluid, int amount, int capacity) {
         float ratio = fluid == null || amount <= 0 ? 0.0F : amount / (float) Math.max(1, capacity);
-        MateGuiRenderer.drawFluidBar(mc, guiLeft + x, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT, ratio,
-                fluid);
+        GuiRenderer.drawFluidBar(mc, guiLeft + x, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT, ratio,
+                fluid, FluidSprites::drawTiled);
     }
 
     @Override

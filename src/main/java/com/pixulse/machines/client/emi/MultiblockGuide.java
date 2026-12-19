@@ -1,6 +1,6 @@
 package com.pixulse.machines.client.emi;
 
-import com.pixulse.machines.client.blueprint.MultiblockBlueprint;
+import com.inxups.inxvscore.client.preview.StructureViewer;
 import com.pixulse.machines.client.emi.MultiblockEmiRecipe.ControlButton;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
@@ -24,49 +24,54 @@ final class MultiblockGuide extends Widget {
     private enum Mode { MODEL, BUILD, GRID, HELP }
 
     private final Bounds bounds;
-    private MachinePattern.Layout layout;
-    private MultiblockBlueprint plan;
-    private MultiblockPreviewWidget preview;
-    private Mode mode = Mode.MODEL;
-    private int layer;
-    private boolean spread;
-    private boolean advanced;
+    private final MultiblockPreviewWidget preview;
+    final StructureViewer viewer;
+    private Mode overlay;
+    private boolean layerSelected;
     private final List<Cell> grid = new ArrayList<>();
 
     MultiblockGuide(Bounds bounds, MachinePattern.Layout layout) {
+        this(bounds, List.of(layout));
+    }
+
+    MultiblockGuide(Bounds bounds, List<MachinePattern.Layout> layouts) {
         this.bounds = bounds;
-        select(layout);
+        preview = new MultiblockPreviewWidget(bounds, layouts);
+        viewer = preview.viewer;
     }
 
-    void select(MachinePattern.Layout layout) {
-        this.layout = layout;
-        plan = MultiblockBlueprint.from(layout, "", false);
-        preview = new MultiblockPreviewWidget(bounds, layout, plan);
-        layer = 0;
-        refresh();
+    void select(int index) {
+        viewer.select(index);
+        layerSelected = false;
+        show(mode());
     }
 
-    MachinePattern.Layout layout() { return layout; }
-    boolean advancedFrame() { return advanced; }
+    MachinePattern.Layout layout() { return preview.layout(); }
+    boolean advancedFrame() { return viewer.material() == 1; }
     int sails() { return preview.sails; }
     void setSails(int sails) { preview.sails = sails; }
 
     void swapFrame() {
-        advanced = !advanced;
+        viewer.nextMaterial();
+        if (overlay == null) layerSelected = true;
         rebuildGrid();
     }
 
-    private void refresh() {
-        if (layer == 0 && mode == Mode.GRID) layer = 1;
-        if (layer == 0 && mode == Mode.BUILD) layer = plan.height();
-        if (mode == Mode.GRID) rebuildGrid();
-        if (mode == Mode.MODEL || mode == Mode.BUILD) {
-            preview.show(mode == Mode.MODEL ? plan.height() : layer, mode == Mode.BUILD && spread);
-        }
+    private Mode mode() {
+        if (overlay != null) return overlay;
+        return viewer.assembled() ? Mode.MODEL : Mode.BUILD;
+    }
+
+    private void show(Mode mode) {
+        overlay = mode == Mode.GRID || mode == Mode.HELP ? mode : null;
+        if (mode == Mode.GRID && !layerSelected) viewer.layers(1);
+        else viewer.assembled(mode == Mode.MODEL);
+        layerSelected |= mode == Mode.GRID || mode == Mode.BUILD;
+        rebuildGrid();
     }
 
     void addTabs(WidgetHolder widgets) {
-        if (layout.controller() == MATEBlocks.windmillRotor) {
+        if (layout().controller() == MATEBlocks.windmillRotor) {
             tab(widgets, 3, 54, Mode.MODEL, Text.translatable(TEXT + "model"));
             tab(widgets, 59, 36, Mode.HELP, Text.literal("?"));
         } else {
@@ -78,59 +83,65 @@ final class MultiblockGuide extends Widget {
     }
 
     private void tab(WidgetHolder widgets, int x, int width, Mode target, Text label) {
-        widgets.add(new ControlButton(x, 105, width, () -> label, () -> true, () -> mode == target,
-                () -> tips(TEXT + "tab_" + target.name().toLowerCase(java.util.Locale.ROOT)), () -> {
-                    mode = target;
-                    refresh();
-                }));
+        widgets.add(new ControlButton(x, 105, width, () -> label, () -> true, () -> mode() == target,
+                () -> tips(TEXT + "tab_" + target.name().toLowerCase(java.util.Locale.ROOT)), () -> show(target)));
     }
 
     private void step(int direction) {
-        if (mode != Mode.GRID) mode = Mode.BUILD;
-        int from = layer > 0 ? layer : direction > 0 ? 0 : plan.height() + 1;
-        layer = Math.max(1, Math.min(plan.height(), from + direction));
-        refresh();
+        if (overlay != Mode.GRID) overlay = null;
+        if (layerSelected) viewer.stepLayer(direction);
+        else viewer.layers(direction > 0 ? 1 : viewer.preview().layout().height());
+        layerSelected = true;
+        rebuildGrid();
     }
 
     void addLayerControls(WidgetHolder widgets) {
+        var plan = viewer.preview().layout();
         widgets.add(new ControlButton(99, 16, 14, Text.literal("-"),
-                () -> !layerMode() || layer > 1, () -> step(-1)));
+                () -> !layerMode() || viewer.layers() > 1, () -> step(-1)));
         widgets.add(new ControlButton(157, 16, 14, Text.literal("+"),
-                () -> !layerMode() || layer < plan.height(), () -> step(1)));
+                () -> !layerMode() || viewer.layers() < plan.height(), () -> step(1)));
         widgets.add(new ControlButton(115, 16, 40,
-                () -> Text.literal(layerMode() ? layer + " / " + plan.height()
+                () -> Text.literal(layerMode() ? viewer.layers() + " / " + plan.height()
                         : plan.width() + "x" + plan.depth() + "x" + plan.height()),
-                () -> true, () -> mode == Mode.BUILD && spread,
-                () -> tips(TEXT + (mode == Mode.BUILD ? "spread" : "show_build")), () -> {
-                    if (mode == Mode.BUILD) spread = !spread;
-                    mode = Mode.BUILD;
-                    refresh();
+                () -> true, () -> mode() == Mode.BUILD && viewer.spread(),
+                () -> tips(TEXT + (mode() == Mode.BUILD ? "spread" : "show_build")), () -> {
+                    if (mode() == Mode.BUILD) viewer.toggleSpread();
+                    else show(Mode.BUILD);
                 }));
     }
 
     private boolean layerMode() {
-        return mode == Mode.BUILD || mode == Mode.GRID;
+        return mode() == Mode.BUILD || mode() == Mode.GRID;
     }
+
+    private boolean isWheel() { return layout().controller() == MATEBlocks.waterWheel; }
 
     private void rebuildGrid() {
         grid.clear();
-        if (mode != Mode.GRID) return;
+        if (mode() != Mode.GRID) return;
+        var plan = viewer.preview().layout();
         // A wheel stands upright. Other structures are viewed from above, facing the controller.
-        int rows = plan.isWheel() ? plan.height() : plan.depth();
+        int rows = isWheel() ? plan.height() : plan.depth();
         int columns = plan.width();
         int step = Math.min(32, Math.min((bounds.width() - 6) / columns,
-                (bounds.height() - (plan.isWheel() ? 6 : 17)) / rows));
+                (bounds.height() - (isWheel() ? 6 : 17)) / rows));
         int left = bounds.x() + (bounds.width() - step * columns) / 2;
-        int top = bounds.y() + (bounds.height() - (plan.isWheel() ? 0 : 11) - step * rows) / 2;
+        int top = bounds.y() + (bounds.height() - (isWheel() ? 0 : 11) - step * rows) / 2;
+        var blocks = new net.minecraft.Block[rows][columns];
+        for (var cell : plan.cells()) {
+            if (!isWheel() && cell.y() != viewer.layers() - 1) continue;
+            blocks[isWheel() ? cell.y() : cell.z()][cell.x()] = cell.block();
+        }
         for (int row = 0; row < rows; row++) {
-            int y = plan.isWheel() ? rows - 1 - row : layer - 1;
-            int z = plan.isWheel() ? 0 : rows - 1 - row;
-            String line = layout.layers().get(y).get(z);
+            int y = isWheel() ? rows - 1 - row : viewer.layers() - 1;
+            int z = isWheel() ? 0 : rows - 1 - row;
+            String line = layout().layers().get(y).get(z);
             for (int col = 0; col < columns; col++) {
                 char symbol = line.charAt(columns - 1 - col);
-                var block = layout.isFrame(symbol) && advanced ? MATEBlocks.advancedMachineFrame : layout.parts().get(symbol);
+                var block = blocks[rows - 1 - row][columns - 1 - col];
                 grid.add(new Cell(new Bounds(left + col * step, top + row * step, step - 1, step - 1),
-                        block == null ? null : EmiStack.of(block), symbol, symbol == layout.anchor()));
+                        block == null ? null : EmiStack.of(block), symbol, symbol == layout().anchor()));
             }
         }
     }
@@ -139,7 +150,7 @@ final class MultiblockGuide extends Widget {
 
     @Override
     public boolean mouseClicked(int x, int y, int button) {
-        return (mode == Mode.MODEL || mode == Mode.BUILD) && preview.mouseClicked(x, y, button);
+        return overlay == null && preview.mouseClicked(x, y, button);
     }
 
     @Override
@@ -148,11 +159,11 @@ final class MultiblockGuide extends Widget {
         ctx.fill(bounds.x(), bounds.y(), bounds.width(), bounds.height(), 0xff151d22);
         ctx.fill(bounds.x() + 1, bounds.y() + 1, bounds.width() - 2, bounds.height() - 2, 0xff263138);
         ctx.resetColor();
-        switch (mode) {
-            case MODEL, BUILD -> preview.draw(x, y, mode == Mode.MODEL, advanced);
+        switch (mode()) {
+            case MODEL, BUILD -> preview.draw(x, y);
             case GRID -> {
                 for (Cell cell : grid) cell.draw(ctx, x, y);
-                if (!plan.isWheel()) ctx.drawCenteredText(Text.translatable(TEXT + "front"),
+                if (!isWheel()) ctx.drawCenteredText(Text.translatable(TEXT + "front"),
                         bounds.x() + bounds.width() / 2, bounds.bottom() - 12, 0xff92e4cf);
             }
             case HELP -> drawHelp(ctx);
@@ -160,7 +171,7 @@ final class MultiblockGuide extends Widget {
     }
 
     private void drawHelp(EmiDrawContext ctx) {
-        boolean wind = plan.controller() == MATEBlocks.windmillRotor;
+        boolean wind = layout().controller() == MATEBlocks.windmillRotor;
         int left = bounds.x() + 5;
         if (wind) {
             for (int i = 0; i < 6; i++) {
@@ -169,24 +180,24 @@ final class MultiblockGuide extends Widget {
             }
             return;
         }
-        String prefix = TEXT + (plan.isWheel() ? "wheel_help_" : "help_");
-        int padding = plan.isWheel() ? 7 : 3;
+        String prefix = TEXT + (isWheel() ? "wheel_help_" : "help_");
+        int padding = isWheel() ? 7 : 3;
         for (int i = 0; i < 9; i++) {
             int color = i % 3 == 0 ? 0xff92e4cf : 0xffe6eaed;
-            int lineY = plan.isWheel() ? i * 9 + i / 3 * 4 : i * 9;
+            int lineY = isWheel() ? i * 9 + i / 3 * 4 : i * 9;
             ctx.drawText(Text.translatable(prefix + i), left, bounds.y() + padding + lineY, color);
         }
     }
 
     @Override
     public List<TooltipComponent> getTooltip(int x, int y) {
-        if (mode == Mode.HELP) return List.of();
-        if (mode != Mode.GRID) return preview.tooltip(x, y, mode == Mode.MODEL, advanced);
+        if (mode() == Mode.HELP) return List.of();
+        if (mode() != Mode.GRID) return preview.tooltip(x, y);
         for (Cell cell : grid) {
             if (!cell.bounds.contains(x, y)) continue;
             if (cell.stack == null) return cell.symbol == '.' ? tips(TEXT + "air") : List.of();
             var tooltip = new ArrayList<>(cell.stack.getTooltip());
-            String hint = layout.hints().get(cell.symbol);
+            String hint = layout().hints().get(cell.symbol);
             if (hint != null) tooltip.addAll(tips(hint));
             return tooltip;
         }

@@ -1,5 +1,9 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
+import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.assembler.AssemblerContainer;
 import com.pixulse.machines.machine.assembler.AssemblerTile;
@@ -13,7 +17,7 @@ import net.minecraft.Slot;
 
 import java.util.List;
 
-public final class AssemblerGui extends MateContainerGui {
+public final class AssemblerGui extends CoreContainerGui {
     private final AssemblerContainer assembler;
 
     public AssemblerGui(EntityPlayer player, AssemblerTile tile) {
@@ -64,21 +68,21 @@ public final class AssemblerGui extends MateContainerGui {
         menuButton(120, 4, 48, 14, active ? I18n.getString("mate.feed.lock") + " " + assembler.batches() + "x"
                 : I18n.getString("mate.feed.menu"), active, mouseX, mouseY);
         if (assembler.induction()) {
-            MateGuiRenderer.drawProgressBar(mc, guiLeft + 8, guiTop + 68, 140, 5,
-                    assembler.heat() / 100F, MateGuiTheme.FLAME_FILL);
+            GuiRenderer.drawProgressBar(mc, guiLeft + 8, guiTop + 68, 140, 5,
+                    assembler.heat() / 100F, GuiTheme.FLAME_FILL);
         } else {
             MATEFluid fluid = assembler.fluid();
             float ratio = assembler.fluidAmount() / (float) assembler.fluidCapacity();
-            MateGuiRenderer.drawFluidBar(mc, guiLeft + 28, guiTop + 20, 13, 52, ratio, fluid);
+            GuiRenderer.drawFluidBar(mc, guiLeft + 28, guiTop + 20, 13, 52, ratio, fluid, FluidSprites::drawTiled);
         }
 
         float progressRatio = assembler.progressTotal() > 0
                 ? assembler.progress() / (float) assembler.progressTotal()
                 : 0.0F;
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + 105.0F, guiTop + 40.0F, 22.0F, 12.0F, progressRatio);
+        GuiRenderer.drawProgressArrow(mc, guiLeft + 105.0F, guiTop + 40.0F, 22.0F, 12.0F, progressRatio);
 
         float energyRatio = assembler.energy() / (float) Math.max(1, assembler.energyCapacity());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + 155.0F, guiTop + 20.0F, 13.0F, 52.0F, energyRatio);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + 155.0F, guiTop + 20.0F, 13.0F, 52.0F, energyRatio);
     }
 
     @Override
@@ -91,10 +95,10 @@ public final class AssemblerGui extends MateContainerGui {
             if (meter.isEmpty() && assembler.modeKey() != null) meter = I18n.getString(assembler.modeKey());
             if (meter.isEmpty() && assembler.program() > 0 && assembler.program() <= assembler.programs().size())
                 meter = fitLabel(product(assembler.programs().get(assembler.program() - 1)), 156);
-            guiFont.drawString(meter, 8, 82, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(meter, 8, 82, GuiTheme.TEXT_PRIMARY);
             String rate = assembler.inputRate() + " RE/t";
             int x = 168 - guiFont.getStringWidth(rate);
-            if (x > 12 + guiFont.getStringWidth(meter)) guiFont.drawString(rate, x, 82, MateGuiTheme.TEXT_MUTED);
+            if (x > 12 + guiFont.getStringWidth(meter)) guiFont.drawString(rate, x, 82, GuiTheme.TEXT_MUTED);
         }
         if (!assembler.induction()) return;
         int heat = assembler.heat();
@@ -102,9 +106,9 @@ public final class AssemblerGui extends MateContainerGui {
                 ? I18n.getStringParams("mate.gui.preheat", assembler.minimumHeat())
                 : I18n.getStringParams("mate.gui.speed", InductionHeat.speedPercent(heat));
         guiFont.drawString(I18n.getStringParams("mate.gui.heat", heat) + "   " + status,
-                8, 57, MateGuiTheme.TEXT_PRIMARY);
+                8, 57, GuiTheme.TEXT_PRIMARY);
         guiFont.drawString(I18n.getStringParams("mate.gui.energy_rate", assembler.isRunning()
-                ? assembler.activeEnergyPerTick() : 0), 8, 23, MateGuiTheme.TEXT_MUTED);
+                ? assembler.activeEnergyPerTick() : 0), 8, 23, GuiTheme.TEXT_MUTED);
     }
 
     @Override
@@ -238,7 +242,7 @@ public final class AssemblerGui extends MateContainerGui {
             return;
         }
         drawDefaultBackground();
-        MateGuiRenderer.drawPanel(mc, guiLeft, guiTop, xSize, ySize);
+        GuiRenderer.drawPanel(mc, guiLeft, guiTop, xSize, ySize);
         menuButton(8, 6, 48, 15, I18n.getString("mate.feed.auto"), assembler.program() == 0, mx, my);
         for (int i = 0; i < 3; i++) {
             int stock = 1 << (i * 2);
@@ -253,17 +257,17 @@ public final class AssemblerGui extends MateContainerGui {
             int y = 25 + i * 18;
             boolean selected = index + 1 == assembler.program();
             boolean over = isMouseInLocalRect(8, y, 160, 16, mx, my);
-            MateGuiRenderer.drawButton(mc, guiLeft + 8, guiTop + y, 160, 16, over, selected);
-            guiFont.drawString(fitLabel(ingredient(recipe), 67), guiLeft + 12, guiTop + y + 4, MateGuiTheme.TEXT_MUTED);
-            guiFont.drawString(">", guiLeft + 81, guiTop + y + 4, MateGuiTheme.TEXT_MUTED);
+            GuiRenderer.drawButton(mc, guiLeft + 8, guiTop + y, 160, 16, over, selected);
+            guiFont.drawString(fitLabel(ingredient(recipe), 67), guiLeft + 12, guiTop + y + 4, GuiTheme.TEXT_MUTED);
+            guiFont.drawString(">", guiLeft + 81, guiTop + y + 4, GuiTheme.TEXT_MUTED);
             guiFont.drawString(fitLabel(product(recipe), 73), guiLeft + 91, guiTop + y + 4,
-                    selected ? 0x7CE4CF : MateGuiTheme.TEXT_PRIMARY);
+                    selected ? 0x7CE4CF : GuiTheme.TEXT_PRIMARY);
             if (over) hint = describe(recipe);
         }
         menuButton(8, 154, 34, 15, "<", false, mx, my);
         menuButton(134, 154, 34, 15, ">", false, mx, my);
         String number = (page + 1) + " / " + pages();
-        guiFont.drawString(number, guiLeft + 88 - guiFont.getStringWidth(number) / 2, guiTop + 158, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(number, guiLeft + 88 - guiFont.getStringWidth(number) / 2, guiTop + 158, GuiTheme.TEXT_PRIMARY);
         if (hint != null) drawHoverTooltip(hint, mx, my);
     }
 

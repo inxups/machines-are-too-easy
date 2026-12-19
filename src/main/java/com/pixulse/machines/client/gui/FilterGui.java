@@ -1,5 +1,7 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.pipe.FilterContainer;
 import net.minecraft.I18n;
@@ -7,7 +9,7 @@ import org.lwjgl.input.Mouse;
 
 import java.util.List;
 
-public final class FilterGui extends MateContainerGui {
+public final class FilterGui extends CoreContainerGui {
     private static final MATEFluid[] FLUIDS = MATEFluid.values();
     private static final int ROWS = 6;
     private static final int PAGES = (FLUIDS.length + ROWS - 1) / ROWS;
@@ -56,13 +58,13 @@ public final class FilterGui extends MateContainerGui {
         String stock = menu.stock() == 0 ? I18n.getString("mate.filter.full")
                 : I18n.getString(menu.extracting() ? "mate.filter.reserve" : "mate.filter.stock") + " " + menu.stock() + (menu.liquid() ? " mB" : "");
         String label = menu.extracting() && menu.stock() == 0 ? I18n.getString("mate.filter.source") : stock;
-        guiFont.drawString(label, 88 - guiFont.getStringWidth(label) / 2, 38, MateGuiTheme.TEXT_MUTED);
+        guiFont.drawString(label, 88 - guiFont.getStringWidth(label) / 2, 38, GuiTheme.TEXT_MUTED);
         if (menu.liquid()) {
             String number = (page + 1) + " / " + PAGES;
-            guiFont.drawString(number, 88 - guiFont.getStringWidth(number) / 2, 158, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(number, 88 - guiFont.getStringWidth(number) / 2, 158, GuiTheme.TEXT_PRIMARY);
         } else {
-            guiFont.drawString(I18n.getString("mate.filter.pick"), 8, 63, MateGuiTheme.TEXT_PRIMARY);
-            guiFont.drawString(I18n.getString("mate.filter.copy"), 8, 77, MateGuiTheme.TEXT_MUTED);
+            guiFont.drawString(I18n.getString("mate.filter.pick"), 8, 63, GuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(I18n.getString("mate.filter.copy"), 8, 77, GuiTheme.TEXT_MUTED);
         }
     }
 

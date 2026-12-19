@@ -1,5 +1,6 @@
 {
 	"required": true,
+	"minVersion": "0.8.5",
 	"package": "com.pixulse.machines.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"target": "DEFAULT",
@@ -11,14 +12,8 @@
 	],
 	"client": [
         "client.AdvancementLayoutMixin",
-        "client.GuideRenderMixin",
-        "client.GuideInputMixin",
-		"client.DisplayMixin",
-		"client.ViewportMixin",
 		"client.EmiFluidSearchMixin",
 		"client.EmiItemTooltipMixin",
-		"client.BlueprintWorldRenderMixin",
-		"client.BlueprintHudMixin",
 		"client.WelcomeNoticeChatMixin"
 	],
 	"injectors": {

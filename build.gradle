@@ -11,7 +11,8 @@ base {
 
 // Keep LWJGL Java libraries and Loom's platform-specific natives on the same
 // version. The published mod still uses the player's launcher libraries.
-def useLwjgl293 = providers.gradleProperty('mateLwjgl293')
+def useLwjgl293 = providers.gradleProperty('inxvsLwjgl293')
+        .orElse(providers.gradleProperty('mateLwjgl293'))
         .orElse(providers.gradleProperty('mateRetina')) // legacy development switch
         .getOrElse('true').toBoolean()
 if (useLwjgl293) {
@@ -25,6 +26,20 @@ if (useLwjgl293) {
 }
 
 repositories {
+    exclusiveContent {
+        forRepositories(mavenLocal { content { includeModule("com.inxups", "inxvs-core") } })
+        forRepository {
+            maven {
+                name = "InxvsCore"
+                url = uri("https://maven.pkg.github.com/inxups/inxvscore")
+                credentials {
+                    username = project.findProperty("gpr.user")
+                    password = project.findProperty("gpr.key")
+                }
+            }
+        }
+        filter { includeModule("com.inxups", "inxvs-core") }
+    }
     mavenLocal()
     if (useLwjgl293) {
         mavenCentral { content { includeGroup("org.lwjgl.lwjgl") } }
@@ -60,6 +75,7 @@ dependencies {
     implementation "com.github.MinecraftIsTooEasy:FishModLoader:${project.loader_version}"
 
     implementation "org.moddedmite:rusted-iron-core:1.6.2"
+    implementation "com.inxups:inxvs-core:0.9.0"
     compileOnly("com.github.MinecraftIsTooEasy:EMI:1.1.26") {
         transitive = false
     }

@@ -1,6 +1,5 @@
 package com.pixulse.machines.client.emi;
 
-import com.pixulse.machines.client.blueprint.MultiblockBlueprintManager;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.machine.waterwheel.WaterWheelStructure;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
@@ -32,16 +31,15 @@ final class WaterWheelEmiRecipe extends MultiblockEmiRecipe {
     @Override
     public void addWidgets(WidgetHolder widgets) {
         // Keep the selection local to this screen, even when EMI opens a second lookup.
-        var initial = variants.stream().filter(v -> MultiblockBlueprintManager.isActive(v.id()))
-                .findFirst().orElse(variants.get(variants.size() / 2));
-        MultiblockGuide view = widgets.add(new MultiblockGuide(VIEW, initial));
+        MultiblockGuide view = widgets.add(new MultiblockGuide(VIEW, variants));
         int step = 72 / variants.size();
         for (int i = 0; i < variants.size(); i++) {
+            int index = i;
             var option = variants.get(i);
             int size = option.layers().size();
             Text label = Text.literal(size + "x" + size);
             widgets.add(new ControlButton(100 + i * step, 22, step - 2, () -> label,
-                    () -> true, () -> view.layout() == option, null, () -> view.select(option)));
+                    () -> true, () -> view.layout() == option, null, () -> view.select(index)));
         }
         widgets.addDrawable(99, 3, 72, 14, (draw, mouseX, mouseY, delta) ->
                 EmiDrawContext.wrap(draw).drawCenteredText(Text.translatable(WHEEL + "title"), 36, 4, 0xff303336));
@@ -75,7 +73,7 @@ final class WaterWheelEmiRecipe extends MultiblockEmiRecipe {
             });
         }
         view.addTabs(widgets);
-        addBlueprintButton(widgets, view::layout,
-                () -> Text.translatable(WHEEL + "size", view.layout().layers().size(), view.layout().layers().size()), () -> false);
+        addBlueprintButton(widgets, view.viewer,
+                () -> Text.translatable(WHEEL + "size", view.layout().layers().size(), view.layout().layers().size()));
     }
 }

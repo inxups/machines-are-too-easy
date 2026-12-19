@@ -28,7 +28,8 @@
     "fishmodloader": ">=3.4.0",
     "minecraft": "1.6.4-mite",
     "java": ">=17",
-    "rusted_iron_core": ">=1.6.2"
+    "rusted_iron_core": ">=1.6.2",
+    "inxvscore": ">=0.9.0"
   },
   "accessWidener": "machines_are_too_easy.accesswidener"
 }

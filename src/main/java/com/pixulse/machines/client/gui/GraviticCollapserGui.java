@@ -1,5 +1,9 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
+import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserContainer;
 import com.pixulse.machines.machine.gravitic.collapser.GraviticCollapserTile;
@@ -12,7 +16,7 @@ import net.minecraft.Slot;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class GraviticCollapserGui extends MateContainerGui {
+public final class GraviticCollapserGui extends CoreContainerGui {
     private static final int WIDTH = 196;
     private static final int HEIGHT = 192;
 
@@ -84,31 +88,31 @@ public final class GraviticCollapserGui extends MateContainerGui {
         float ratio = collapser.targetEnergy() > 0
                 ? collapser.progressEnergy() / (float) collapser.targetEnergy()
                 : 0.0F;
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_W, ARROW_H, ratio);
+        GuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_W, ARROW_H, ratio);
 
         MATEFluid fluid = collapser.fluid();
         float fluidRatio = fluid == null ? 0.0F
                 : collapser.fluidAmount() / (float) Math.max(1, collapser.fluidCapacity());
-        MateGuiRenderer.drawFluidBar(mc, guiLeft + FLUID_X, guiTop + METER_Y, METER_W, METER_H,
-                fluidRatio, fluid);
+        GuiRenderer.drawFluidBar(mc, guiLeft + FLUID_X, guiTop + METER_Y, METER_W, METER_H,
+                fluidRatio, fluid, FluidSprites::drawTiled);
 
         float energyRatio = collapser.energy() / (float) Math.max(1, collapser.energyCapacity());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, energyRatio);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, energyRatio);
     }
 
     private void drawRadar() {
         float rx = guiLeft + RADAR_X;
         float ry = guiTop + RADAR_Y;
-        MateGuiRenderer.drawRoundedRect(rx, ry, RADAR_W, RADAR_H, MateGuiTheme.SLOT_RADIUS, MateGuiTheme.SLOT_BG);
-        MateGuiRenderer.drawRoundedRectOutline(rx, ry, RADAR_W, RADAR_H, MateGuiTheme.SLOT_RADIUS,
-                MateGuiRenderer.getHairline(mc), MateGuiTheme.SLOT_BORDER);
+        GuiRenderer.drawRoundedRect(rx, ry, RADAR_W, RADAR_H, GuiTheme.SLOT_RADIUS, GuiTheme.SLOT_BG);
+        GuiRenderer.drawRoundedRectOutline(rx, ry, RADAR_W, RADAR_H, GuiTheme.SLOT_RADIUS,
+                GuiRenderer.getHairline(mc), GuiTheme.SLOT_BORDER);
 
         float cx = rx + RADAR_W * 0.5F;
         float cy = ry + RADAR_H * 0.5F;
         int centerColor = collapser.linkedCount() >= GraviticCollapserTile.MAX_PYLONS
                 ? GraviticTier.primaryColorArgb(collapser.activeTier())
                 : 0xFF55555E;
-        MateGuiRenderer.drawRoundedRect(cx - 4, cy - 4, 8, 8, 4, centerColor);
+        GuiRenderer.drawRoundedRect(cx - 4, cy - 4, 8, 8, 4, centerColor);
 
         float radius = 17.0F;
         for (int i = 0; i < GraviticCollapserTile.MAX_PYLONS; i++) {
@@ -117,7 +121,7 @@ public final class GraviticCollapserGui extends MateContainerGui {
             float px = cx + (float) Math.cos(rad) * radius;
             float py = cy + (float) Math.sin(rad) * radius;
             int color = t > 0 ? GraviticTier.glowColorArgb(t) : 0xFF34343B;
-            MateGuiRenderer.drawRoundedRect(px - 2.5F, py - 2.5F, 5, 5, 2.5F, color);
+            GuiRenderer.drawRoundedRect(px - 2.5F, py - 2.5F, 5, 5, 2.5F, color);
         }
     }
 
@@ -127,13 +131,13 @@ public final class GraviticCollapserGui extends MateContainerGui {
                 ? I18n.getStringParams("mate.gui.gravitic.pylons", collapser.linkedCount(), GraviticCollapserTile.MAX_PYLONS)
                 : I18n.getString(GraviticTier.translationKey(collapser.activeTier()));
         int tierColor = collapser.linkedCount() < GraviticCollapserTile.MAX_PYLONS
-                ? MateGuiTheme.TEXT_MUTED
+                ? GuiTheme.TEXT_MUTED
                 : GraviticTier.glowColorArgb(collapser.activeTier());
         guiFont.drawString(tierLabel, 8, 74, tierColor);
 
         String resText = I18n.getStringParams("mate.gui.gravitic.resonance",
                 String.format("%.1f", collapser.resonancePermille() / 10.0F));
-        guiFont.drawString(resText, 8, 84, MateGuiTheme.TEXT_MUTED);
+        guiFont.drawString(resText, 8, 84, GuiTheme.TEXT_MUTED);
     }
 
     @Override

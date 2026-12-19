@@ -1,5 +1,6 @@
 package com.pixulse.machines.client.renderer;
 
+import com.inxups.inxvscore.client.preview.ModelPreview;
 import com.pixulse.machines.MachinesAreTooEasy;
 import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.fluid.MATEFluid;
@@ -60,38 +61,14 @@ public final class MultiblockMachineRenderer extends TileEntitySpecialRenderer {
         return new Identifier(MachinesAreTooEasy.NAMESPACE + ":models/animated/" + name + ".bbmodel");
     }
 
-    /** Draw at the controller origin. New structures without an animated asset use their blocks. */
-    public static final class Preview {
-        private final Identifier id;
-        private final BlockbenchAppearance appearance;
-        private boolean missing;
-
-        public Preview(ResourceLocation structure) {
-            id = modelId(structure);
-            appearance = switch (structure.getResourcePath()) {
-                case "gravitic_pylon" -> new GraviticPylonRenderer.PylonAppearance(true, GraviticTier.TIER_1);
-                case "gravitic_collapser" -> new GraviticCollapserRenderer.CollapserAppearance(true, false, GraviticTier.TIER_1);
-                case "gravitic_transmitter" -> new GraviticTransmitterRenderer.TransmitterAppearance(true, GraviticTier.TIER_2);
-                default -> RUNNING;
-            };
-        }
-
-        public boolean render(double seconds) {
-            if (missing) return false;
-            BlockbenchModel model;
-            try {
-                model = BlockbenchModels.INSTANCE.load(id);
-            } catch (IOException e) {
-                missing = true;
-                return false;
-            }
-            BlockbenchPose pose = model.animations().containsKey("run")
-                    ? BlockbenchPose.evaluate(model, "run", seconds, BlockbenchExpressionEvaluator.NUMBERS)
-                    : model.bindPose();
-            BlockbenchModelRenderer.render(model, pose, BlockbenchModels.INSTANCE.textures(model),
-                    JsonModelRenderType.CUTOUT, 0xF000F0, index -> 0xFFFFFF, appearance);
-            return true;
-        }
+    static ModelPreview preview(ResourceLocation structure) {
+        BlockbenchAppearance appearance = switch (structure.getResourcePath()) {
+            case "gravitic_pylon" -> new GraviticPylonRenderer.PylonAppearance(true, GraviticTier.TIER_1);
+            case "gravitic_collapser" -> new GraviticCollapserRenderer.CollapserAppearance(true, false, GraviticTier.TIER_1);
+            case "gravitic_transmitter" -> new GraviticTransmitterRenderer.TransmitterAppearance(true, GraviticTier.TIER_2);
+            default -> RUNNING;
+        };
+        return new ModelPreview(modelId(structure)).animation("run").appearance(appearance);
     }
 
     @Override

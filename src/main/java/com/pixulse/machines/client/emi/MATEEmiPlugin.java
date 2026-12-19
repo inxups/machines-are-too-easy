@@ -56,7 +56,7 @@ import java.util.stream.Collectors;
 public final class MATEEmiPlugin implements EmiPlugin {
     @Override
     public void initialize(EmiInitRegistry registry) {
-        com.pixulse.machines.client.gui.ItemGuide.setEmiHover((x, y) -> {
+        com.inxups.inxvscore.client.guide.ItemGuide.setEmiHover((x, y) -> {
             var stacks = dev.emi.emi.api.EmiApi.getHoveredStack(x, y, false).getStack().getEmiStacks();
             return stacks.size() == 1 ? stacks.get(0).getItemStack() : null;
         });

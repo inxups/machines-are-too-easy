@@ -89,8 +89,8 @@
 | **耐火砖**（炉膛内衬、蓄热砌砖） | 砖缝 `#6c5e55`；砖体 `#93765e` → `#9b7d62` → `#ac9074` → `#bca288` | [refractory_bricks.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/refractory_bricks.png) |
 | **陶瓷米白**（绝缘子、接口背板、表盘） | `#86745f` → `#a59372` → `#ccb897` → `#e8d9b6` | [ceramic_insulator.png](../src/main/resources/assets/machines_are_too_easy/textures/items/ceramic_insulator.png)、[power_outlet.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/power_outlet.png) |
 | **木构**（仅早期手工设备，如加工台） | `#26180e` → `#412616` → `#733e22` → `#826238` → `#b08c58` → `#c29d62` | [processing_station.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/processing_station.bbmodel)、[processing_station.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/processing_station.png) |
-| **炉火 / 熔融核心**（运行态高热强调色） | `#5c190c` → `#8f2514` → `#c93822` → `#e06c3a` → `#f0a341` → `#ffeca7` | [MateGuiTheme.java](../src/main/java/com/pixulse/machines/client/gui/MateGuiTheme.java)（`FLAME_FILL`）、[basic_alloy_furnace.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/basic_alloy_furnace.bbmodel) |
-| **RE 能源 / 状态指示**（能源灯、能量槽点缀） | `#1f3c39`（待机暗青）→ `#2f665e` → `#4ca89a`（充能主色）→ `#8ed6c8`（高光） | [MateGuiTheme.java](../src/main/java/com/pixulse/machines/client/gui/MateGuiTheme.java)（`ENERGY_FILL`） |
+| **炉火 / 熔融核心**（运行态高热强调色） | `#5c190c` → `#8f2514` → `#c93822` → `#e06c3a` → `#f0a341` → `#ffeca7` | InxvsCore 的 `GuiTheme`（`FLAME_FILL`）、[basic_alloy_furnace.bbmodel](../src/main/resources/assets/machines_are_too_easy/models/animated/basic_alloy_furnace.bbmodel) |
+| **RE 能源 / 状态指示**（能源灯、能量槽点缀） | `#1f3c39`（待机暗青）→ `#2f665e` → `#4ca89a`（充能主色）→ `#8ed6c8`（高光） | InxvsCore 的 `GuiTheme`（`ENERGY_FILL`） |
 | **工业暖白灯**（照明亮态） | `#c08842` → `#ffeca7` | [industrial_lamp_lit.png](../src/main/resources/assets/machines_are_too_easy/textures/blocks/industrial_lamp_lit.png) |
 
 ---

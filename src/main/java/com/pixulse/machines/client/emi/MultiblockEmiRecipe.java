@@ -1,8 +1,7 @@
 package com.pixulse.machines.client.emi;
 
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.client.blueprint.MultiblockBlueprint;
-import com.pixulse.machines.client.blueprint.MultiblockBlueprintManager;
+import com.inxups.inxvscore.client.preview.StructureViewer;
 import com.pixulse.machines.machine.kineticflywheel.KineticFlywheelTile;
 import com.pixulse.machines.machine.MachinePattern;
 import com.pixulse.machines.register.MATEBlocks;
@@ -114,7 +113,7 @@ class MultiblockEmiRecipe extends BasicEmiRecipe {
         for (int i = 0; i < materials.size(); i++) {
             widgets.addSlot(materials.get(i), slotX(i, columns, count), firstY + i / columns * SLOT);
         }
-        addBlueprintButton(widgets, () -> layout, () -> title, view::advancedFrame);
+        addBlueprintButton(widgets, view.viewer, () -> title);
         if (frames != null) {
             widgets.add(new SlotWidget(EmiStack.EMPTY, slotX(count - 1, columns, count), firstY + (count - 1) / columns * SLOT) {
                 @Override
@@ -128,29 +127,20 @@ class MultiblockEmiRecipe extends BasicEmiRecipe {
         }
     }
 
-    static void addBlueprintButton(WidgetHolder widgets, Supplier<MachinePattern.Layout> selected,
-                                   Supplier<Text> title, BooleanSupplier advanced) {
+    static void addBlueprintButton(WidgetHolder widgets, StructureViewer viewer, Supplier<Text> title) {
         widgets.add(new ControlButton(
                 MATERIALS_CENTER - 36,
                 LAYER_Y,
                 72,
-                () -> MultiblockBlueprintManager.isActive(selected.get().id())
+                () -> viewer.projecting()
                         ? Text.translatable(TEXT + "blueprint_cancel")
                         : Text.translatable(TEXT + "blueprint"),
-                () -> true,
-                () -> MultiblockBlueprintManager.isActive(selected.get().id()),
+                viewer::canProject,
+                viewer::projecting,
                 () -> List.of(
                         TooltipComponent.of(Text.translatable(TEXT + "blueprint_tip_0").asOrderedText()),
                         TooltipComponent.of(Text.translatable(TEXT + "blueprint_tip_1").asOrderedText())),
-                () -> {
-                    if (MultiblockBlueprintManager.isActive(selected.get().id())) {
-                        MultiblockBlueprintManager.clear();
-                    } else {
-                        MultiblockBlueprintManager.activate(MultiblockBlueprint.from(
-                                selected.get(), title.get().getString(), advanced.getAsBoolean()));
-                        Minecraft.getMinecraft().displayGuiScreen(null);
-                    }
-                }));
+                () -> viewer.toggleProjection(title.get().getString())));
     }
 
     // Keep long translated names inside the recipe without shrinking the whole panel.

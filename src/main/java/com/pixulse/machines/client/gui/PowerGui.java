@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.machine.assembler.AssemblerTile;
 import com.pixulse.machines.machine.energy.PowerContainer;
 import com.pixulse.machines.machine.energy.PowerUnit;
@@ -11,7 +14,7 @@ import java.util.List;
 
 import static com.pixulse.machines.register.IndustrialMachine.*;
 
-public final class PowerGui extends MateContainerGui {
+public final class PowerGui extends CoreContainerGui {
     private final PowerContainer menu;
     private final PowerUnit unit;
     private final List<Key> keys = new ArrayList<>();
@@ -62,7 +65,7 @@ public final class PowerGui extends MateContainerGui {
         } else if (unit.type == POWER_METER || unit.type == BRAKE_BOX) key(8, 160, 95, tr("reset"), 76, false);
         for (var k : keys) menuButton(k.x, k.y, k.width, 14, k.text, k.active, mx, my);
         float fill = unit.type == BRAKE_BOX ? menu.get(2) / (float) unit.rating : menu.energy() / (float)unit.capacity;
-        MateGuiRenderer.drawProgressBar(mc, guiLeft + 8, guiTop + 35, 218, 4, Math.min(1, fill), MateGuiTheme.ENERGY_FILL);
+        GuiRenderer.drawProgressBar(mc, guiLeft + 8, guiTop + 35, 218, 4, Math.min(1, fill), GuiTheme.ENERGY_FILL);
     }
 
     private void adjust(int y, int action) {
@@ -71,7 +74,7 @@ public final class PowerGui extends MateContainerGui {
     }
 
     private void line(int x, int y, String text) {
-        guiFont.drawString(fitLabel(text, 227 - x), x, y, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(fitLabel(text, 227 - x), x, y, GuiTheme.TEXT_PRIMARY);
     }
 
     @Override protected void drawMachineForeground(int mx, int my) {

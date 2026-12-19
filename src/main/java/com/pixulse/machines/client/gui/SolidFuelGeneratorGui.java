@@ -1,5 +1,9 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
+import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.fluid.MATEFluid;
 import com.pixulse.machines.machine.fluidtank.FluidTankTile;
 import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
@@ -11,7 +15,7 @@ import net.minecraft.Slot;
 
 import java.util.List;
 
-public final class SolidFuelGeneratorGui extends MateContainerGui {
+public final class SolidFuelGeneratorGui extends CoreContainerGui {
     private final SolidFuelGeneratorContainer generator;
 
     public SolidFuelGeneratorGui(EntityPlayer player, SolidFuelGeneratorTile tile) {
@@ -36,13 +40,13 @@ public final class SolidFuelGeneratorGui extends MateContainerGui {
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
         float energyRatio = generator.energy() / (float) Math.max(1, generator.capacity());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + 151, guiTop + 22, 13, 35, energyRatio);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + 151, guiTop + 22, 13, 35, energyRatio);
         if (generator.usesOil()) {
             var oil = generator.oilType();
-            MateGuiRenderer.drawFluidBar(mc, guiLeft + 12, guiTop + 22, 13, 35,
-                    generator.oilAmount() / (float) FluidTankTile.CAPACITY, oil);
+            GuiRenderer.drawFluidBar(mc, guiLeft + 12, guiTop + 22, 13, 35,
+                    generator.oilAmount() / (float) FluidTankTile.CAPACITY, oil, FluidSprites::drawTiled);
         } else {
-            MateGuiRenderer.drawFlame(mc, guiLeft + 14, guiTop + 22, 12, generator.isGenerating() ? 1 : 0);
+            GuiRenderer.drawFlame(mc, guiLeft + 14, guiTop + 22, 12, generator.isGenerating() ? 1 : 0);
         }
     }
 
@@ -51,14 +55,14 @@ public final class SolidFuelGeneratorGui extends MateContainerGui {
         if (generator.usesOil()) {
             String amount = generator.wrongFluid() ? I18n.getString("mate.generator.wrong_fluid")
                     : generator.oilAmount() + " / " + FluidTankTile.CAPACITY + " mB";
-            guiFont.drawString(amount, 33, 25, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(amount, 33, 25, GuiTheme.TEXT_PRIMARY);
             int rate = generator.isGenerating() ? RefinedOilGeneratorTile.RATE : 0;
-            guiFont.drawString(rate + " RE/t", 33, 44, MateGuiTheme.TEXT_BRIGHT);
-            guiFont.drawString(I18n.getString(generator.oilType() == MATEFluid.ETHANOL ? "mate.generator.ethanol_rate" : "mate.generator.oil_rate"), 10, 64, MateGuiTheme.TEXT_MUTED);
+            guiFont.drawString(rate + " RE/t", 33, 44, GuiTheme.TEXT_BRIGHT);
+            guiFont.drawString(I18n.getString(generator.oilType() == MATEFluid.ETHANOL ? "mate.generator.ethanol_rate" : "mate.generator.oil_rate"), 10, 64, GuiTheme.TEXT_MUTED);
             return;
         }
         String status = generator.isGenerating() ? "generating" : (generator.hasFuel() ? "paused" : "idle");
-        guiFont.drawString(I18n.getString("mate.gui." + status), 38, 42, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(I18n.getString("mate.gui." + status), 38, 42, GuiTheme.TEXT_PRIMARY);
     }
 
     @Override

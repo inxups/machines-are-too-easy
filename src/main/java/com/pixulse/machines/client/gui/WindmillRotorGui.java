@@ -1,11 +1,14 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.machine.windmillrotor.WindmillRotorContainer;
 import com.pixulse.machines.machine.windmillrotor.WindmillRotorTile;
 import net.minecraft.EntityPlayer;
 import net.minecraft.I18n;
 
-public final class WindmillRotorGui extends MateContainerGui {
+public final class WindmillRotorGui extends CoreContainerGui {
     private final WindmillRotorTile rotor;
 
     public WindmillRotorGui(EntityPlayer player, WindmillRotorTile rotor) {
@@ -22,8 +25,8 @@ public final class WindmillRotorGui extends MateContainerGui {
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
         float step = (xSize - 16.0F + 4.0F) / WindmillRotorTile.MAX_SAILS;
         for (int i = 0; i < WindmillRotorTile.MAX_SAILS; i++) {
-            MateGuiRenderer.drawRoundedRect(guiLeft + 8 + step * i, guiTop + 40, step - 4, 6, 2,
-                    i < rotor.sailCount() ? MateGuiTheme.ENERGY_FILL : MateGuiTheme.TRACK_BG);
+            GuiRenderer.drawRoundedRect(guiLeft + 8 + step * i, guiTop + 40, step - 4, 6, 2,
+                    i < rotor.sailCount() ? GuiTheme.ENERGY_FILL : GuiTheme.TRACK_BG);
         }
     }
 
@@ -34,7 +37,7 @@ public final class WindmillRotorGui extends MateContainerGui {
     }
 
     private void drawReading(String key, String value, int y) {
-        guiFont.drawString(I18n.getString(key), 8, y, MateGuiTheme.TEXT_MUTED);
-        guiFont.drawString(value, xSize - 8 - guiFont.getStringWidth(value), y, MateGuiTheme.TEXT_BRIGHT);
+        guiFont.drawString(I18n.getString(key), 8, y, GuiTheme.TEXT_MUTED);
+        guiFont.drawString(value, xSize - 8 - guiFont.getStringWidth(value), y, GuiTheme.TEXT_BRIGHT);
     }
 }

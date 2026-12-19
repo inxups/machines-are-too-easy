@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.machine.gravitic.pylon.GraviticPylonContainer;
 import com.pixulse.machines.machine.gravitic.pylon.GraviticPylonTile;
 import com.pixulse.machines.machine.gravitic.GraviticTier;
@@ -9,7 +12,7 @@ import net.minecraft.Slot;
 
 import java.util.List;
 
-public final class GraviticPylonGui extends MateContainerGui {
+public final class GraviticPylonGui extends CoreContainerGui {
     private static final int ENERGY_X = 152;
     private static final int METER_Y = 20;
     private static final int METER_W = 12;
@@ -39,7 +42,7 @@ public final class GraviticPylonGui extends MateContainerGui {
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
         float ratio = pylon.energy() / (float) Math.max(1, pylon.energyCapacity());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, ratio);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_W, METER_H, ratio);
     }
 
     @Override
@@ -59,16 +62,16 @@ public final class GraviticPylonGui extends MateContainerGui {
         if (pylon.isStarved()) {
             upkeepLine += " (" + I18n.getString("mate.pylon.starved") + ")";
         }
-        guiFont.drawString(upkeepLine, 8, 60, pylon.isStarved() ? 0xFFF87171 : MateGuiTheme.TEXT_MUTED);
+        guiFont.drawString(upkeepLine, 8, 60, pylon.isStarved() ? 0xFFF87171 : GuiTheme.TEXT_MUTED);
 
         if (pylon.linkStatus() == GraviticPylonTile.STATUS_LINKED_T2
                 || pylon.linkStatus() == GraviticPylonTile.STATUS_LINKED_T3
                 || pylon.linkStatus() == GraviticPylonTile.STATUS_QUOTA_FULL) {
             guiFont.drawString(I18n.getStringParams("mate.pylon.bound_info",
-                    pylon.txX(), pylon.txY(), pylon.txZ(), pylon.txBoundCount()), 8, 72, MateGuiTheme.TEXT_MUTED);
+                    pylon.txX(), pylon.txY(), pylon.txZ(), pylon.txBoundCount()), 8, 72, GuiTheme.TEXT_MUTED);
         } else {
             guiFont.drawString(I18n.getString(pylon.hasTarget()
-                    ? "mate.pylon.main_linked" : "mate.pylon.main_unlinked"), 8, 72, MateGuiTheme.TEXT_MUTED);
+                    ? "mate.pylon.main_linked" : "mate.pylon.main_unlinked"), 8, 72, GuiTheme.TEXT_MUTED);
         }
     }
 

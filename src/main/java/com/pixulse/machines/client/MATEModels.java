@@ -4,7 +4,6 @@ import com.pixulse.machines.machine.refinedoilgenerator.RefinedOilGeneratorTile;
 
 import com.google.common.eventbus.Subscribe;
 import com.pixulse.machines.MachinesAreTooEasy;
-import com.pixulse.machines.client.blueprint.MultiblockBlueprintManager;
 import com.pixulse.machines.block.PipeBlock;
 import com.pixulse.machines.client.gui.GraviticCollapserGui;
 import com.pixulse.machines.client.gui.GraviticPylonGui;
@@ -79,12 +78,12 @@ import com.pixulse.machines.client.renderer.WindmillRotorRenderer;
 
 public final class MATEModels implements IJsonModelListener {
     public static void register() {
-        com.pixulse.machines.client.gui.ItemGuide.register();
+        com.inxups.inxvscore.client.blueprint.BlueprintManager.register();
+        com.pixulse.machines.client.gui.MATEGuide.register();
         var models = new MATEModels();
         Handlers.JsonModel.register(models);
         MITEEvents.MITE_EVENT_BUS.register(models);
         MATENetwork.registerClient(MATEModels::openMachineGui);
-        MultiblockBlueprintManager.register();
     }
 
     @Override

@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiTheme;
+import com.inxups.inxvscore.client.guide.ItemGuide;
 import com.pixulse.machines.machine.assembler.AssemblerTile;
 import com.pixulse.machines.machine.assembler.StockContainer;
 import net.minecraft.*;
@@ -7,7 +10,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import java.util.List;
 
-public final class StockGui extends MateContainerGui {
+public final class StockGui extends CoreContainerGui implements ItemGuide.Hover {
     private final StockContainer menu;
     private static final String[] KEYS = {
             "prev", "next", "back", "forward", "sample", "sort", "lock", "held", "same", "all"};
@@ -49,7 +52,7 @@ public final class StockGui extends MateContainerGui {
             String label = n >= 1000000 ? n / 1000000 + "." + n / 100000 % 10 + "M"
                     : n >= 10000        ? n / 1000 + "k"
                                         : "" + n;
-            guiFont.drawString(label, guiLeft + x + 21, guiTop + y + 7, MateGuiTheme.TEXT_PRIMARY);
+            guiFont.drawString(label, guiLeft + x + 21, guiTop + y + 7, GuiTheme.TEXT_PRIMARY);
         }
         RenderHelper.enableGUIStandardItemLighting();
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
@@ -68,14 +71,15 @@ public final class StockGui extends MateContainerGui {
     @Override
     protected void drawMachineForeground(int mx, int my) {
         String cap = menu.capacity == 0 ? tr("offline") : menu.used + "/" + menu.capacity;
-        guiFont.drawString(cap, 251 - guiFont.getStringWidth(cap), 7, MateGuiTheme.TEXT_PRIMARY);
+        guiFont.drawString(cap, 251 - guiFont.getStringWidth(cap), 7, GuiTheme.TEXT_PRIMARY);
         String pos = menu.length == 0 ? "" : " #" + (menu.index + 1) + "/" + menu.length + "  ";
         guiFont.drawString(fitLabel((menu.current + 1) + "/" + menu.pageCount + "  " + pos + "[" + menu.x + ", "
                                            + menu.y + ", " + menu.z + "]   " + menu.energy + " RE",
                                    242),
-                8, 21, MateGuiTheme.TEXT_MUTED);
+                8, 21, GuiTheme.TEXT_MUTED);
     }
-    ItemStack guideStack(int x, int y) {
+    @Override
+    public ItemStack guideStack(int x, int y) {
         int index = hover(x, y);
         return index < 0 ? null : menu.icons[index];
     }

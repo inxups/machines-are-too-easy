@@ -1,5 +1,7 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
 import com.pixulse.machines.machine.crusher.CrusherContainer;
 import com.pixulse.machines.machine.crusher.CrusherTile;
 import net.minecraft.EntityPlayer;
@@ -8,7 +10,7 @@ import net.minecraft.Slot;
 
 import java.util.List;
 
-public final class CrusherGui extends MateContainerGui {
+public final class CrusherGui extends CoreContainerGui {
     private static final int ENERGY_X = 151;
     private static final int ENERGY_Y = 22;
     private static final int ENERGY_WIDTH = 13;
@@ -37,9 +39,9 @@ public final class CrusherGui extends MateContainerGui {
 
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + 67, guiTop + 42, 22, 12,
+        GuiRenderer.drawProgressArrow(mc, guiLeft + 67, guiTop + 42, 22, 12,
                 crusher.progress() / (float) CrusherTile.STEEL_DUST.durationTicks());
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + ENERGY_Y, ENERGY_WIDTH, ENERGY_HEIGHT,
+        GuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + ENERGY_Y, ENERGY_WIDTH, ENERGY_HEIGHT,
                 crusher.energy() / (float) Math.max(1, crusher.capacity()));
     }
 

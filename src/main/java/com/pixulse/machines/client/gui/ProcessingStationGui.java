@@ -1,5 +1,8 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
 import com.pixulse.machines.machine.processingstation.ProcessingStationContainer;
 import com.pixulse.machines.machine.processingstation.ProcessingStationTile;
 import com.pixulse.machines.recipe.ProcessingRecipe;
@@ -15,7 +18,7 @@ import org.lwjgl.opengl.GL12;
 import java.util.List;
 import java.util.Locale;
 
-public final class ProcessingStationGui extends MateContainerGui {
+public final class ProcessingStationGui extends CoreContainerGui {
     private static final int BOX_X = 41;
     private static final int BOX_Y = 26;
     private static final int BOX_W = 64;
@@ -77,10 +80,10 @@ public final class ProcessingStationGui extends MateContainerGui {
 
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
-        MateGuiRenderer.drawRoundedRect(guiLeft + BOX_X, guiTop + BOX_Y, BOX_W, BOX_H,
-                MateGuiTheme.SLOT_RADIUS, MateGuiTheme.SLOT_BG);
-        MateGuiRenderer.drawRoundedRectOutline(guiLeft + BOX_X, guiTop + BOX_Y, BOX_W, BOX_H,
-                MateGuiTheme.SLOT_RADIUS, MateGuiRenderer.getHairline(mc), MateGuiTheme.SLOT_BORDER);
+        GuiRenderer.drawRoundedRect(guiLeft + BOX_X, guiTop + BOX_Y, BOX_W, BOX_H,
+                GuiTheme.SLOT_RADIUS, GuiTheme.SLOT_BG);
+        GuiRenderer.drawRoundedRectOutline(guiLeft + BOX_X, guiTop + BOX_Y, BOX_W, BOX_H,
+                GuiTheme.SLOT_RADIUS, GuiRenderer.getHairline(mc), GuiTheme.SLOT_BORDER);
 
         List<ProcessingRecipe> recipes = container.getAvailableRecipes();
         clampScrollRow(recipes.size());
@@ -99,15 +102,15 @@ public final class ProcessingStationGui extends MateContainerGui {
             boolean hovered = isMouseInLocalRect(bx, by, BTN_SIZE, BTN_SIZE, mouseX, mouseY);
             boolean selected = recipeIdx == container.selectedRecipeIndex;
 
-            MateGuiRenderer.drawButton(mc, guiLeft + bx, guiTop + by, BTN_SIZE, BTN_SIZE, hovered, selected);
+            GuiRenderer.drawButton(mc, guiLeft + bx, guiTop + by, BTN_SIZE, BTN_SIZE, hovered, selected);
             if (selected) {
-                MateGuiRenderer.drawRoundedRectOutline(guiLeft + bx, guiTop + by, BTN_SIZE, BTN_SIZE,
-                        MateGuiTheme.BUTTON_RADIUS, MateGuiRenderer.getHairline(mc), MateGuiTheme.FLAME_FILL);
+                GuiRenderer.drawRoundedRectOutline(guiLeft + bx, guiTop + by, BTN_SIZE, BTN_SIZE,
+                        GuiTheme.BUTTON_RADIUS, GuiRenderer.getHairline(mc), GuiTheme.FLAME_FILL);
             }
         }
 
         float ratio = container.craftTimeTotal > 0 ? container.craftTime / (float) container.craftTimeTotal : 0.0F;
-        MateGuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_W, ARROW_H, ratio);
+        GuiRenderer.drawProgressArrow(mc, guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_W, ARROW_H, ratio);
     }
 
     @Override
@@ -120,7 +123,7 @@ public final class ProcessingStationGui extends MateContainerGui {
             int textWidth = guiFont.getStringWidth(hint);
             if (textWidth <= BOX_W - 4) {
                 guiFont.drawString(hint, BOX_X + (BOX_W - textWidth) / 2, BOX_Y + (BOX_H - 8) / 2,
-                        MateGuiTheme.TEXT_MUTED);
+                        GuiTheme.TEXT_MUTED);
             }
             return;
         }

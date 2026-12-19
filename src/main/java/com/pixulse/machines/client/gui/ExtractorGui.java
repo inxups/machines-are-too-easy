@@ -1,5 +1,9 @@
 package com.pixulse.machines.client.gui;
 
+import com.inxups.inxvscore.client.gui.CoreContainerGui;
+import com.inxups.inxvscore.client.gui.GuiRenderer;
+import com.inxups.inxvscore.client.gui.GuiTheme;
+import com.pixulse.machines.client.FluidSprites;
 import com.pixulse.machines.machine.extractor.ExtractorContainer;
 import com.pixulse.machines.machine.extractor.ExtractorTile;
 import com.pixulse.machines.recipe.ExtractionRecipe;
@@ -8,7 +12,7 @@ import net.minecraft.I18n;
 
 import java.util.List;
 
-public final class ExtractorGui extends MateContainerGui {
+public final class ExtractorGui extends CoreContainerGui {
     private static final int WIDTH = 214;
     private static final int HEIGHT = 102;
     private static final int TANK_X = 12;
@@ -49,12 +53,12 @@ public final class ExtractorGui extends MateContainerGui {
     @Override
     protected void drawMachineBackground(float partialTicks, int mouseX, int mouseY) {
         var fluid = extractor.fluid();
-        MateGuiRenderer.drawFluidBar(mc, guiLeft + TANK_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
+        GuiRenderer.drawFluidBar(mc, guiLeft + TANK_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
                 extractor.fluidAmount() / (float) Math.max(1, extractor.fluidCapacity()),
-                fluid);
-        MateGuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
+                fluid, FluidSprites::drawTiled);
+        GuiRenderer.drawEnergyBar(mc, guiLeft + ENERGY_X, guiTop + METER_Y, METER_WIDTH, METER_HEIGHT,
                 extractor.energy() / (float) Math.max(1, extractor.energyCapacity()));
-        MateGuiRenderer.drawProgressBar(mc, guiLeft + PROGRESS_X, guiTop + PROGRESS_Y,
+        GuiRenderer.drawProgressBar(mc, guiLeft + PROGRESS_X, guiTop + PROGRESS_Y,
                 PROGRESS_WIDTH, PROGRESS_HEIGHT,
                 extractor.progress() / (float) ExtractionRecipe.RUBBER.durationTicks(),
                 ExtractionRecipe.RUBBER.output().colorArgb());
@@ -64,17 +68,17 @@ public final class ExtractorGui extends MateContainerGui {
     protected void drawMachineForeground(int mouseX, int mouseY) {
         var status = extractor.status();
         if (status != ExtractorTile.Status.WAITING_LOG) {
-            drawCentered(I18n.getString(status.translationKey()), 31, MateGuiTheme.TEXT_PRIMARY);
+            drawCentered(I18n.getString(status.translationKey()), 31, GuiTheme.TEXT_PRIMARY);
         }
         if (extractor.fluidCapacity() == 0) {
-            drawCentered(I18n.getString("mate.gui.extractor.structure"), 44, MateGuiTheme.TEXT_MUTED);
+            drawCentered(I18n.getString("mate.gui.extractor.structure"), 44, GuiTheme.TEXT_MUTED);
         }
         int percent = extractor.progress() * 100 / ExtractionRecipe.RUBBER.durationTicks();
-        drawCentered(I18n.getStringParams("mate.gui.progress", percent), 73, MateGuiTheme.TEXT_MUTED);
+        drawCentered(I18n.getStringParams("mate.gui.progress", percent), 73, GuiTheme.TEXT_MUTED);
 
         drawLabel(I18n.getString("mate.gui.extractor.tank"), TANK_X + METER_WIDTH / 2, 83,
-                MateGuiTheme.TEXT_MUTED);
-        drawLabel("RE", ENERGY_X + METER_WIDTH / 2, 83, MateGuiTheme.TEXT_MUTED);
+                GuiTheme.TEXT_MUTED);
+        drawLabel("RE", ENERGY_X + METER_WIDTH / 2, 83, GuiTheme.TEXT_MUTED);
     }
 
     @Override
